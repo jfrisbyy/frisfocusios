@@ -215,4 +215,35 @@ final class OnboardingUITests: XCTestCase {
         XCTAssertTrue(app.anyElement(containing: "Demo — a sample life").waitForExistence(timeout: 15), "the demo opens after a pass")
         XCTAssertFalse(ageQuestion(app).exists)
     }
+
+    // MARK: REQ-023
+
+    @MainActor
+    func testSignInResolution() throws {
+        // A handle and a synced season → Home.
+        let seasoned = XCUIApplication.harness("signInReturning", extra: ["-FFSignInAs", "00000000-0000-4000-8000-0000000000d1"])
+        seasoned.launch()
+        signInFromWelcome(seasoned)
+        XCTAssertTrue(seasoned.anyElement(containing: "Album Season").waitForExistence(timeout: 10), "a season should land on Home")
+        XCTAssertFalse(fork(seasoned).exists)
+        XCTAssertFalse(claimName(seasoned).exists)
+        XCTAssertFalse(ageQuestion(seasoned).exists)
+        seasoned.terminate()
+
+        // A handle, no season → the fork.
+        let handleOnly = XCUIApplication.harness("signInReturning", extra: ["-FFSignInAs", "00000000-0000-4000-8000-0000000000d2"])
+        handleOnly.launch()
+        signInFromWelcome(handleOnly)
+        XCTAssertTrue(fork(handleOnly).waitForExistence(timeout: 10), "a handle without a season should land on the fork")
+        XCTAssertFalse(claimName(handleOnly).exists)
+        XCTAssertFalse(handleOnly.anyElement(containing: "Album Season").exists)
+        handleOnly.terminate()
+
+        // No handle → Claim name.
+        let newcomer = XCUIApplication.harness("signInReturning", extra: ["-FFSignInAs", "00000000-0000-4000-8000-0000000000d3"])
+        newcomer.launch()
+        signInFromWelcome(newcomer)
+        XCTAssertTrue(claimName(newcomer).waitForExistence(timeout: 10), "no handle should land on Claim name")
+        XCTAssertFalse(fork(newcomer).exists)
+    }
 }
