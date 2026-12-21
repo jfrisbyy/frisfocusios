@@ -153,4 +153,36 @@ final class TimeMachineUITests: XCTestCase {
         app.staticTexts["VIEWING A PAST DAY"].waitToVanish()
         XCTAssertEqual(scoreValue(app), "32 of 50 points today")
     }
+
+    func testFutureDay() {
+        let app = XCUIApplication.harness("home")
+        app.launch()
+        openPicker(app)
+
+        // Two days ahead: the scheduled to-do is listed; still on the picker, not the time machine.
+        pickDay(app, offset: 2)
+        app.anyElement(containing: "Doctor — annual physical").waitToAppear()
+        XCTAssertFalse(app.staticTexts["future.empty"].exists)
+        XCTAssertFalse(app.staticTexts["VIEWING A PAST DAY"].exists)
+
+        // Four days ahead: nothing yet; quick-add plans it.
+        pickDay(app, offset: 4)
+        let empty = app.staticTexts["future.empty"]
+        empty.waitToAppear()
+        XCTAssertEqual(empty.label, "Nothing planned yet.")
+
+        let field = app.textFields["future.quickAdd"]
+        field.waitToAppear().tap()
+        field.typeText("Pick up the new strings")
+        let add = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Add to ")).firstMatch
+        if !add.isHittable { app.swipeUp() }
+        add.tap()
+        app.anyElement(containing: "Pick up the new strings").waitToAppear()
+        empty.waitToVanish()
+
+        // It belongs to that day only.
+        pickDay(app, offset: 2)
+        app.anyElement(containing: "Doctor — annual physical").waitToAppear()
+        XCTAssertFalse(app.anyElement(containing: "Pick up the new strings").exists)
+    }
 }
