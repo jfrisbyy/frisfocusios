@@ -1,0 +1,5 @@
+# Test-only stub of pg_cron for local SQL checks. Records jobs; never runs them.
+comment = 'stub pg_cron for FrisFocus SQL tests'
+default_version = '1.0'
+relocatable = false
+superuser = true

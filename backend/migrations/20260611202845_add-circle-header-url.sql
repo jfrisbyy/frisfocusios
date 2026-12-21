@@ -1,0 +1,1 @@
+alter table public.circles add column if not exists header_url text;

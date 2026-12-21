@@ -1,90 +1,64 @@
--- Proof library: the permanent archive of everything a person captured.
+-- The proof library: everything you ever captured, kept forever.
 --
--- Recovered into the repo after being applied directly. The shape below
--- is what the live database actually has (columns, policies, grants,
--- indexes and the bucket), verified against it rather than rewritten.
+-- Today's library is on-device only (files in Documents) and links to
+-- tasks by NAME — `ProofLibraryItem.pinnedLabels` is an array of
+-- human-readable strings captured at save time. That is why "show me the
+-- proofs for this milestone" cannot be answered: the relationship is a
+-- display label, not a reference. This table stores real ids.
 --
--- Two decisions worth keeping visible:
+-- ITS OWN BUCKET, ITS OWN COPY. The library must never point at objects
+-- in the `stories` bucket: `stories-sweep` deletes those 25 hours after
+-- posting, which is a promise the app makes out loud. Your copy is
+-- yours and persists; the shared copy still expires exactly as promised.
 --
--- 1. Real foreign ids, not display names. The on-device library links a
---    proof to its task by TITLE, which is why "show me every proof for
---    this milestone" was impossible to answer and why renaming a task
---    orphaned its proofs.
---
--- 2. Its own bucket, holding its own copy. The library must never point
---    at the `stories` bucket: `stories-sweep` deletes that media after
---    25 hours and would quietly eat the archive.
+-- Private to its owner. There is no policy granting anyone else read
+-- access, and none should ever be added — a friend seeing your library
+-- is a different feature with a different consent model.
 
 create table if not exists public.proof_library (
-    id uuid primary key default gen_random_uuid(),
-    -- Cascades with the profile, so deleting an account takes the rows
-    -- with it. The storage objects are a separate sweep — see the
-    -- account-deletion function.
-    user_id text not null references public.profiles(id) on delete cascade,
-    -- When the proof was CAPTURED, which is what the grid sorts by.
-    -- `created_at` is when the row reached the server, and the two can
-    -- be far apart: the library is local-first and uploads on Wi-Fi.
-    captured_at timestamptz not null,
-    created_at timestamptz not null default now(),
-    kind text not null check (kind in ('photo', 'video')),
-    media_path text,
-    duration double precision,
-    caption text,
-    task_id uuid,
-    todo_id uuid,
-    milestone_id uuid,
-    note_id uuid,
-    -- Where this proof was sent, if anywhere: 'story', 'circle',
-    -- 'friend'. Empty means it was only ever kept.
-    shared_to text[] not null default '{}'
+  id uuid primary key default gen_random_uuid(),
+  user_id text not null references public.profiles(id) on delete cascade,
+  -- When the proof was taken, which is not when the row was written:
+  -- captures are saved locally first and upload later on Wi-Fi.
+  captured_at timestamptz not null,
+  created_at timestamptz not null default now(),
+  kind text not null check (kind in ('photo', 'video')),
+  -- Path inside the private `proof-library` bucket. Null while the row
+  -- exists locally but the bytes have not been uploaded yet.
+  media_path text,
+  duration double precision,
+  caption text,
+  -- Real references, the whole point of this table. All nullable: a
+  -- proof need not be about anything in particular.
+  task_id uuid,
+  todo_id uuid,
+  milestone_id uuid,
+  note_id uuid,
+  -- Where this proof was shared, if anywhere. Purely descriptive — the
+  -- library keeps its copy regardless of what happened to the shared
+  -- one. 'self' means it was never shared.
+  shared_to text[] not null default '{}'
 );
 
 create index if not exists proof_library_user_captured_idx
-    on public.proof_library (user_id, captured_at desc);
-create index if not exists proof_library_task_idx
-    on public.proof_library (task_id) where task_id is not null;
-create index if not exists proof_library_todo_idx
-    on public.proof_library (todo_id) where todo_id is not null;
-create index if not exists proof_library_milestone_idx
-    on public.proof_library (milestone_id) where milestone_id is not null;
-create index if not exists proof_library_note_idx
-    on public.proof_library (note_id) where note_id is not null;
+  on public.proof_library (user_id, captured_at desc);
+-- The filters the library screen offers, one index each.
+create index if not exists proof_library_task_idx on public.proof_library (task_id) where task_id is not null;
+create index if not exists proof_library_todo_idx on public.proof_library (todo_id) where todo_id is not null;
+create index if not exists proof_library_milestone_idx on public.proof_library (milestone_id) where milestone_id is not null;
+create index if not exists proof_library_note_idx on public.proof_library (note_id) where note_id is not null;
 
 alter table public.proof_library enable row level security;
 
--- Supabase grants ALL on new public tables to anon and authenticated by
--- default, and a policy sits ON TOP of the table grant rather than
--- replacing it. Revoke first, then hand back only what a signed-in
--- person needs; anon keeps nothing at all.
+drop policy if exists "Own proof library only" on public.proof_library;
+create policy "Own proof library only"
+  on public.proof_library
+  for all
+  to authenticated
+  using (user_id = user_id())
+  with check (user_id = user_id());
+
+-- Supabase's default privileges hand ALL on a new public table to anon
+-- and authenticated. Take it back and grant only what the owner needs.
 revoke all on public.proof_library from anon, authenticated, public;
 grant select, insert, update, delete on public.proof_library to authenticated;
-
-drop policy if exists "Own proof library only" on public.proof_library;
-create policy "Own proof library only" on public.proof_library
-    for all
-    using (user_id = public.user_id())
-    with check (user_id = public.user_id());
-
--- Media lives under `{user_id}/{uuid}.{ext}`, so the first path segment
--- is the owner check.
-insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
-values ('proof-library', 'proof-library', false, 209715200, array['image/*', 'video/*'])
-on conflict (id) do update
-set public = excluded.public,
-    file_size_limit = excluded.file_size_limit,
-    allowed_mime_types = excluded.allowed_mime_types;
-
-drop policy if exists "Own library media read" on storage.objects;
-create policy "Own library media read" on storage.objects
-    for select
-    using (bucket_id = 'proof-library' and (storage.foldername(name))[1] = public.user_id());
-
-drop policy if exists "Own library media write" on storage.objects;
-create policy "Own library media write" on storage.objects
-    for insert
-    with check (bucket_id = 'proof-library' and (storage.foldername(name))[1] = public.user_id());
-
-drop policy if exists "Own library media delete" on storage.objects;
-create policy "Own library media delete" on storage.objects
-    for delete
-    using (bucket_id = 'proof-library' and (storage.foldername(name))[1] = public.user_id());

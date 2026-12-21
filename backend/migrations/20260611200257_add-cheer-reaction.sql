@@ -1,0 +1,1 @@
+alter table public.cheers add column if not exists reaction text, add column if not exists reaction_at timestamptz;

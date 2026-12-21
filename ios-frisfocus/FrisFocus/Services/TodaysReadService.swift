@@ -3,8 +3,8 @@
 //  FrisFocus
 //
 //  Thin client for the `todays-read` edge function. Sends the assembled
-//  day snapshot and decodes the structured read. Auth mirrors AIService:
-//  the signed-in user's Rork Auth JWT, never the OpenRouter key.
+//  day snapshot and decodes the structured read. Auth: the signed-in
+//  user's Rork Auth JWT, never the OpenRouter key.
 //
 
 import Foundation

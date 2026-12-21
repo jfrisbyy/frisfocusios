@@ -1,0 +1,6 @@
+# Repo-only migrations that recreate changes the live project got outside
+# its migration history. Each file explains what and why. One name per line.
+20260906183420_drift_search_people.sql
+20260906191803_drift_direct_messages_story_post_id.sql
+20260906194500_drift_drop_broad_story_media_read.sql
+20260906232955_drift_proof_library_bucket_and_policies.sql

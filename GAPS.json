@@ -20,9 +20,9 @@
       "verify_command": "python3 scripts/verify/check_migration_ledger.py",
       "owner": "agent",
       "priority": 1,
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null,
+      "evidence": ".gaps/evidence/G-001.log",
       "requirement": "REQ-277"
     },
     {
@@ -35,9 +35,9 @@
       "verify_command": "bash scripts/verify/sql.sh backend/tests/sql/shim_smoke.sql",
       "owner": "agent",
       "priority": 2,
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null,
+      "evidence": ".gaps/evidence/G-002.log",
       "requirement": "REQ-277"
     },
     {
@@ -50,9 +50,9 @@
       "verify_command": "bash scripts/verify/sql.sh backend/tests/sql/migrations_apply.sql",
       "owner": "agent",
       "priority": 3,
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null,
+      "evidence": ".gaps/evidence/G-003.log",
       "requirement": "REQ-277"
     },
     {
@@ -396,9 +396,9 @@
       "verify_command": "! test -e backend/functions/openrouter-chat && ! test -e backend/functions/test-user-engine && ! grep -rn 'openrouter-chat\\|test-user-engine\\|test_engine_state' ios-frisfocus backend/functions && bash scripts/verify/sql.sh backend/tests/sql/retired_tables.sql",
       "owner": "agent",
       "priority": 26,
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null,
+      "evidence": ".gaps/evidence/G-026.log",
       "requirement": "REQ-281"
     },
     {
@@ -501,9 +501,9 @@
       "verify_command": "bash scripts/verify/sql.sh backend/tests/sql/ai_usage_prune.sql && grep -rlqE \"cron\\.schedule\\(.*prune_ai_usage\" backend/migrations",
       "owner": "agent",
       "priority": 33,
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null,
+      "evidence": ".gaps/evidence/G-033.log",
       "requirement": "REQ-280"
     }
   ],
@@ -4405,9 +4405,9 @@
       ],
       "verify_command": "bash scripts/verify/sql.sh backend/tests/sql/migrations_apply.sql",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-277.log"
     },
     {
       "id": "REQ-278",
@@ -4448,9 +4448,9 @@
       ],
       "verify_command": "bash scripts/verify/sql.sh backend/tests/sql/ai_usage_prune.sql && grep -rlqE \"cron\\.schedule\\(.*prune_ai_usage\" backend/migrations",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-280.log"
     },
     {
       "id": "REQ-281",
@@ -4462,9 +4462,9 @@
       ],
       "verify_command": "! test -e backend/functions/openrouter-chat && ! test -e backend/functions/test-user-engine && ! grep -rn 'openrouter-chat\\|test-user-engine\\|test_engine_state' ios-frisfocus backend/functions && bash scripts/verify/sql.sh backend/tests/sql/retired_tables.sql",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-281.log"
     },
     {
       "id": "REQ-282",

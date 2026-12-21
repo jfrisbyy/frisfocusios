@@ -2,10 +2,10 @@
 gap: G-005
 command: bash scripts/verify/deno.sh _shared 'fails closed'
 command_sha256: b37f1503365422090ca8ceae4684d836efa049b0cf2fb6ebb1906891662f3a0b
-commit: 9f5a019768e74b2028d8ce11d67c7e3c8de21f33
-tree: 1e4d90471514b5cccf3a84827e7f192dd9702839
-started: 2026-12-21T18:32:22+00:00
-finished: 2026-12-21T18:32:23+00:00
+commit: eff9f41af436917849c69bfb9fe29dc799247e73
+tree: 3d2a1f1d016289a453bb34219cdf60bb50a6e1a5
+started: 2026-12-21T19:20:43+00:00
+finished: 2026-12-21T19:20:44+00:00
 exit_code: 0
 timed_out: false
 --- output ---
@@ -31,7 +31,7 @@ quota fails closed when the ledger write errors ...
     at async exitSanitizer (ext:cli/40_test.js:201:27)
     at async outerWrapped (ext:cli/40_test.js:239:22)
 ----- post-test output end -----
-quota fails closed when the ledger write errors ... ok (267µs)
+quota fails closed when the ledger write errors ... ok (1ms)
 quota fails closed when the ledger cannot even be built ...
 ------- post-test output -------
 [rateLimit] fn: metering unavailable, refusing Error: supabaseUrl is required.
@@ -46,7 +46,7 @@ quota fails closed when the ledger cannot even be built ...
     at exitSanitizer (ext:cli/40_test.js:201:33)
     at outerWrapped (ext:cli/40_test.js:239:28)
 ----- post-test output end -----
-quota fails closed when the ledger cannot even be built ... ok (544µs)
+quota fails closed when the ledger cannot even be built ... ok (626µs)
 quota fails closed: quotaResponse gives a friendly 503, and the gated model call never runs ...
 ------- post-test output -------
 [rateLimit] fn: metering unavailable, refusing Error: ledger read down
@@ -57,7 +57,7 @@ quota fails closed: quotaResponse gives a friendly 503, and the gated model call
     at exitSanitizer (ext:cli/40_test.js:201:33)
     at outerWrapped (ext:cli/40_test.js:239:28)
 ----- post-test output end -----
-quota fails closed: quotaResponse gives a friendly 503, and the gated model call never runs ... ok (5ms)
+quota fails closed: quotaResponse gives a friendly 503, and the gated model call never runs ... ok (6ms)
 
-ok | 4 passed | 0 failed | 15 filtered out (97ms)
+ok | 4 passed | 0 failed | 15 filtered out (109ms)
 

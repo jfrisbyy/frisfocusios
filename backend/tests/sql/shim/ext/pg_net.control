@@ -1,0 +1,5 @@
+# Test-only stub of pg_net for local SQL checks. Queues requests; never sends them.
+comment = 'stub pg_net for FrisFocus SQL tests'
+default_version = '1.0'
+relocatable = false
+superuser = true

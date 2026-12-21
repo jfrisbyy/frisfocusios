@@ -1,0 +1,1 @@
+ALTER TABLE pacts ADD COLUMN IF NOT EXISTS title text;
