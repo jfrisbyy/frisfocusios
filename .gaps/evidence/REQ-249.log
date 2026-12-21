@@ -1,0 +1,21 @@
+# finish-gaps evidence
+gap: REQ-249
+command: bash scripts/verify/deno.sh moderation 'moderation'
+command_sha256: 82dc42a2f31f458f32ad93f27c5a39f1b4d18341629274b4133764a3051a682d
+commit: b567d72db434e4d41c9465462104deae915e6e45
+tree: 2b6eb19de30240701e87ee49f025fcd68b47270d
+started: 2026-12-21T19:16:36+00:00
+finished: 2026-12-21T19:16:37+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+running 6 tests from ./backend/functions/moderation/index_test.ts
+moderation: empty MODERATOR_USER_IDS refuses with 503 ... ok (9ms)
+moderation: a non-moderator gets 404 and no data ... ok (792µs)
+moderation: unauthenticated caller gets 401 ... ok (632µs)
+moderation: moderator GET lists open reports oldest first ... ok (1ms)
+moderation: POST decision updates the report and writes a moderation_actions row ... ok (1ms)
+moderation: POST rejects bad decisions and unknown reports without writing ... ok (443µs)
+
+ok | 6 passed | 0 failed | 1 filtered out (20ms)
+

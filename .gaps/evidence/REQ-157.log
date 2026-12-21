@@ -1,0 +1,22 @@
+# finish-gaps evidence
+gap: REQ-157
+command: bash scripts/verify/deno.sh invite 'invite'
+command_sha256: 210eac881c67a9f467445665ea0b151a00ec20836bac3985b45f6b89e56a576c
+commit: b567d72db434e4d41c9465462104deae915e6e45
+tree: 2b6eb19de30240701e87ee49f025fcd68b47270d
+started: 2026-12-21T19:16:34+00:00
+finished: 2026-12-21T19:16:34+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+running 7 tests from ./backend/functions/invite/index_test.ts
+invite: valid id renders name, photo, @username and Open FrisFocus ... ok (22ms)
+invite: inviter name with <script> and quotes is HTML-escaped ... ok (9ms)
+invite: missing or invalid id renders the 'missing its code' page without lookup ... ok (967µs)
+invite: methods other than GET/HEAD get 405 ... ok (1ms)
+invite install link: shown as 'Get FrisFocus' when INVITE_INSTALL_URL is set ... ok (245µs)
+invite install link: absent when INVITE_INSTALL_URL is unset ... ok (143µs)
+invite cors: OPTIONS preflight with no JWT returns 2xx with CORS headers ... ok (340µs)
+
+ok | 7 passed | 0 failed (40ms)
+

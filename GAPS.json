@@ -96,9 +96,9 @@
       "verify_command": "bash scripts/verify/deno.sh _shared 'auth' && for f in backend/functions/*/index.ts; do case $f in */invite/*|*/_shared/*) continue;; esac; grep -q 'requireAuth(' \"$f\" || { echo \"no requireAuth in $f\"; exit 1; }; done",
       "owner": "agent",
       "priority": 6,
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null,
+      "evidence": ".gaps/evidence/G-006.log",
       "requirement": "REQ-282"
     },
     {
@@ -261,9 +261,9 @@
       "verify_command": "bash scripts/verify/deno.sh delete-account 'cors'",
       "owner": "agent",
       "priority": 17,
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null,
+      "evidence": ".gaps/evidence/G-017.log",
       "requirement": "REQ-373"
     },
     {
@@ -385,6 +385,21 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-025.log",
       "requirement": "REQ-373"
+    },
+    {
+      "id": "G-026",
+      "title": "Remove openrouter-chat, test-user-engine and test_engine_state",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN the repo WHEN listed THEN backend/functions/openrouter-chat and test-user-engine and the unused iOS AIService client are gone, nothing references them, and a new migration drops public.test_engine_state"
+      ],
+      "verify_command": "! test -e backend/functions/openrouter-chat && ! test -e backend/functions/test-user-engine && ! grep -rn 'openrouter-chat\\|test-user-engine\\|test_engine_state' ios-frisfocus backend/functions && bash scripts/verify/sql.sh backend/tests/sql/retired_tables.sql",
+      "owner": "agent",
+      "priority": 26,
+      "status": "todo",
+      "blocker": null,
+      "evidence": null,
+      "requirement": "REQ-281"
     }
   ],
   "vision_sources": [
@@ -2595,9 +2610,9 @@
       ],
       "verify_command": "bash scripts/verify/deno.sh invite 'invite'",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-157.log"
     },
     {
       "id": "REQ-158",
@@ -3316,9 +3331,9 @@
       ],
       "verify_command": "bash scripts/verify/deno.sh golden-hour-sweep 'sweep'",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-208.log"
     },
     {
       "id": "REQ-209",
@@ -3893,9 +3908,9 @@
       ],
       "verify_command": "bash scripts/verify/deno.sh moderation 'moderation'",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-249.log"
     },
     {
       "id": "REQ-250",
@@ -4089,9 +4104,9 @@
       ],
       "verify_command": "bash scripts/verify/deno.sh send-push 'skips'",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-263.log"
     },
     {
       "id": "REQ-264",
@@ -4103,9 +4118,9 @@
       ],
       "verify_command": "bash scripts/verify/deno.sh send-push 'delivery'",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-264.log"
     },
     {
       "id": "REQ-265",
@@ -4299,9 +4314,9 @@
       ],
       "verify_command": "bash scripts/verify/deno.sh _shared 'quota'",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-278.log"
     },
     {
       "id": "REQ-279",
@@ -4313,9 +4328,9 @@
       ],
       "verify_command": "bash scripts/verify/deno.sh _shared 'fails closed'",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-279.log"
     },
     {
       "id": "REQ-280",
@@ -4356,9 +4371,9 @@
       ],
       "verify_command": "bash scripts/verify/deno.sh _shared 'auth' && for f in backend/functions/*/index.ts; do case $f in */invite/*|*/_shared/*) continue;; esac; grep -q 'requireAuth(' \"$f\" || { echo \"no requireAuth in $f\"; exit 1; }; done",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-282.log"
     },
     {
       "id": "REQ-283",
@@ -5365,9 +5380,9 @@
       ],
       "verify_command": "bash scripts/verify/deno.sh invite 'install link'",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-354.log"
     },
     {
       "id": "REQ-355",

@@ -1,7 +1,25 @@
-import { jwtVerify, createRemoteJWKSet } from "https://deno.land/x/jose@v5.2.0/index.ts";
+import {
+  createRemoteJWKSet,
+  jwtVerify,
+  type JWTVerifyGetKey,
+  type KeyLike,
+} from "https://deno.land/x/jose@v5.2.0/index.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
-const JWKS = createRemoteJWKSet(new URL("https://api.rork.com/.well-known/jwks.json"));
+export const RORK_ISSUER = "https://api.rork.com";
+
+let defaultJWKS: JWTVerifyGetKey | undefined;
+function rorkJWKS(): JWTVerifyGetKey {
+  defaultJWKS ??= createRemoteJWKSet(new URL(`${RORK_ISSUER}/.well-known/jwks.json`));
+  return defaultJWKS;
+}
+
+export interface RequireAuthOptions {
+  /** Verification key or key resolver. Defaults to the Rork JWKS. */
+  key?: KeyLike | Uint8Array | JWTVerifyGetKey;
+  /** Expected `iss`. Defaults to {@link RORK_ISSUER}. */
+  issuer?: string;
+}
 
 export class AuthError extends Error {
   constructor(message: string) {
@@ -16,14 +34,27 @@ export interface AuthUser {
   name?: string;
 }
 
-export async function requireAuth(req: Request): Promise<AuthUser> {
+export async function requireAuth(
+  req: Request,
+  opts: RequireAuthOptions = {},
+): Promise<AuthUser> {
   try {
-    const token = req.headers.get("Authorization")?.replace("Bearer ", "");
+    const header = req.headers.get("Authorization") ?? "";
+    const match = /^Bearer\s+(\S+)\s*$/i.exec(header);
+    const token = match?.[1];
     if (!token) throw new Error("Missing token");
 
-    const { payload } = await jwtVerify(token, JWKS, { issuer: "https://api.rork.com" });
+    const key = opts.key ?? rorkJWKS();
+    const issuer = opts.issuer ?? RORK_ISSUER;
+    // Two overloads (static key vs resolver); the union is narrowed here.
+    const { payload } = typeof key === "function"
+      ? await jwtVerify(token, key, { issuer })
+      : await jwtVerify(token, key, { issuer });
+    if (typeof payload.sub !== "string" || payload.sub.length === 0) {
+      throw new Error("Token has no subject");
+    }
     return {
-      userId: payload.sub!,
+      userId: payload.sub,
       email: payload.email as string | undefined,
       name: payload.name as string | undefined,
     };

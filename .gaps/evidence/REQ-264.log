@@ -1,0 +1,24 @@
+# finish-gaps evidence
+gap: REQ-264
+command: bash scripts/verify/deno.sh send-push 'delivery'
+command_sha256: 43e9b78ba4940e339eb9bc5bf574e9b81303c39b850e68a9534d3c730e7eff09
+commit: b567d72db434e4d41c9465462104deae915e6e45
+tree: 2b6eb19de30240701e87ee49f025fcd68b47270d
+started: 2026-12-21T19:16:37+00:00
+finished: 2026-12-21T19:16:38+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+running 5 tests from ./backend/functions/send-push/index_test.ts
+send-push delivery: badge is unread DMs plus pending friend requests ... ok (9ms)
+send-push delivery: badge is at least 1 when nothing is waiting ... ok (975µs)
+send-push delivery: payload carries the route for the tap ... ok (768µs)
+send-push delivery: tokens answered 410 or BadDeviceToken are deleted, live ones kept ...
+------- output -------
+APNs send failed (500 InternalServerError) for token tok-flak…
+----- output end -----
+send-push delivery: tokens answered 410 or BadDeviceToken are deleted, live ones kept ... ok (899µs)
+send-push delivery: a BadDeviceToken that the other environment accepts is kept ... ok (358µs)
+
+ok | 5 passed | 0 failed | 8 filtered out (17ms)
+

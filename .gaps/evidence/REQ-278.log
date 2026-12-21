@@ -1,0 +1,70 @@
+# finish-gaps evidence
+gap: REQ-278
+command: bash scripts/verify/deno.sh _shared 'quota'
+command_sha256: 128b3566f4a8125ed28e5b30b90c44e1c407e4ae8d44eabec26333c4a5f85385
+commit: b567d72db434e4d41c9465462104deae915e6e45
+tree: 2b6eb19de30240701e87ee49f025fcd68b47270d
+started: 2026-12-21T19:16:32+00:00
+finished: 2026-12-21T19:16:33+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+running 11 tests from ./backend/functions/_shared/rateLimit_test.ts
+quota: under both limits is allowed and recorded ... ok (119ms)
+quota: at the hourly limit refuses with window hour and Retry-After, not recorded ... ok (140µs)
+quota: at the daily limit refuses with window day and Retry-After, not recorded ... ok (110µs)
+quota: calls older than the windows do not count ... ok (151µs)
+quota: windows are per user and per function ... ok (123µs)
+quota: repeated calls stop exactly at the hourly limit ... ok (444µs)
+quota: quotaResponse returns 429 with Retry-After and a friendly message ... ok (5ms)
+quota fails closed when the ledger read errors ...
+------- post-test output -------
+[rateLimit] fn: metering unavailable, refusing Error: ledger read down
+    at Object.recent (file:///home/user/frisfocusios/backend/functions/_shared/rateLimit_test.ts:111:48)
+    at consumeQuota (file:///home/user/frisfocusios/backend/functions/_shared/rateLimit.ts:93:29)
+    at file:///home/user/frisfocusios/backend/functions/_shared/rateLimit_test.ts:125:21
+    at innerWrapped (ext:cli/40_test.js:300:11)
+    at exitSanitizer (ext:cli/40_test.js:201:33)
+    at outerWrapped (ext:cli/40_test.js:239:28)
+----- post-test output end -----
+quota fails closed when the ledger read errors ... ok (1ms)
+quota fails closed when the ledger write errors ...
+------- post-test output -------
+[rateLimit] fn: metering unavailable, refusing Error: ledger write down
+    at Object.record (file:///home/user/frisfocusios/backend/functions/_shared/rateLimit_test.ts:116:49)
+    at consumeQuota (file:///home/user/frisfocusios/backend/functions/_shared/rateLimit.ts:124:16)
+    at async file:///home/user/frisfocusios/backend/functions/_shared/rateLimit_test.ts:132:15
+    at async innerWrapped (ext:cli/40_test.js:300:5)
+    at async exitSanitizer (ext:cli/40_test.js:201:27)
+    at async outerWrapped (ext:cli/40_test.js:239:22)
+----- post-test output end -----
+quota fails closed when the ledger write errors ... ok (250µs)
+quota fails closed when the ledger cannot even be built ...
+------- post-test output -------
+[rateLimit] fn: metering unavailable, refusing Error: supabaseUrl is required.
+    at ve (https://esm.sh/@supabase/supabase-js@2.121.0/denonext/supabase-js.mjs:2:10123)
+    at new be (https://esm.sh/@supabase/supabase-js@2.121.0/denonext/supabase-js.mjs:2:10490)
+    at Ue (https://esm.sh/@supabase/supabase-js@2.121.0/denonext/supabase-js.mjs:2:14365)
+    at createAdminClient (file:///home/user/frisfocusios/backend/functions/_shared/auth.ts:73:10)
+    at supabaseLedger (file:///home/user/frisfocusios/backend/functions/_shared/rateLimit.ts:37:17)
+    at consumeQuota (file:///home/user/frisfocusios/backend/functions/_shared/rateLimit.ts:89:28)
+    at file:///home/user/frisfocusios/backend/functions/_shared/rateLimit_test.ts:143:23
+    at innerWrapped (ext:cli/40_test.js:300:11)
+    at exitSanitizer (ext:cli/40_test.js:201:33)
+    at outerWrapped (ext:cli/40_test.js:239:28)
+----- post-test output end -----
+quota fails closed when the ledger cannot even be built ... ok (1ms)
+quota fails closed: quotaResponse gives a friendly 503, and the gated model call never runs ...
+------- post-test output -------
+[rateLimit] fn: metering unavailable, refusing Error: ledger read down
+    at Object.recent (file:///home/user/frisfocusios/backend/functions/_shared/rateLimit_test.ts:111:48)
+    at consumeQuota (file:///home/user/frisfocusios/backend/functions/_shared/rateLimit.ts:93:29)
+    at file:///home/user/frisfocusios/backend/functions/_shared/rateLimit_test.ts:156:23
+    at innerWrapped (ext:cli/40_test.js:300:11)
+    at exitSanitizer (ext:cli/40_test.js:201:33)
+    at outerWrapped (ext:cli/40_test.js:239:28)
+----- post-test output end -----
+quota fails closed: quotaResponse gives a friendly 503, and the gated model call never runs ... ok (535µs)
+
+ok | 11 passed | 0 failed | 8 filtered out (233ms)
+

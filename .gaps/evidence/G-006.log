@@ -1,0 +1,23 @@
+# finish-gaps evidence
+gap: G-006
+command: bash scripts/verify/deno.sh _shared 'auth' && for f in backend/functions/*/index.ts; do case $f in */invite/*|*/_shared/*) continue;; esac; grep -q 'requireAuth(' "$f" || { echo "no requireAuth in $f"; exit 1; }; done
+command_sha256: f63c83fc6c4d3d9ed2dc45e2402add6e27ee1482d662223f7bbd033c740429ec
+commit: b567d72db434e4d41c9465462104deae915e6e45
+tree: 2b6eb19de30240701e87ee49f025fcd68b47270d
+started: 2026-12-21T19:16:24+00:00
+finished: 2026-12-21T19:16:25+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+running 8 tests from ./backend/functions/_shared/auth_test.ts
+auth: valid token returns the sub ... ok (9ms)
+auth: key resolver form is accepted ... ok (1ms)
+auth: missing header throws AuthError ... ok (686µs)
+auth: malformed token throws AuthError ... ok (542µs)
+auth: expired token throws AuthError ... ok (2ms)
+auth: token signed by another key throws AuthError ... ok (1ms)
+auth: token from another issuer throws AuthError ... ok (1ms)
+auth: token without sub throws AuthError ... ok (1ms)
+
+ok | 8 passed | 0 failed | 11 filtered out (112ms)
+

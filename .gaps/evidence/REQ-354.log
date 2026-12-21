@@ -1,0 +1,17 @@
+# finish-gaps evidence
+gap: REQ-354
+command: bash scripts/verify/deno.sh invite 'install link'
+command_sha256: a263f6a9e1bc4c332d8b40c63eff3225e267f393ad70b030f6892340496aceea
+commit: b567d72db434e4d41c9465462104deae915e6e45
+tree: 2b6eb19de30240701e87ee49f025fcd68b47270d
+started: 2026-12-21T19:16:34+00:00
+finished: 2026-12-21T19:16:35+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+running 2 tests from ./backend/functions/invite/index_test.ts
+invite install link: shown as 'Get FrisFocus' when INVITE_INSTALL_URL is set ... ok (30ms)
+invite install link: absent when INVITE_INSTALL_URL is unset ... ok (1ms)
+
+ok | 2 passed | 0 failed | 5 filtered out (45ms)
+
