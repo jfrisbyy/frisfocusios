@@ -14,10 +14,15 @@
 // Same security envelope as season-setup: Rork-Auth JWT, server-held
 // OpenRouter key, per-user quota before any paid work.
 
-import { requireAuth, AuthError } from "../_shared/auth.ts";
-import { consumeQuota, quotaResponse } from "../_shared/rateLimit.ts";
+import { AuthError, type AuthUser, requireAuth } from "../_shared/auth.ts";
+import {
+  consumeQuota,
+  type QuotaLimits,
+  quotaResponse,
+  type UsageLedger,
+} from "../_shared/rateLimit.ts";
 
-const corsHeaders = {
+export const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
@@ -28,6 +33,18 @@ const MODEL = "~anthropic/claude-opus-latest";
 const MAX_OUTPUT_TOKENS = 700;
 const MAX_TURNS = 24;
 const MAX_MESSAGE_CHARS = 2_000;
+
+/** Per-user quota for this function (VISION.md, AI quota): 60/hour, 150/day. */
+export const TASK_TUNE_LIMITS: QuotaLimits = { hourly: 60, daily: 150 };
+
+// Value ranges match the in-app editors (NewTaskFormView 1...100,
+// MilestoneComposerSheet 5...500). One proposal moves a value by at most
+// +-50% of its current value (VISION.md, Task Tune decision).
+const TASK_VALUE_MIN = 1;
+const TASK_VALUE_MAX = 100;
+const MILESTONE_VALUE_MIN = 5;
+const MILESTONE_VALUE_MAX = 500;
+const REPRICE_MAX_SWING = 0.5;
 
 const SYSTEM_PROMPT = `You are the tune-up voice inside FrisFocus — a life-OS built on the "witness model": an honest record, never shame, never hype. One item in a person's season has been slipping, and they've opened a small conversation about JUST that item. You can see its real numbers in the CONTEXT message: what it's worth, how long it takes, when it's scheduled, how many days it's been untouched, how deep into the season they are.
 
@@ -46,13 +63,13 @@ PROPOSAL CHANGES — the only allowed shapes
 For a task:
   {"action":"reschedule","days":[2,4,6]}        // 1=Sun … 7=Sat; [] means available every day
   {"action":"shrink","est_minutes":15,"name":"Walk 10 minutes"}  // smaller honest version; name optional
-  {"action":"reprice","value":2}                 // 1-10, what a day of it is worth
+  {"action":"reprice","value":12}                // 1-100, what a day of it is worth; at most +-50% of its current value
   {"action":"pause","days":7}                    // 1-14 days of guilt-free silence
   {"action":"drop"}                              // off the board, said kindly
 For a milestone:
   {"action":"push_date","target_date":"2026-10-01"}
   {"action":"add_step","title":"Email the venue"} // the next smallest real step
-  {"action":"reprice","value":50}                // 5-500
+  {"action":"reprice","value":50}                // 5-500; at most +-50% of its current value
   {"action":"drop"}
 
 OUTPUT — exactly this JSON, nothing else, no markdown fences:
@@ -72,8 +89,31 @@ function clampInt(v: unknown, lo: number, hi: number): number | null {
   return Math.min(hi, Math.max(lo, n));
 }
 
-/** Whitelist + clamp one proposed change. Returns null to drop it. */
-function sanitizeChange(kind: string, raw: unknown): Record<string, unknown> | null {
+/**
+ * Clamp a reprice to the editor range and, when the current value is known,
+ * to within +-50% of it (always at least one point of movement allowed).
+ */
+function clampReprice(v: unknown, lo: number, hi: number, current?: number): number | null {
+  const value = clampInt(v, lo, hi);
+  if (value === null) return null;
+  if (typeof current !== "number" || !Number.isFinite(current) || current <= 0) return value;
+  const swing = Math.max(1, Math.floor(current * REPRICE_MAX_SWING));
+  const min = Math.max(lo, Math.ceil(current - swing));
+  const max = Math.min(hi, Math.floor(current + swing));
+  if (min > max) return null;
+  return Math.min(max, Math.max(min, value));
+}
+
+/**
+ * Whitelist + clamp one proposed change. Returns null to drop it.
+ * `currentValue` is the item's present value, used to bound a reprice.
+ */
+export function sanitizeChange(
+  kind: string,
+  raw: unknown,
+  currentValue?: number,
+  now: () => number = Date.now,
+): Record<string, unknown> | null {
   if (typeof raw !== "object" || raw === null) return null;
   const c = raw as Record<string, unknown>;
   const action = typeof c.action === "string" ? c.action : "";
@@ -96,7 +136,7 @@ function sanitizeChange(kind: string, raw: unknown): Record<string, unknown> | n
         return name ? { action, est_minutes: minutes, name } : { action, est_minutes: minutes };
       }
       case "reprice": {
-        const value = clampInt(c.value, 1, 10);
+        const value = clampReprice(c.value, TASK_VALUE_MIN, TASK_VALUE_MAX, currentValue);
         return value === null ? null : { action, value };
       }
       case "pause": {
@@ -115,9 +155,9 @@ function sanitizeChange(kind: string, raw: unknown): Record<string, unknown> | n
       const rawDate = typeof c.target_date === "string" ? c.target_date : "";
       const parsed = Date.parse(rawDate);
       if (!Number.isFinite(parsed)) return null;
-      const now = Date.now();
-      if (parsed < now - 24 * 3600 * 1000) return null;
-      if (parsed > now + 365 * 24 * 3600 * 1000) return null;
+      const t = now();
+      if (parsed < t - 24 * 3600 * 1000) return null;
+      if (parsed > t + 365 * 24 * 3600 * 1000) return null;
       return { action, target_date: rawDate.slice(0, 10) };
     }
     case "add_step": {
@@ -125,7 +165,7 @@ function sanitizeChange(kind: string, raw: unknown): Record<string, unknown> | n
       return title.length > 0 ? { action, title } : null;
     }
     case "reprice": {
-      const value = clampInt(c.value, 5, 500);
+      const value = clampReprice(c.value, MILESTONE_VALUE_MIN, MILESTONE_VALUE_MAX, currentValue);
       return value === null ? null : { action, value };
     }
     case "drop":
@@ -153,7 +193,9 @@ function extractJSON(text: string): Record<string, unknown> | null {
   }
 }
 
-async function callModel(apiKey: string, messages: { role: string; content: string }[]): Promise<string> {
+export type ModelMessage = { role: string; content: string };
+
+async function callOpenRouter(apiKey: string, messages: { role: string; content: string }[]): Promise<string> {
   const upstream = await fetch("https://openrouter.ai/api/v1/chat/completions", {
     method: "POST",
     headers: {
@@ -184,7 +226,7 @@ async function callModel(apiKey: string, messages: { role: string; content: stri
   return completion?.choices?.[0]?.message?.content ?? "";
 }
 
-class HttpError extends Error {
+export class HttpError extends Error {
   status: number;
   constructor(message: string, status: number) {
     super(message);
@@ -201,21 +243,46 @@ function json(body: unknown, status = 200): Response {
 
 // ---------------------------------------------------------------------------
 
-Deno.serve(async (req) => {
+export interface TaskTuneDeps {
+  /** Verifies the caller; throws AuthError when the JWT is missing or bad. */
+  auth: (req: Request) => Promise<AuthUser>;
+  /** Where quota calls are counted; undefined means the ai_usage table. */
+  ledger: UsageLedger | undefined;
+  /** One chat completion; returns the assistant text. */
+  callModel: (apiKey: string, messages: ModelMessage[]) => Promise<string>;
+  /** Environment lookup (secrets). */
+  env: { get(key: string): string | undefined };
+  /** Clock, for the quota windows and date checks. */
+  now?: () => number;
+}
+
+/** Production dependencies: Rork JWKS auth, ai_usage ledger, OpenRouter, Deno.env. */
+export function productionDeps(): TaskTuneDeps {
+  return {
+    auth: (req) => requireAuth(req),
+    // Left undefined so consumeQuota builds the ai_usage ledger inside its
+    // own try and a construction failure still fails closed (503).
+    ledger: undefined,
+    callModel: callOpenRouter,
+    env: Deno.env,
+  };
+}
+
+export async function handle(req: Request, deps: TaskTuneDeps): Promise<Response> {
   if (req.method === "OPTIONS") {
     return new Response("ok", { headers: corsHeaders });
   }
 
-  try {
-    const user = await requireAuth(req);
+  const now = deps.now ?? Date.now;
+  const callModel = deps.callModel;
 
-    const quota = await consumeQuota(user.userId, "task-tune", {
-      hourly: 60,
-      daily: 150,
-    });
+  try {
+    const user = await deps.auth(req);
+
+    const quota = await consumeQuota(user.userId, "task-tune", TASK_TUNE_LIMITS, deps.ledger, now);
     if (!quota.allowed) return quotaResponse(quota, corsHeaders);
 
-    const apiKey = Deno.env.get("OPENROUTER_API_KEY")?.trim();
+    const apiKey = deps.env.get("OPENROUTER_API_KEY")?.trim();
     if (!apiKey) {
       console.error("task-tune: OPENROUTER_API_KEY secret is missing at runtime");
       return json({ error: "Talk it through isn't configured yet (missing OPENROUTER_API_KEY secret)" }, 503);
@@ -233,6 +300,8 @@ Deno.serve(async (req) => {
     if (!item || typeof item.name !== "string" || item.name.trim().length === 0) {
       return json({ error: "Missing item" }, 400);
     }
+
+    const currentValue = typeof item.value === "number" ? item.value : undefined;
 
     const rawMessages = Array.isArray(body.messages) ? body.messages : [];
     if (rawMessages.length > MAX_TURNS) return json({ error: "Conversation too long" }, 400);
@@ -278,7 +347,7 @@ Deno.serve(async (req) => {
       for (const p of parsed.proposals.slice(0, 3)) {
         if (typeof p !== "object" || p === null) continue;
         const rec = p as Record<string, unknown>;
-        const change = sanitizeChange(kind, rec.change);
+        const change = sanitizeChange(kind, rec.change, currentValue, now);
         if (!change) continue;
         proposals.push({
           label: (typeof rec.label === "string" ? rec.label : "Apply").trim().slice(0, 28),
@@ -304,4 +373,9 @@ Deno.serve(async (req) => {
     console.error("task-tune error:", error);
     return json({ error: "Something went wrong" }, 500);
   }
-});
+}
+
+if (import.meta.main) {
+  const deps = productionDeps();
+  Deno.serve((req) => handle(req, deps));
+}

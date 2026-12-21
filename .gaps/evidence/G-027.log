@@ -1,0 +1,24 @@
+# finish-gaps evidence
+gap: G-027
+command: bash scripts/verify/deno.sh todays-read 'parseRead'
+command_sha256: f81fe6d1c7ad4636f4e25e8d87483adbe5d852d9af6bffdd008c839d8503c4c5
+commit: a5ad4fdaadb56bf02af96efa53478bc299f8c510
+tree: 0bd23cb1442a2b542d2f05588a47235822026f1e
+started: 2026-12-21T19:19:23+00:00
+finished: 2026-12-21T19:19:23+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+running 5 tests from ./backend/functions/todays-read/index_test.ts
+parseRead coerces unknown cta_type to none and unknown tone to calm ... ok (614µs)
+parseRead keeps valid values and strips markdown fences ... ok (64µs)
+parseRead returns null for malformed JSON or a missing read ... ok (291µs)
+parseRead: malformed model JSON makes the handler return 502 ...
+------- output -------
+Unparseable read content: Here is your read: {oops
+----- output end -----
+parseRead: malformed model JSON makes the handler return 502 ... ok (7ms)
+parseRead: well-formed model output is returned coerced by the handler ... ok (389µs)
+
+ok | 5 passed | 0 failed | 6 filtered out (14ms)
+

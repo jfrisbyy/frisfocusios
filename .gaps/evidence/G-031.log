@@ -1,0 +1,30 @@
+# finish-gaps evidence
+gap: G-031
+command: bash scripts/verify/deno.sh task-tune 'quota limits'
+command_sha256: 17e3d35693c82b6af1078bc80b06eefcbd031869ca9654badd751b0947dadc3d
+commit: a5ad4fdaadb56bf02af96efa53478bc299f8c510
+tree: 0bd23cb1442a2b542d2f05588a47235822026f1e
+started: 2026-12-21T19:19:26+00:00
+finished: 2026-12-21T19:19:27+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+running 4 tests from ./backend/functions/task-tune/quota_test.ts
+quota limits: task-tune allows 60 per hour and 150 per day ... ok (3ms)
+quota limits: the 61st call in an hour gets 429 and the model is not called ... ok (13ms)
+quota limits: the 151st call in a day gets 429 and the model is not called ... ok (1ms)
+quota limits: a failing ledger refuses with 503 and the model is not called ...
+------- post-test output -------
+[rateLimit] task-tune: metering unavailable, refusing Error: db down
+    at Object.recent (file:///home/user/frisfocusios/backend/functions/task-tune/quota_test.ts:95:34)
+    at consumeQuota (file:///home/user/frisfocusios/backend/functions/_shared/rateLimit.ts:93:29)
+    at handle (file:///home/user/frisfocusios/backend/functions/task-tune/index.ts:282:25)
+    at async file:///home/user/frisfocusios/backend/functions/task-tune/quota_test.ts:99:15
+    at async innerWrapped (ext:cli/40_test.js:300:5)
+    at async exitSanitizer (ext:cli/40_test.js:201:27)
+    at async outerWrapped (ext:cli/40_test.js:239:22)
+----- post-test output end -----
+quota limits: a failing ledger refuses with 503 and the model is not called ... ok (2ms)
+
+ok | 4 passed | 0 failed | 10 filtered out (242ms)
+

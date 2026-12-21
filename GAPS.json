@@ -351,9 +351,9 @@
       "verify_command": "bash scripts/verify/deno.sh task-tune 'cors'",
       "owner": "agent",
       "priority": 23,
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null,
+      "evidence": ".gaps/evidence/G-023.log",
       "requirement": "REQ-373"
     },
     {
@@ -366,9 +366,9 @@
       "verify_command": "bash scripts/verify/deno.sh todays-read 'cors'",
       "owner": "agent",
       "priority": 24,
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null,
+      "evidence": ".gaps/evidence/G-024.log",
       "requirement": "REQ-373"
     },
     {
@@ -400,6 +400,111 @@
       "blocker": null,
       "evidence": null,
       "requirement": "REQ-281"
+    },
+    {
+      "id": "G-027",
+      "title": "todays-read parseRead coerces output",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN model output with an unknown cta_type or tone WHEN parseRead runs THEN they become none and calm; malformed JSON makes the handler return 502"
+      ],
+      "verify_command": "bash scripts/verify/deno.sh todays-read 'parseRead'",
+      "owner": "agent",
+      "priority": 27,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-027.log",
+      "requirement": "REQ-098"
+    },
+    {
+      "id": "G-028",
+      "title": "task-tune sanitizeChange whitelist and clamps",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN model output with unknown or out-of-range changes WHEN sanitizeChange runs THEN only reschedule 1-7d, shrink, reprice (1-100, within +-50%), pause 1-14d, drop for tasks and push_date, add_step, reprice, drop for milestones survive, clamped"
+      ],
+      "verify_command": "bash scripts/verify/deno.sh task-tune 'sanitizeChange'",
+      "owner": "agent",
+      "priority": 28,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-028.log",
+      "requirement": "REQ-101"
+    },
+    {
+      "id": "G-029",
+      "title": "season-setup validateRubric limits",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN model output exceeding limits or referencing unknown tasks WHEN validateRubric runs THEN categories <=8, tasks <=30, values and tiers clamp, bad rule references drop, length clamps to 14-365; malformed JSON retries once then the handler returns 502"
+      ],
+      "verify_command": "bash scripts/verify/deno.sh season-setup 'validateRubric'",
+      "owner": "agent",
+      "priority": 29,
+      "status": "todo",
+      "blocker": null,
+      "evidence": null,
+      "requirement": "REQ-145"
+    },
+    {
+      "id": "G-030",
+      "title": "season-setup quota limits are 80/h 200/day",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN season-setup WHEN its quota limits are read THEN they are 80 per hour and 200 per day, and the call past each limit gets 429 without calling the model"
+      ],
+      "verify_command": "bash scripts/verify/deno.sh season-setup 'quota limits'",
+      "owner": "agent",
+      "priority": 30,
+      "status": "todo",
+      "blocker": null,
+      "evidence": null,
+      "requirement": "REQ-372"
+    },
+    {
+      "id": "G-031",
+      "title": "task-tune quota limits are 60/h 150/day",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN task-tune WHEN its quota limits are read THEN they are 60 per hour and 150 per day, and the call past each limit gets 429 without calling the model"
+      ],
+      "verify_command": "bash scripts/verify/deno.sh task-tune 'quota limits'",
+      "owner": "agent",
+      "priority": 31,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-031.log",
+      "requirement": "REQ-372"
+    },
+    {
+      "id": "G-032",
+      "title": "todays-read quota limits are 10/h 30/day",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN todays-read WHEN its quota limits are read THEN they are 10 per hour and 30 per day, and the call past each limit gets 429 without calling the model"
+      ],
+      "verify_command": "bash scripts/verify/deno.sh todays-read 'quota limits'",
+      "owner": "agent",
+      "priority": 32,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-032.log",
+      "requirement": "REQ-372"
+    },
+    {
+      "id": "G-033",
+      "title": "Schedule the daily ai_usage prune",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN prune_ai_usage WHEN run THEN rows older than 3 days go; a migration schedules it daily with pg_cron, and on a database without pg_cron the migration skips the schedule without error"
+      ],
+      "verify_command": "bash scripts/verify/sql.sh backend/tests/sql/ai_usage_prune.sql && grep -rlqE \"cron\\.schedule\\(.*prune_ai_usage\" backend/migrations",
+      "owner": "agent",
+      "priority": 33,
+      "status": "todo",
+      "blocker": null,
+      "evidence": null,
+      "requirement": "REQ-280"
     }
   ],
   "vision_sources": [
@@ -1783,9 +1888,9 @@
       ],
       "verify_command": "bash scripts/verify/deno.sh todays-read 'parseRead'",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-098.log"
     },
     {
       "id": "REQ-099",
@@ -1825,9 +1930,9 @@
       ],
       "verify_command": "bash scripts/verify/deno.sh task-tune 'sanitizeChange'",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-101.log"
     },
     {
       "id": "REQ-102",

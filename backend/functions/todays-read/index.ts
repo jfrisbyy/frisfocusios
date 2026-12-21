@@ -15,10 +15,16 @@
 // Security: signed-in users only (same Rork-Auth JWT check as the other
 // functions). The OpenRouter key never leaves the server.
 
-import { requireAuth, AuthError } from "../_shared/auth.ts";
-import { consumeQuota, quotaResponse } from "../_shared/rateLimit.ts";
+import { type AuthUser, AuthError, requireAuth } from "../_shared/auth.ts";
+import {
+  consumeQuota,
+  type QuotaLimits,
+  quotaResponse,
+  type UsageLedger,
+} from "../_shared/rateLimit.ts";
 
-const corsHeaders = {
+/** CORS headers on every response, including the JWT-less preflight. */
+export const corsHeaders: Record<string, string> = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
@@ -28,6 +34,40 @@ const corsHeaders = {
 const MODEL = "anthropic/claude-3.5-haiku";
 const MAX_OUTPUT_TOKENS = 600;
 const MAX_INPUT_CHARS = 12_000;
+
+/** Per-user quota: 10 per rolling hour, 30 per rolling day (REQ-372). */
+export const TODAYS_READ_LIMITS: QuotaLimits = { hourly: 10, daily: 30 };
+
+const OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions";
+
+/** What the handler needs from the outside world. Injected so tests can
+ *  drive the real handler without a JWT issuer, database or model. */
+export interface TodaysReadDeps {
+  /** Verify the caller; throws AuthError when not signed in. */
+  auth: (req: Request) => Promise<AuthUser>;
+  /** Usage ledger for the quota. Undefined means the ai_usage table. */
+  ledger?: UsageLedger;
+  /** POST the chat-completions payload to the model provider. */
+  callModel: (apiKey: string, payload: unknown) => Promise<Response>;
+  /** Read an environment variable. */
+  env: (name: string) => string | undefined;
+  /** Clock for the quota windows. Defaults to Date.now. */
+  now?: () => number;
+}
+
+/** The production model call: OpenRouter chat completions. */
+export function openRouterCall(apiKey: string, payload: unknown): Promise<Response> {
+  return fetch(OPENROUTER_URL, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${apiKey}`,
+      "Content-Type": "application/json",
+      "HTTP-Referer": "https://rork.app",
+      "X-Title": "FrisFocus",
+    },
+    body: JSON.stringify(payload),
+  });
+}
 
 const SYSTEM_PROMPT = `You are the quiet, perceptive voice inside FrisFocus — a life-OS built on the "witness model": an honest record of a life, never shame, never gamified pressure, never hype. A person has opened their day feeling scattered and asked you for a read on it. You can see their season, their rubric, what they've done today, what's still open, what's been drifting, and the time of day. Your job is to say one true, specific, useful thing about where to put their attention right now — the way a wise friend who knows their season would, in three or four sentences.
 
@@ -76,23 +116,27 @@ Return ONLY valid JSON, no preamble, no markdown fences:
 
 The input you receive is the app's JSON snapshot of the day. Use it. Ground every claim in it. The local ranking is a strong hint, not an order you must obey — your value is the human judgment of which one actually matters most and how to say it.`;
 
-Deno.serve(async (req) => {
+/** Handle one request. Pure apart from `deps`. */
+export async function handle(req: Request, deps: TodaysReadDeps): Promise<Response> {
   if (req.method === "OPTIONS") {
-    return new Response("ok", { headers: corsHeaders });
+    return new Response("ok", { status: 200, headers: corsHeaders });
   }
 
   try {
-    const user = await requireAuth(req);
+    const user = await deps.auth(req);
 
     // Meter before any paid work: the model call is the expensive
     // part, so a refusal has to happen ahead of it, not after.
-    const quota = await consumeQuota(user.userId, "todays-read", {
-      hourly: 10,
-      daily: 30,
-    });
+    const quota = await consumeQuota(
+      user.userId,
+      "todays-read",
+      TODAYS_READ_LIMITS,
+      deps.ledger,
+      deps.now,
+    );
     if (!quota.allowed) return quotaResponse(quota, corsHeaders);
 
-    const apiKey = Deno.env.get("OPENROUTER_API_KEY");
+    const apiKey = deps.env("OPENROUTER_API_KEY");
     if (!apiKey) {
       return json({ error: "AI is not configured yet (missing OPENROUTER_API_KEY secret)" }, 503);
     }
@@ -124,16 +168,7 @@ Deno.serve(async (req) => {
       ],
     };
 
-    const upstream = await fetch("https://openrouter.ai/api/v1/chat/completions", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        "Content-Type": "application/json",
-        "HTTP-Referer": "https://rork.app",
-        "X-Title": "FrisFocus",
-      },
-      body: JSON.stringify(payload),
-    });
+    const upstream = await deps.callModel(apiKey, payload);
 
     if (!upstream.ok) {
       const text = await upstream.text();
@@ -163,9 +198,19 @@ Deno.serve(async (req) => {
     console.error(err);
     return json({ error: "Internal server error" }, 500);
   }
-});
+}
 
-interface ReadResult {
+if (import.meta.main) {
+  const deps: TodaysReadDeps = {
+    auth: (req) => requireAuth(req),
+    ledger: undefined, // consumeQuota builds the ai_usage ledger inside its fail-closed try
+    callModel: openRouterCall,
+    env: (name) => Deno.env.get(name),
+  };
+  Deno.serve((req) => handle(req, deps));
+}
+
+export interface ReadResult {
   read: string;
   cta_label: string | null;
   cta_type: string;
@@ -177,7 +222,7 @@ const VALID_CTA = new Set(["start_focus", "open_task", "open_routine", "rest", "
 const VALID_TONE = new Set(["focus", "encourage", "rest", "calm"]);
 
 /** Robustly extract the JSON object even if the model wraps it in fences. */
-function parseRead(raw: string): ReadResult | null {
+export function parseRead(raw: string): ReadResult | null {
   let text = raw.trim();
   // Strip ```json fences if present.
   const fence = text.match(/```(?:json)?\s*([\s\S]*?)```/);

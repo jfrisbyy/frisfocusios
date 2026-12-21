@@ -1,0 +1,30 @@
+# finish-gaps evidence
+gap: G-032
+command: bash scripts/verify/deno.sh todays-read 'quota limits'
+command_sha256: cab1de582ec3ce7fd46cf6d4544eee485a7406b1d0e14219104fba74802b7576
+commit: a5ad4fdaadb56bf02af96efa53478bc299f8c510
+tree: 0bd23cb1442a2b542d2f05588a47235822026f1e
+started: 2026-12-21T19:19:23+00:00
+finished: 2026-12-21T19:19:24+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+running 4 tests from ./backend/functions/todays-read/index_test.ts
+quota limits are 10 per hour and 30 per day ... ok (457µs)
+quota limits: the 11th call within an hour gets 429 without calling the model ... ok (9ms)
+quota limits: the 31st call within a day gets 429 without calling the model ... ok (2ms)
+quota limits: a failing ledger refuses with 503 and never calls the model ...
+------- output -------
+[rateLimit] todays-read: metering unavailable, refusing Error: db down
+    at Object.recent (file:///home/user/frisfocusios/backend/functions/todays-read/index_test.ts:175:34)
+    at consumeQuota (file:///home/user/frisfocusios/backend/functions/_shared/rateLimit.ts:93:29)
+    at handle (file:///home/user/frisfocusios/backend/functions/todays-read/index.ts:130:25)
+    at async file:///home/user/frisfocusios/backend/functions/todays-read/index_test.ts:179:15
+    at async innerWrapped (ext:cli/40_test.js:300:5)
+    at async exitSanitizer (ext:cli/40_test.js:201:27)
+    at async outerWrapped (ext:cli/40_test.js:239:22)
+----- output end -----
+quota limits: a failing ledger refuses with 503 and never calls the model ... ok (1ms)
+
+ok | 4 passed | 0 failed | 7 filtered out (18ms)
+
