@@ -65,4 +65,34 @@ final class DemoUITests: XCTestCase {
         XCTAssertTrue(app.buttons["demo.pill"].waitForExistence(timeout: 20), "the demo pill survives a relaunch")
         XCTAssertTrue(app.anyElement(containing: "Album Season").exists)
     }
+
+    /// REQ-039: Exit → "Leave the demo?" → confirm wipes every sample row
+    /// and onboarding resumes at the account step, also after a relaunch.
+    @MainActor
+    func testExitDemoWipes() throws {
+        let app = XCUIApplication.harness("fresh")
+        app.launch()
+        enterDemo(app)
+        let pill = app.buttons["demo.pill"].waitToAppear(15)
+        let hittable = XCTNSPredicateExpectation(predicate: NSPredicate(format: "hittable == true"), object: pill)
+        XCTAssertEqual(XCTWaiter().wait(for: [hittable], timeout: 10), .completed, "the demo pill should be tappable")
+        pill.tap()
+
+        XCTAssertTrue(app.staticTexts["Leave the demo?"].waitForExistence(timeout: 5))
+        app.buttons["Exit demo and start for real"].tap()
+
+        // Onboarding resumes at the account step.
+        XCTAssertTrue(app.anyElement(containing: "Nothing you build here is public").waitForExistence(timeout: 10),
+                      "the account step should show")
+        XCTAssertTrue(app.buttons["Sign in with Apple"].exists || app.anyElement(containing: "Apple").exists)
+        XCTAssertFalse(app.buttons["demo.pill"].exists)
+        XCTAssertFalse(app.anyElement(containing: "Album Season").exists, "no sample season remains")
+        XCTAssertFalse(app.anyElement(containing: "Maya R.").exists, "no sample friend remains")
+
+        // The wipe is on disk: a relaunch opens at the account step, not in the demo.
+        app.relaunchKeepingState()
+        XCTAssertTrue(app.anyElement(containing: "Nothing you build here is public").waitForExistence(timeout: 20))
+        XCTAssertFalse(app.buttons["demo.pill"].exists)
+        XCTAssertFalse(app.anyElement(containing: "Album Season").exists)
+    }
 }

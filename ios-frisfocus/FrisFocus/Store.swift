@@ -4032,10 +4032,14 @@ extension Store {
         wipeAllData()
         currentSeason = Store.emptySeason()
         appMode = .uninitialized
-        userDefaults.removeObject(forKey: Keys.appMode)
         OnboardingProgress.save(.account)
         markAllDirty()
         flushPendingSaves()
+        // Stored explicitly, not removed: the flush above just wrote the
+        // emptied slices, and an install with slices but no stored mode
+        // reads as an old `.clean` one — a relaunch would skip onboarding
+        // and land on an empty Home instead of the account step.
+        persistAppMode()
     }
 
     /// Sign-out and delete account: erase everything this install holds
