@@ -185,4 +185,17 @@ final class TimeMachineUITests: XCTestCase {
         app.anyElement(containing: "Doctor — annual physical").waitToAppear()
         XCTAssertFalse(app.anyElement(containing: "Pick up the new strings").exists)
     }
+
+    func testEmptyPastDay() {
+        let app = XCUIApplication.harness("home")
+        app.launch()
+        openPicker(app)
+        pickDay(app, offset: -5)
+
+        app.staticTexts["VIEWING A PAST DAY"].waitToAppear()
+        XCTAssertEqual(scoreValue(app), "0 of 50 points today")
+        let empty = app.otherElements["pastDay.record"].staticTexts["pastDay.empty"]
+        empty.waitToAppear()
+        XCTAssertEqual(empty.label, "No activity logged this day.")
+    }
 }
