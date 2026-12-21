@@ -229,4 +229,65 @@ final class NavigationUITests: XCTestCase {
         XCTAssertFalse(app.anyElement(containing: "Undone —").waitForExistence(timeout: 2))
         XCTAssertTrue(row.exists)
     }
+
+    // MARK: REQ-045 — the profile quick card
+
+    @MainActor
+    func testQuickCard() throws {
+        let app = launch("social")
+
+        // Header → My profile.
+        openQuickCard(app)
+        app.buttons["quickcard.header"].tap()
+        let closeProfile = app.buttons["Close your profile"]
+        XCTAssertTrue(closeProfile.waitForExistence(timeout: 8), "header opens My profile")
+        closeProfile.tap()
+        closeProfile.waitToVanish()
+
+        // Tile: My profile.
+        openQuickCard(app)
+        app.buttons["quickcard.tile.myProfile"].tap()
+        XCTAssertTrue(closeProfile.waitForExistence(timeout: 8), "the My profile tile opens My profile")
+        closeProfile.tap()
+        closeProfile.waitToVanish()
+
+        // Tile: Friends.
+        openQuickCard(app)
+        app.buttons["quickcard.tile.friends"].tap()
+        XCTAssertTrue(app.navigationBars["Friends"].waitForExistence(timeout: 8), "the Friends tile opens Friends")
+        app.navigationBars["Friends"].buttons["Done"].tap()
+        app.navigationBars["Friends"].waitToVanish()
+
+        // Tile: Proofs.
+        openQuickCard(app)
+        app.buttons["quickcard.tile.proofLibrary"].tap()
+        XCTAssertTrue(app.navigationBars["Proof library"].waitForExistence(timeout: 8), "the Proofs tile opens the proof library")
+        app.navigationBars["Proof library"].buttons["Done"].tap()
+        app.navigationBars["Proof library"].waitToVanish()
+
+        // Tile: Help.
+        openQuickCard(app)
+        app.buttons["quickcard.tile.help"].tap()
+        let helpTitle = app.staticTexts["How FrisFocus moves"]
+        XCTAssertTrue(helpTitle.waitForExistence(timeout: 8), "the Help tile opens Help")
+        let grab = helpTitle.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+        grab.press(forDuration: 0.1, thenDragTo: grab.withOffset(CGVector(dx: 0, dy: 600)),
+                   withVelocity: .fast, thenHoldForDuration: 0)
+        helpTitle.waitToVanish()
+
+        // Row: Account & settings.
+        openQuickCard(app)
+        app.buttons["quickcard.account"].tap()
+        XCTAssertTrue(app.buttons["Sign out"].waitForExistence(timeout: 8) || app.staticTexts["Sign out"].exists,
+                      "the row opens Account & settings")
+        app.buttons["Done"].firstMatch.tap()
+        app.buttons["Sign out"].waitToVanish()
+
+        // Backdrop dismisses, and nothing opens.
+        openQuickCard(app)
+        app.buttons["quickcard.backdrop"].coordinate(withNormalizedOffset: CGVector(dx: 0.1, dy: 0.8)).tap()
+        app.buttons["quickcard.account"].waitToVanish()
+        XCTAssertFalse(closeProfile.exists)
+        XCTAssertTrue(app.buttons["nav.home"].isHittable, "back on Home")
+    }
 }
