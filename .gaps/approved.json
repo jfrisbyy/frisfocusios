@@ -4351,11 +4351,11 @@
     "VISION.md"
   ],
   "global_checks": [
-    "bash scripts/verify/build.sh"
+    "bash scripts/verify/global.sh"
   ],
   "hash_version": 2,
   "config": {},
-  "approved_commit": "6bff838866b9c3d64cf06a74e0702ebbab95e8bf",
+  "approved_commit": "8b47fc9fa167a2078dcfd61e8940bcdda55e82c2",
   "vision_digest": {
     "VISION.md": "e332651b02bd4edd51b1f76a59705c8124784484d42237b74272d1288b275298"
   }

@@ -3,10 +3,10 @@
   "mode": "vision",
   "project": "FrisFocus",
   "approved": true,
-  "approved_hash": "9a7855fad1767ece6ebe7f90f63add3ce125c030871f18c76ff91adae05319c4",
-  "approved_commit": "6bff838866b9c3d64cf06a74e0702ebbab95e8bf",
+  "approved_hash": "028700159dd17162c397eae5fefe72fed0f204a87296e3a4798e3428852c1344",
+  "approved_commit": "8b47fc9fa167a2078dcfd61e8940bcdda55e82c2",
   "global_checks": [
-    "bash scripts/verify/build.sh"
+    "bash scripts/verify/global.sh"
   ],
   "config": {},
   "gaps": [],
@@ -5539,7 +5539,7 @@
       "evidence": null
     }
   ],
-  "approved_at": "2026-12-21T18:06:49+00:00",
+  "approved_at": "2026-12-21T18:09:05+00:00",
   "hash_version": 2,
   "vision_digest": {
     "VISION.md": "e332651b02bd4edd51b1f76a59705c8124784484d42237b74272d1288b275298"
