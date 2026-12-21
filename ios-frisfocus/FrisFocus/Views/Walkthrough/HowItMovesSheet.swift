@@ -132,8 +132,8 @@ struct HowItMovesSheet: View {
                         gestureRow(
                             icon: "camera",
                             demo: .edgeCamera,
-                            title: "Swipe in from the left edge",
-                            line: "Opens the camera from Home or Friends."
+                            title: "Swipe in from either edge",
+                            line: "Opens the camera from Home or Friends. On a deeper page it goes back."
                         )
                         gestureRow(
                             icon: "video",
@@ -268,13 +268,15 @@ struct HowItMovesSheet: View {
 
     private func gestureRow(icon: String, demo: MoveDemo, title: String, line: String) -> some View {
         let isExpanded = expandedDemo == demo
-        return Button {
-            UIImpactFeedbackGenerator(style: .light).impactOccurred()
-            withAnimation(.spring(response: 0.4, dampingFraction: 0.86)) {
-                expandedDemo = isExpanded ? nil : demo
-            }
-        } label: {
-            VStack(spacing: 0) {
+        // The demo stage sits beside the button, not inside it, so it is
+        // its own accessibility element rather than merged into the row.
+        return VStack(spacing: 0) {
+            Button {
+                UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                withAnimation(.spring(response: 0.4, dampingFraction: 0.86)) {
+                    expandedDemo = isExpanded ? nil : demo
+                }
+            } label: {
                 HStack(spacing: 13) {
                     ZStack {
                         Circle()
@@ -301,28 +303,35 @@ struct HowItMovesSheet: View {
                 }
                 .padding(.horizontal, 14)
                 .padding(.vertical, 11)
-
-                if isExpanded {
-                    MoveDemoStage(demo: demo)
-                        .padding(.horizontal, 10)
-                        .padding(.bottom, 10)
-                        .transition(.opacity.combined(with: .move(edge: .top)))
-                }
+                .contentShape(Rectangle())
             }
-            .background(
-                RoundedRectangle(cornerRadius: 16, style: .continuous)
-                    .fill(Color.white.opacity(isExpanded ? 0.75 : 0.55))
-            )
-            .overlay(
-                RoundedRectangle(cornerRadius: 16, style: .continuous)
-                    .strokeBorder(Theme.textPrimary.opacity(0.06), lineWidth: 0.5)
-            )
-            .contentShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+            .buttonStyle(.plain)
+            .accessibilityElement(children: .combine)
+            .accessibilityLabel("\(title). \(line)")
+            .accessibilityHint(isExpanded ? "Collapses the demo" : "Plays a short demo of this move")
+            .accessibilityIdentifier("help.card.\(demo.rawValue)")
+
+            if isExpanded {
+                MoveDemoStage(demo: demo)
+                    .padding(.horizontal, 10)
+                    .padding(.bottom, 10)
+                    .transition(.opacity.combined(with: .move(edge: .top)))
+                    .onTapGesture {
+                        withAnimation(.spring(response: 0.4, dampingFraction: 0.86)) {
+                            expandedDemo = nil
+                        }
+                    }
+            }
         }
-        .buttonStyle(.plain)
-        .accessibilityElement(children: .combine)
-        .accessibilityLabel("\(title). \(line)")
-        .accessibilityHint(isExpanded ? "Collapses the demo" : "Plays a short demo of this move")
+        .background(
+            RoundedRectangle(cornerRadius: 16, style: .continuous)
+                .fill(Color.white.opacity(isExpanded ? 0.75 : 0.55))
+        )
+        .overlay(
+            RoundedRectangle(cornerRadius: 16, style: .continuous)
+                .strokeBorder(Theme.textPrimary.opacity(0.06), lineWidth: 0.5)
+        )
+        .contentShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
     }
 }
 

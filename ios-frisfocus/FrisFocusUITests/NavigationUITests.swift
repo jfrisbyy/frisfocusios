@@ -290,4 +290,44 @@ final class NavigationUITests: XCTestCase {
         XCTAssertFalse(closeProfile.exists)
         XCTAssertTrue(app.buttons["nav.home"].isHittable, "back on Home")
     }
+
+    // MARK: REQ-046 — Help explains every move
+
+    /// Every card in "How FrisFocus moves", in order (MoveDemo.allCases).
+    private let helpCards = [
+        "pinToToday", "checkOff", "swipeRow", "holdToSchedule", "agendaBands", "sunFills",
+        "visibilityDial", "storyProofCheer", "circleRoom", "goldenHour", "pact", "muteBlock",
+        "edgeCamera", "holdShutter", "railScrub", "shakeUndo", "storyDismiss",
+        "focusTree", "milestoneFlag", "journal", "seasonChart", "boosters",
+    ]
+
+    @MainActor
+    func testHelpCards() throws {
+        let app = launch("home")
+        openQuickCard(app)
+        app.buttons["quickcard.tile.help"].tap()
+        XCTAssertTrue(app.staticTexts["How FrisFocus moves"].waitForExistence(timeout: 8))
+
+        // Exactly these cards, no more.
+        let cards = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'help.card.'"))
+        XCTAssertEqual(cards.count, helpCards.count, "every gesture and concept has one card")
+
+        for id in helpCards {
+            let card = app.buttons["help.card.\(id)"]
+            XCTAssertTrue(card.exists, "card \(id)")
+            XCTAssertFalse(card.label.isEmpty, "card \(id) explains itself")
+            card.tap()
+            let demo = app.otherElements["help.demo.\(id)"].firstMatch
+            XCTAssertTrue(demo.waitForExistence(timeout: 4), "card \(id) unfolds a demo")
+            // It moves: frames sampled across one loop (the longest is
+            // 4.2 s, and a scene may hold still for a beat) are not all alike.
+            var frames = Set<Data>()
+            for _ in 0..<5 {
+                frames.insert(demo.screenshot().pngRepresentation)
+                if frames.count > 1 { break }
+                Thread.sleep(forTimeInterval: 0.9)
+            }
+            XCTAssertGreaterThan(frames.count, 1, "the \(id) demo should be moving")
+        }
+    }
 }
