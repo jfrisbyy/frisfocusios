@@ -188,3 +188,7 @@ Do not stop. Break it into gaps (`python3 .gaps/bin/gaps.py add --requirement RE
 - 2026-12-21T22:18:13+00:00 REQ-011 passed at 851b0b772f (Delete account reports a partial failure)
 - 2026-12-21T22:19:32+00:00 G-047 passed at 851b0b772f (Privacy Policy deletion copy matches the app)
 - 2026-12-21T22:20:24+00:00 REQ-015 passed at 851b0b772f (Privacy Policy describes deletion truthfully)
+- 2026-12-21T22:38:26+00:00 G-048 passed at a166f0780a (Tokens are stored only behind KeychainHelper)
+- 2026-12-21T22:39:09+00:00 REQ-311 passed at a166f0780a (Tokens live only in the Keychain)
+- 2026-12-21T22:40:49+00:00 G-049 passed at a166f0780a (Delete account network failure keeps the session)
+- 2026-12-21T22:42:25+00:00 REQ-312 passed at a166f0780a (Delete account network failure keeps the session)

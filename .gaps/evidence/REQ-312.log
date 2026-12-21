@@ -1,0 +1,25 @@
+# finish-gaps evidence
+gap: REQ-312
+command: bash scripts/verify/ios.sh REQ-312 FrisFocusUITests/AccountUITests/testDeleteAccountNetworkFailure
+command_sha256: 7045136203f01024a12a04c48efb0ef7bd26ee911019bab91e9d3d2744397d4b
+commit: a166f0780a568b826cc5574ded3e8f809c58bc59
+tree: cab77a3f238c5f9369ef616b67213d2e748b60c7
+started: 2026-12-21T22:40:49+00:00
+finished: 2026-12-21T22:42:25+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/REQ-312.xcresult
+
+Testing started
+passed: FrisFocusUITests/AccountUITests/testDeleteAccountNetworkFailure
+
+2026-12-21 17:41:52.697 xcodebuild[38828:623163] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-21 17:41:52.697 xcodebuild[38828:623163] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-21 17:42:12.681 xcodebuild[38828:623163] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-21 17:42:12.681 xcodebuild[38828:623163] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-21 17:42:21.174 xcodebuild[38828:623163] [MT] IDETestOperationsObserverDebug: 71.072 elapsed -- Testing started completed.
+2026-12-21 17:42:21.174 xcodebuild[38828:623163] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-21 17:42:21.174 xcodebuild[38828:623163] [MT] IDETestOperationsObserverDebug: 71.072 sec, +71.072 sec -- end
+

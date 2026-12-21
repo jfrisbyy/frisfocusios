@@ -1,0 +1,21 @@
+# finish-gaps evidence
+gap: REQ-311
+command: bash scripts/verify/ios.sh REQ-311 FrisFocusTests/AuthManagerTests/testTokensOnlyInKeychain
+command_sha256: 26d54081420b8f04499a62df7a0a26e3104c989eeffe13fc87da092e2bb1e854
+commit: a166f0780a568b826cc5574ded3e8f809c58bc59
+tree: 411541c43b3ad2efe0351763d16adf0238ee20db
+started: 2026-12-21T22:38:26+00:00
+finished: 2026-12-21T22:39:09+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/REQ-311.xcresult
+
+Testing started
+passed: FrisFocusTests/AuthManagerTests/testTokensOnlyInKeychain
+
+2026-12-21 17:39:05.656 xcodebuild[37464:607044] [MT] IDETestOperationsObserverDebug: 26.206 elapsed -- Testing started completed.
+2026-12-21 17:39:05.656 xcodebuild[37464:607044] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-21 17:39:05.657 xcodebuild[37464:607044] [MT] IDETestOperationsObserverDebug: 26.206 sec, +26.206 sec -- end
+

@@ -188,4 +188,51 @@ final class AuthManagerTests: StubTestCase {
         XCTAssertEqual(authRequests("/oauth/refresh").count, 1)
         XCTAssertEqual(auth.user?.id, TestHarness.meId)
     }
+
+    // MARK: REQ-311
+
+    /// After a real sign-in, the tokens exist only behind KeychainHelper —
+    /// never in UserDefaults.standard and never in a file the app writes.
+    /// (Under the test harness KeychainHelper is backed by a dedicated
+    /// suite because unsigned simulator builds have no Keychain; that one
+    /// plist is the Keychain stand-in and is the only place allowed.)
+    func testTokensOnlyInKeychain() async throws {
+        installAuthServer()
+        let auth = await makeManager()
+        auth.webAuthPresenter = { _, _ in "code-k" }
+        await auth.signIn(provider: "google")
+        let access = try XCTUnwrap(KeychainHelper.get("access_token"))
+        let refresh = try XCTUnwrap(KeychainHelper.get("refresh_token"))
+        UserDefaults.standard.synchronize()
+
+        for (key, value) in UserDefaults.standard.dictionaryRepresentation() {
+            let text = "\(value)"
+            XCTAssertFalse(text.contains(access), "access token stored in UserDefaults key \(key)")
+            XCTAssertFalse(text.contains(refresh), "refresh token stored in UserDefaults key \(key)")
+        }
+
+        let fm = FileManager.default
+        let library = fm.urls(for: .libraryDirectory, in: .userDomainMask)[0]
+        let documents = fm.urls(for: .documentDirectory, in: .userDomainMask)[0]
+        var scanned = 0
+        for root in [library, documents] {
+            guard let walker = fm.enumerator(at: root, includingPropertiesForKeys: [.isRegularFileKey]) else { continue }
+            for case let file as URL in walker {
+                guard (try? file.resourceValues(forKeys: [.isRegularFileKey]).isRegularFile) == true else { continue }
+                if file.lastPathComponent == "frisfocus.harness.keychain.plist" { continue }
+                guard let data = try? Data(contentsOf: file), data.count < 20_000_000 else { continue }
+                scanned += 1
+                XCTAssertNil(data.range(of: Data(access.utf8)), "access token written to \(file.path)")
+                XCTAssertNil(data.range(of: Data(refresh.utf8)), "refresh token written to \(file.path)")
+            }
+        }
+        XCTAssertGreaterThan(scanned, 0, "expected to scan the app's files")
+
+        // Production code reaches the real Keychain: KeychainHelper's
+        // non-harness path is SecItem, and nothing else persists tokens.
+        let source = try String(contentsOf: URL(fileURLWithPath: #filePath)
+            .deletingLastPathComponent().deletingLastPathComponent()
+            .appendingPathComponent("FrisFocus/Services/KeychainHelper.swift"), encoding: .utf8)
+        XCTAssertTrue(source.contains("SecItemAdd") && source.contains("kSecClassGenericPassword"))
+    }
 }

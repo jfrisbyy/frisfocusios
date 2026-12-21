@@ -717,6 +717,36 @@
       "blocker": null,
       "evidence": null,
       "requirement": "REQ-015"
+    },
+    {
+      "id": "G-048",
+      "title": "Tokens are stored only behind KeychainHelper",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a signed-in session WHEN storage is inspected THEN access and refresh tokens are in the Keychain and in no UserDefaults key or file"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-048 FrisFocusTests/AuthManagerTests/testTokensOnlyInKeychain",
+      "owner": "agent",
+      "priority": 48,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-048.log",
+      "requirement": "REQ-311"
+    },
+    {
+      "id": "G-049",
+      "title": "Delete account network failure keeps the session",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN delete-account cannot be reached (offline or 5xx) WHEN the person confirms Delete account THEN 'Couldn't delete your account. Please try again.' shows, nothing local is wiped, and the person stays signed in"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-049 FrisFocusUITests/AccountUITests/testDeleteAccountNetworkFailure",
+      "owner": "agent",
+      "priority": 49,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-049.log",
+      "requirement": "REQ-312"
     }
   ],
   "vision_sources": [
@@ -5095,9 +5125,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-311 FrisFocusTests/AuthManagerTests/testTokensOnlyInKeychain",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-311.log"
     },
     {
       "id": "REQ-312",
@@ -5109,9 +5139,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-312 FrisFocusUITests/AccountUITests/testDeleteAccountNetworkFailure",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-312.log"
     },
     {
       "id": "REQ-313",

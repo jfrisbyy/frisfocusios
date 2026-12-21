@@ -12,6 +12,7 @@
 //      -FFScenario <name>         which starting state (default "fresh")
 //      -FFReset                   wipe local data and reseed (first launch of a test)
 //      -FFOffline                 every request fails as if offline
+//      -FFFail <name>             that table / rpc / function returns 500 (repeatable)
 //      -FFNow <ISO8601>           (read by scenarios that need a fixed clock)
 //
 //  Launching without -FFReset keeps the previous launch's local data and
@@ -87,6 +88,10 @@ nonisolated enum TestHarness {
             scenario.installHandlers(backend)
         }
         if arguments.contains("-FFOffline") { backend.setOffline(true) }
+        // `-FFFail <table|rpc|function>` (repeatable): that call returns a 500.
+        for (i, arg) in arguments.enumerated() where arg == "-FFFail" && i + 1 < arguments.count {
+            backend.fail(arguments[i + 1])
+        }
         if isUITest { UIView.setAnimationsEnabled(!arguments.contains("-FFNoAnimations")) }
     }
 

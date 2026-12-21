@@ -114,4 +114,27 @@ final class AccountUITests: XCTestCase {
         XCTAssertTrue(app.buttons["Sign out"].exists)
         XCTAssertFalse(welcome(app).exists)
     }
+
+    /// REQ-312: delete-account can't be reached — nothing is wiped and the
+    /// person stays signed in.
+    @MainActor
+    func testDeleteAccountNetworkFailure() throws {
+        let app = XCUIApplication.harness("home", extra: ["-FFFail", "delete-account"])
+        app.launch()
+        openAccountSettings(app)
+
+        app.buttons["Delete account"].tap()
+        app.alerts["Delete your account?"].waitToAppear().buttons["Delete account"].tap()
+
+        let failure = app.alerts["Account not deleted"].waitToAppear(15)
+        XCTAssertTrue(failure.staticTexts["Couldn't delete your account. Please try again."].exists)
+        failure.buttons["OK"].tap()
+        XCTAssertTrue(app.buttons["Sign out"].exists, "still signed in")
+
+        // Nothing local was wiped: the season is still there after a relaunch.
+        app.relaunchKeepingState()
+        XCTAssertTrue(app.anyElement(containing: "Album Season").waitForExistence(timeout: 20))
+        XCTAssertTrue(app.buttons["Profile"].firstMatch.exists)
+        XCTAssertFalse(welcome(app).exists)
+    }
 }
