@@ -25,7 +25,7 @@
 // that every RLS policy has to respect, and half of that is worse than
 // none.
 
-import { requireAuth, createAdminClient, AuthError } from "../_shared/auth.ts";
+import { requireAuth, createAdminClient, AuthError, type AuthUser } from "../_shared/auth.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -51,23 +51,47 @@ function json(body: unknown, status = 200): Response {
   });
 }
 
+/** Everything the handler needs from the outside world, injectable so
+ *  tests can run the real rules against in-memory fakes. */
+export interface ModerationDeps {
+  /** Verifies the caller; throws AuthError when it cannot. */
+  authenticate: (req: Request) => Promise<AuthUser>;
+  /** Service-role client. Created lazily so refused callers and
+   *  preflights never open one. */
+  admin: () => ReturnType<typeof createAdminClient>;
+  /** Clock in epoch milliseconds. */
+  now: () => number;
+  /** Environment / secret lookup. */
+  env: (name: string) => string | undefined;
+}
+
+export const productionDeps: ModerationDeps = {
+  authenticate: (req) => requireAuth(req),
+  admin: () => createAdminClient(),
+  now: () => Date.now(),
+  env: (name) => Deno.env.get(name),
+};
+
 /** Allowlisted moderators, from the secret. Empty means nobody. */
-function moderatorIds(): string[] {
-  return (Deno.env.get("MODERATOR_USER_IDS") ?? "")
+function moderatorIds(env: ModerationDeps["env"]): string[] {
+  return (env("MODERATOR_USER_IDS") ?? "")
     .split(",")
     .map((s) => s.trim())
     .filter((s) => s.length > 0);
 }
 
-Deno.serve(async (req) => {
+export async function handle(
+  req: Request,
+  deps: ModerationDeps = productionDeps,
+): Promise<Response> {
   if (req.method === "OPTIONS") {
     return new Response("ok", { headers: corsHeaders });
   }
 
   try {
-    const user = await requireAuth(req);
+    const user = await deps.authenticate(req);
 
-    const allowed = moderatorIds();
+    const allowed = moderatorIds(deps.env);
     if (allowed.length === 0) {
       // Say why, without saying who: a caller learns the surface is
       // unconfigured, never who would be allowed if it were.
@@ -77,7 +101,7 @@ Deno.serve(async (req) => {
       return json({ error: "Not found." }, 404);
     }
 
-    const admin = createAdminClient();
+    const admin = deps.admin();
 
     if (req.method === "GET") {
       const url = new URL(req.url);
@@ -123,7 +147,7 @@ Deno.serve(async (req) => {
       if (readError) throw readError;
       if (!report) return json({ error: "No such report." }, 404);
 
-      const reviewedAt = new Date().toISOString();
+      const reviewedAt = new Date(deps.now()).toISOString();
       const { error: updateError } = await admin
         .from("reports")
         .update({
@@ -159,4 +183,8 @@ Deno.serve(async (req) => {
     console.error("[moderation]", err);
     return json({ error: "Moderation request failed" }, 500);
   }
-});
+}
+
+if (import.meta.main) {
+  Deno.serve((req) => handle(req, productionDeps));
+}

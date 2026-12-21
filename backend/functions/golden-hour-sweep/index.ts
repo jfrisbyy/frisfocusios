@@ -12,7 +12,7 @@
 // ended more than a small grace period ago, verified server-side, so a
 // malicious client can't delete anything early.
 
-import { requireAuth, createAdminClient, AuthError } from "../_shared/auth.ts";
+import { requireAuth, createAdminClient, AuthError, type AuthUser } from "../_shared/auth.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -30,16 +30,34 @@ interface PostRow {
   fired_at: string;
 }
 
-Deno.serve(async (req) => {
+/** Everything the sweep needs from the outside world, injectable so tests
+ *  can run the real handler against in-memory fakes. */
+export interface SweepDeps {
+  /** Verifies the caller; throws AuthError when it cannot. */
+  authenticate: (req: Request) => Promise<AuthUser>;
+  /** Service-role client (database + storage). Created lazily so a
+   *  preflight never needs secrets. */
+  admin: () => ReturnType<typeof createAdminClient>;
+  /** Clock in epoch milliseconds. */
+  now: () => number;
+}
+
+export const productionDeps: SweepDeps = {
+  authenticate: (req) => requireAuth(req),
+  admin: () => createAdminClient(),
+  now: () => Date.now(),
+};
+
+export async function handle(req: Request, deps: SweepDeps = productionDeps): Promise<Response> {
   if (req.method === "OPTIONS") {
     return new Response("ok", { headers: corsHeaders });
   }
 
   try {
-    await requireAuth(req);
-    const admin = createAdminClient();
+    await deps.authenticate(req);
+    const admin = deps.admin();
 
-    const cutoff = new Date(Date.now() - EXPIRY_MS).toISOString();
+    const cutoff = new Date(deps.now() - EXPIRY_MS).toISOString();
     const { data: expired, error } = await admin
       .from("golden_hour_posts")
       .select("id, media_path, fired_at")
@@ -85,7 +103,11 @@ Deno.serve(async (req) => {
     console.error(err);
     return json({ error: "Internal server error" }, 500);
   }
-});
+}
+
+if (import.meta.main) {
+  Deno.serve((req) => handle(req, productionDeps));
+}
 
 function json(body: unknown, status = 200): Response {
   return new Response(JSON.stringify(body), {
