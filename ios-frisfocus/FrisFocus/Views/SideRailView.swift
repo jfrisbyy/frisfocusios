@@ -235,6 +235,7 @@ struct SideRailView: View {
         .buttonStyle(.plain)
         .accessibilityLabel(Text(zone.rawValue))
         .accessibilityAddTraits(.isSelected)
+        .accessibilityIdentifier("rail.\(zone.anchorID)")
     }
 
     // MARK: - Inactive
@@ -254,6 +255,7 @@ struct SideRailView: View {
         }
         .buttonStyle(.plain)
         .accessibilityLabel(Text(zone.rawValue))
+        .accessibilityIdentifier("rail.\(zone.anchorID)")
     }
 }
 

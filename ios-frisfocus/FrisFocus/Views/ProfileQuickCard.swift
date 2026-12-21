@@ -182,6 +182,7 @@ private struct ProfileQuickCardOverlay: View {
         .onTapGesture { close(routingTo: nil) }
         .accessibilityLabel("Close profile")
         .accessibilityAddTraits(.isButton)
+        .accessibilityIdentifier("quickcard.backdrop")
     }
 
     // MARK: Card
@@ -245,6 +246,7 @@ private struct ProfileQuickCardOverlay: View {
         }
         .buttonStyle(QuickRowButtonStyle())
         .accessibilityHint("Opens your profile")
+        .accessibilityIdentifier("quickcard.header")
     }
 
     private var avatar: some View {
@@ -339,6 +341,7 @@ private struct ProfileQuickCardOverlay: View {
         }
         .buttonStyle(QuickTileButtonStyle())
         .accessibilityLabel(showDot ? "\(title), new activity" : title)
+        .accessibilityIdentifier("quickcard.tile.\(dest)")
     }
 
     private var accountRow: some View {
@@ -363,6 +366,7 @@ private struct ProfileQuickCardOverlay: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(QuickRowButtonStyle())
+        .accessibilityIdentifier("quickcard.account")
     }
 
     // MARK: Small pieces

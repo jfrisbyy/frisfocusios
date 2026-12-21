@@ -1,0 +1,118 @@
+//
+//  NavigationUITests.swift
+//  FrisFocusUITests
+//
+//  VISION §4, the app shell: the bottom pill, Home's zones and side rail,
+//  the edge swipe to the camera, shake to undo, the profile quick card,
+//  and Help ("How FrisFocus moves").
+//
+
+import XCTest
+
+final class NavigationUITests: XCTestCase {
+    override func setUp() { continueAfterFailure = false }
+
+    // MARK: Helpers
+
+    @MainActor
+    private func launch(_ scenario: String) -> XCUIApplication {
+        let app = XCUIApplication.harness(scenario)
+        app.launch()
+        app.buttons["nav.home"].waitToAppear(25)
+        return app
+    }
+
+    @MainActor
+    private func isSelected(_ app: XCUIApplication, zone: String) -> Bool {
+        app.buttons["rail.\(zone)"].isSelected
+    }
+
+    /// Waits until `zone` is the one the rail marks as current.
+    @MainActor
+    private func waitForZone(_ app: XCUIApplication, _ zone: String, timeout: TimeInterval = 5,
+                             file: StaticString = #filePath, line: UInt = #line) {
+        let selected = XCTNSPredicateExpectation(predicate: NSPredicate(format: "isSelected == true"),
+                                                 object: app.buttons["rail.\(zone)"])
+        if XCTWaiter().wait(for: [selected], timeout: timeout) != .completed {
+            let current = ["sun", "work", "note", "milestones"].filter { isSelected(app, zone: $0) }
+            XCTFail("the rail should show \(zone); it shows \(current)", file: file, line: line)
+        }
+    }
+
+    /// A drag that starts inside the screen's edge strip and travels inward.
+    @MainActor
+    private func edgeSwipe(_ app: XCUIApplication, fromLeft: Bool, y: CGFloat = 0.3) {
+        let start = app.coordinate(withNormalizedOffset: CGVector(dx: fromLeft ? 0.01 : 0.99, dy: y))
+        let end = app.coordinate(withNormalizedOffset: CGVector(dx: fromLeft ? 0.7 : 0.3, dy: y))
+        start.press(forDuration: 0.05, thenDragTo: end, withVelocity: .default, thenHoldForDuration: 0.05)
+    }
+
+    /// Close the camera and let its cover finish leaving, as a person would
+    /// before swiping again.
+    @MainActor
+    private func closeCameraAndSettle(_ close: XCUIElement) {
+        close.tap()
+        close.waitToVanish()
+        Thread.sleep(forTimeInterval: 1)
+    }
+
+    @MainActor
+    private func openQuickCard(_ app: XCUIApplication) {
+        app.buttons["nav.profile"].tap()
+        app.buttons["quickcard.account"].waitToAppear()
+    }
+
+    // MARK: REQ-041 — the bottom pill
+
+    @MainActor
+    func testBottomPill() throws {
+        let app = launch("navigation")
+        let home = app.buttons["nav.home"]
+        let friends = app.buttons["nav.friends"]
+        let profile = app.buttons["nav.profile"]
+
+        // Badges: two unread DMs on Friends; the avatar's dot for Sam's
+        // request nobody has looked at yet.
+        XCTAssertTrue(friends.waitForExistence(timeout: 5))
+        let badged = XCTNSPredicateExpectation(predicate: NSPredicate(format: "label == 'Friends, 2 unread'"), object: friends)
+        XCTAssertEqual(XCTWaiter().wait(for: [badged], timeout: 15), .completed, "Friends badge: \(friends.label)")
+        let dotted = XCTNSPredicateExpectation(predicate: NSPredicate(format: "label == 'Profile, new friend requests waiting'"), object: profile)
+        XCTAssertEqual(XCTWaiter().wait(for: [dotted], timeout: 15), .completed, "avatar dot: \(profile.label)")
+
+        // Home scrolls to the top: leave the Sun zone, tap Home, back at Sun.
+        app.buttons["rail.milestones"].tap()
+        waitForZone(app, "milestones")
+        home.tap()
+        waitForZone(app, "sun")
+
+        // The avatar opens the profile quick card.
+        profile.tap()
+        XCTAssertTrue(app.buttons["quickcard.account"].waitForExistence(timeout: 5), "the quick card should open")
+        app.buttons["quickcard.backdrop"].coordinate(withNormalizedOffset: CGVector(dx: 0.1, dy: 0.8)).tap()
+        app.buttons["quickcard.account"].waitToVanish()
+
+        // Friends opens the Friends page.
+        friends.tap()
+        XCTAssertTrue(app.anyElement(containing: "Maya Reyes").waitForExistence(timeout: 10), "the Friends page should open")
+        // Its pill goes home.
+        app.buttons["nav.home"].firstMatch.tap()
+        XCTAssertTrue(app.buttons["rail.sun"].waitForExistence(timeout: 5))
+
+        // The pill hides while typing, and comes back after.
+        app.buttons["rail.note"].tap()
+        waitForZone(app, "note")
+        app.buttons["New note"].firstMatch.tap()
+        let editor = app.textViews.firstMatch
+        if !editor.waitForExistence(timeout: 3) {
+            app.buttons["Add a new note"].firstMatch.tap()
+        }
+        editor.waitToAppear()
+        editor.tap()
+        editor.typeText("A line")
+        home.waitToVanish(5)
+        XCTAssertFalse(friends.exists, "the whole pill hides while typing")
+        app.buttons["rail.sun"].tap()   // scrolling away settles the note and the keyboard
+        if app.keyboards.firstMatch.exists { app.swipeDown() }
+        XCTAssertTrue(app.buttons["nav.home"].waitForExistence(timeout: 8), "the pill returns once typing stops")
+    }
+}
