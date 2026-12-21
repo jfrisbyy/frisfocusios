@@ -55,9 +55,16 @@ nonisolated struct AppLog: Sendable {
     // `message()` directly would capture a non-escaping parameter in an
     // escaping closure, which does not compile.
 
+    /// Whether anything is listening at debug level. The check needs
+    /// iOS 26.4; earlier systems always build the message.
+    private var debugEnabled: Bool {
+        if #available(iOS 26.4, *) { return logger.isEnabled(type: .debug) }
+        return true
+    }
+
     /// Ordinary tracing. Free when nothing is listening.
     func debug(_ message: @autoclosure () -> String) {
-        guard logger.isEnabled(type: .debug) else { return }
+        guard debugEnabled else { return }
         let text = message()
         logger.debug("\(text, privacy: .public)")
     }
@@ -73,7 +80,7 @@ nonisolated struct AppLog: Sendable {
     /// the content of a message. Redacted in the log store, so it reads
     /// as `<private>` to anyone who did not attach a debugger.
     func sensitive(_ message: @autoclosure () -> String) {
-        guard logger.isEnabled(type: .debug) else { return }
+        guard debugEnabled else { return }
         let text = message()
         logger.debug("\(text, privacy: .private)")
     }

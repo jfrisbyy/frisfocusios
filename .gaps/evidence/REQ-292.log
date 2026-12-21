@@ -1,0 +1,14 @@
+# finish-gaps evidence
+gap: REQ-292
+command: bash scripts/verify/build.sh
+command_sha256: 8c3d8db86d966ea5237ebc68c1d032c8d77201ab75468e1f56db0fd2fcdc61e8
+commit: bb7add4ac6a4ad01111bb2e20b86d174f6b98c34
+tree: 5bb6b6cbc7980179da103c96f916a4c8a4f7c141
+started: 2026-12-21T21:16:21+00:00
+finished: 2026-12-21T21:16:26+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+
+2026-12-21 16:16:24.284 xcodebuild[7439:312863] [MT] IDESchemeActionsInvocationRecord: Device <DVTiOSDeviceSimulatorPlaceholder: 0x769d7521c0 (Any iOS Simulator Device | undefined_arch)> is missing operatingSystemVersion, operatingSystemVersionWithBuildNumber.
+

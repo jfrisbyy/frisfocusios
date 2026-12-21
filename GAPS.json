@@ -4647,9 +4647,9 @@
       ],
       "verify_command": "bash scripts/verify/build.sh",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-292.log"
     },
     {
       "id": "REQ-293",
