@@ -321,4 +321,28 @@ final class OnboardingUITests: XCTestCase {
         XCTAssertFalse(fork(app).exists)
         XCTAssertEqual(handleField(app).value as? String, "robin_new", "the typed handle should stay")
     }
+
+    // MARK: REQ-025
+
+    @MainActor
+    func testForkDoors() throws {
+        let app = XCUIApplication.harness("signedInNoSeason")
+        app.launch()
+        fork(app).waitToAppear(20)
+        XCTAssertTrue(app.buttons["Build it in about a minute"].exists)
+        XCTAssertTrue(app.buttons["Talk it through"].exists)
+        XCTAssertFalse(app.buttons["Pick the conversation back up"].exists)
+        app.terminate()
+
+        let saved = XCUIApplication.harness("forkSavedConversation")
+        saved.launch()
+        fork(saved).waitToAppear(20)
+        XCTAssertTrue(saved.buttons["Build it in about a minute"].exists)
+        XCTAssertTrue(saved.buttons["Pick the conversation back up"].exists, "a saved conversation should be offered back")
+        XCTAssertFalse(saved.buttons["Talk it through"].exists)
+
+        // The quick door opens the quick path.
+        saved.buttons["Build it in about a minute"].tap()
+        fork(saved).waitToVanish()
+    }
 }
