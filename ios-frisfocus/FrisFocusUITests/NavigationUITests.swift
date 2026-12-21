@@ -151,4 +151,40 @@ final class NavigationUITests: XCTestCase {
             .press(forDuration: 0.1, thenDragTo: railTop, withVelocity: .slow, thenHoldForDuration: 0.3)
         waitForZone(app, "sun")
     }
+
+    // MARK: REQ-043 — edge swipe opens the camera
+
+    @MainActor
+    func testEdgeSwipeCamera() throws {
+        let app = launch("social")
+        let closeCamera = app.buttons["Close share camera"]
+
+        // Home, from the left edge and from the right edge.
+        edgeSwipe(app, fromLeft: true)
+        XCTAssertTrue(closeCamera.waitForExistence(timeout: 8), "left-edge swipe on Home opens the camera")
+        closeCameraAndSettle(closeCamera)
+        edgeSwipe(app, fromLeft: false)
+        XCTAssertTrue(closeCamera.waitForExistence(timeout: 8), "right-edge swipe on Home opens the camera")
+        closeCameraAndSettle(closeCamera)
+
+        // The Friends page, both edges.
+        app.buttons["nav.friends"].tap()
+        let maya = app.anyElement(containing: "Maya Reyes")
+        XCTAssertTrue(maya.waitForExistence(timeout: 10))
+        edgeSwipe(app, fromLeft: true)
+        XCTAssertTrue(closeCamera.waitForExistence(timeout: 8), "left-edge swipe on Friends opens the camera")
+        closeCameraAndSettle(closeCamera)
+        edgeSwipe(app, fromLeft: false)
+        XCTAssertTrue(closeCamera.waitForExistence(timeout: 8), "right-edge swipe on Friends opens the camera")
+        closeCameraAndSettle(closeCamera)
+
+        // A deep page (a friend's profile): the same swipe goes back.
+        maya.tap()
+        let deep = app.buttons["More options"]
+        XCTAssertTrue(deep.waitForExistence(timeout: 10), "Maya's profile should open")
+        edgeSwipe(app, fromLeft: true)
+        deep.waitToVanish(8)
+        XCTAssertFalse(closeCamera.exists, "on a deep page the swipe goes back, not to the camera")
+        XCTAssertTrue(maya.waitForExistence(timeout: 5), "back on the Friends page")
+    }
 }
