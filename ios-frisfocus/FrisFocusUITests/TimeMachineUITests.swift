@@ -118,4 +118,39 @@ final class TimeMachineUITests: XCTestCase {
         XCTAssertFalse(record.exists)
         XCTAssertEqual(scoreValue(app), "32 of 50 points today")
     }
+
+    func testEditPastDayConfirms() {
+        let app = XCUIApplication.harness("timeMachine")
+        app.launch()
+        openPicker(app)
+        pickDay(app, offset: -1)
+        app.staticTexts["VIEWING A PAST DAY"].waitToAppear()
+        XCTAssertEqual(scoreValue(app), "55 of 50 points today")
+
+        let stretch = pastTask(app, "Evening stretch")
+        reveal(stretch, in: app)
+
+        // Asked first; cancelling changes nothing.
+        stretch.tap()
+        let alert = app.alerts["Editing a previous day"]
+        alert.waitToAppear()
+        alert.buttons["Cancel"].tap()
+        alert.waitToVanish()
+        XCTAssertEqual(stretch.value as? String, "not done")
+        XCTAssertEqual(scoreValue(app), "55 of 50 points today")
+
+        // Confirmed: the change lands on that day and rescores it.
+        stretch.tap()
+        alert.waitToAppear()
+        alert.buttons["Edit this day"].tap()
+        alert.waitToVanish()
+        XCTAssertEqual(stretch.value as? String, "done")
+        XCTAssertEqual(scoreValue(app), "61 of 50 points today")
+
+        // Today is untouched.
+        for _ in 0..<10 where !app.buttons["Back to today"].firstMatch.isHittable { app.swipeDown() }
+        app.buttons["Back to today"].firstMatch.tap()
+        app.staticTexts["VIEWING A PAST DAY"].waitToVanish()
+        XCTAssertEqual(scoreValue(app), "32 of 50 points today")
+    }
 }
