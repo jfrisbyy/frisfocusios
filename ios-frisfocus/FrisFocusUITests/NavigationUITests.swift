@@ -115,4 +115,40 @@ final class NavigationUITests: XCTestCase {
         if app.keyboards.firstMatch.exists { app.swipeDown() }
         XCTAssertTrue(app.buttons["nav.home"].waitForExistence(timeout: 8), "the pill returns once typing stops")
     }
+
+    // MARK: REQ-042 — zones and the side rail
+
+    @MainActor
+    func testSideRail() throws {
+        let app = launch("home")
+        for zone in ["sun", "work", "note", "milestones"] {
+            XCTAssertTrue(app.buttons["rail.\(zone)"].exists, "rail item \(zone)")
+        }
+        waitForZone(app, "sun")
+
+        // Tap jumps.
+        app.buttons["rail.work"].tap()
+        waitForZone(app, "work")
+        XCTAssertTrue(app.buttons["Complete Morning prayer + reading"].isHittable, "the Work zone is on screen")
+        app.buttons["rail.milestones"].tap()
+        waitForZone(app, "milestones")
+        app.buttons["rail.note"].tap()
+        waitForZone(app, "note")
+        XCTAssertTrue(app.buttons["Open notes library"].isHittable, "the Note zone is on screen")
+        app.buttons["rail.sun"].tap()
+        waitForZone(app, "sun")
+
+        // Drag scrubs: hold on the rail and pull down to the bottom, then up.
+        // Grab at the rail's right edge: a scrub has to start on the rail itself.
+        let top = app.buttons["rail.sun"].coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5))
+        let bottom = app.buttons["rail.milestones"].coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5))
+            .withOffset(CGVector(dx: 0, dy: 30))
+        top.press(forDuration: 0.1, thenDragTo: bottom, withVelocity: .slow, thenHoldForDuration: 0.3)
+        waitForZone(app, "milestones")
+        let railTop = app.buttons["rail.sun"].coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5))
+            .withOffset(CGVector(dx: 0, dy: -30))
+        app.buttons["rail.milestones"].coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5))
+            .press(forDuration: 0.1, thenDragTo: railTop, withVelocity: .slow, thenHoldForDuration: 0.3)
+        waitForZone(app, "sun")
+    }
 }
