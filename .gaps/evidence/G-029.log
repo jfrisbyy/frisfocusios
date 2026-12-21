@@ -1,0 +1,30 @@
+# finish-gaps evidence
+gap: G-029
+command: bash scripts/verify/deno.sh season-setup 'validateRubric'
+command_sha256: 2ad8faf3b4fc6512d6abc4f37094fff25b34bfbf5004b3329d159419a92ad21d
+commit: 9ce198356a0465ece311f052eff0e4c31e6fbe46
+tree: 0bd23cb1442a2b542d2f05588a47235822026f1e
+started: 2026-12-21T19:19:45+00:00
+finished: 2026-12-21T19:19:45+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+running 7 tests from ./backend/functions/season-setup/index_test.ts
+validateRubric caps categories at 8 and tasks at 30 ... ok (1ms)
+validateRubric clamps task values, tiers, negatives and milestones ... ok (648µs)
+validateRubric drops rules that reference unknown tasks ... ok (546µs)
+validateRubric: handler clamps season length to 14-365 ... ok (9ms)
+validateRubric: handler runs the validator on a finished rubric ... ok (1ms)
+validateRubric: malformed model JSON retries once then returns 502 ...
+------- output -------
+season-setup: malformed model output, retrying once
+----- output end -----
+validateRubric: malformed model JSON retries once then returns 502 ... ok (931µs)
+validateRubric: malformed then valid JSON succeeds on the retry ...
+------- output -------
+season-setup: malformed model output, retrying once
+----- output end -----
+validateRubric: malformed then valid JSON succeeds on the retry ... ok (396µs)
+
+ok | 7 passed | 0 failed | 6 filtered out (21ms)
+

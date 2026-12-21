@@ -17,14 +17,39 @@
 // opt-in recalibrations). Daily scoring is local math in the app against
 // the frozen rubric — no model call in the hot path.
 
-import { requireAuth, AuthError } from "../_shared/auth.ts";
-import { consumeQuota, quotaResponse } from "../_shared/rateLimit.ts";
+import { requireAuth, AuthError, type AuthUser } from "../_shared/auth.ts";
+import {
+  consumeQuota,
+  quotaResponse,
+  supabaseLedger,
+  type QuotaLimits,
+  type UsageLedger,
+} from "../_shared/rateLimit.ts";
 
-const corsHeaders = {
+export const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
 };
+
+/** Per-user quota (VISION.md, AI quota): 80 calls per rolling hour, 200 per rolling day. */
+export const SEASON_SETUP_LIMITS: QuotaLimits = { hourly: 80, daily: 200 };
+
+export type ModelMessage = { role: string; content: string };
+
+/** Everything the handler reaches outside itself, injected so it is testable. */
+export interface Deps {
+  /** Resolves the caller, or throws (an AuthError gives 401). */
+  auth(req: Request): Promise<Pick<AuthUser, "userId">>;
+  /** Where quota calls are counted. */
+  ledger: UsageLedger;
+  /** One completion; returns the model's raw text. Throws HttpError on upstream failure. */
+  callModel(apiKey: string, messages: ModelMessage[]): Promise<string>;
+  /** Environment lookup (secrets). */
+  env(name: string): string | undefined;
+  /** Clock for the quota windows. Defaults to Date.now. */
+  now?: () => number;
+}
 
 const MODEL = "~anthropic/claude-opus-latest";
 const MAX_MESSAGES = 80;
@@ -285,7 +310,7 @@ interface WireRule {
 }
 interface WireMilestoneStep { name: string; value?: number }
 interface WireMilestone { name: string; value: number; steps?: WireMilestoneStep[] }
-interface WireRubric {
+export interface WireRubric {
   daily_target: number;
   weekly_target: number;
   categories: WireCategory[];
@@ -369,7 +394,7 @@ function realisticMaxDay(tasks: { value: number; minutes: number }[], budget: nu
   return dp[budget];
 }
 
-function validateRubric(r: WireRubric): WireRubric {
+export function validateRubric(r: WireRubric): WireRubric {
   // {value, minutes} per daily task, gathered alongside category mapping —
   // feeds the knapsack only, never echoed back in the response.
   const durationInputs: { value: number; minutes: number; habitual: boolean }[] = [];
@@ -649,7 +674,12 @@ function validateRubric(r: WireRubric): WireRubric {
   const weekly_boosters = (r.weekly_boosters ?? [])
     .filter((b) => b && typeof b.name === "string" && b.name.trim().length > 0)
     .slice(0, 40)
-    .map(cleanRule);
+    .map(cleanRule)
+    // The prompt promises a reference that matches no daily task drops
+    // the rule. `cleanRule` only blanked the reference, so a "days" or
+    // "sum" booster survived pointing at nothing — a weekly goal no log
+    // could ever count. Only a manual goal may name no task.
+    .filter((b) => b.metric === "manual" || b.references);
 
   const weekly_penalties = (r.weekly_penalties ?? [])
     .filter((p) => p && typeof p.name === "string" && p.name.trim().length > 0)
@@ -697,7 +727,7 @@ function validateRubric(r: WireRubric): WireRubric {
 // OpenRouter call with one malformed-output retry
 // ---------------------------------------------------------------------------
 
-async function callModel(apiKey: string, messages: { role: string; content: string }[]): Promise<string> {
+async function callModel(apiKey: string, messages: ModelMessage[]): Promise<string> {
   const upstream = await fetch("https://openrouter.ai/api/v1/chat/completions", {
     method: "POST",
     headers: {
@@ -736,23 +766,26 @@ class HttpError extends Error {
   }
 }
 
-Deno.serve(async (req) => {
+export async function handle(req: Request, deps: Deps): Promise<Response> {
   if (req.method === "OPTIONS") {
     return new Response("ok", { headers: corsHeaders });
   }
 
   try {
-    const user = await requireAuth(req);
+    const user = await deps.auth(req);
 
     // Meter before any paid work: the model call is the expensive
     // part, so a refusal has to happen ahead of it, not after.
-    const quota = await consumeQuota(user.userId, "season-setup", {
-      hourly: 80,
-      daily: 200,
-    });
+    const quota = await consumeQuota(
+      user.userId,
+      "season-setup",
+      SEASON_SETUP_LIMITS,
+      deps.ledger,
+      deps.now,
+    );
     if (!quota.allowed) return quotaResponse(quota, corsHeaders);
 
-    const apiKey = Deno.env.get("OPENROUTER_API_KEY")?.trim();
+    const apiKey = deps.env("OPENROUTER_API_KEY")?.trim();
     if (!apiKey) {
       console.error("season-setup: OPENROUTER_API_KEY secret is missing at runtime");
       return json({ error: "Season setup AI is not configured yet (missing OPENROUTER_API_KEY secret)" }, 503);
@@ -790,7 +823,7 @@ Deno.serve(async (req) => {
     // end date could end up with an open-ended season and no explanation.
     messages.push({
       role: "system",
-      content: `Today's date is ${new Date().toISOString().slice(0, 10)} (UTC).`,
+      content: `Today's date is ${new Date((deps.now ?? Date.now)()).toISOString().slice(0, 10)} (UTC).`,
     });
     // Warm start: inject the cold-start context as a system-side block
     // BEFORE the history so the model reflects it in the opener.
@@ -816,13 +849,13 @@ Deno.serve(async (req) => {
       messages.push({ role: "user", content: "(The user just opened season setup. Greet them and ask your opening question.)" });
     }
 
-    let rawText = await callModel(apiKey, messages);
+    let rawText = await deps.callModel(apiKey, messages);
     let reply = parseModelJSON(rawText);
 
     // Defensive retry: one nudge if the model wrapped or broke the JSON.
     if (!reply) {
       console.error("season-setup: malformed model output, retrying once");
-      rawText = await callModel(apiKey, [
+      rawText = await deps.callModel(apiKey, [
         ...messages,
         { role: "assistant", content: rawText.slice(0, 4000) },
         { role: "user", content: "(Your previous reply was not a single valid JSON object. Re-send that exact turn as ONE valid JSON object per the required shape — no fences, no prose.)" },
@@ -886,7 +919,23 @@ Deno.serve(async (req) => {
     console.error(err);
     return json({ error: "Internal server error" }, 500);
   }
-});
+}
+
+if (import.meta.main) {
+  Deno.serve((req) =>
+    handle(req, {
+      auth: (r) => requireAuth(r),
+      // Built inside each call so a misconfigured service role fails
+      // within consumeQuota (closed, 503), as it did before injection.
+      ledger: {
+        recent: (...args) => supabaseLedger().recent(...args),
+        record: (...args) => supabaseLedger().record(...args),
+      },
+      callModel,
+      env: (name) => Deno.env.get(name),
+    })
+  );
+}
 
 /** Render the cold-start envelope into a compact briefing for the model,
  *  or "" when there's nothing meaningful to say (so cold runs are untouched). */

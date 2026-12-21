@@ -1,0 +1,30 @@
+# finish-gaps evidence
+gap: G-030
+command: bash scripts/verify/deno.sh season-setup 'quota limits'
+command_sha256: 551f3d5bd1058f7a8e76b3a5384617009ef23bb5232bd23aabf70642261b07f4
+commit: 9ce198356a0465ece311f052eff0e4c31e6fbe46
+tree: 0bd23cb1442a2b542d2f05588a47235822026f1e
+started: 2026-12-21T19:19:45+00:00
+finished: 2026-12-21T19:19:46+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+running 4 tests from ./backend/functions/season-setup/index_test.ts
+quota limits are 80 per hour and 200 per day ... ok (626µs)
+quota limits: call 81 in an hour gets 429 without calling the model ... ok (24ms)
+quota limits: call 201 in a day gets 429 without calling the model ... ok (1ms)
+quota limits: an unreadable ledger fails closed with 503 and no model call ...
+------- output -------
+[rateLimit] season-setup: metering unavailable, refusing Error: db down
+    at Object.recent (file:///home/user/frisfocusios/backend/functions/season-setup/index_test.ts:217:34)
+    at consumeQuota (file:///home/user/frisfocusios/backend/functions/_shared/rateLimit.ts:93:29)
+    at handle (file:///home/user/frisfocusios/backend/functions/season-setup/index.ts:779:25)
+    at async file:///home/user/frisfocusios/backend/functions/season-setup/index_test.ts:220:15
+    at async innerWrapped (ext:cli/40_test.js:300:5)
+    at async exitSanitizer (ext:cli/40_test.js:201:27)
+    at async outerWrapped (ext:cli/40_test.js:239:22)
+----- output end -----
+quota limits: an unreadable ledger fails closed with 503 and no model call ... ok (1ms)
+
+ok | 4 passed | 0 failed | 9 filtered out (34ms)
+

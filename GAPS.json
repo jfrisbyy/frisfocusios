@@ -336,9 +336,9 @@
       "verify_command": "bash scripts/verify/deno.sh season-setup 'cors'",
       "owner": "agent",
       "priority": 22,
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null,
+      "evidence": ".gaps/evidence/G-022.log",
       "requirement": "REQ-373"
     },
     {
@@ -441,9 +441,9 @@
       "verify_command": "bash scripts/verify/deno.sh season-setup 'validateRubric'",
       "owner": "agent",
       "priority": 29,
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null,
+      "evidence": ".gaps/evidence/G-029.log",
       "requirement": "REQ-145"
     },
     {
@@ -456,9 +456,9 @@
       "verify_command": "bash scripts/verify/deno.sh season-setup 'quota limits'",
       "owner": "agent",
       "priority": 30,
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null,
+      "evidence": ".gaps/evidence/G-030.log",
       "requirement": "REQ-372"
     },
     {
@@ -2547,9 +2547,9 @@
       ],
       "verify_command": "bash scripts/verify/deno.sh season-setup 'validateRubric'",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-145.log"
     },
     {
       "id": "REQ-146",
@@ -5737,9 +5737,9 @@
       ],
       "verify_command": "bash scripts/verify/deno.sh season-setup 'quota limits' && bash scripts/verify/deno.sh task-tune 'quota limits' && bash scripts/verify/deno.sh todays-read 'quota limits'",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-372.log"
     },
     {
       "id": "REQ-373",
@@ -5751,9 +5751,9 @@
       ],
       "verify_command": "for f in delete-account golden-hour-sweep stories-sweep invite moderation season-setup task-tune todays-read send-push; do bash scripts/verify/deno.sh $f 'cors' || exit 1; done",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-373.log"
     },
     {
       "id": "REQ-374",
