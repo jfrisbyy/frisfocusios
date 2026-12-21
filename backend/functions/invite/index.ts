@@ -18,9 +18,6 @@
 const SCHEME = "frisfocus";
 const HOST = "add-friend";
 
-const SUPABASE_URL = Deno.env.get("SUPABASE_URL") ?? "";
-const SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
-
 /** Account ids come from Rork Auth — constrain hard before embedding. */
 const ID_PATTERN = /^[A-Za-z0-9_-]{1,128}$/;
 
@@ -34,23 +31,43 @@ function esc(s: string): string {
     .replace(/'/g, "&#39;");
 }
 
-interface Inviter {
+export interface Inviter {
   name: string | null;
   avatar: string | null;
   username: string | null;
 }
 
-/** Optional install link (TestFlight / App Store). While the app has no
- *  public install path, this stays unset and the page leans on the
- *  manual @username route instead — the one thing a recipient can act
- *  on TODAY. The custom-scheme button is useless on a phone without the
- *  app, which during a private beta is every recipient. */
-const INSTALL_URL = Deno.env.get("INVITE_INSTALL_URL") ?? "";
+const NO_INVITER: Inviter = { name: null, avatar: null, username: null };
 
-/** Read the inviter's display name + avatar. Best-effort — a miss just
- *  renders the generic card. */
-async function fetchInviter(userId: string): Promise<Inviter> {
-  if (!SUPABASE_URL || !SERVICE_KEY) return { name: null, avatar: null, username: null };
+/** What the handler needs from the outside world. Injected so tests can
+ *  drive the real handler without a database. */
+export interface InviteDeps {
+  /** Look up the inviter's profile. Best-effort; a miss returns nulls. */
+  lookupInviter: (userId: string) => Promise<Inviter>;
+  /** Optional install link (TestFlight / App Store). While the app has no
+   *  public install path, this stays unset and the page leans on the
+   *  manual @username route instead — the one thing a recipient can act
+   *  on TODAY. The custom-scheme button is useless on a phone without the
+   *  app, which during a private beta is every recipient. */
+  installUrl: string;
+}
+
+/** CORS headers so browser callers (and preflights, which carry no JWT)
+ *  get a clean answer. */
+export const CORS_HEADERS: Record<string, string> = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+  "Access-Control-Allow-Methods": "GET, HEAD, OPTIONS",
+};
+
+/** Read the inviter's display name + avatar from Supabase with the
+ *  service role. Best-effort — a miss just renders the generic card. */
+export async function fetchInviter(
+  userId: string,
+  SUPABASE_URL = Deno.env.get("SUPABASE_URL") ?? "",
+  SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "",
+): Promise<Inviter> {
+  if (!SUPABASE_URL || !SERVICE_KEY) return { ...NO_INVITER };
   try {
     const res = await fetch(
       `${SUPABASE_URL}/rest/v1/profiles?id=eq.${encodeURIComponent(userId)}&select=name,username,avatar_url&limit=1`,
@@ -61,14 +78,14 @@ async function fetchInviter(userId: string): Promise<Inviter> {
         },
       },
     );
-    if (!res.ok) return { name: null, avatar: null, username: null };
+    if (!res.ok) return { ...NO_INVITER };
     const rows = (await res.json()) as Array<{
       name?: string | null;
       username?: string | null;
       avatar_url?: string | null;
     }>;
     const row = rows?.[0];
-    if (!row) return { name: null, avatar: null, username: null };
+    if (!row) return { ...NO_INVITER };
     const rawName = (row.name ?? row.username ?? "").toString().trim();
     const name = rawName.length > 0 ? rawName.slice(0, 60) : null;
     const avatar =
@@ -79,11 +96,16 @@ async function fetchInviter(userId: string): Promise<Inviter> {
     const username = /^[A-Za-z0-9_.]{2,30}$/.test(rawUsername) ? rawUsername : null;
     return { name, avatar, username };
   } catch {
-    return { name: null, avatar: null, username: null };
+    return { ...NO_INVITER };
   }
 }
 
-function page(userId: string | null, inviter: Inviter, pageURL: string): string {
+function page(
+  userId: string | null,
+  inviter: Inviter,
+  pageURL: string,
+  INSTALL_URL: string,
+): string {
   const valid = userId !== null && ID_PATTERN.test(userId);
   const appLink = valid ? `${SCHEME}://${HOST}?u=${userId}` : `${SCHEME}://`;
   const name = valid ? inviter.name : null;
@@ -249,30 +271,51 @@ ${ogImage}
 </html>`;
 }
 
-Deno.serve(async (req) => {
+/** Handle one request. Pure apart from `deps`. */
+export async function handle(req: Request, deps: InviteDeps): Promise<Response> {
   const method = req.method.toUpperCase();
+  if (method === "OPTIONS") {
+    return new Response("ok", { status: 200, headers: CORS_HEADERS });
+  }
   if (method === "HEAD") {
     return new Response(null, {
       status: 200,
-      headers: { "Content-Type": "text/html; charset=utf-8" },
+      headers: { ...CORS_HEADERS, "Content-Type": "text/html; charset=utf-8" },
     });
   }
   if (method !== "GET") {
-    return new Response("Method not allowed", { status: 405 });
+    return new Response("Method not allowed", {
+      status: 405,
+      headers: { ...CORS_HEADERS, Allow: "GET, HEAD, OPTIONS" },
+    });
   }
 
   const url = new URL(req.url);
   const raw = url.searchParams.get("u");
   const userId = raw !== null && ID_PATTERN.test(raw) ? raw : null;
-  const inviter = userId
-    ? await fetchInviter(userId)
-    : { name: null, avatar: null, username: null };
+  let inviter: Inviter = { ...NO_INVITER };
+  if (userId) {
+    try {
+      inviter = await deps.lookupInviter(userId);
+    } catch {
+      inviter = { ...NO_INVITER };
+    }
+  }
 
-  return new Response(page(userId, inviter, url.toString()), {
+  return new Response(page(userId, inviter, url.toString(), deps.installUrl), {
     status: 200,
     headers: {
+      ...CORS_HEADERS,
       "Content-Type": "text/html; charset=utf-8",
       "Cache-Control": "public, max-age=300",
     },
   });
-});
+}
+
+if (import.meta.main) {
+  const deps: InviteDeps = {
+    lookupInviter: (userId) => fetchInviter(userId),
+    installUrl: Deno.env.get("INVITE_INSTALL_URL") ?? "",
+  };
+  Deno.serve((req) => handle(req, deps));
+}
