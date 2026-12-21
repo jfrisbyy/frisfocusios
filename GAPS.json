@@ -713,9 +713,9 @@
       "verify_command": "bash scripts/verify/ios.sh G-047 FrisFocusTests/LegalCopyTests/testDeletionCopyMatchesUI",
       "owner": "agent",
       "priority": 47,
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null,
+      "evidence": ".gaps/evidence/G-047.log",
       "requirement": "REQ-015"
     },
     {
@@ -747,6 +747,96 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-049.log",
       "requirement": "REQ-312"
+    },
+    {
+      "id": "G-050",
+      "title": "Welcome choices UI test",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a fresh install WHEN the app opens THEN a non-dismissible cover shows 'Your day, lit by what you do.' with Get started, Explore a demo first, and Already have an account? Sign in"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-050 FrisFocusUITests/OnboardingUITests/testWelcomeChoices",
+      "owner": "agent",
+      "priority": 50,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-050.log",
+      "requirement": "REQ-016"
+    },
+    {
+      "id": "G-051",
+      "title": "Manifesto cards UI test",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN Get started WHEN the manifesto shows THEN four swipeable cards appear, each has Skip, the tap-to-try card responds, and the last CTA 'Make it yours' continues"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-051 FrisFocusUITests/OnboardingUITests/testManifestoCards",
+      "owner": "agent",
+      "priority": 51,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-051.log",
+      "requirement": "REQ-017"
+    },
+    {
+      "id": "G-052",
+      "title": "Manifesto replay from settings",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a signed-in person WHEN they open Account & settings → Why FrisFocus THEN the same four cards show with a Close CTA"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-052 FrisFocusUITests/OnboardingUITests/testManifestoReplay",
+      "owner": "agent",
+      "priority": 52,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-052.log",
+      "requirement": "REQ-018"
+    },
+    {
+      "id": "G-053",
+      "title": "Under-13 block survives relaunch",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN the age check WHEN a birth date under 13 is chosen THEN 'Not just yet.' shows; AFTER relaunch the block remains and no route past it is available"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-053 FrisFocusUITests/OnboardingUITests/testUnder13BlockedAcrossRelaunch",
+      "owner": "agent",
+      "priority": 53,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-053.log",
+      "requirement": "REQ-019"
+    },
+    {
+      "id": "G-054",
+      "title": "Age gate keeps only pass/block flags",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN any age-check outcome WHEN storage is inspected THEN only the pass/block flags exist and no date value is persisted locally or sent"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-054 FrisFocusTests/AgeGateTests/testBirthDateNotStored",
+      "owner": "agent",
+      "priority": 54,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-054.log",
+      "requirement": "REQ-020"
+    },
+    {
+      "id": "G-055",
+      "title": "Every route passes the age check",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a fresh install WHEN the person chooses Sign in or Explore a demo THEN the age check is shown first"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-055 FrisFocusUITests/OnboardingUITests/testSignInRouteAgeGated FrisFocusUITests/OnboardingUITests/testDemoRouteAgeGated",
+      "owner": "agent",
+      "priority": 55,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-055.log",
+      "requirement": "REQ-021"
     }
   ],
   "vision_sources": [
@@ -961,9 +1051,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-015 FrisFocusTests/LegalCopyTests/testDeletionCopyMatchesUI",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-015.log"
     },
     {
       "id": "REQ-016",
@@ -975,9 +1065,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-016 FrisFocusUITests/OnboardingUITests/testWelcomeChoices",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-016.log"
     },
     {
       "id": "REQ-017",
@@ -989,9 +1079,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-017 FrisFocusUITests/OnboardingUITests/testManifestoCards",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-017.log"
     },
     {
       "id": "REQ-018",
@@ -1003,9 +1093,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-018 FrisFocusUITests/OnboardingUITests/testManifestoReplay",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-018.log"
     },
     {
       "id": "REQ-019",
@@ -1017,9 +1107,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-019 FrisFocusUITests/OnboardingUITests/testUnder13BlockedAcrossRelaunch",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-019.log"
     },
     {
       "id": "REQ-020",
@@ -1031,9 +1121,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-020 FrisFocusTests/AgeGateTests/testBirthDateNotStored",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-020.log"
     },
     {
       "id": "REQ-021",
@@ -1045,9 +1135,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-021 FrisFocusUITests/OnboardingUITests/testSignInRouteAgeGated FrisFocusUITests/OnboardingUITests/testDemoRouteAgeGated",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-021.log"
     },
     {
       "id": "REQ-022",

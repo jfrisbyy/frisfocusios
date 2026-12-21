@@ -1,0 +1,25 @@
+# finish-gaps evidence
+gap: REQ-017
+command: bash scripts/verify/ios.sh REQ-017 FrisFocusUITests/OnboardingUITests/testManifestoCards
+command_sha256: 580cb775babb13437cfbcc78a64e47533e81a8a4d00a74536323f15df31fcef0
+commit: c7c9f9b99bf579af74f04f49d4446f387cfde26f
+tree: ee59e02760e3260081f6bfacccc050ab52257041
+started: 2026-12-21T23:04:50+00:00
+finished: 2026-12-21T23:06:01+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/REQ-017.xcresult
+
+Testing started
+passed: FrisFocusUITests/OnboardingUITests/testManifestoCards
+
+2026-12-21 18:05:25.219 xcodebuild[53308:769094] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-21 18:05:25.219 xcodebuild[53308:769094] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-21 18:05:46.136 xcodebuild[53308:769094] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-21 18:05:46.136 xcodebuild[53308:769094] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-21 18:05:57.346 xcodebuild[53308:769094] [MT] IDETestOperationsObserverDebug: 56.612 elapsed -- Testing started completed.
+2026-12-21 18:05:57.346 xcodebuild[53308:769094] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-21 18:05:57.346 xcodebuild[53308:769094] [MT] IDETestOperationsObserverDebug: 56.612 sec, +56.612 sec -- end
+

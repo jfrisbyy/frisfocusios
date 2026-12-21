@@ -471,5 +471,35 @@
     "requirement": "REQ-015",
     "title": "Privacy Policy deletion copy matches the app",
     "verify_command": "bash scripts/verify/ios.sh G-047 FrisFocusTests/LegalCopyTests/testDeletionCopyMatchesUI"
+  },
+  "G-048": {
+    "acceptance_criteria": [
+      "GIVEN a signed-in session WHEN storage is inspected THEN access and refresh tokens are in the Keychain and in no UserDefaults key or file"
+    ],
+    "id": "G-048",
+    "owner": "agent",
+    "requirement": "REQ-311",
+    "title": "Tokens are stored only behind KeychainHelper",
+    "verify_command": "bash scripts/verify/ios.sh G-048 FrisFocusTests/AuthManagerTests/testTokensOnlyInKeychain"
+  },
+  "G-049": {
+    "acceptance_criteria": [
+      "GIVEN delete-account cannot be reached (offline or 5xx) WHEN the person confirms Delete account THEN 'Couldn't delete your account. Please try again.' shows, nothing local is wiped, and the person stays signed in"
+    ],
+    "id": "G-049",
+    "owner": "agent",
+    "requirement": "REQ-312",
+    "title": "Delete account network failure keeps the session",
+    "verify_command": "bash scripts/verify/ios.sh G-049 FrisFocusUITests/AccountUITests/testDeleteAccountNetworkFailure"
+  },
+  "G-050": {
+    "acceptance_criteria": [
+      "GIVEN a fresh install WHEN the app opens THEN a non-dismissible cover shows 'Your day, lit by what you do.' with Get started, Explore a demo first, and Already have an account? Sign in"
+    ],
+    "id": "G-050",
+    "owner": "agent",
+    "requirement": "REQ-016",
+    "title": "Welcome choices UI test",
+    "verify_command": "bash scripts/verify/ios.sh G-050 FrisFocusUITests/OnboardingUITests/testWelcomeChoices"
   }
 }

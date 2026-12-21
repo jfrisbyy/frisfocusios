@@ -1,0 +1,28 @@
+# finish-gaps evidence
+gap: REQ-021
+command: bash scripts/verify/ios.sh REQ-021 FrisFocusUITests/OnboardingUITests/testSignInRouteAgeGated FrisFocusUITests/OnboardingUITests/testDemoRouteAgeGated
+command_sha256: d0d2eeaba61ad8ee86c19ef8cb510d0573e92b715b7aec18b7d1abfd346b66b3
+commit: c7c9f9b99bf579af74f04f49d4446f387cfde26f
+tree: ee59e02760e3260081f6bfacccc050ab52257041
+started: 2026-12-21T23:24:27+00:00
+finished: 2026-12-21T23:32:38+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/REQ-021.xcresult
+
+Testing started
+passed: FrisFocusUITests/OnboardingUITests/testSignInRouteAgeGated
+passed: FrisFocusUITests/OnboardingUITests/testDemoRouteAgeGated
+
+2026-12-21 18:30:56.809 xcodebuild[57950:838209] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-21 18:30:56.809 xcodebuild[57950:838209] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-21 18:31:40.265 xcodebuild[57950:838209] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-21 18:31:40.265 xcodebuild[57950:838209] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-21 18:32:11.814 xcodebuild[57950:838209] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-21 18:32:11.815 xcodebuild[57950:838209] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-21 18:32:35.144 xcodebuild[57950:838209] [MT] IDETestOperationsObserverDebug: 473.732 elapsed -- Testing started completed.
+2026-12-21 18:32:35.144 xcodebuild[57950:838209] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-21 18:32:35.144 xcodebuild[57950:838209] [MT] IDETestOperationsObserverDebug: 473.732 sec, +473.732 sec -- end
+

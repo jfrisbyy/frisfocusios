@@ -192,3 +192,22 @@ Do not stop. Break it into gaps (`python3 .gaps/bin/gaps.py add --requirement RE
 - 2026-12-21T22:39:09+00:00 REQ-311 passed at a166f0780a (Tokens live only in the Keychain)
 - 2026-12-21T22:40:49+00:00 G-049 passed at a166f0780a (Delete account network failure keeps the session)
 - 2026-12-21T22:42:25+00:00 REQ-312 passed at a166f0780a (Delete account network failure keeps the session)
+- 2026-12-21T22:45:43+00:00 G-037 REGRESSED on re-verify; flipped to todo
+- 2026-12-21T22:48:43+00:00 G-042 REGRESSED on re-verify; flipped to todo
+- 2026-12-21T22:51:06+00:00 G-044 REGRESSED on re-verify; flipped to todo
+- 2026-12-21T22:53:05+00:00 G-045 REGRESSED on re-verify; flipped to todo
+- 2026-12-21T22:53:30+00:00 REQ-018 passed at 049b67a3c7 (Manifesto replays from settings)
+- 2026-12-21T22:54:37+00:00 G-046 REGRESSED on re-verify; flipped to todo
+- 2026-12-21T23:00:49+00:00 G-047 passed at c7c9f9b99b (Privacy Policy deletion copy matches the app)
+- 2026-12-21T23:01:44+00:00 REQ-015 passed at c7c9f9b99b (Privacy Policy describes deletion truthfully)
+- 2026-12-21T23:02:42+00:00 G-050 passed at c7c9f9b99b (Welcome choices UI test)
+- 2026-12-21T23:03:40+00:00 REQ-016 passed at c7c9f9b99b (Welcome offers three ways in)
+- 2026-12-21T23:04:50+00:00 G-051 passed at c7c9f9b99b (Manifesto cards UI test)
+- 2026-12-21T23:06:01+00:00 REQ-017 passed at c7c9f9b99b (Manifesto cards with skip)
+- 2026-12-21T23:07:36+00:00 G-052 passed at c7c9f9b99b (Manifesto replay from settings)
+- 2026-12-21T23:12:46+00:00 G-053 passed at c7c9f9b99b (Under-13 block survives relaunch)
+- 2026-12-21T23:17:11+00:00 REQ-019 passed at c7c9f9b99b (Age check blocks under-13 and persists)
+- 2026-12-21T23:20:52+00:00 G-054 passed at c7c9f9b99b (Age gate keeps only pass/block flags)
+- 2026-12-21T23:21:57+00:00 REQ-020 passed at c7c9f9b99b (Birth date is never stored)
+- 2026-12-21T23:24:27+00:00 G-055 passed at c7c9f9b99b (Every route passes the age check)
+- 2026-12-21T23:32:38+00:00 REQ-021 passed at c7c9f9b99b (Every route passes the age check)
