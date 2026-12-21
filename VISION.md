@@ -406,6 +406,40 @@ confirmed; on-device snapshots as fallback.
 - Profiles: only signed-in users can read them, and only public columns; email and test flags are
   never readable by other users.
 
+## 14a. My profile and Edit profile
+
+(Added after the ledger check: these screens exist in the app and were missing from the draft.)
+
+- **My profile**: stretchy hero header (photo, accent or season cover) and identity card with the
+  sun-ring avatar (today's ratio and story ring; opens your stories, or Edit profile if none),
+  name, handle, "N days shown up" (hidden at 0), an editable status line ("Your status": Save /
+  Clear; a witness line when empty), season pill with day number. Body: 7-day horizon (tap a day
+  for its snapshot), today's board by area, "Points are private — friends ask, you approve each
+  one.", the season's destinations timeline, Cheers and Activity tiles. No point values anywhere.
+  Top bar: close, "See your page as friends do", Account & settings.
+- **Edit profile**: header photo (crop or remove), season look (your photo / your colour / a
+  crafted sky), accent colour, intention (≤ 80 chars), avatar (circular crop), name, @username
+  with live check (Save disabled while checking, invalid or taken), optional phone for contact
+  matching, "Appear in Near you" (coarse area; explains when location is off). Images are
+  downscaled to 512, stored in the person's `avatars` folder, and the old image is removed.
+- **Header Studio**: swipe through your photo and crafted skies with a strong-day / quiet-day
+  preview; "Use this header" saves.
+- **Account & settings** rows: Edit profile, Friends, Circles, Cadence (when eligible), Proofs,
+  Language, Notifications, Why FrisFocus, Blocked and muted, Privacy Policy, Terms; footer Sign
+  out and Delete account.
+
+## Open owner questions (from the ledger check)
+
+1. **Points on milestone shares.** §11 lets a milestone share card show points, but §0 and §22
+   say points are never shown to anyone. Recommended: remove the points toggle; show steps and
+   LANDED only.
+2. **Time-boxed circles.** What happens when a 2-week / 30 / 60-day window ends? Recommended:
+   the circle closes to new activity, shows a closing card like pacts (each member's days kept,
+   no ranking), and stays readable in Our story; the owner can extend or restart it.
+3. **"Anywhere" in §24.** Should tappable people also cover the Golden Hour wall, grove trees,
+   Discover and search rows, Recent activity, cheers and contact matches? Recommended: yes, all
+   of them.
+
 ## 15. Circles
 
 - **Shapes**: witness (presence only), parallel (a shared list), collective (a shared number),
