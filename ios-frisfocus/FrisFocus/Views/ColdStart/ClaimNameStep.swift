@@ -165,6 +165,7 @@ struct ClaimNameStep: View {
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled(true)
                     .submitLabel(.done)
+                    .accessibilityIdentifier("claimHandleField")
                     .onChange(of: handle) { _, newValue in
                         let clean = ProfileStore.sanitizeUsername(newValue)
                         if clean != newValue { handle = clean }
@@ -183,6 +184,7 @@ struct ClaimNameStep: View {
 
             Text(statusMessage)
                 .font(.sans(12.5, weight: .medium))
+                .accessibilityIdentifier("claimHandleStatus")
                 .foregroundStyle(statusColor)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.horizontal, 4)
@@ -213,7 +215,7 @@ struct ClaimNameStep: View {
         case .idle: return " "
         case .checking: return "Checking…"
         case .available: return "@\(handle) is available"
-        case .taken: return "Taken — try the suggestion below"
+        case .taken: return "Taken — try another"
         case .invalid: return "Use 3–20 letters, numbers, or _"
         }
     }

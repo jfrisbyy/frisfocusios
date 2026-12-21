@@ -62,6 +62,9 @@ enum AgeGate {
 struct AgeCheckView: View {
     /// Old enough — carry on into the account step.
     let onPass: () -> Void
+    /// Under the minimum. The panel turns them away; the flow may also
+    /// need to undo a sign-in that happened before the question.
+    var onBlocked: () -> Void = {}
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var birthDate: Date = AgeCheckView.defaultDate
@@ -74,9 +77,6 @@ struct AgeCheckView: View {
     private static var defaultDate: Date {
         Calendar.current.date(byAdding: .year, value: -25, to: Date()) ?? Date()
     }
-
-    private var age: Int { AgeGate.age(from: birthDate) }
-    private var isOldEnough: Bool { age >= AgeGate.minimumAge }
 
     var body: some View {
         Group {
@@ -137,13 +137,10 @@ struct AgeCheckView: View {
 
             Button {
                 UIImpactFeedbackGenerator(style: .medium).impactOccurred()
-                if isOldEnough {
-                    AgeGate.recordPass()
-                    DiagnosticsService.shared.record(.ageCheckPassed)
+                if AgeGate.submit(birthDate: birthDate) == .passed {
                     onPass()
                 } else {
-                    AgeGate.recordBlock()
-                    DiagnosticsService.shared.record(.ageCheckBlocked)
+                    onBlocked()
                     withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.35)) {
                         turnedAway = true
                     }

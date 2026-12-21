@@ -161,7 +161,7 @@ struct VisibilityTierTests {
 // lengths cannot put a birthday a day out.
 
 @Suite("Age gate")
-struct AgeGateTests {
+struct AgeGateAgeMathTests {
 
     private func date(_ y: Int, _ m: Int, _ d: Int) -> Date {
         var components = DateComponents()

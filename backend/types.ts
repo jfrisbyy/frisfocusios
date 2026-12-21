@@ -1471,6 +1471,7 @@ export type Database = {
       }
       profiles: {
         Row: {
+          age_check_passed: boolean
           area_key: string | null
           area_name: string | null
           avatar_url: string | null
@@ -1486,6 +1487,7 @@ export type Database = {
           username: string | null
         }
         Insert: {
+          age_check_passed?: boolean
           area_key?: string | null
           area_name?: string | null
           avatar_url?: string | null
@@ -1501,6 +1503,7 @@ export type Database = {
           username?: string | null
         }
         Update: {
+          age_check_passed?: boolean
           area_key?: string | null
           area_name?: string | null
           avatar_url?: string | null
@@ -2040,9 +2043,11 @@ export type Database = {
         Args: { p_emails: string[]; p_phone_hashes: string[] }
         Returns: string[]
       }
+      my_age_check_passed: { Args: never; Returns: boolean }
       my_circle_role: { Args: { p_circle_id: string }; Returns: string }
       owns_circle: { Args: { p_circle_id: string }; Returns: boolean }
       prune_ai_usage: { Args: never; Returns: undefined }
+      record_age_check_passed: { Args: never; Returns: undefined }
       run_media_sweep: { Args: { p_function: string }; Returns: undefined }
       search_people: {
         Args: { q: string }
