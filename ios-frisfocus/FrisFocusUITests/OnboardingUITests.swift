@@ -345,4 +345,29 @@ final class OnboardingUITests: XCTestCase {
         saved.buttons["Build it in about a minute"].tap()
         fork(saved).waitToVanish()
     }
+
+    // MARK: REQ-026
+
+    @MainActor
+    func testForkIsLandingWithoutSeason() throws {
+        let app = XCUIApplication.harness("signedInNoSeason")
+        app.launch()
+        fork(app).waitToAppear(20)
+        XCTAssertFalse(welcome(app).exists)
+
+        for _ in 0..<2 {
+            app.relaunchKeepingState()
+            XCTAssertTrue(fork(app).waitForExistence(timeout: 20), "the fork should be the landing again")
+            XCTAssertFalse(welcome(app).exists)
+            XCTAssertFalse(app.anyElement(containing: "Album Season").exists)
+        }
+
+        // Also for an account that signs in with a handle and no season.
+        let returning = XCUIApplication.harness("signInReturning", extra: ["-FFSignInAs", "00000000-0000-4000-8000-0000000000d2"])
+        returning.launch()
+        signInFromWelcome(returning)
+        fork(returning).waitToAppear(15)
+        returning.relaunchKeepingState()
+        XCTAssertTrue(fork(returning).waitForExistence(timeout: 20), "the fork should be the landing after a relaunch")
+    }
 }
