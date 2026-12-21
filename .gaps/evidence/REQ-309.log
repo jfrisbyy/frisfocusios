@@ -1,0 +1,13 @@
+# finish-gaps evidence
+gap: REQ-309
+command: git ls-files --error-unmatch ios-frisfocus/FrisFocus.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved
+command_sha256: 739b8efe968de84b1213fcc9a9b56334611bc0c77a1b5b0aaa52b5bfa216db26
+commit: 1c3d6223937adbe6121bb9ae6f300779d2e01b1f
+tree: 5bb6b6cbc7980179da103c96f916a4c8a4f7c141
+started: 2026-12-21T21:16:38+00:00
+finished: 2026-12-21T21:16:38+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+ios-frisfocus/FrisFocus.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved
+

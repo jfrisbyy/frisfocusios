@@ -4885,9 +4885,9 @@
       ],
       "verify_command": "git ls-files --error-unmatch ios-frisfocus/FrisFocus.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-309.log"
     },
     {
       "id": "REQ-310",
