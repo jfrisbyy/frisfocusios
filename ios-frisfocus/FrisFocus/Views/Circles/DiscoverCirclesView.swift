@@ -86,7 +86,7 @@ struct DiscoverCirclesView: View {
             await service.loadDiscover(search: query, myUserId: myId)
         }
         .navigationDestination(item: $joinedCircleId) { circleId in
-            SharedCircleDetailView(
+            CircleRoomView(
                 service: service,
                 circleId: circleId,
                 myUserId: myId ?? ""

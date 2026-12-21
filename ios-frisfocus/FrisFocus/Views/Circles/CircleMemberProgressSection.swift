@@ -8,7 +8,7 @@
 //  `circle.tasks` filled in the member's accent colour, and a
 //  `{done}/{total}` count on the right.
 //
-//  The scope (`Today` vs `Overall`) is owned by `CircleDetailView` and
+//  The scope (`Today` vs `Overall`) is owned by the circle room and
 //  passed in, so both this section and "The work" stay in agreement
 //  about what time slice they're rendering. Quiet members (0 unique
 //  tasks done in scope) dim slightly so the row reads as present, not
@@ -20,7 +20,7 @@ import SwiftUI
 // MARK: - Scope (shared with The work + Member progress)
 
 /// Which time slice the parallel detail body is rendering. Owned by
-/// `CircleDetailView`; surfaced to every body section so they all read
+/// the circle room; surfaced to every body section so they all read
 /// from the same underlying ledger window.
 enum CircleScope: String, Hashable, CaseIterable {
     case today

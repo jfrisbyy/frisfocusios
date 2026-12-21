@@ -326,7 +326,7 @@ struct FriendDetailView: View {
             ProposePactView(preselectedFriendId: friend.id).environment(store)
         }
         .fullScreenCover(item: $detailCircle) { circle in
-            CircleDetailView(circle: circle).environment(store)
+            CircleRoomLoader(circleId: circle.id).environment(store).environment(auth)
         }
         .fullScreenCover(item: $detailPact) { pact in
             PactDetailView(pact: pact).environment(store)

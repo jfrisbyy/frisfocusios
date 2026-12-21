@@ -2984,9 +2984,9 @@
       ],
       "verify_command": "! test -e ios-frisfocus/FrisFocus/Views/Circles/CircleDetailView.swift && ! grep -rn 'CircleDetailView(' ios-frisfocus/FrisFocus --include=*.swift",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-174.log"
     },
     {
       "id": "REQ-175",
@@ -4773,9 +4773,9 @@
       ],
       "verify_command": "! grep -rnwE 'FocusTogetherSheet|LooseEndsContainerView|AlertCardView|VoiceMemoCard|looseEnds|sunBrightness|sunScale|startCleanSeason|onCaptureTap' ios-frisfocus/FrisFocus --include=*.swift && ! grep -rnE 'var alerts\\b|func stream\\(' ios-frisfocus/FrisFocus --include=*.swift",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-301.log"
     },
     {
       "id": "REQ-302",

@@ -1,5 +1,5 @@
 //
-//  SharedCircleDetailView.swift
+//  CircleRoomView.swift
 //  FrisFocus
 //
 //  The detail page for one real, Supabase-backed shared circle. Pushed
@@ -23,7 +23,7 @@
 import SwiftUI
 import UIKit
 
-struct SharedCircleDetailView: View {
+struct CircleRoomView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(Store.self) private var store
     @Environment(SocialSyncService.self) private var socialSync
@@ -1511,7 +1511,7 @@ struct SharedCircleDetailView: View {
         let base = circle.kind.eyebrow
         if circle.isOngoing { return "\(base) · ONGOING" }
         if let end = circle.endDate {
-            let days = CircleDetailHelpers.daysLeft(until: end)
+            let days = CircleDateHelpers.daysLeft(until: end)
             return "\(base) · \(days == 1 ? "1 DAY LEFT" : "\(days) DAYS LEFT")"
         }
         return base
@@ -1573,7 +1573,7 @@ struct SharedCircleDetailView: View {
 
 #Preview {
     NavigationStack {
-        SharedCircleDetailView(
+        CircleRoomView(
             service: CircleGraphService(),
             circleId: UUID(),
             myUserId: "preview-user"

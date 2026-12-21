@@ -3,9 +3,7 @@
 //  FrisFocus
 //
 //  Shared UI building blocks for the real, Supabase-backed shared
-//  circles (`CircleGraphService` / `SharedCircle`). Kept deliberately
-//  separate from the seeded local-circle views (`CircleDetailView`,
-//  `CreateCircleView`) so the two systems never tangle: this file only
+//  circles (`CircleGraphService` / `SharedCircle`). This file only
 //  ever speaks `RemoteProfile` + `CircleKind`.
 //
 

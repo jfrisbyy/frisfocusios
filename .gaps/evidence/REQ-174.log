@@ -1,0 +1,12 @@
+# finish-gaps evidence
+gap: REQ-174
+command: ! test -e ios-frisfocus/FrisFocus/Views/Circles/CircleDetailView.swift && ! grep -rn 'CircleDetailView(' ios-frisfocus/FrisFocus --include=*.swift
+command_sha256: be7b0124ae39272e40396d007da76f381d9a2ef305cbcd5b6acd514622cd906e
+commit: ebc8436589890a2553ae0ee61a54f110466dd36c
+tree: 9b682238a60a50037da7c85ee03a71a6768258d8
+started: 2026-12-21T21:21:55+00:00
+finished: 2026-12-21T21:21:55+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+

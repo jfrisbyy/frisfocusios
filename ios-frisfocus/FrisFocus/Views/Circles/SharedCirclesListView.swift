@@ -74,7 +74,7 @@ struct SharedCirclesListView: View {
                     } else {
                         ForEach(service.circles) { circle in
                             NavigationLink {
-                                SharedCircleDetailView(
+                                CircleRoomView(
                                     service: service,
                                     circleId: circle.id,
                                     myUserId: myId ?? ""

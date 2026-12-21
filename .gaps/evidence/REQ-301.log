@@ -1,0 +1,12 @@
+# finish-gaps evidence
+gap: REQ-301
+command: ! grep -rnwE 'FocusTogetherSheet|LooseEndsContainerView|AlertCardView|VoiceMemoCard|looseEnds|sunBrightness|sunScale|startCleanSeason|onCaptureTap' ios-frisfocus/FrisFocus --include=*.swift && ! grep -rnE 'var alerts\b|func stream\(' ios-frisfocus/FrisFocus --include=*.swift
+command_sha256: 8784a0bad8e1899077e40a2625d2148f90ad51fa540e7b91656b8448cdf2b52d
+commit: ebc8436589890a2553ae0ee61a54f110466dd36c
+tree: 9b682238a60a50037da7c85ee03a71a6768258d8
+started: 2026-12-21T21:21:55+00:00
+finished: 2026-12-21T21:21:56+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+

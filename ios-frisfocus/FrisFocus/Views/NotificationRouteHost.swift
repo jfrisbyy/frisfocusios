@@ -57,7 +57,7 @@ struct NotificationRouteHost: View {
 
         case .circle(let circleId):
             if let uuid = UUID(uuidString: circleId) {
-                DeepLinkCircleDetailView(circleId: uuid, myUserId: myUserId) { dismiss() }
+                CircleRoomLoader(circleId: uuid) { dismiss() }
                     .environment(auth)
             } else {
                 RouteFallback(message: "This circle link is no longer valid.") { dismiss() }
@@ -115,41 +115,6 @@ struct NotificationRouteHost: View {
             Button("Done") { dismiss() }
                 .foregroundStyle(Theme.textPrimary)
         }
-    }
-}
-
-// MARK: - Gated circle detail
-
-/// Loads one circle into a fresh service, then shows its detail. Until the
-/// load lands it shows a spinner (rather than the detail's "missing"
-/// state, which would otherwise flash and self-dismiss).
-private struct DeepLinkCircleDetailView: View {
-    let circleId: UUID
-    let myUserId: String
-    let onClose: () -> Void
-
-    @State private var service = CircleGraphService()
-    @State private var didLoad = false
-
-    private var circleLoaded: Bool { service.circles.contains { $0.id == circleId } }
-
-    var body: some View {
-        ZStack {
-            Theme.warmWheat.ignoresSafeArea()
-            if circleLoaded {
-                SharedCircleDetailView(service: service, circleId: circleId, myUserId: myUserId)
-            } else if didLoad {
-                RouteFallback(message: "You may have left this circle, or it was deleted.", onClose: onClose)
-            } else {
-                ProgressView().tint(Theme.textPrimary)
-            }
-        }
-        .task {
-            guard !myUserId.isEmpty else { didLoad = true; return }
-            await service.load(myUserId: myUserId)
-            didLoad = true
-        }
-        .onDisappear { service.stopRealtime() }
     }
 }
 

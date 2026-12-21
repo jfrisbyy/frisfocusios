@@ -161,3 +161,5 @@ Do not stop. Break it into gaps (`python3 .gaps/bin/gaps.py add --requirement RE
 ```
 - 2026-12-21T21:16:26+00:00 REQ-292 passed at bb7add4ac6 (App builds clean)
 - 2026-12-21T21:16:38+00:00 REQ-309 passed at 1c3d622393 (Pin Swift package versions)
+- 2026-12-21T21:21:55+00:00 REQ-174 passed at ebc8436589 (The duplicate circle stack is gone)
+- 2026-12-21T21:21:56+00:00 REQ-301 passed at ebc8436589 (Other dead code retired)

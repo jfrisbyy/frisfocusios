@@ -15,9 +15,8 @@
 //  destination and the tap callbacks. A light haptic fires on each tap.
 //
 //  (The legacy sundial — engraved half-disc, swinging hand, glowing
-//  sun "+" capture button — has been retired. `onCaptureTap` is kept on
-//  the initializer purely for call-site compatibility and is no longer
-//  surfaced; capture now flows through Today's Plan's add controls.)
+//  sun "+" capture button — has been retired; capture now flows through
+//  Today's Plan's add controls.)
 //
 
 import SwiftUI
@@ -35,10 +34,6 @@ enum SundialDestination: Equatable {
 
 struct SundialNavView: View {
     let active: SundialDestination
-    /// Dead: never surfaced in the minimal pill (capture moved into
-    /// Today's Plan). Its last caller is CircleDetailView; delete this
-    /// parameter together with that argument.
-    var onCaptureTap: () -> Void = {}
     let onHomeTap: () -> Void
     let onCirclesTap: () -> Void
     /// Unread direct messages — rendered as a small count badge on the

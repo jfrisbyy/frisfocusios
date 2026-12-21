@@ -759,7 +759,7 @@ struct StoryPlayerView: View {
                 // Author isn't in the local friend graph (a circle-only
                 // member). Fall back to a neutral disc tinted by the
                 // circle's type so the header still reads warm.
-                Circle().fill(CircleDetailHeroGradient.colors(for: circle.type).last ?? Theme.textTertiary)
+                Circle().fill(CircleHeroGradient.colors(for: circle.type).last ?? Theme.textTertiary)
             }
         }
         .frame(width: 34, height: 34)

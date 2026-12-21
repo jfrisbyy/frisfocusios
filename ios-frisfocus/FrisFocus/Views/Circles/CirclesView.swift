@@ -581,15 +581,7 @@ struct CirclesView: View {
                 )
             }
         case .circleDetail(let id):
-            if let circle = store.circle(by: id) {
-                CircleDetailView(circle: circle)
-            } else {
-                CirclesPlaceholderView(
-                    title: "Circle",
-                    subtitle: "This circle is no longer available.",
-                    eyebrow: "CIRCLE"
-                )
-            }
+            CircleRoomLoader(circleId: id) { self.route = nil }
         case .circleStory(let id):
             if let circle = store.circle(by: id) {
                 StoryPlayerView(mode: .circle(circle))
