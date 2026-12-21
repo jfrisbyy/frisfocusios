@@ -1,9 +1,9 @@
 # FrisFocus: product vision
 
-Status: **DRAFT for review.** Written from the code, `README.md` and `PLAN.md` on 2026-12-21.
-It describes what FrisFocus is meant to do when finished. Where the code and the intent might
-disagree, or the code doesn't settle a choice, the line is marked **[CONFIRM]** with the
-question. Nothing marked [CONFIRM] is assumed either way until it is answered.
+Status: **Decisions recorded 2026-12-21.** Written from the code, `README.md` and `PLAN.md`.
+It describes what FrisFocus is meant to do when finished. Every open question from the draft was
+answered by the owner; each answer is written in as a **Decision:** line. One item stays an open
+**owner decision** (Cadence's product relationship, §27).
 
 Once approved, this file is the source for the finish-gaps requirements ledger. Anything not in
 here will not get built, so if a screen or rule is missing, add it before approving.
@@ -34,8 +34,8 @@ Principles that every surface must respect:
 
 - Sign in with **Apple** or **Google** through Rork Auth (OAuth + PKCE). No email/password, no
   anonymous accounts.
-  - [CONFIRM] The Apple button discards the native Apple credential and runs the web OAuth flow
-    instead. Is that intended, or should native Sign in with Apple be used?
+  - **Decision:** use native Sign in with Apple (the system sheet and its credential), not the
+    web OAuth flow, on the Apple button.
 - Tokens live in the Keychain. Every sign-in upserts the `profiles` row (id, email, name, photo).
 - Session restore on launch. The token is refreshed when it has under 15 minutes left, checked on
   every foreground.
@@ -43,17 +43,17 @@ Principles that every surface must respect:
   banner** ("You've been signed out. Your days are safe on this phone…") with inline sign-in. A
   network or 5xx failure keeps the session and retries on the next foreground.
 - **Sign out** (Account & settings) deletes tokens and the half-finished season conversation.
-  - [CONFIRM] Local data (season, days, notes) is *not* wiped on sign-out or delete today, so the
-    previous account's season stays visible, and a different account signing in on the same phone
-    may see or merge it. What should happen?
+  - **Decision:** sign-out and delete account both **wipe all local data** (season, days, tasks,
+    notes, proofs cache, drafts, social mirror). Sign-out flushes pending syncs first so nothing
+    is lost; a different account signing in on the same phone never sees the previous one's data.
 - **Delete account** (Account & settings → Delete account → confirm) calls `delete-account`,
   which erases everything the person owns (see §29), then signs out. Failure shows "Couldn't
   delete your account. Please try again."
   - The Privacy Policy's description of the path and of what is erased must match the real UI and
     the real deletion. (Today it says "You → Delete account" and lists seasons, notes and
     stories, which the confirm copy omits.)
-  - [CONFIRM] `delete-account` returns success even when individual steps fail. Should a partial
-    failure be reported to the person?
+  - **Decision:** if any step fails, `delete-account` returns an error and the app shows "Some
+    data couldn't be removed. Try again." Re-running it is safe and finishes the job.
 
 ## 2. Onboarding and first run
 
@@ -66,7 +66,8 @@ A non-dismissible cover, resumable after force-quit at every step.
    "Make it yours". Replayable later from Settings → Why FrisFocus.
 3. **Age check.** Date wheel, minimum age 13. The date is not stored, only pass/block. Under 13
    shows "Not just yet." and the block persists on the install.
-   - [CONFIRM] The Sign-in route and the Demo route both bypass the age check today. Should they?
+   - **Decision:** every route (Get started, Sign in, Demo) passes the age check. Signing in to an
+     existing account that already passed on another device skips it.
 4. **Account.** Apple / Google, the "Nothing you build here is public" promise, legal links.
    After sign-in, wait up to 8 s for a cloud season restore:
    - season found → straight to Home, skipping the rest;
@@ -90,9 +91,8 @@ A non-dismissible cover, resumable after force-quit at every step.
 8. **People card.** "Bring your people, or don't." → Invites or Not now.
 9. **Invites.** Share your link / find by username / connect contacts. "Start my season" or
    "Later" finishes onboarding.
-   - [CONFIRM] Copy claims an invite link "installs + auto-friends on signup". The code replays
-     the link into an Add sheet after sign-in, with no deferred deep link across an install.
-     Which is the intended behaviour?
+   - **Decision:** keep the code's behaviour (the link opens the Add sheet after sign-in) and
+     change the copy to say so. No deferred deep link across an install.
 10. After the cover: the **mechanics tour** (§4) starts if the board has cards, and the first-check
     coaching banner shows on Home.
 
@@ -145,11 +145,11 @@ A non-dismissible cover, resumable after force-quit at every step.
 - **Notification prime card**: shown only once there is something deliverable (a cheer, friend,
   like, comment or request) and the OS permission is undetermined. "Yes, quietly" triggers the
   one system dialog; "No thanks" is respected for good.
-  - [CONFIRM] The prime card says "settings keeps a toggle", but there is no in-app way to ask
-    again after declining. Add a toggle, or change the copy?
+  - **Decision:** add the toggle in Settings → Notifications: it triggers the OS prompt while
+    permission is undetermined and opens iOS Settings once denied.
 - **Startup permissions**: location is requested from Home on first appear.
-  - [CONFIRM] Shell comments say "no OS permission dialogs at startup". Should location wait until
-    it's needed (or be explained first)?
+  - **Decision:** no OS dialog at startup. Location is asked on first need behind a one-line
+    explainer ("Your sun follows your real sunrise"); the sun uses 6:30/20:30 until then.
 
 ## 5. The sun and the day record (Sun zone)
 
@@ -186,9 +186,8 @@ A non-dismissible cover, resumable after force-quit at every step.
   Overrides: pin to today, skip one day, pause until a date. Logging 0 of anything never pays.
 - **To-dos** are one-time, with optional date and optional points (1–10). Quick-add makes a
   2-point to-do. Only a pointed to-do due today enters Today's Plan.
-  - [CONFIRM] Overdue to-dos: one code path treats them as on today, another excludes them, and
-    one header says they turn red. Intended rule: carry-forward prompt only, never red, never
-    auto-added?
+  - **Decision:** overdue to-dos reach today only through the carry-forward prompt. Never red,
+    never auto-added; one rule in every code path.
 - **Carry forward**: once a morning, a sheet offers yesterday's leftovers.
 - **Today's Plan**: pinned tasks + buckets + today's Cadence routines + due to-dos. Completed items
   stay visible. Swipe right completes; on a done item swipe right opens the proof camera; swipe
@@ -236,8 +235,8 @@ A non-dismissible cover, resumable after force-quit at every step.
   0–3 changes the person applies by tapping. Task: reschedule (1–7 days), shrink, reprice, pause
   (1–14 days), drop. Milestone: push date, add step, reprice, drop. The AI never changes anything
   itself. Errors show inline.
-  - [CONFIRM] Task Tune reprices tasks within 1–10, while the task editor allows 1–100. Which
-    range is right?
+  - **Decision:** Task Tune reprices within 1–100 like the editor, but one proposal moves the
+    value by at most ±50% of its current value.
 
 ## 9. Focus sessions and groves
 
@@ -246,7 +245,7 @@ A non-dismissible cover, resumable after force-quit at every step.
 - **Solo session**: a wall-clock timer over a tree scene. Leaving the app drops a leaf (locking
   the phone doesn't). On return: "Welcome back · N leaves fell", Back to it / End here. Attached
   tasks are checked off manually in a tray. A session itself scores no points.
-  - [CONFIRM] Should focus sessions ever award points? Today they never do.
+  - **Decision:** focus sessions never award points; attached tasks do.
 - **App blocking** via Screen Time (FamilyControls / ManagedSettings) on apps picked in Apple's
   picker, with a first-run explainer. States: not determined, approved, denied, unavailable
   (simulator), each with plain-language help. The shield is always lifted when the block ends.
@@ -347,8 +346,8 @@ detail "Next season", the "Every milestone landed" alert, and the Home invitatio
   areas and colours, targets, schedule).
 - **Milestone-ending season**: "Every milestone landed" when the last one completes → Start the
   next season / Keep going. Nothing is wiped.
-  - [CONFIRM] Date-ending seasons have no end-of-season moment; the day counter just stops at the
-    last day. Should reaching the end date prompt the same choice?
+- **Date-ending season** (**Decision**): on the end date, the same "Start the next season / Keep
+  going" moment as milestone-ending seasons.
 - **Scoring settings**: reminder threshold, area editor, New season.
 
 **Past seasons**: full restorable archive (season, tasks, to-dos, boosters, trains, avoidance) plus
@@ -376,8 +375,7 @@ confirmed; on-device snapshots as fallback.
   explainer; emails and hashed phones matched; "On FrisFocus" with Add, "Invite" with a prefilled
   text; denied → Open Settings); Discover (live search, friends-of-friends by mutual count, newest
   members, opt-in "Near you" by coarse ~50 km area); "People you may know" card.
-  - [CONFIRM] Contact matching sends emails in plain text (phones are hashed). Should emails be
-    hashed too?
+  - **Decision:** emails are hashed before matching, the same as phones.
 - **Invite landing** (`invite` function): public HTML page with the person's name, photo,
   @username, "Open FrisFocus" and an optional "Get FrisFocus" link; invalid code → "missing its
   code" page.
@@ -416,10 +414,10 @@ confirmed; on-device snapshots as fallback.
   anyone can leave; ownership can be transferred to a member in one step.
 - **There must be one circle experience.** Today there are two circle stacks with different
   abilities: the Friends page ("the room") and Profile → Circles (synced shared circles).
-  - [CONFIRM] Should they be merged into one surface where every circle has every capability
-    below? (Recommended.) If not, which stack is canonical?
-  - [CONFIRM] Create semantics differ: one path enrolls friends directly, the other invites them
-    and they accept. Which is intended? (Invite-and-accept is the consent-respecting one.)
+  - **Decision:** merge into **one circle surface** where every circle has every capability
+    below, built on the synced Profile → Circles stack. The Friends page shows the same circles.
+  - **Decision:** **invite-and-accept everywhere.** No path adds someone to a circle without
+    their accepting.
 - **Create**: name, shape, friends, shared list or target, window; visibility (private / public)
   and join rule (open / ask to join).
 - **Join**: invitations list (Join / Decline); public circles in Discover circles ("Open to
@@ -444,7 +442,8 @@ confirmed; on-device snapshots as fallback.
   deleted".
 - **States**: "No circles yet — start one with a friend"; "This circle is no longer available"
   with Back to circles; "Something went wrong" alerts.
-- [CONFIRM] Blocking someone does not remove either of you from circles you share. Should it?
+- **Blocking and shared circles** (**Decision**): both people stay in the circle, but each stops
+  seeing the other's posts, clips, presence and progress in it.
 
 ## 16. Circle events
 
@@ -481,8 +480,8 @@ confirmed; on-device snapshots as fallback.
   archive, no replay."
 - **Posting rules**: refused after the window closes and if the file is too large — enforced by
   the server, not only the client.
-  - [CONFIRM] The repo has no Golden Hour migration (tables, RLS, late-post check). Is that rule
-    enforced in the live database, and should its schema be brought into `backend/migrations/`?
+  - **Decision:** bring the Golden Hour schema into `backend/migrations/` and enforce the
+    late-post and size rules in the database (check what the live database does first).
 - **Sweep**: `golden-hour-sweep` deletes media more than 65 minutes after fire time and keeps
   rows. The fire time used must be one a client cannot backdate.
 
@@ -524,8 +523,8 @@ confirmed; on-device snapshots as fallback.
   videos. From the Sun zone and the Profile quick card.
 - Owner-only `proof_library` table and its own bucket (never `stories`). Rows sync on any
   connection; media uploads only on an unmetered connection.
-- [CONFIRM] Should the person be able to delete items from the library, and does that delete the
-  copies they sent?
+- **Delete** (**Decision**): items can be deleted from the library. That removes only the library
+  copy; proofs already sent stay with their recipients, and the confirm says so.
 
 ## 21. Stories
 
@@ -537,8 +536,7 @@ confirmed; on-device snapshots as fallback.
   down to dismiss; photos 5 s, videos play. Likes, comments, cheer from inside. Others' stories:
   Hide, Report, Block, Mute/Unmute. Own: delete ("Friends won't see it anymore").
 - **Seen by** on your own posts: real views plus likers and commenters (heart for likers).
-  - [CONFIRM] Viewers who share a circle with you but aren't friends are left out today. Should
-    they appear?
+  - **Decision:** viewers who share a circle with you appear too.
 - **Comments**: no replies or edits; delete your own anywhere and anyone's on your post; report or
   block others.
 - **Expiry**: general stories leave the UI at 24 h, and their media bytes are deleted on the server
@@ -548,8 +546,8 @@ confirmed; on-device snapshots as fallback.
 - **Visibility**: a story is visible to its author, to friends (general) or circle members (circle
   clip), and never to anyone in a block relationship with the author, in both the table and the
   storage bucket. Muted people's stories leave your feed.
-- [CONFIRM] The story header promises "no bare numeric like counts", but your own story footer
-  shows a like count. Which wins?
+- **No bare like counts** (**Decision**): your own story footer shows likers' faces, never a
+  number.
 
 ## 22. Share cards and cheers
 
@@ -581,9 +579,8 @@ confirmed; on-device snapshots as fallback.
 - **Moderator queue** (`moderation` function): allowlisted moderators list open reports oldest
   first and mark them actioned or dismissed with a note, writing an audit row. Not configured →
   503; non-moderator → 404.
-  - [CONFIRM] There is no moderator UI anywhere, so the queue can only be worked by calling the
-    function directly. Is a moderator surface (in-app or a small web page) in scope?
-  - [CONFIRM] Account suspension is deliberately not built. Out of scope for this vision?
+  - **Decision:** no moderator UI for beta; the owner works the queue through the function.
+  - **Decision:** account suspension is out of scope.
 
 ## 24. Every person is tappable (from PLAN.md)
 
@@ -606,8 +603,8 @@ Required locations:
 - Also: Friends list rows (friend, request, sent), mutual-friends rows, event RSVP and "here now"
   avatars, join-request rows.
 - Your own avatar always shows *your* initial or photo (several places hard-code "J").
-- [CONFIRM] People who share a circle but aren't your friends: should their photo open a
-  limited profile (name, @handle, shared circles, Add friend), or stay non-tappable?
+- **Non-friend circle members** (**Decision**): their photo opens a limited profile (name,
+  @handle, shared circles, Add friend).
 
 Calm tone preserved: this adds navigation only and changes no copy, counts or sharing rules.
 
@@ -641,8 +638,8 @@ Calm tone preserved: this adds navigation only and changes no copy, counts or sh
 
 - Optional link to the sibling Cadence app, offered only when the account holds both `frisfocus`
   and `cadence` entitlements (`esengo_has_product`).
-  - [CONFIRM] What is the product relationship (bundle, paywall, separate purchase)? DEBUG builds
-    force eligibility on; release must not.
+  - **Owner decision (open):** the product relationship (bundle, paywall, separate purchase).
+  - Release builds never force eligibility on (DEBUG may).
 - **Launch-run routines** in Today's Plan with a play button that deep-links into Cadence; a
   verified `routine_completed` event credits the points.
 - **Passive outcomes** (sleep duration, focus block, wind-down timing) fulfil themselves and show
@@ -656,8 +653,8 @@ Calm tone preserved: this adds navigation only and changes no copy, counts or sh
   syncs when the network returns, with persisted queues and latest-edit-wins.
 - Social actions that fail offline (message, story upload, circle create) persist and offer or
   perform retry; nothing silently vanishes.
-- [CONFIRM] There is no offline indicator anywhere. Should social surfaces show one (e.g. "You're
-  offline — this will send when you're back")?
+- **Offline indicator** (**Decision**): social surfaces and the season conversation show a calm
+  line when offline: "You're offline. This will send when you're back."
 - Corrupt or unreadable local data shows "Some of your history didn't load. It's still saved —
   don't re-enter it yet." and never overwrites the cloud copy.
 - Foreground pulls and flushes every sync service; background flushes pending saves.
@@ -676,14 +673,14 @@ Calm tone preserved: this adds navigation only and changes no copy, counts or sh
 | `season-setup` | Season conversation; quota 80/h, 200/day; validate and clamp the rubric; one retry on malformed output; 503 when unconfigured. |
 | `task-tune` | Scoped conversation; quota 60/h, 150/day; whitelist and clamp proposed changes. |
 | `todays-read` | Daily read; quota 10/h, 30/day; coerce invalid CTA/tone. |
-| `openrouter-chat` | Generic AI proxy; quota 60/h, 300/day. [CONFIRM] Nothing in the app calls it and it lets the client pick the model. Remove it, or lock the model? |
+| `openrouter-chat` | **Decision: remove** (unused; let the client pick the model), with the unused `AIService` streaming code. |
 | `send-push` | See §25. |
-| `test-user-engine` | Retired tombstone. [CONFIRM] Delete it (and `test_engine_state`)? |
+| `test-user-engine` | **Decision: delete**, drop `test_engine_state`, remove it from `delete-account`. |
 
 **AI quota**: rolling hourly and daily windows per user per function in `ai_usage`, counted before
 the model call, refused calls not charged, 429 with `Retry-After` and a friendly message.
-[CONFIRM] It fails open if the ledger errors. Keep that, or fail closed? Old rows must be pruned
-(`prune_ai_usage` exists but nothing runs it).
+**Decision:** it **fails closed**: a ledger error returns a friendly 503 instead of an unmetered
+call. Old rows are pruned daily by scheduling `prune_ai_usage` with pg_cron.
 
 **Database rules** (each enforced in migrations in `backend/migrations/`):
 - Profiles readable only by signed-in users, public columns only.
@@ -702,9 +699,9 @@ the model call, refused calls not charged, 429 with `Retry-After` and a friendly
 - Storage bucket size and MIME limits: avatars 10 MB images; proofs, stories, golden-hour,
   proof-library 200 MB image/video; note-media 100 MB image/audio/video.
 - Proof library own-rows only, in its own bucket.
-- [CONFIRM] The base schema (tables, `user_id()`, base RLS, most buckets) and the Golden Hour
-  tables are not in the repo. Should a baseline schema dump be added so the rules above can be
-  tested end to end against a local Postgres?
+- **Baseline schema** (**Decision**): add a schema-only dump of the live project (tables,
+  `user_id()`, base RLS, buckets, Golden Hour) as a baseline migration, so every rule above is
+  tested end to end against a local Postgres.
 - `backend/types.ts` must match the live schema (today it is missing `ai_usage`, `mutes`,
   `notification_preferences`, `moderation_actions`, `walkthrough_progress`, `diagnostics_events`,
   `proof_library`, the reports workflow columns and newer RPCs).
@@ -717,8 +714,8 @@ the model call, refused calls not charged, 429 with `Retry-After` and a friendly
   policies. These stay open by decision and are not requirements.
 
 **CI**: build and unit tests on macOS, `deno check` on every function, on every relevant push.
-- [CONFIRM] CI is blocked on GitHub billing (human). Should CI also run backend tests and SQL
-  rule tests once they exist?
+- **Decision:** CI's Linux job also runs the Deno function tests and the SQL rule tests. CI is
+  blocked on GitHub billing until the owner fixes it (§31).
 
 ## 30. Quality bars (non-functional)
 
@@ -728,13 +725,13 @@ the model call, refused calls not charged, 429 with `Retry-After` and a friendly
 - **Accessibility**: VoiceOver labels on every control, Dynamic Type up to accessibility2 without
   clipping, Reduce Motion respected (static share overlays, no large animations), comfortable
   touch targets (PLAN.md).
-  - [CONFIRM] Is a full WCAG-style pass in scope, or just these?
+  - **Decision:** these four, plus 44 pt minimum touch targets. No full WCAG audit.
 - **Performance**: no felt lag between Home and Friends and when opening a profile (recent
-  fixes targeted these). [CONFIRM] Measurable target (e.g. a screen interactive within N ms in a
-  UI test)?
+  fixes targeted these). **Decision:** Home → Friends and opening a profile each settle within 500 ms in a
+  simulator UI test.
 - **Localization**: English-only for beta. The language setting only sets speech transcription.
   Full localization (392 variable `Text`s, 265 interpolated strings, accessibility labels, alerts,
-  notification bodies) needs a translator. [CONFIRM] Out of scope for this vision?
+  notification bodies) needs a translator. **Decision:** out of scope; English-only beta.
 - **Privacy manifest** (`PrivacyInfo.xcprivacy`) matches what the app actually collects.
 
 ## 31. Release items only a human can do
@@ -755,11 +752,10 @@ From README; these become `owner: human` requirements:
 
 ## 32. Code to retire
 
-Dead or superseded code, to be removed so it can't drift. [CONFIRM] each, or keep any you plan
-to revive:
+Dead or superseded code, to be removed so it can't drift (**Decision:** retire all of it):
 - **Signal zone** (`Views/Signal/*`, not mounted on Home; hard-coded "Aaron + 2 others" copy),
   `headlineFromFriend`, `setMySignalOverride`. Keep `SignalEngine` for the "how friends see you"
-  preview. [CONFIRM] Revive Signal as a Home zone, or retire it?
+  preview. **Decision:** retire the Signal zone.
 - Local `DirectShare` inbox/thread views (`DirectInboxView`, `DirectThreadView`).
 - `FocusTogetherSheet`, `LooseEndsContainerView`, `AlertCardView`, `VoiceMemoCard`,
   `Store.looseEnds`, `Store.alerts` (still counted in the Work subline), unused
