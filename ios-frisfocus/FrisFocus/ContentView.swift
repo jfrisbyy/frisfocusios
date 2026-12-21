@@ -216,7 +216,10 @@ struct ContentView: View {
                     .environment(store)
                     .onAppear { presentedClosingPactID = pact.id }
             }
-            .task(id: auth.user?.id) {
+            // Re-runs on leaving the demo too: the sync services refuse a
+            // demo store, so a person who signed in from inside the demo
+            // starts syncing only once the sample life is gone.
+            .task(id: "\(auth.user?.id ?? "")|\(store.appMode == .demo)") {
                 // Keep the user's own editable profile (custom name,
                 // @username, photo) in sync with who is signed in, and tell
                 // the notification manager who owns this device's token.

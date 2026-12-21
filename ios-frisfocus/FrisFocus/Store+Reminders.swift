@@ -52,6 +52,14 @@ nonisolated struct PlanReminderPrefs: Codable, Equatable, Sendable {
 /// one reschedule. File-scope because extensions can't add storage.
 private var planReminderRefreshTask: Task<Void, Never>?
 
+/// One reminder the plan calls for, before it is handed to the system.
+nonisolated struct PlannedPlanReminder: Equatable, Sendable {
+    let id: String
+    let title: String
+    let body: String
+    let fireDate: Date
+}
+
 // MARK: - Store extension
 
 extension Store {
@@ -94,12 +102,31 @@ extension Store {
         guard settings.authorizationStatus == .authorized
             || settings.authorizationStatus == .provisional else { return }
 
+        let cal = Calendar.current
+        for reminder in plannedPlanReminders(now: Date()) {
+            schedule(
+                center: center,
+                id: reminder.id,
+                title: reminder.title,
+                body: reminder.body,
+                fireDate: reminder.fireDate,
+                cal: cal
+            )
+        }
+    }
+
+    /// Every plan reminder the current state calls for, today and
+    /// tomorrow, from `now` on. Empty outside a real (non-demo,
+    /// initialized) install: the demo's sample plan never reminds anyone.
+    func plannedPlanReminders(now: Date) -> [PlannedPlanReminder] {
+        guard appMode == .clean else { return [] }
+
         let prefs = planReminderPrefs
         guard prefs.morningDigest || prefs.timedWindows
-            || prefs.partOfDayNudge || prefs.eveningCheckIn else { return }
+            || prefs.partOfDayNudge || prefs.eveningCheckIn else { return [] }
 
         let cal = Calendar.current
-        let now = Date()
+        var planned: [PlannedPlanReminder] = []
 
         for dayOffset in 0...1 {
             guard let day = cal.date(byAdding: .day, value: dayOffset, to: cal.startOfDay(for: now)) else { continue }
@@ -119,14 +146,12 @@ extension Store {
                     let body = count == 1
                         ? "One thing on the board — the sun is waiting."
                         : "\(count) things on the board — the sun is waiting."
-                    schedule(
-                        center: center,
+                    planned.append(PlannedPlanReminder(
                         id: "plan-d\(dayOffset)-digest",
                         title: "Today's plan",
                         body: body,
-                        fireDate: fire,
-                        cal: cal
-                    )
+                        fireDate: fire
+                    ))
                 }
             }
 
@@ -140,14 +165,12 @@ extension Store {
                     guard let window = task.timeWindow else { continue }
                     let fire = window.startDate(on: day)
                     guard fire > now else { continue }
-                    schedule(
-                        center: center,
+                    planned.append(PlannedPlanReminder(
                         id: "plan-d\(dayOffset)-task-\(task.id.uuidString)",
                         title: task.title,
                         body: "Your \(window.displayText) window is open.",
-                        fireDate: fire,
-                        cal: cal
-                    )
+                        fireDate: fire
+                    ))
                 }
             }
 
@@ -165,14 +188,12 @@ extension Store {
                           fire > now else { continue }
                     let names = floating.prefix(2).map(\.title).joined(separator: ", ")
                     let extra = floating.count > 2 ? " +\(floating.count - 2) more" : ""
-                    schedule(
-                        center: center,
+                    planned.append(PlannedPlanReminder(
                         id: "plan-d\(dayOffset)-band-\(band.rawValue)",
                         title: "\(band.displayName) begins",
                         body: "Floating in your \(band.displayName.lowercased()): \(names)\(extra).",
-                        fireDate: fire,
-                        cal: cal
-                    )
+                        fireDate: fire
+                    ))
                 }
             }
 
@@ -183,17 +204,16 @@ extension Store {
                     let body = remaining == 1
                         ? "1 still open — there's light left today."
                         : "\(remaining) still open — there's light left today."
-                    schedule(
-                        center: center,
+                    planned.append(PlannedPlanReminder(
                         id: "plan-d0-evening",
                         title: "Before the sun sets",
                         body: body,
-                        fireDate: fire,
-                        cal: cal
-                    )
+                        fireDate: fire
+                    ))
                 }
             }
         }
+        return planned
     }
 
     // MARK: Helpers

@@ -175,6 +175,8 @@ final class SeasonSyncService {
 
     /// Begin syncing for the signed-in user. Idempotent per user id.
     func start(myUserId: String, store: Store) async {
+        // The demo is a sample life on this phone only: it never syncs.
+        guard store.appMode != .demo else { return }
         if self.myUserId == myUserId, self.store === store { return }
         self.myUserId = myUserId
         self.store = store
