@@ -15,3 +15,4 @@ node_modules
 # xcresult bundles from scripts/verify/ios.sh (logs are kept, bundles are not)
 .gaps/evidence/*.xcresult
 .gaps/evidence/*.xcresult.tests.json
+.claude/worktrees/

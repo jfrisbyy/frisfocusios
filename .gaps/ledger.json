@@ -349,5 +349,127 @@
     "requirement": "REQ-171",
     "title": "Profiles hide email, season_card and is_test; test accounts filtered by the database",
     "verify_command": "bash scripts/verify/sql.sh backend/tests/sql/profiles_lockdown.sql"
+  },
+  "G-036": {
+    "acceptance_criteria": [
+      "GIVEN -FFHarness -FFScenario home WHEN the app launches THEN it is signed in on the stub backend with the seeded season",
+      "GIVEN a Release build THEN no harness code is compiled in"
+    ],
+    "id": "G-036",
+    "owner": "agent",
+    "requirement": "REQ-374",
+    "title": "DEBUG-only stub backend and seeded scenarios for tests",
+    "verify_command": "bash scripts/verify/ios.sh G-036 FrisFocusUITests/HarnessUITests/testStubbedSignedInLaunch FrisFocusTests/HarnessTests/testStubDisabledInRelease FrisFocusTests/HarnessTests/testSupabaseQueriesHitTheStub"
+  },
+  "G-037": {
+    "acceptance_criteria": [
+      "GIVEN Google is chosen WHEN the auth request is built THEN it carries a S256 code_challenge and the rork-<projectID> callback, and the code exchange sends the matching verifier"
+    ],
+    "id": "G-037",
+    "owner": "agent",
+    "requirement": "REQ-002",
+    "title": "Google PKCE sign-in with a testable browser seam",
+    "verify_command": "bash scripts/verify/ios.sh G-037 FrisFocusTests/AuthManagerTests/testGooglePKCERequest"
+  },
+  "G-038": {
+    "acceptance_criteria": [
+      "GIVEN a successful sign-in or restore WHEN the session is established THEN profiles is upserted with id, email, name and avatar_url"
+    ],
+    "id": "G-038",
+    "owner": "agent",
+    "requirement": "REQ-003",
+    "title": "Profile upsert on sign-in and restore",
+    "verify_command": "bash scripts/verify/ios.sh G-038 FrisFocusTests/AuthManagerTests/testSignInUpsertsProfile"
+  },
+  "G-039": {
+    "acceptance_criteria": [
+      "GIVEN a valid stored access token WHEN the app launches THEN the user is signed in without any prompt; GIVEN only a valid refresh token THEN a refresh restores the session"
+    ],
+    "id": "G-039",
+    "owner": "agent",
+    "requirement": "REQ-004",
+    "title": "Session restore from token or refresh",
+    "verify_command": "bash scripts/verify/ios.sh G-039 FrisFocusTests/AuthManagerTests/testRestoreWithValidToken FrisFocusTests/AuthManagerTests/testRestoreViaRefresh"
+  },
+  "G-040": {
+    "acceptance_criteria": [
+      "GIVEN an access token with under 15 minutes left WHEN the app comes to the foreground THEN the token is refreshed"
+    ],
+    "id": "G-040",
+    "owner": "agent",
+    "requirement": "REQ-005",
+    "title": "Proactive refresh under 15 minutes",
+    "verify_command": "bash scripts/verify/ios.sh G-040 FrisFocusTests/AuthManagerTests/testRefreshWhenExpiringSoon"
+  },
+  "G-041": {
+    "acceptance_criteria": [
+      "GIVEN the refresh endpoint returns 4xx WHEN the app restores THEN the person is signed out and Home shows 'You've been signed out. Your days are safe on this phone…' with inline Apple and Google buttons"
+    ],
+    "id": "G-041",
+    "owner": "agent",
+    "requirement": "REQ-006",
+    "title": "Session-expired banner scenario and UI test",
+    "verify_command": "bash scripts/verify/ios.sh G-041 FrisFocusUITests/SessionUITests/testRejectedRefreshShowsExpiredBanner"
+  },
+  "G-042": {
+    "acceptance_criteria": [
+      "GIVEN the refresh fails with a network error or 5xx WHEN the app restores THEN tokens are kept, no banner shows, and the next foreground retries"
+    ],
+    "id": "G-042",
+    "owner": "agent",
+    "requirement": "REQ-007",
+    "title": "Refresh network/5xx failure keeps the session",
+    "verify_command": "bash scripts/verify/ios.sh G-042 FrisFocusTests/AuthManagerTests/testRefreshNetworkFailureKeepsSession"
+  },
+  "G-043": {
+    "acceptance_criteria": [
+      "GIVEN unsynced season, notes and proof-library changes WHEN the person signs out THEN every pending queue is flushed before tokens are deleted",
+      "AND THEN all local data (season, days, tasks, notes, proof cache, capture draft, season-setup snapshot, onboarding progress, social mirror) is erased and the welcome screen shows"
+    ],
+    "id": "G-043",
+    "owner": "agent",
+    "requirement": "REQ-008",
+    "title": "Sign-out flushes pending syncs then wipes the phone",
+    "verify_command": "bash scripts/verify/ios.sh G-043 FrisFocusTests/AccountWipeTests/testSignOutFlushesThenWipes FrisFocusUITests/AccountUITests/testSignOutReturnsToWelcome"
+  },
+  "G-044": {
+    "acceptance_criteria": [
+      "GIVEN account A signed out on this phone WHEN account B signs in THEN none of A's season, days, notes, friends or proofs are visible or synced into B"
+    ],
+    "id": "G-044",
+    "owner": "agent",
+    "requirement": "REQ-009",
+    "title": "Second account on the same phone starts clean",
+    "verify_command": "bash scripts/verify/ios.sh G-044 FrisFocusUITests/AccountUITests/testSecondAccountStartsClean"
+  },
+  "G-045": {
+    "acceptance_criteria": [
+      "GIVEN Account & settings WHEN the person taps Delete account and confirms THEN delete-account is called, local data is wiped, and the welcome screen shows; the confirm copy lists everything that is erased"
+    ],
+    "id": "G-045",
+    "owner": "agent",
+    "requirement": "REQ-010",
+    "title": "Delete account flow and erased-data copy",
+    "verify_command": "bash scripts/verify/ios.sh G-045 FrisFocusUITests/AccountUITests/testDeleteAccountFlow"
+  },
+  "G-046": {
+    "acceptance_criteria": [
+      "GIVEN delete-account returns an error WHEN the person deletes THEN the app shows 'Some data couldn't be removed. Try again.' and stays signed in"
+    ],
+    "id": "G-046",
+    "owner": "agent",
+    "requirement": "REQ-011",
+    "title": "Delete account partial-failure message",
+    "verify_command": "bash scripts/verify/ios.sh G-046 FrisFocusUITests/AccountUITests/testDeleteAccountPartialFailureMessage"
+  },
+  "G-047": {
+    "acceptance_criteria": [
+      "GIVEN the in-app Privacy Policy WHEN it describes deleting an account THEN the path it names is 'Account & settings → Delete account' and the erased-data list matches the confirm alert"
+    ],
+    "id": "G-047",
+    "owner": "agent",
+    "requirement": "REQ-015",
+    "title": "Privacy Policy deletion copy matches the app",
+    "verify_command": "bash scripts/verify/ios.sh G-047 FrisFocusTests/LegalCopyTests/testDeletionCopyMatchesUI"
   }
 }
