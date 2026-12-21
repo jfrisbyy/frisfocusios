@@ -156,6 +156,7 @@ private struct FutureDayView: View {
 
             if todosDue.isEmpty {
                 Text("Nothing planned yet.")
+                    .accessibilityIdentifier("future.empty")
                     .font(.serifItalic(14))
                     .foregroundStyle(Theme.textPrimary.opacity(0.5))
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -173,6 +174,7 @@ private struct FutureDayView: View {
             VStack(spacing: 12) {
                 TextField("e.g. Call grandma", text: $quickTitle)
                     .focused($titleFocused)
+                    .accessibilityIdentifier("future.quickAdd")
                     .font(.sans(15, weight: .regular))
                     .padding(.horizontal, 14)
                     .padding(.vertical, 12)

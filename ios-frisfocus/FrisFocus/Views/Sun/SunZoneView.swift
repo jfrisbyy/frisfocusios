@@ -73,6 +73,8 @@ struct SunZoneView: View {
 
             if isExpanded {
                 SeasonInlineDetailView(onMinimize: collapse, activeTab: $seasonDetailTab)
+                    .accessibilityElement(children: .contain)
+                    .accessibilityIdentifier("season.inlineDetail")
                     .transition(.opacity)
                     .id(SunZoneView.statsAnchorID)
             }
@@ -236,6 +238,8 @@ struct SunZoneView: View {
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(isExpanded ? "Close season details" : "Open season details")
+                .accessibilityIdentifier("sun.scoreBand")
+                .accessibilityValue("\(store.todayScore) of \(store.currentSeason.dailyGoal) points today")
                 .accessibilityHint(
                     isExpanded
                         ? "Folds the season detail back into the sun zone"
@@ -334,11 +338,13 @@ struct SunZoneView: View {
                 Text(store.currentSeason.name)
                     .font(.serif(15, weight: .medium))
                     .foregroundStyle(Theme.textCream.opacity(0.95))
+                    .accessibilityIdentifier("sun.seasonName")
 
                 Text(store.seasonDayText)
                     .font(.sans(9, weight: .regular))
                     .tracking(0.4)
                     .foregroundStyle(Theme.textCream.opacity(0.65))
+                    .accessibilityIdentifier("sun.seasonDay")
             }
 
             Spacer()
@@ -402,6 +408,8 @@ struct SunZoneView: View {
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel("Week score \(store.weekScore) of \(store.currentSeason.weeklyGoal)")
+                .accessibilityIdentifier("sun.week")
+                .accessibilityValue(weekStripeSummary)
                 .accessibilityHint("Unfolds the season detail on its week, month, and season stats")
             }
         }
@@ -497,6 +505,15 @@ struct SunZoneView: View {
             let progress = Double(score) / Double(goal)
             return 0.15 + min(progress, 1.0) * 0.75
         }
+    }
+
+    /// What the week stripe shows, for VoiceOver: one segment per day,
+    /// and how many of the past days reached the goal.
+    private var weekStripeSummary: String {
+        let goal = max(1, store.currentSeason.dailyGoal)
+        let past = store.weekStripeData.dropLast()
+        let reached = past.filter { $0 >= goal }.count
+        return "\(weekStripeOpacities.count)-day stripe, \(reached) of \(past.count) past days at goal"
     }
 
     private func skyStops(for palette: SkyPalette) -> [Gradient.Stop] {

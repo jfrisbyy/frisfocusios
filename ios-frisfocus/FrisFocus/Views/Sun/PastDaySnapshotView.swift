@@ -37,6 +37,7 @@ struct PastDaySnapshotView: View {
 
             if entries.isEmpty {
                 Text("No activity logged this day.")
+                    .accessibilityIdentifier("pastDay.empty")
                     .font(.serifItalic(14))
                     .foregroundStyle(Theme.textPrimary.opacity(0.5))
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -231,6 +232,8 @@ struct PastDaySnapshotView: View {
         }
         .buttonStyle(.plain)
         .accessibilityLabel(task.title)
+        .accessibilityValue(done ? "done" : "not done")
+        .accessibilityIdentifier("pastDay.task")
         .accessibilityHint(done ? "Marks it not done for this day" : "Marks it done for this day")
     }
 
@@ -459,6 +462,8 @@ struct PastEntryRow: View {
             }
             .buttonStyle(.plain)
             .disabled(pins.isEmpty)
+            .accessibilityIdentifier("pastDay.entry")
+            .accessibilityValue(pins.isEmpty ? "" : "\(pins.count) proof\(pins.count == 1 ? "" : "s")")
 
             if showProof, !pins.isEmpty {
                 VStack(spacing: 10) {
@@ -468,6 +473,8 @@ struct PastEntryRow: View {
                 }
                 .padding(.horizontal, 14)
                 .padding(.bottom, 14)
+                .accessibilityElement(children: .contain)
+                .accessibilityIdentifier("pastDay.proof")
                 .transition(.opacity.combined(with: .offset(y: -6)))
             }
         }

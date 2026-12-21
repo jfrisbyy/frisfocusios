@@ -1391,36 +1391,31 @@ extension Store {
     /// Sum of points earned this calendar week. The week boundary follows
     /// the user's calendar locale (Sunday in en_US, Monday elsewhere).
     var weekScore: Int {
-        let cal = Calendar.current
-        guard let week = cal.dateInterval(of: .weekOfYear, for: Date()) else { return 0 }
+        weekScore(containing: Date())
+    }
+
+    /// Sum of points earned in the calendar week holding `day`, with the
+    /// week's first day taken from `calendar` (its locale decides Sunday
+    /// or Monday). Entries before the season began never count, so a
+    /// season started mid-week opens its week at zero too.
+    func weekScore(containing day: Date, calendar: Calendar = .current) -> Int {
+        guard let week = calendar.dateInterval(of: .weekOfYear, for: day) else { return 0 }
+        let epoch = currentSeasonEpoch
         return logEntries
-            .filter { $0.date >= week.start && $0.date < week.end && countsTowardCurrentSeason($0) }
+            .filter { $0.date >= week.start && $0.date < week.end && $0.date >= epoch }
             .map { $0.pointsEarned }
             .reduce(0, +)
     }
 
     /// The italic line that sits under the score. Reads the score against
-    /// the goal and the current hour to choose a fitting phrase.
+    /// the goal and how far the day has come (one builder for every
+    /// surface: `ForwardSentence`).
     var forwardSentence: String {
-        let score = todayScore
-        let goal = currentSeason.dailyGoal
-        let hour = Calendar.current.component(.hour, from: Date())
-
-        if score < 0 {
-            return "the day's not over"
-        }
-        if score >= goal {
-            return score == goal
-                ? "productive day locked in"
-                : "\(score - goal) over goal, no need to push"
-        }
-        if score == 0 {
-            if hour < 10 {
-                return "a fresh morning · \(goal) to a productive day"
-            }
-            return "\(goal) to a productive day"
-        }
-        return "\(goal - score) to a productive day"
+        ForwardSentence.sentence(
+            score: todayScore,
+            goal: currentSeason.dailyGoal,
+            dayProgress: SunSky.make(now: Date(), coordinate: nil).dayProgress
+        )
     }
 
     // MARK: - Season look + the public season card
@@ -3418,9 +3413,10 @@ extension Store {
     /// wasn't completed yesterday. Skipped on the very first launch
     /// so a fresh install doesn't penalise the user for a day the app
     /// didn't exist.
-    func performDayRolloverIfNeeded() {
+    @discardableResult
+    func performDayRolloverIfNeeded(now: Date = Date()) -> Bool {
         let cal = Calendar.current
-        let today = cal.startOfDay(for: Date())
+        let today = cal.startOfDay(for: now)
 
         // Refresh the observable day first — even when the sweep below
         // already ran, every "today" accessor must agree with the clock.
@@ -3430,7 +3426,7 @@ extension Store {
 
         let lastRollover = userDefaults.object(forKey: Keys.lastRollover) as? Date
         if let lastRollover, cal.isDate(lastRollover, inSameDayAs: today) {
-            return // Already ran today
+            return false // Already ran today
         }
 
         let isFirstRollover = (lastRollover == nil)
@@ -3541,7 +3537,8 @@ extension Store {
 
         // After the day has rolled, see if yesterday left unfinished
         // to-dos worth offering to carry forward.
-        evaluateCarryForwardPrompt()
+        evaluateCarryForwardPrompt(now: now)
+        return true
     }
 
     // MARK: - Morning carry-forward
@@ -3550,9 +3547,9 @@ extension Store {
     /// forward" sheet. Shows at most once per local day, and only when
     /// there are unfinished, pointed to-dos whose due day has already
     /// passed. Safe to call repeatedly (on rollover and on foreground).
-    func evaluateCarryForwardPrompt() {
+    func evaluateCarryForwardPrompt(now: Date = Date()) {
         let cal = Calendar.current
-        let today = cal.startOfDay(for: Date())
+        let today = cal.startOfDay(for: now)
 
         // Never nag twice for the same day.
         if let last = userDefaults.object(forKey: Keys.lastCarryForwardDay) as? Date,

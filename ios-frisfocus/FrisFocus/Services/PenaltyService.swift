@@ -164,7 +164,7 @@ extension Store {
     /// went by.
     func sweepClosedWeekPenalties(asOf today: Date) {
         let cal = Calendar.current
-        guard let lastWeekDay = cal.date(byAdding: .day, value: -1, to: currentWeekInterval().start) else { return }
+        guard let lastWeekDay = cal.date(byAdding: .day, value: -1, to: currentWeekInterval(reference: today).start) else { return }
         let closed = currentWeekInterval(reference: lastWeekDay)
 
         let marker = UserDefaults.standard.object(forKey: Self.lastWeeklyPenaltySweepKey) as? Date

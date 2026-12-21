@@ -31,8 +31,8 @@ struct SunSky {
 
     /// Build a SunSky for the given time, using the coordinate if
     /// available. Silently falls back to fixed 6:30 / 20:30 on failure.
-    static func make(now: Date, coordinate: CLLocationCoordinate2D?) -> SunSky {
-        let (sunrise, sunset, real) = computeSunriseSunset(now: now, coordinate: coordinate)
+    static func make(now: Date, coordinate: CLLocationCoordinate2D?, timeZone: TimeZone = .current) -> SunSky {
+        let (sunrise, sunset, real) = sunTimes(now: now, coordinate: coordinate, timeZone: timeZone)
         return SunSky(
             currentTime: now,
             sunrise: sunrise,
@@ -41,15 +41,25 @@ struct SunSky {
         )
     }
 
-    private static func computeSunriseSunset(
+    /// The fixed day used whenever real times aren't available.
+    static let fallbackSunrise = (hour: 6, minute: 30)
+    static let fallbackSunset = (hour: 20, minute: 30)
+
+    /// Sunrise and sunset for the local day of `now`: real (NOAA) times
+    /// when a coordinate is known and the sun rises and sets there that
+    /// day; otherwise 6:30 / 20:30 (location denied, not yet known, or a
+    /// polar day / night).
+    static func sunTimes(
         now: Date,
-        coordinate: CLLocationCoordinate2D?
+        coordinate: CLLocationCoordinate2D?,
+        timeZone: TimeZone = .current
     ) -> (sunrise: Date, sunset: Date, real: Bool) {
         if let coord = coordinate,
            let result = SolarCalculator.sunriseSunset(
             for: now,
             latitude: coord.latitude,
-            longitude: coord.longitude
+            longitude: coord.longitude,
+            timeZone: timeZone
            ),
            isSane(sunrise: result.sunrise, sunset: result.sunset) {
             return (result.sunrise, result.sunset, true)
@@ -57,16 +67,16 @@ struct SunSky {
 
         // Fallback: 6:30 AM → 8:30 PM local for the same calendar day.
         var cal = Calendar(identifier: .gregorian)
-        cal.timeZone = .current
+        cal.timeZone = timeZone
         let day = cal.dateComponents([.year, .month, .day], from: now)
 
         var rise = day
-        rise.hour = 6
-        rise.minute = 30
+        rise.hour = fallbackSunrise.hour
+        rise.minute = fallbackSunrise.minute
 
         var set = day
-        set.hour = 20
-        set.minute = 30
+        set.hour = fallbackSunset.hour
+        set.minute = fallbackSunset.minute
 
         let sunrise = cal.date(from: rise) ?? now
         let sunset = cal.date(from: set) ?? now.addingTimeInterval(14 * 3600)

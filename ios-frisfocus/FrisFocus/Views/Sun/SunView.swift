@@ -40,28 +40,23 @@ struct SunView: View {
     /// body only fills the center; the surrounding rays use the rest.
     private let frameSize: CGFloat = 600
 
+    /// Size, glow and core colour, from score ÷ goal only (never the clock).
+    private var appearance: SunAppearance { SunAppearance(score: score, goal: goal) }
+
     /// Linear 0–1 progress toward today's goal.
-    private var progress: Double {
-        let raw = Double(score) / max(1.0, Double(goal))
-        return max(0.0, min(1.0, raw))
-    }
+    private var progress: Double { appearance.progress }
 
     /// Drives the glow layers (halo, bleed, rays, bloom). 0 at no
     /// points so the sun sits as a quiet disc on the horizon; 1 at
     /// goal so the full luminous treatment is in effect.
-    private var glow: Double { progress }
+    private var glow: Double { appearance.glow }
 
     /// The warm body keeps a muted floor so the sun is always visible.
-    private var bodyOpacity: Double { 0.42 + progress * 0.58 }
+    private var bodyOpacity: Double { appearance.bodyOpacity }
 
-    private var scale: CGFloat {
-        CGFloat(0.35 + progress * 0.65)
-    }
+    private var scale: CGFloat { CGFloat(appearance.scale) }
 
-    private var whiteMix: Double {
-        let raw = Double(score) / max(1.0, Double(goal))
-        return max(0.0, min(1.0, raw - 1.0))
-    }
+    private var whiteMix: Double { appearance.whiteMix }
 
     @State private var isBreathing = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion

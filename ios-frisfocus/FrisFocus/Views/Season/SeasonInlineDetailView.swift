@@ -793,6 +793,7 @@ struct SeasonInlineDetailView: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(PressableTileStyle())
+        .accessibilityIdentifier("season.minimize")
         .frame(maxWidth: .infinity)
         .padding(.top, 20)
         .padding(.bottom, 18)

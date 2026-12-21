@@ -98,13 +98,11 @@ struct HomeView: View {
                     .environment(\.sunSky, sky)
                     .onChange(of: context.date) { _, _ in
                         // Keep nudging CoreLocation if we still don't
-                        // have a fix — on device the first permission
-                        // prompt can land after onAppear has already
-                        // fired, so the initial requestLocation can
-                        // miss. Cheap to call when authorized; no-ops
-                        // if denied.
+                        // have a fix. Never prompts: until location is
+                        // known (or if it's denied) the sun runs on
+                        // 6:30 / 20:30.
                         if locationService.coordinate == nil {
-                            locationService.requestPermissionIfNeeded()
+                            locationService.refreshIfAuthorized()
                         }
                     }
             }
@@ -119,7 +117,8 @@ struct HomeView: View {
             }
         }
         .onAppear {
-            locationService.requestPermissionIfNeeded()
+            // No permission prompt at startup; see refreshIfAuthorized.
+            locationService.refreshIfAuthorized()
             scrollTracker.prepareHaptics()
             refreshTopSafeInset()
         }
@@ -251,6 +250,20 @@ struct HomeView: View {
                             .background(zoneTracker(.sun))
 
                         RidgeSeamView()
+
+                        // Time machine: the travelled day's full record
+                        // (every entry with its proofs, tasks, to-dos,
+                        // notes, milestone movement), editable behind
+                        // the "editing a previous day" confirmation.
+                        if let day = store.viewingDay {
+                            PastDaySnapshotView(date: day, showsScoreCard: false)
+                                .padding(.horizontal, Theme.pageHorizontalPadding)
+                                .padding(.top, 20)
+                                .frame(maxWidth: .infinity)
+                                .background(Theme.warmWheat)
+                                .accessibilityElement(children: .contain)
+                                .accessibilityIdentifier("pastDay.record")
+                        }
 
                         WorkZoneView()
                             .id(HomeZone.work.anchorID)

@@ -45,6 +45,8 @@ struct ContentView: View {
     @State private var showProfileSheet: Bool = false
     /// The finished pact whose closing is on screen, if any.
     @State private var closingPact: Pact?
+    /// Runs the day rollover the moment the local day changes while open.
+    @State private var dayWatcher = DayRolloverWatcher()
     @State private var presentedClosingPactID: UUID?
     @State private var showSeasonSetupFromComplete: Bool = false
     @State private var showExitDemoDialog: Bool = false
@@ -299,43 +301,29 @@ struct ContentView: View {
                 // hangs, so this has to be subscribed before anything
                 // else can go wrong in this one.
                 DiagnosticsService.shared.start()
-                store.performDayRolloverIfNeeded()
-                store.settleExpiredPacts()
+                // The day's rollover (penalties, floors, templates, pacts,
+                // carry-forward, reminders, widget, milestone nudges,
+                // leftover shield): once per local day, whichever of
+                // launch / foreground / midnight comes first.
+                store.runDayRollover()
                 if closingPact == nil { closingPact = store.pactAwaitingClosing }
-                store.evaluateCarryForwardPrompt()
-                // Build today's on-device reminders and hand the widget
-                // its first snapshot of the day.
-                store.schedulePlanReminderRefresh()
-                WidgetBridge.publish(from: store)
-                // Keep milestone target-week nudges aligned with the
-                // season's current milestones on every launch.
-                store.refreshMilestoneNudges()
                 // Safety net: if no focus block is running, make sure no
                 // app shield was left applied by a previous crash/kill.
                 if store.activeFocusSession == nil && store.activeSharedFocusBlock == nil {
                     FocusBlockingService.shared.endShielding()
                 }
-            }
-            // True midnight watcher: iOS posts this the moment the local
-            // calendar day changes (midnight, timezone change, DST). With
-            // the app sitting open overnight, this rolls pins + notes over
-            // on the spot instead of waiting for a background/foreground hop.
-            .onReceive(
-                NotificationCenter.default
-                    .publisher(for: .NSCalendarDayChanged)
-                    .receive(on: DispatchQueue.main)
-            ) { _ in
-                store.performDayRolloverIfNeeded()
-                store.settleExpiredPacts()
-                if closingPact == nil { closingPact = store.pactAwaitingClosing }
+                // True midnight watcher: iOS posts NSCalendarDayChanged the
+                // moment the local day changes (midnight, timezone, DST).
+                // With the app open overnight the day rolls on the spot
+                // instead of waiting for a background/foreground hop.
+                dayWatcher.start(store: store) { _ in
+                    if closingPact == nil { closingPact = store.pactAwaitingClosing }
+                }
             }
             .onChange(of: scenePhase) { _, newPhase in
                 if newPhase == .active {
-                    store.performDayRolloverIfNeeded()
-                    store.settleExpiredPacts()
+                    store.runDayRollover()
                     if closingPact == nil { closingPact = store.pactAwaitingClosing }
-                    store.evaluateCarryForwardPrompt()
-                    store.schedulePlanReminderRefresh()
                     // A network hiccup at launch may have left the app
                     // signed out with valid tokens still stored — retry
                     // the silent restore now that we're back.
