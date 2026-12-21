@@ -2,9 +2,9 @@
   "version": 1,
   "mode": "vision",
   "project": "FrisFocus",
-  "approved": false,
-  "approved_hash": null,
-  "approved_commit": null,
+  "approved": true,
+  "approved_hash": "9a7855fad1767ece6ebe7f90f63add3ce125c030871f18c76ff91adae05319c4",
+  "approved_commit": "6bff838866b9c3d64cf06a74e0702ebbab95e8bf",
   "global_checks": [
     "bash scripts/verify/build.sh"
   ],
@@ -90,7 +90,7 @@
       "title": "Rejected refresh shows the session-expired banner",
       "description": "",
       "acceptance_criteria": [
-        "GIVEN the refresh endpoint returns 4xx WHEN the app restores THEN the person is signed out and Home shows 'You've been signed out. Your days are safe on this phone\u2026' with inline Apple and Google buttons"
+        "GIVEN the refresh endpoint returns 4xx WHEN the app restores THEN the person is signed out and Home shows 'You've been signed out. Your days are safe on this phone…' with inline Apple and Google buttons"
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-006 FrisFocusUITests/SessionUITests/testRejectedRefreshShowsExpiredBanner",
       "owner": "agent",
@@ -218,7 +218,7 @@
       "title": "Privacy Policy describes deletion truthfully",
       "description": "",
       "acceptance_criteria": [
-        "GIVEN the in-app Privacy Policy WHEN it describes deleting an account THEN the path it names is 'Account & settings \u2192 Delete account' and the erased-data list matches the confirm alert"
+        "GIVEN the in-app Privacy Policy WHEN it describes deleting an account THEN the path it names is 'Account & settings → Delete account' and the erased-data list matches the confirm alert"
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-015 FrisFocusTests/LegalCopyTests/testDeletionCopyMatchesUI",
       "owner": "agent",
@@ -260,7 +260,7 @@
       "title": "Manifesto replays from settings",
       "description": "",
       "acceptance_criteria": [
-        "GIVEN a signed-in person WHEN they open Account & settings \u2192 Why FrisFocus THEN the same four cards show with a Close CTA"
+        "GIVEN a signed-in person WHEN they open Account & settings → Why FrisFocus THEN the same four cards show with a Close CTA"
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-018 FrisFocusUITests/OnboardingUITests/testManifestoReplay",
       "owner": "agent",
@@ -331,7 +331,7 @@
       "title": "Sign-in resolves to the right next step",
       "description": "",
       "acceptance_criteria": [
-        "GIVEN sign-in succeeds WHEN the cloud restore finishes (\u2264 8 s) THEN an account with a season lands on Home, one with a handle but no season lands on the fork, and one without a handle lands on Claim name"
+        "GIVEN sign-in succeeds WHEN the cloud restore finishes (≤ 8 s) THEN an account with a season lands on Home, one with a handle but no season lands on the fork, and one without a handle lands on Claim name"
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-023 FrisFocusUITests/OnboardingUITests/testSignInResolution",
       "owner": "agent",
@@ -345,7 +345,7 @@
       "title": "Claim a handle",
       "description": "",
       "acceptance_criteria": [
-        "GIVEN Claim name WHEN a handle is typed THEN only 3\u201320 lowercase letters, digits and _ are valid and a live badge shows Checking / available / Taken / invalid",
+        "GIVEN Claim name WHEN a handle is typed THEN only 3–20 lowercase letters, digits and _ are valid and a live badge shows Checking / available / Taken / invalid",
         "GIVEN a handle taken between check and save WHEN Save is tapped THEN an error explains it and the person stays on the step"
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-024 FrisFocusUITests/OnboardingUITests/testClaimHandleValidation FrisFocusUITests/OnboardingUITests/testClaimHandleTakenOnSave",
@@ -487,7 +487,7 @@
       "description": "",
       "acceptance_criteria": [
         "GIVEN onboarding just finished with cards on the board WHEN Home appears THEN the seven-step tour starts, never blocks touches, and Skip tour is always visible",
-        "GIVEN the tour was finished or skipped WHEN the app relaunches THEN it does not start again; Help \u2192 Replay the guided tour runs it again"
+        "GIVEN the tour was finished or skipped WHEN the app relaunches THEN it does not start again; Help → Replay the guided tour runs it again"
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-034 FrisFocusUITests/TourUITests/testTourRunsOnce FrisFocusUITests/TourUITests/testTourReplayFromHelp",
       "owner": "agent",
@@ -515,7 +515,7 @@
       "title": "Restoring-account cover on cold launch",
       "description": "",
       "acceptance_criteria": [
-        "GIVEN restorable credentials WHEN the app cold-launches THEN 'Restoring your account\u2026' shows instead of the welcome screen until the restore resolves"
+        "GIVEN restorable credentials WHEN the app cold-launches THEN 'Restoring your account…' shows instead of the welcome screen until the restore resolves"
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-036 FrisFocusUITests/OnboardingUITests/testRestoringCover",
       "owner": "agent",
@@ -543,7 +543,7 @@
       "title": "Demo seeds a sample life",
       "description": "",
       "acceptance_criteria": [
-        "GIVEN the welcome screen WHEN Explore a demo first is chosen (after the age check) THEN a sample season and social graph appear and a 'Demo \u2014 a sample life \u00b7 Exit' pill stays on Home"
+        "GIVEN the welcome screen WHEN Explore a demo first is chosen (after the age check) THEN a sample season and social graph appear and a 'Demo — a sample life · Exit' pill stays on Home"
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-038 FrisFocusUITests/DemoUITests/testDemoSeeds",
       "owner": "agent",
@@ -627,7 +627,7 @@
       "title": "Shake to undo",
       "description": "",
       "acceptance_criteria": [
-        "GIVEN a plan action was just taken WHEN the device is shaken THEN it is undone and an 'Undone \u2014 \u2026' pill shows"
+        "GIVEN a plan action was just taken WHEN the device is shaken THEN it is undone and an 'Undone — …' pill shows"
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-044 FrisFocusUITests/NavigationUITests/testShakeToUndo",
       "owner": "agent",
@@ -784,7 +784,7 @@
       "title": "Settings can ask for notifications again",
       "description": "",
       "acceptance_criteria": [
-        "GIVEN Settings \u2192 Notifications WHEN the 'Allow notifications' toggle is used THEN it shows the OS prompt while undetermined, and opens iOS Settings once denied"
+        "GIVEN Settings → Notifications WHEN the 'Allow notifications' toggle is used THEN it shows the OS prompt while undetermined, and opens iOS Settings once denied"
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-055 FrisFocusUITests/NotificationsUITests/testAllowToggle",
       "owner": "agent",
@@ -981,7 +981,7 @@
       "title": "Create and edit a task",
       "description": "",
       "acceptance_criteria": [
-        "GIVEN the capture sheet WHEN a task is created with title, area, value 1\u2013100, scoring shape, minutes, schedule and window THEN it appears in the season library with those values and edits persist across relaunch"
+        "GIVEN the capture sheet WHEN a task is created with title, area, value 1–100, scoring shape, minutes, schedule and window THEN it appears in the season library with those values and edits persist across relaunch"
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-069 FrisFocusUITests/TaskUITests/testCreateEditTask",
       "owner": "agent",
@@ -1121,7 +1121,7 @@
       "title": "Empty plan invites pinning",
       "description": "",
       "acceptance_criteria": [
-        "GIVEN a season with no tasks pinned today WHEN Work shows THEN the dashed CTA 'Your tasks live in your season. Pin the ones you want\u2026' appears and opens the library"
+        "GIVEN a season with no tasks pinned today WHEN Work shows THEN the dashed CTA 'Your tasks live in your season. Pin the ones you want…' appears and opens the library"
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-079 FrisFocusUITests/PlanUITests/testEmptyPlanCTA",
       "owner": "agent",
@@ -1205,7 +1205,7 @@
       "title": "Skip penalties",
       "description": "",
       "acceptance_criteria": [
-        "GIVEN a pinned task with a skip penalty (\u22121\u2026\u221220) left undone WHEN the next rollover runs THEN the penalty is charged once; never on the very first rollover after install"
+        "GIVEN a pinned task with a skip penalty (−1…−20) left undone WHEN the next rollover runs THEN the penalty is charged once; never on the very first rollover after install"
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-085 FrisFocusTests/PenaltyTests/testSkipPenalty FrisFocusTests/PenaltyTests/testNoPenaltyOnFirstRollover",
       "owner": "agent",
@@ -1415,7 +1415,7 @@
       "title": "Task Tune reprice range",
       "description": "",
       "acceptance_criteria": [
-        "GIVEN a reprice proposal WHEN applied THEN the value stays within 1\u2013100 and moves at most \u00b150% of the current value, enforced both by task-tune and the app"
+        "GIVEN a reprice proposal WHEN applied THEN the value stays within 1–100 and moves at most ±50% of the current value, enforced both by task-tune and the app"
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-100 FrisFocusTests/TaskTuneTests/testRepriceBounds && bash scripts/verify/deno.sh task-tune 'reprice'",
       "owner": "agent",
@@ -1429,7 +1429,7 @@
       "title": "task-tune whitelists changes",
       "description": "",
       "acceptance_criteria": [
-        "GIVEN model output with unknown or out-of-range changes WHEN sanitized THEN only reschedule 1\u20137d, shrink, reprice, pause 1\u201314d, drop (tasks) and push_date, add_step, reprice, drop (milestones) survive, clamped"
+        "GIVEN model output with unknown or out-of-range changes WHEN sanitized THEN only reschedule 1–7d, shrink, reprice, pause 1–14d, drop (tasks) and push_date, add_step, reprice, drop (milestones) survive, clamped"
       ],
       "verify_command": "bash scripts/verify/deno.sh task-tune 'sanitizeChange'",
       "owner": "agent",
@@ -1485,7 +1485,7 @@
       "title": "Welcome back",
       "description": "",
       "acceptance_criteria": [
-        "GIVEN leaves fell while away WHEN the person returns THEN 'Welcome back \u00b7 N leaves fell' offers Back to it and End here"
+        "GIVEN leaves fell while away WHEN the person returns THEN 'Welcome back · N leaves fell' offers Back to it and End here"
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-105 FrisFocusUITests/FocusUITests/testWelcomeBack",
       "owner": "agent",
@@ -1822,7 +1822,7 @@
       "title": "Milestone share attribution",
       "description": "",
       "acceptance_criteria": [
-        "GIVEN the milestone share camera WHEN shared outside THEN '@USERNAME \u00b7 FRISFOCUS' is always present; WHEN shared in-app THEN it is absent"
+        "GIVEN the milestone share camera WHEN shared outside THEN '@USERNAME · FRISFOCUS' is always present; WHEN shared in-app THEN it is absent"
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-129 FrisFocusTests/ShareCardTests/testMilestoneAttribution",
       "owner": "agent",
@@ -1850,7 +1850,7 @@
       "title": "Season setup runs end to end",
       "description": "",
       "acceptance_criteria": [
-        "GIVEN a stubbed season-setup service WHEN the person goes Begin \u2192 conversation \u2192 review \u2192 shape \u2192 naming \u2192 begins THEN a season is committed with the reviewed rubric"
+        "GIVEN a stubbed season-setup service WHEN the person goes Begin → conversation → review → shape → naming → begins THEN a season is committed with the reviewed rubric"
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-131 FrisFocusUITests/SeasonSetupUITests/testEndToEnd",
       "owner": "agent",
@@ -1878,7 +1878,7 @@
       "title": "Conversation surface",
       "description": "",
       "acceptance_criteria": [
-        "GIVEN a reply with threads, a teaching note and answer options WHEN shown THEN the question types out large, thread chips (\u22648) appear, the note shows, and tapping a pill sends it"
+        "GIVEN a reply with threads, a teaching note and answer options WHEN shown THEN the question types out large, thread chips (≤8) appear, the note shows, and tapping a pill sends it"
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-133 FrisFocusUITests/SeasonSetupUITests/testConversationSurface",
       "owner": "agent",
@@ -1892,7 +1892,7 @@
       "title": "Voice answers in the chosen language",
       "description": "",
       "acceptance_criteria": [
-        "GIVEN a transcription language in Settings \u2192 Language WHEN the mic is used THEN speech is transcribed in that locale into an editable transcript"
+        "GIVEN a transcription language in Settings → Language WHEN the mic is used THEN speech is transcribed in that locale into an editable transcript"
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-134 FrisFocusTests/SpeechCaptureTests/testUsesChosenLocale",
       "owner": "agent",
@@ -1990,7 +1990,7 @@
       "title": "Targets are achievable",
       "description": "",
       "acceptance_criteria": [
-        "GIVEN a rubric WHEN committed THEN the daily target \u2264 everything possible in a day and the weekly \u2264 7\u00d7daily plus booster headroom"
+        "GIVEN a rubric WHEN committed THEN the daily target ≤ everything possible in a day and the weekly ≤ 7×daily plus booster headroom"
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-141 FrisFocusTests/SeasonCommitTests/testTargetsCapped",
       "owner": "agent",
@@ -2046,7 +2046,7 @@
       "title": "season-setup validates the rubric",
       "description": "",
       "acceptance_criteria": [
-        "GIVEN model output exceeding limits or referencing unknown tasks WHEN validated THEN categories \u22648, tasks \u226430, values and tiers clamp, bad rule references drop, length clamps to 14\u2013365, malformed JSON retries once then 502"
+        "GIVEN model output exceeding limits or referencing unknown tasks WHEN validated THEN categories ≤8, tasks ≤30, values and tiers clamp, bad rule references drop, length clamps to 14–365, malformed JSON retries once then 502"
       ],
       "verify_command": "bash scripts/verify/deno.sh season-setup 'validateRubric'",
       "owner": "agent",
@@ -2060,7 +2060,7 @@
       "title": "Season stats",
       "description": "",
       "acceptance_criteria": [
-        "GIVEN logged days WHEN Stats opens THEN Week (chart, goal line, day breakdown, vs last week), Month and Season (week chart, totals, days left, hit rate) show; with no data 'A quiet season \u2014 so far.'"
+        "GIVEN logged days WHEN Stats opens THEN Week (chart, goal line, day breakdown, vs last week), Month and Season (week chart, totals, days left, hit rate) show; with no data 'A quiet season — so far.'"
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-146 FrisFocusUITests/SeasonUITests/testStats",
       "owner": "agent",
@@ -2186,7 +2186,7 @@
       "title": "Find and add by username",
       "description": "",
       "acceptance_criteria": [
-        "GIVEN Friends WHEN a @username, name or email is searched THEN matches show with Add; none shows 'No one found\u2026'"
+        "GIVEN Friends WHEN a @username, name or email is searched THEN matches show with Add; none shows 'No one found…'"
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-155 FrisFocusUITests/FriendsUITests/testSearchAdd",
       "owner": "agent",
@@ -2214,7 +2214,7 @@
       "title": "Invite landing page",
       "description": "",
       "acceptance_criteria": [
-        "GIVEN GET /invite?u=<id> WHEN valid THEN an escaped page with name, photo, @username and Open FrisFocus returns; invalid \u2192 'missing its code' page; non-GET/HEAD \u2192 405; Cache-Control max-age=300"
+        "GIVEN GET /invite?u=<id> WHEN valid THEN an escaped page with name, photo, @username and Open FrisFocus returns; invalid → 'missing its code' page; non-GET/HEAD → 405; Cache-Control max-age=300"
       ],
       "verify_command": "bash scripts/verify/deno.sh invite 'invite'",
       "owner": "agent",
@@ -2439,7 +2439,7 @@
       "title": "One circle surface",
       "description": "",
       "acceptance_criteria": [
-        "GIVEN a circle WHEN reached from the Friends page, Profile \u2192 Circles, or a push THEN the same detail screen opens with the same capabilities"
+        "GIVEN a circle WHEN reached from the Friends page, Profile → Circles, or a push THEN the same detail screen opens with the same capabilities"
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-173 FrisFocusUITests/CirclesUITests/testSingleSurfaceFromEveryEntry",
       "owner": "agent",
@@ -2511,7 +2511,7 @@
       "title": "Discover public circles",
       "description": "",
       "acceptance_criteria": [
-        "GIVEN public circles WHEN Discover circles opens THEN open ones offer Join (instant) and approval ones Ask to join \u2192 Requested",
+        "GIVEN public circles WHEN Discover circles opens THEN open ones offer Join (instant) and approval ones Ask to join → Requested",
         "GIVEN discover_public_circles WHEN called THEN circles owned by test accounts, already joined, or ended are excluded"
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-178 FrisFocusUITests/CirclesUITests/testDiscoverJoin && bash scripts/verify/sql.sh backend/tests/sql/discover_circles.sql",
@@ -2668,7 +2668,7 @@
       "title": "Circle states",
       "description": "",
       "acceptance_criteria": [
-        "GIVEN no circles / a deleted circle / a failed action WHEN shown THEN 'No circles yet \u2014 start one with a friend', 'This circle is no longer available' with Back to circles, or 'Something went wrong'"
+        "GIVEN no circles / a deleted circle / a failed action WHEN shown THEN 'No circles yet — start one with a friend', 'This circle is no longer available' with Back to circles, or 'Something went wrong'"
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-189 FrisFocusUITests/CirclesUITests/testStates",
       "owner": "agent",
@@ -2809,7 +2809,7 @@
       "title": "Moment time is the same on every device",
       "description": "",
       "acceptance_criteria": [
-        "GIVEN fixed, turns and surprise modes WHEN two devices in different timezones compute today's moment THEN they get the same instant; surprise falls 9 AM\u20136 PM in the configurer's zone; turns falls back to surprise if nobody picks"
+        "GIVEN fixed, turns and surprise modes WHEN two devices in different timezones compute today's moment THEN they get the same instant; surprise falls 9 AM–6 PM in the configurer's zone; turns falls back to surprise if nobody picks"
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-199 FrisFocusTests/GoldenHourTimeTests/testFixed FrisFocusTests/GoldenHourTimeTests/testTurns FrisFocusTests/GoldenHourTimeTests/testSurprise FrisFocusTests/GoldenHourTimeTests/testCrossTimezone",
       "owner": "agent",
@@ -2963,7 +2963,7 @@
       "title": "Pact lifecycle",
       "description": "",
       "acceptance_criteria": [
-        "GIVEN a pending pact WHEN accepted THEN both windows start together; declined \u2192 'This pact was declined.'; ended manually or by window \u2192 completed; leave \u2192 gone for both",
+        "GIVEN a pending pact WHEN accepted THEN both windows start together; declined → 'This pact was declined.'; ended manually or by window → completed; leave → gone for both",
         "GIVEN a pact WHEN accepted, declined, ended or left THEN only its two participants can change it and the rows reflect the outcome for both"
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-210 FrisFocusTests/PactTests/testAccept FrisFocusTests/PactTests/testDecline FrisFocusTests/PactTests/testEnd FrisFocusTests/PactTests/testAutoComplete FrisFocusTests/PactTests/testLeaveDeletesForBoth && bash scripts/verify/sql.sh backend/tests/sql/pact_lifecycle.sql",
@@ -3034,7 +3034,7 @@
       "title": "Failed sends persist",
       "description": "",
       "acceptance_criteria": [
-        "GIVEN an upload failure WHEN it fails THEN the message shows 'Not sent \u00b7 Tap to retry' with Delete, survives relaunch, and retry sends it"
+        "GIVEN an upload failure WHEN it fails THEN the message shows 'Not sent · Tap to retry' with Delete, survives relaunch, and retry sends it"
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-215 FrisFocusTests/MessageGraphTests/testFailedSendPersistsAndRetries",
       "owner": "agent",
@@ -3091,7 +3091,7 @@
       "title": "Thread presence",
       "description": "",
       "acceptance_criteria": [
-        "GIVEN both people in a thread WHEN one types or watches a proof THEN the other sees here now / TYPING\u2026 / WATCHING YOUR PROOF",
+        "GIVEN both people in a thread WHEN one types or watches a proof THEN the other sees here now / TYPING… / WATCHING YOUR PROOF",
         "GIVEN a pair's presence channel WHEN a third user subscribes THEN they are refused (channel authorization)"
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-219 FrisFocusTests/ThreadPresenceTests/testStates && bash scripts/verify/sql.sh backend/tests/sql/thread_presence.sql",
@@ -3372,7 +3372,7 @@
       "title": "External shares are attributed",
       "description": "",
       "acceptance_criteria": [
-        "GIVEN Share outside WHEN the card exports THEN '@USERNAME \u00b7 FRISFOCUS' is present; in-app cards stay clean"
+        "GIVEN Share outside WHEN the card exports THEN '@USERNAME · FRISFOCUS' is present; in-app cards stay clean"
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-239 FrisFocusTests/ShareCardTests/testExternalAttribution",
       "owner": "agent",
@@ -3400,7 +3400,7 @@
       "title": "Sending to friends actually delivers",
       "description": "",
       "acceptance_criteria": [
-        "GIVEN a share or capture sent to chosen friends WHEN sent THEN each friend receives it as a proof in direct_messages, and 'Sent to\u2026' shows only after success; failures persist with retry"
+        "GIVEN a share or capture sent to chosen friends WHEN sent THEN each friend receives it as a proof in direct_messages, and 'Sent to…' shows only after success; failures persist with retry"
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-241 FrisFocusTests/DirectSendTests/testSendToFriendsUsesMessageGraph FrisFocusTests/DirectSendTests/testToastOnlyAfterSuccess",
       "owner": "agent",
@@ -3414,7 +3414,7 @@
       "title": "Cheers",
       "description": "",
       "acceptance_criteria": [
-        "GIVEN a friend WHEN a cheer (\u226480 chars or a quick phrase) is sent THEN it lands on their Home today, fades after, cannot be replied to, and their one-emoji reaction is visible to the sender"
+        "GIVEN a friend WHEN a cheer (≤80 chars or a quick phrase) is sent THEN it lands on their Home today, fades after, cannot be replied to, and their one-emoji reaction is visible to the sender"
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-242 FrisFocusTests/CheerTests/testCheerLifecycle",
       "owner": "agent",
@@ -3512,7 +3512,7 @@
       "title": "Moderator queue function",
       "description": "",
       "acceptance_criteria": [
-        "GIVEN MODERATOR_USER_IDS empty \u2192 503; a non-moderator \u2192 404; a moderator GET \u2192 open reports oldest first; POST decision \u2192 report updated and a moderation_actions row written"
+        "GIVEN MODERATOR_USER_IDS empty → 503; a non-moderator → 404; a moderator GET → open reports oldest first; POST decision → report updated and a moderation_actions row written"
       ],
       "verify_command": "bash scripts/verify/deno.sh moderation 'moderation'",
       "owner": "agent",
@@ -3666,7 +3666,7 @@
       "title": "Plan reminders",
       "description": "",
       "acceptance_criteria": [
-        "GIVEN real mode and permission WHEN today's plan saves THEN the morning preview, timed windows (\u22648), part-of-day nudges and evening check-in (only if open items) are scheduled per their switches; none in demo or without permission"
+        "GIVEN real mode and permission WHEN today's plan saves THEN the morning preview, timed windows (≤8), part-of-day nudges and evening check-in (only if open items) are scheduled per their switches; none in demo or without permission"
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-260 FrisFocusTests/PlanReminderTests/testSchedule FrisFocusTests/PlanReminderTests/testSwitches FrisFocusTests/PlanReminderTests/testNoneInDemoOrDenied",
       "owner": "agent",
@@ -3680,7 +3680,7 @@
       "title": "The 64-notification budget holds",
       "description": "",
       "acceptance_criteria": [
-        "GIVEN every local source at its worst case (plan, Golden Hour, milestones, events, groves) WHEN all schedule THEN total pending \u2264 64 and the soonest are kept"
+        "GIVEN every local source at its worst case (plan, Golden Hour, milestones, events, groves) WHEN all schedule THEN total pending ≤ 64 and the soonest are kept"
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-261 FrisFocusTests/NotificationBudgetTests/testNeverExceeds64 FrisFocusTests/NotificationBudgetTests/testSoonestWin",
       "owner": "agent",
@@ -3694,7 +3694,7 @@
       "title": "Friend notification switches are honored",
       "description": "",
       "acceptance_criteria": [
-        "GIVEN a disabled group in Settings \u2192 Notifications WHEN a push of that kind is sent THEN send-push skips it with kind_disabled"
+        "GIVEN a disabled group in Settings → Notifications WHEN a push of that kind is sent THEN send-push skips it with kind_disabled"
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-262 FrisFocusTests/NotificationPrefsTests/testGroupsSaved && bash scripts/verify/deno.sh send-push 'kind_disabled'",
       "owner": "agent",
@@ -3722,7 +3722,7 @@
       "title": "send-push badge, routes and dead tokens",
       "description": "",
       "acceptance_criteria": [
-        "GIVEN a delivery WHEN sent THEN the badge is unread DMs + pending requests (\u22651), the payload carries the route, and a 410/BadDeviceToken token is deleted"
+        "GIVEN a delivery WHEN sent THEN the badge is unread DMs + pending requests (≥1), the payload carries the route, and a 410/BadDeviceToken token is deleted"
       ],
       "verify_command": "bash scripts/verify/deno.sh send-push 'delivery'",
       "owner": "agent",
@@ -3736,7 +3736,7 @@
       "title": "Notifications denied state",
       "description": "",
       "acceptance_criteria": [
-        "GIVEN permission denied WHEN Settings \u2192 Notifications opens THEN 'Notifications are off' links to iOS Settings and the switches dim"
+        "GIVEN permission denied WHEN Settings → Notifications opens THEN 'Notifications are off' links to iOS Settings and the switches dim"
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-265 FrisFocusUITests/NotificationsUITests/testDeniedBanner",
       "owner": "agent",
@@ -3750,7 +3750,7 @@
       "title": "Today's sun widget states",
       "description": "",
       "acceptance_criteria": [
-        "GIVEN a stale day, an in-progress day, all done, and demo/uninitialized WHEN the timeline builds THEN entries show 'A new day is waiting', the sun at score \u00f7 goal with next task, 'All N done', and the placeholder"
+        "GIVEN a stale day, an in-progress day, all done, and demo/uninitialized WHEN the timeline builds THEN entries show 'A new day is waiting', the sun at score ÷ goal with next task, 'All N done', and the placeholder"
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-266 FrisFocusTests/WidgetTimelineTests/testStates",
       "owner": "agent",
@@ -3792,7 +3792,7 @@
       "title": "Cadence routines and outcomes credit points",
       "description": "",
       "acceptance_criteria": [
-        "GIVEN a linked launch-run routine and passive outcomes WHEN verified routine_completed or outcome events arrive THEN points credit (\u226415 per link) and show as Earned from Cadence; removing a link keeps earned points"
+        "GIVEN a linked launch-run routine and passive outcomes WHEN verified routine_completed or outcome events arrive THEN points credit (≤15 per link) and show as Earned from Cadence; removing a link keeps earned points"
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-269 FrisFocusTests/CadenceTests/testRoutineCredit FrisFocusTests/CadenceTests/testOutcomeCredit FrisFocusTests/CadenceTests/testCapPerLink FrisFocusTests/CadenceTests/testUnlinkKeepsPoints",
       "owner": "agent",
@@ -3818,9 +3818,9 @@
       "id": "REQ-271",
       "area": "Cadence",
       "title": "Decide Cadence's product relationship",
-      "description": "Owner decision: write the Cadence product relationship into VISION.md \u00a727, then run `python3 .gaps/bin/gaps.py confirm <this REQ>`.",
+      "description": "Owner decision: write the Cadence product relationship into VISION.md §27, then run `python3 .gaps/bin/gaps.py confirm <this REQ>`.",
       "acceptance_criteria": [
-        "GIVEN the Esengo entitlement model WHEN the owner decides bundle / paywall / separate purchase THEN VISION \u00a727 is updated with the decision"
+        "GIVEN the Esengo entitlement model WHEN the owner decides bundle / paywall / separate purchase THEN VISION §27 is updated with the decision"
       ],
       "verify_command": null,
       "owner": "human",
@@ -3876,7 +3876,7 @@
       "title": "Unreadable data never overwrites the cloud",
       "description": "",
       "acceptance_criteria": [
-        "GIVEN corrupt local data WHEN the app launches THEN 'Some of your history didn't load\u2026' shows and no sync uploads over the cloud copy"
+        "GIVEN corrupt local data WHEN the app launches THEN 'Some of your history didn't load…' shows and no sync uploads over the cloud copy"
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-275 FrisFocusTests/DataSafetyTests/testCorruptDataDoesNotOverwriteCloud",
       "owner": "agent",
@@ -4172,7 +4172,7 @@
       "title": "Home to Friends and profile open are fast",
       "description": "",
       "acceptance_criteria": [
-        "GIVEN a seeded account with 50 friends and 10 circles WHEN Home \u2192 Friends and opening a profile are each measured 5 times in a simulator UI test THEN the median of each settles within 500 ms"
+        "GIVEN a seeded account with 50 friends and 10 circles WHEN Home → Friends and opening a profile are each measured 5 times in a simulator UI test THEN the median of each settles within 500 ms"
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-296 FrisFocusUITests/PerformanceUITests/testHomeToFriendsUnder500ms FrisFocusUITests/PerformanceUITests/testOpenProfileUnder500ms",
       "owner": "agent",
@@ -4198,7 +4198,7 @@
       "id": "REQ-298",
       "area": "Quality",
       "title": "App Store privacy labels match the manifest",
-      "description": "In App Store Connect \u2192 App Privacy, enter labels matching ios-frisfocus/PrivacyInfo.xcprivacy (Claude keeps the manifest correct under the agent requirement), then confirm this REQ.",
+      "description": "In App Store Connect → App Privacy, enter labels matching ios-frisfocus/PrivacyInfo.xcprivacy (Claude keeps the manifest correct under the agent requirement), then confirm this REQ.",
       "acceptance_criteria": [
         "GIVEN PrivacyInfo.xcprivacy WHEN the App Store Connect privacy labels are filled in THEN they declare the same data types, purposes and linkage"
       ],
@@ -4338,7 +4338,7 @@
       "id": "REQ-308",
       "area": "Release (human)",
       "title": "GitHub billing for CI",
-      "description": "Fix GitHub Settings \u2192 Billing & plans so Actions runs again; macOS runners bill at 10x.",
+      "description": "Fix GitHub Settings → Billing & plans so Actions runs again; macOS runners bill at 10x.",
       "acceptance_criteria": [
         "GIVEN the release checklist WHEN this item is done THEN the owner confirms it"
       ],
@@ -4648,7 +4648,7 @@
       "title": "Season day readout",
       "description": "",
       "acceptance_criteria": [
-        "GIVEN an open-ended, a date-ending and a milestone-ending season WHEN the day readout is built THEN it reads 'day 12', 'day 12 of 90 \u00b7 79 left', and 'day 12 \u00b7 2 of 5 milestones'"
+        "GIVEN an open-ended, a date-ending and a milestone-ending season WHEN the day readout is built THEN it reads 'day 12', 'day 12 of 90 · 79 left', and 'day 12 · 2 of 5 milestones'"
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-330 FrisFocusTests/SeasonReadoutTests/testThreeForms",
       "owner": "agent",
@@ -4746,7 +4746,7 @@
       "title": "Undownloaded milestone media says Still syncing",
       "description": "",
       "acceptance_criteria": [
-        "GIVEN a milestone whose journey media has not downloaded on this device WHEN detail opens THEN 'Still syncing\u2026' shows in place of the media, then the media once it arrives"
+        "GIVEN a milestone whose journey media has not downloaded on this device WHEN detail opens THEN 'Still syncing…' shows in place of the media, then the media once it arrives"
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-337 FrisFocusTests/MilestoneTests/testStillSyncingPlaceholder",
       "owner": "agent",
@@ -4774,7 +4774,7 @@
       "title": "Season setup opens from every entry point",
       "description": "",
       "acceptance_criteria": [
-        "GIVEN the fork, Scoring settings \u2192 New season, season detail 'Next season', the 'Every milestone landed' alert and the Home invitation card WHEN each is used THEN season setup opens at Begin"
+        "GIVEN the fork, Scoring settings → New season, season detail 'Next season', the 'Every milestone landed' alert and the Home invitation card WHEN each is used THEN season setup opens at Begin"
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-339 FrisFocusUITests/SeasonSetupUITests/testEntryPoints",
       "owner": "agent",
@@ -5138,7 +5138,7 @@
       "title": "Share preview destinations",
       "description": "",
       "acceptance_criteria": [
-        "GIVEN the share preview WHEN it opens THEN 'Friends \u00b7 24h' is pre-selected and story, circles and friends can be combined; 'Hide task chips' removes chips from the export"
+        "GIVEN the share preview WHEN it opens THEN 'Friends · 24h' is pre-selected and story, circles and friends can be combined; 'Hide task chips' removes chips from the export"
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-365 FrisFocusUITests/ShareUITests/testPreviewDestinations",
       "owner": "agent",
@@ -5348,7 +5348,7 @@
       "title": "Edit profile",
       "description": "",
       "acceptance_criteria": [
-        "GIVEN Edit profile WHEN header photo (with crop or remove), season look, accent, intention (\u226480), avatar (circular crop), name, @username (live check; Save disabled while checking/invalid/taken), phone and Near you are changed THEN they save and show everywhere"
+        "GIVEN Edit profile WHEN header photo (with crop or remove), season look, accent, intention (≤80), avatar (circular crop), name, @username (live check; Save disabled while checking/invalid/taken), phone and Near you are changed THEN they save and show everywhere"
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-380 FrisFocusUITests/ProfileUITests/testEditProfile",
       "owner": "agent",
@@ -5538,5 +5538,10 @@
       "blocker": null,
       "evidence": null
     }
-  ]
+  ],
+  "approved_at": "2026-12-21T18:06:49+00:00",
+  "hash_version": 2,
+  "vision_digest": {
+    "VISION.md": "e332651b02bd4edd51b1f76a59705c8124784484d42237b74272d1288b275298"
+  }
 }
