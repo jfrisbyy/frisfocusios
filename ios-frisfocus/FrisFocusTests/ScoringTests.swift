@@ -72,4 +72,34 @@ final class ScoringTests: XCTestCase {
         XCTAssertEqual(store.score(on: start), 0)
         XCTAssertEqual(store.weekScore(containing: start), 0)
     }
+
+    func testWeekFollowsLocale() {
+        var monday = Calendar(identifier: .gregorian)
+        monday.locale = Locale(identifier: "en_GB")
+        monday.timeZone = cal.timeZone
+        var sunday = Calendar(identifier: .gregorian)
+        sunday.locale = Locale(identifier: "en_US")
+        sunday.timeZone = cal.timeZone
+        XCTAssertEqual(monday.firstWeekday, 2, "en_GB starts weeks on Monday")
+        XCTAssertEqual(sunday.firstWeekday, 1, "en_US starts weeks on Sunday")
+
+        let store = makeStore(seasonStartedAt: day(2026, 1, 5, 6))
+        // 2026-03-08 is a Sunday, 03-09 a Monday, 03-14 a Saturday, 03-15 a Sunday.
+        store.logEntries = [
+            LogEntry(date: day(2026, 3, 7, 12), pointsEarned: 1),    // Sat
+            LogEntry(date: day(2026, 3, 8, 12), pointsEarned: 10),   // Sun
+            LogEntry(date: day(2026, 3, 9, 12), pointsEarned: 100),  // Mon
+            LogEntry(date: day(2026, 3, 12, 12), pointsEarned: 1000), // Thu
+            LogEntry(date: day(2026, 3, 14, 12), pointsEarned: 10_000), // Sat
+            LogEntry(date: day(2026, 3, 15, 12), pointsEarned: 100_000), // Sun
+        ]
+        let thursday = day(2026, 3, 12, 9)
+        // Monday-first week: Mon 9 … Sun 15.
+        XCTAssertEqual(store.weekScore(containing: thursday, calendar: monday), 100 + 1000 + 10_000 + 100_000)
+        // Sunday-first week: Sun 8 … Sat 14.
+        XCTAssertEqual(store.weekScore(containing: thursday, calendar: sunday), 10 + 100 + 1000 + 10_000)
+        // The Sunday itself belongs to different weeks in each locale.
+        XCTAssertEqual(store.weekScore(containing: day(2026, 3, 15, 9), calendar: sunday), 100_000)
+        XCTAssertEqual(store.weekScore(containing: day(2026, 3, 8, 9), calendar: monday), 1 + 10)
+    }
 }
