@@ -3413,9 +3413,10 @@ extension Store {
     /// wasn't completed yesterday. Skipped on the very first launch
     /// so a fresh install doesn't penalise the user for a day the app
     /// didn't exist.
-    func performDayRolloverIfNeeded() {
+    @discardableResult
+    func performDayRolloverIfNeeded(now: Date = Date()) -> Bool {
         let cal = Calendar.current
-        let today = cal.startOfDay(for: Date())
+        let today = cal.startOfDay(for: now)
 
         // Refresh the observable day first — even when the sweep below
         // already ran, every "today" accessor must agree with the clock.
@@ -3425,7 +3426,7 @@ extension Store {
 
         let lastRollover = userDefaults.object(forKey: Keys.lastRollover) as? Date
         if let lastRollover, cal.isDate(lastRollover, inSameDayAs: today) {
-            return // Already ran today
+            return false // Already ran today
         }
 
         let isFirstRollover = (lastRollover == nil)
@@ -3536,7 +3537,8 @@ extension Store {
 
         // After the day has rolled, see if yesterday left unfinished
         // to-dos worth offering to carry forward.
-        evaluateCarryForwardPrompt()
+        evaluateCarryForwardPrompt(now: now)
+        return true
     }
 
     // MARK: - Morning carry-forward
@@ -3545,9 +3547,9 @@ extension Store {
     /// forward" sheet. Shows at most once per local day, and only when
     /// there are unfinished, pointed to-dos whose due day has already
     /// passed. Safe to call repeatedly (on rollover and on foreground).
-    func evaluateCarryForwardPrompt() {
+    func evaluateCarryForwardPrompt(now: Date = Date()) {
         let cal = Calendar.current
-        let today = cal.startOfDay(for: Date())
+        let today = cal.startOfDay(for: now)
 
         // Never nag twice for the same day.
         if let last = userDefaults.object(forKey: Keys.lastCarryForwardDay) as? Date,
