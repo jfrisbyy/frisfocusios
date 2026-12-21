@@ -10,11 +10,10 @@
 // one catches a client stuck in a loop, the daily one catches sustained
 // abuse that stays under the hourly bar.
 //
-// Fail-open by design. If the ledger itself is unavailable the request is
-// allowed through and the reason logged: a metering outage should not take
-// down season setup for everyone. The cost ceiling of that failure mode is
-// bounded by how long an outage lasts, which is the right trade against
-// breaking onboarding.
+// Fails closed by decision (VISION.md, AI quota). If the ledger cannot be
+// read or written the call is refused as `unavailable` and the function
+// answers a friendly 503 instead of making an unmetered model call. An
+// outage of the meter must never turn into an unbounded bill.
 
 import { createAdminClient } from "./auth.ts";
 
@@ -25,8 +24,41 @@ export interface QuotaLimits {
   daily: number;
 }
 
+/** Where calls are counted. Injected so the quota logic is testable. */
+export interface UsageLedger {
+  /** created_at ISO strings for `userId`/`fn` since `sinceIso`, newest first, at most `limit`. */
+  recent(userId: string, fn: string, sinceIso: string, limit: number): Promise<string[]>;
+  /** Record one call. */
+  record(userId: string, fn: string): Promise<void>;
+}
+
+/** The production ledger: the `ai_usage` table via the service role. */
+export function supabaseLedger(): UsageLedger {
+  const admin = createAdminClient();
+  return {
+    async recent(userId, fn, sinceIso, limit) {
+      const { data, error } = await admin
+        .from("ai_usage")
+        .select("created_at")
+        .eq("user_id", userId)
+        .eq("fn", fn)
+        .gte("created_at", sinceIso)
+        .order("created_at", { ascending: false })
+        .limit(limit);
+      if (error) throw error;
+      return (data ?? []).map((r: { created_at: string }) => r.created_at);
+    },
+    async record(userId, fn) {
+      const { error } = await admin.from("ai_usage").insert({ user_id: userId, fn });
+      if (error) throw error;
+    },
+  };
+}
+
 export interface QuotaResult {
   allowed: boolean;
+  /** True when the ledger failed; the call is refused (fails closed). */
+  unavailable?: boolean;
   /** Which window was exceeded, for the error message. */
   window?: "hour" | "day";
   /** Seconds the caller should wait before retrying. */
@@ -50,60 +82,73 @@ export async function consumeQuota(
   userId: string,
   fn: string,
   limits: QuotaLimits,
+  ledger?: UsageLedger,
+  now: () => number = Date.now,
 ): Promise<QuotaResult> {
   try {
-    const admin = createAdminClient();
-    const since = new Date(Date.now() - DAY_MS).toISOString();
+    const book = ledger ?? supabaseLedger();
+    const t = now();
+    const since = new Date(t - DAY_MS).toISOString();
 
-    const { data, error } = await admin
-      .from("ai_usage")
-      .select("created_at")
-      .eq("user_id", userId)
-      .eq("fn", fn)
-      .gte("created_at", since)
-      .order("created_at", { ascending: false })
-      .limit(Math.max(limits.daily, limits.hourly) + 1);
+    const rows = await book.recent(
+      userId,
+      fn,
+      since,
+      Math.max(limits.daily, limits.hourly) + 1,
+    );
 
-    if (error) throw error;
-
-    const now = Date.now();
-    const stamps = (data ?? []).map((r) => new Date(r.created_at).getTime());
-    const inHour = stamps.filter((t) => now - t < HOUR_MS);
+    const stamps = rows
+      .map((r) => new Date(r).getTime())
+      .filter((s) => Number.isFinite(s) && t - s < DAY_MS)
+      .sort((a, b) => b - a);
+    const inHour = stamps.filter((s) => t - s < HOUR_MS);
 
     if (stamps.length >= limits.daily) {
-      const oldest = stamps[stamps.length - 1];
+      // The call that frees a slot is the (daily)-th newest leaving the window.
+      const freeing = stamps[limits.daily - 1];
       return {
         allowed: false,
         window: "day",
-        retryAfter: Math.max(1, Math.ceil((oldest + DAY_MS - now) / 1000)),
+        retryAfter: Math.max(1, Math.ceil((freeing + DAY_MS - t) / 1000)),
       };
     }
     if (inHour.length >= limits.hourly) {
-      const oldest = inHour[inHour.length - 1];
+      const freeing = inHour[limits.hourly - 1];
       return {
         allowed: false,
         window: "hour",
-        retryAfter: Math.max(1, Math.ceil((oldest + HOUR_MS - now) / 1000)),
+        retryAfter: Math.max(1, Math.ceil((freeing + HOUR_MS - t) / 1000)),
       };
     }
 
-    const { error: insertError } = await admin
-      .from("ai_usage")
-      .insert({ user_id: userId, fn });
-    if (insertError) throw insertError;
-
+    await book.record(userId, fn);
     return { allowed: true };
   } catch (err) {
-    console.error(`[rateLimit] ${fn}: metering unavailable, allowing`, err);
-    return { allowed: true };
+    console.error(`[rateLimit] ${fn}: metering unavailable, refusing`, err);
+    return { allowed: false, unavailable: true };
   }
 }
 
-/** The 429 body and headers to return when {@link consumeQuota} refuses. */
+/**
+ * The response to return when {@link consumeQuota} refuses: 429 with
+ * Retry-After for a spent window, 503 when the meter is unavailable.
+ */
 export function quotaResponse(
   result: QuotaResult,
   corsHeaders: Record<string, string>,
 ): Response {
+  if (result.unavailable) {
+    return new Response(
+      JSON.stringify({
+        error: "This is taking a breather right now. Please try again in a minute.",
+        retryAfter: 60,
+      }),
+      {
+        status: 503,
+        headers: { ...corsHeaders, "Content-Type": "application/json", "Retry-After": "60" },
+      },
+    );
+  }
   const wait = result.retryAfter ?? 60;
   const message = result.window === "day"
     ? "You've reached today's limit for this. It resets over the next day."

@@ -66,9 +66,9 @@
       "verify_command": "bash scripts/verify/deno.sh _shared 'quota'",
       "owner": "agent",
       "priority": 4,
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null,
+      "evidence": ".gaps/evidence/G-004.log",
       "requirement": "REQ-278"
     },
     {
@@ -81,9 +81,9 @@
       "verify_command": "bash scripts/verify/deno.sh _shared 'fails closed'",
       "owner": "agent",
       "priority": 5,
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null,
+      "evidence": ".gaps/evidence/G-005.log",
       "requirement": "REQ-279"
     },
     {
@@ -156,9 +156,9 @@
       "verify_command": "bash scripts/verify/deno.sh invite 'invite'",
       "owner": "agent",
       "priority": 10,
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null,
+      "evidence": ".gaps/evidence/G-010.log",
       "requirement": "REQ-157"
     },
     {
@@ -171,9 +171,9 @@
       "verify_command": "bash scripts/verify/deno.sh invite 'install link'",
       "owner": "agent",
       "priority": 11,
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null,
+      "evidence": ".gaps/evidence/G-011.log",
       "requirement": "REQ-354"
     },
     {
@@ -186,9 +186,9 @@
       "verify_command": "bash scripts/verify/deno.sh golden-hour-sweep 'sweep'",
       "owner": "agent",
       "priority": 12,
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null,
+      "evidence": ".gaps/evidence/G-012.log",
       "requirement": "REQ-208"
     },
     {
@@ -201,9 +201,9 @@
       "verify_command": "bash scripts/verify/deno.sh moderation 'moderation'",
       "owner": "agent",
       "priority": 13,
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null,
+      "evidence": ".gaps/evidence/G-013.log",
       "requirement": "REQ-249"
     },
     {
@@ -216,9 +216,9 @@
       "verify_command": "bash scripts/verify/deno.sh send-push 'skips'",
       "owner": "agent",
       "priority": 14,
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null,
+      "evidence": ".gaps/evidence/G-014.log",
       "requirement": "REQ-263"
     },
     {
@@ -231,9 +231,9 @@
       "verify_command": "bash scripts/verify/deno.sh send-push 'delivery'",
       "owner": "agent",
       "priority": 15,
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null,
+      "evidence": ".gaps/evidence/G-015.log",
       "requirement": "REQ-264"
     },
     {
@@ -246,9 +246,9 @@
       "verify_command": "bash scripts/verify/deno.sh send-push 'muted'",
       "owner": "agent",
       "priority": 16,
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null,
+      "evidence": ".gaps/evidence/G-016.log",
       "requirement": "REQ-245"
     },
     {
@@ -276,9 +276,9 @@
       "verify_command": "bash scripts/verify/deno.sh golden-hour-sweep 'cors'",
       "owner": "agent",
       "priority": 18,
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null,
+      "evidence": ".gaps/evidence/G-018.log",
       "requirement": "REQ-373"
     },
     {
@@ -291,9 +291,9 @@
       "verify_command": "bash scripts/verify/deno.sh stories-sweep 'cors'",
       "owner": "agent",
       "priority": 19,
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null,
+      "evidence": ".gaps/evidence/G-019.log",
       "requirement": "REQ-373"
     },
     {
@@ -306,9 +306,9 @@
       "verify_command": "bash scripts/verify/deno.sh invite 'cors'",
       "owner": "agent",
       "priority": 20,
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null,
+      "evidence": ".gaps/evidence/G-020.log",
       "requirement": "REQ-373"
     },
     {
@@ -321,9 +321,9 @@
       "verify_command": "bash scripts/verify/deno.sh moderation 'cors'",
       "owner": "agent",
       "priority": 21,
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null,
+      "evidence": ".gaps/evidence/G-021.log",
       "requirement": "REQ-373"
     },
     {
@@ -381,9 +381,9 @@
       "verify_command": "bash scripts/verify/deno.sh send-push 'cors'",
       "owner": "agent",
       "priority": 25,
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null,
+      "evidence": ".gaps/evidence/G-025.log",
       "requirement": "REQ-373"
     }
   ],

@@ -296,7 +296,7 @@ Deno.serve(async (req) => {
     });
   } catch (error) {
     if (error instanceof AuthError) {
-      return json({ error: error.message }, 401);
+      return json({ error: "Unauthorized" }, 401);
     }
     if (error instanceof HttpError) {
       return json({ error: error.message }, error.status);
