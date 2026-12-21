@@ -143,4 +143,38 @@ final class OnboardingUITests: XCTestCase {
         XCTAssertTrue(app.buttons["Sign out"].exists)
         XCTAssertFalse(app.anyElement(containing: "When were you born?").exists)
     }
+
+    // MARK: REQ-019
+
+    @MainActor
+    func testUnder13BlockedAcrossRelaunch() throws {
+        let app = XCUIApplication.harness("fresh")
+        app.launch()
+        welcome(app).waitToAppear(20)
+        button(app, "Get started").tap()
+        app.buttons["Skip"].waitToAppear().tap()
+
+        let tenYearsAgo = Calendar.current.component(.year, from: Date()) - 10
+        answerAge(app, year: String(tenYearsAgo))
+        XCTAssertTrue(app.anyElement(containing: "Not just yet.").waitForExistence(timeout: 5))
+
+        func assertNoWayPast() {
+            XCTAssertFalse(app.datePickers.firstMatch.exists, "the question can be answered again")
+            for label in ["Continue", "Get started", "Explore a demo first", "Already have an account?", "Skip", "Sign in", "Continue with Google"] {
+                XCTAssertFalse(button(app, label).exists, "\(label) is a route past the block")
+            }
+            XCTAssertFalse(welcome(app).exists)
+            XCTAssertFalse(fork(app).exists)
+        }
+        assertNoWayPast()
+
+        for _ in 0..<2 {
+            app.relaunchKeepingState()
+            XCTAssertTrue(app.anyElement(containing: "Not just yet.").waitForExistence(timeout: 20), "the block did not survive a relaunch")
+            sleep(1)
+            app.swipeDown(velocity: .fast)
+            XCTAssertTrue(app.anyElement(containing: "Not just yet.").exists)
+            assertNoWayPast()
+        }
+    }
 }
