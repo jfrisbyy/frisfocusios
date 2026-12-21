@@ -1408,27 +1408,14 @@ extension Store {
     }
 
     /// The italic line that sits under the score. Reads the score against
-    /// the goal and the current hour to choose a fitting phrase.
+    /// the goal and how far the day has come (one builder for every
+    /// surface: `ForwardSentence`).
     var forwardSentence: String {
-        let score = todayScore
-        let goal = currentSeason.dailyGoal
-        let hour = Calendar.current.component(.hour, from: Date())
-
-        if score < 0 {
-            return "the day's not over"
-        }
-        if score >= goal {
-            return score == goal
-                ? "productive day locked in"
-                : "\(score - goal) over goal, no need to push"
-        }
-        if score == 0 {
-            if hour < 10 {
-                return "a fresh morning · \(goal) to a productive day"
-            }
-            return "\(goal) to a productive day"
-        }
-        return "\(goal - score) to a productive day"
+        ForwardSentence.sentence(
+            score: todayScore,
+            goal: currentSeason.dailyGoal,
+            dayProgress: SunSky.make(now: Date(), coordinate: nil).dayProgress
+        )
     }
 
     // MARK: - Season look + the public season card

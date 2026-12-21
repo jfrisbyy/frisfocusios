@@ -2,25 +2,23 @@
 //  ForwardSentence.swift
 //  FrisFocus
 //
-//  The italic line that sits low in the Sun zone, just above the
-//  ridges. Reads differently depending on time of day and how many
-//  points the user has left to reach goal. Returns a single phrase
-//  chosen from a small set of editorial sentences:
+//  The italic line under the score. It reads the day's score against
+//  its goal and how far the day has come, and always says something
+//  calm. Witness, not judge: it never pressures, and never says late,
+//  behind, failed or missed. The whole vocabulary:
 //
-//    Morning, plenty left:   "a fresh morning · 42 to go"
-//    Mid-day to afternoon:    "28 to a productive day"
-//    Evening, close to goal:  "3 to go · day's almost won"
-//    Goal hit:                "day won · breathe"
-//
-//  All copy is small and quiet — matches the locked design's
-//  "calm beats loud" principle.
+//    Early, before goal:   "a fresh morning · 42 to a productive day"
+//    Before goal:          "28 to a productive day"
+//    Evening, before goal: "the day's not over · 3 to a productive day"
+//    Below zero:           "the day's not over"
+//    At goal:              "productive day locked in"
+//    Past goal:            "6 over goal, no need to push"
 //
 
 import Foundation
 
-enum ForwardSentence {
-    /// Returns the line that fits this moment of the day given the
-    /// current score / goal.
+nonisolated enum ForwardSentence {
+    /// Returns the line that fits this moment of the day.
     ///
     /// - Parameter dayProgress: 0 at sunrise, 1 at sunset (clamped).
     static func sentence(
@@ -28,23 +26,22 @@ enum ForwardSentence {
         goal: Int,
         dayProgress: Double
     ) -> String {
-        let remaining = max(0, goal - score)
-
-        if remaining == 0 {
-            return "day won · breathe"
+        let goal = max(0, goal)
+        if score < 0 {
+            return "the day's not over"
         }
-
-        // Evening — past ~80 % of the day, we frame it as "almost won"
+        if score >= goal {
+            return score == goal
+                ? "productive day locked in"
+                : "\(score - goal) over goal, no need to push"
+        }
+        let remaining = goal - score
         if dayProgress >= 0.80 {
-            return "\(remaining) to go · day's almost won"
+            return "the day's not over · \(remaining) to a productive day"
         }
-
-        // Early morning — first ~20 % of the day. Fresh framing.
         if dayProgress < 0.20 {
-            return "a fresh morning · \(remaining) to go"
+            return "a fresh morning · \(remaining) to a productive day"
         }
-
-        // Mid-day to afternoon — the default working voice.
         return "\(remaining) to a productive day"
     }
 }
