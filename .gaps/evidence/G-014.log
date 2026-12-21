@@ -1,0 +1,19 @@
+# finish-gaps evidence
+gap: G-014
+command: bash scripts/verify/deno.sh send-push 'skips'
+command_sha256: d2708b6a7ca0f6a0f16e5e1fe837ece97d4434155aca9613f26c674787163627
+commit: 9f5a019768e74b2028d8ce11d67c7e3c8de21f33
+tree: 1e4d90471514b5cccf3a84827e7f192dd9702839
+started: 2026-12-21T18:32:29+00:00
+finished: 2026-12-21T18:32:30+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+running 4 tests from ./backend/functions/send-push/index_test.ts
+send-push skips with each reason, checked in order self, blocked, muted, disabled, unconfigured, no device ... ok (8ms)
+send-push skips when the sender is the one who blocked the recipient ... ok (244µs)
+send-push skips nothing otherwise and builds the alert text server-side, clipping the preview to 120 characters ... ok (966µs)
+send-push skips an unknown type with 400 instead of trusting client text ... ok (659µs)
+
+ok | 4 passed | 0 failed | 9 filtered out (14ms)
+

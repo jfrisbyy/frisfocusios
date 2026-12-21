@@ -222,7 +222,7 @@ function buildCopy(
   }
 }
 
-interface ApnsResult {
+export interface ApnsResult {
   status: number;
   reason?: string;
 }
@@ -258,89 +258,120 @@ async function postToApns(
   return { status: res.status, reason };
 }
 
-Deno.serve(async (req) => {
+/** A configured APNs sender: POSTs one payload to one device on one host. */
+export type ApnsSender = (host: string, token: string, payload: unknown) => Promise<ApnsResult>;
+
+export interface ApnsCredentials {
+  keyId: string;
+  teamId: string;
+  privateKey: string;
+  bundleId: string;
+}
+
+/** The reads and writes send-push needs, so tests can supply in-memory rows. */
+export interface PushStore {
+  /** A block in either direction between the two users. */
+  isBlocked(a: string, b: string): Promise<boolean>;
+  /** `muterId` muted `mutedId` (one direction only). */
+  isMuted(muterId: string, mutedId: string): Promise<boolean>;
+  disabledKinds(userId: string): Promise<string[]>;
+  deviceTokens(userId: string): Promise<string[]>;
+  senderProfile(id: string): Promise<{ name?: string | null; username?: string | null; email?: string | null } | null>;
+  circleName(id: string): Promise<string | null>;
+  unreadDirectMessages(userId: string): Promise<number>;
+  pendingFriendRequests(userId: string): Promise<number>;
+  deleteDeviceTokens(tokens: string[]): Promise<void>;
+}
+
+export interface SendPushDeps {
+  authenticate(req: Request): Promise<{ userId: string }>;
+  db: PushStore;
+  /** Builds a sender for the given credentials (mints the provider token once). */
+  apns(creds: ApnsCredentials): Promise<ApnsSender>;
+  env(name: string): string | undefined;
+}
+
+const PUSH_TYPES: ReadonlySet<string> = new Set<PushType>([
+  "proof",
+  "note",
+  "friend_request",
+  "friend_accept",
+  "circle_invite",
+  "circle_task",
+  "circle_progress",
+  "circle_mode",
+  "circle_event",
+  "golden_post",
+  "cheer",
+  "cheer_reaction",
+  "story_like",
+  "story_comment",
+  "pact_invite",
+  "pact_accept",
+  "focus_invite",
+]);
+
+export async function handle(req: Request, deps: SendPushDeps): Promise<Response> {
   if (req.method === "OPTIONS") {
     return new Response("ok", { headers: corsHeaders });
   }
 
   try {
-    const sender = await requireAuth(req);
+    const sender = await deps.authenticate(req);
     const senderId = sender.userId;
     const payload = (await req.json()) as PushRequest;
 
     if (!payload?.recipientId || !payload?.type) {
       return json({ error: "Missing recipientId or type" }, 400);
     }
+    // Only known kinds: the copy is built from the type, never from client text.
+    if (!PUSH_TYPES.has(payload.type)) {
+      return json({ error: "Unknown type" }, 400);
+    }
     // A user never needs to notify themselves.
     if (payload.recipientId === senderId) {
       return json({ ok: true, sent: 0, skipped: "self" });
     }
 
-    const admin = createAdminClient();
+    const db = deps.db;
 
     // Respect blocks in either direction — never notify someone who blocked
     // the sender (or whom the sender blocked).
-    const { data: blockRows } = await admin
-      .from("blocks")
-      .select("id")
-      .or(
-        `and(blocker_id.eq.${payload.recipientId},blocked_id.eq.${senderId}),and(blocker_id.eq.${senderId},blocked_id.eq.${payload.recipientId})`,
-      )
-      .limit(1);
-    if (blockRows && blockRows.length > 0) {
+    if (await db.isBlocked(payload.recipientId, senderId)) {
       return json({ ok: true, sent: 0, skipped: "blocked" });
     }
 
     // Respect a mute, one direction only. Unlike a block, a mute is the
     // recipient's private preference about the sender — the sender is
     // never told, and muting someone does not stop THEM hearing from you.
-    const { data: muteRows } = await admin
-      .from("mutes")
-      .select("muted_id")
-      .eq("muter_id", payload.recipientId)
-      .eq("muted_id", senderId)
-      .limit(1);
-    if (muteRows && muteRows.length > 0) {
+    if (await db.isMuted(payload.recipientId, senderId)) {
       return json({ ok: true, sent: 0, skipped: "muted" });
     }
 
     // Respect the recipient's per-kind preferences. Stored as the DISABLED
     // set, so no row means everything is on and a newly added kind is on
     // for existing accounts without a backfill.
-    const { data: prefRow } = await admin
-      .from("notification_preferences")
-      .select("disabled_kinds")
-      .eq("user_id", payload.recipientId)
-      .maybeSingle();
-    const disabled: string[] = prefRow?.disabled_kinds ?? [];
+    const disabled = await db.disabledKinds(payload.recipientId);
     if (disabled.includes(payload.type)) {
       return json({ ok: true, sent: 0, skipped: "kind_disabled" });
     }
 
     // Credentials gate — graceful no-op until the publisher adds the key.
-    const keyId = Deno.env.get("APNS_KEY_ID");
-    const teamId = Deno.env.get("APNS_TEAM_ID");
-    const privateKey = Deno.env.get("APNS_PRIVATE_KEY");
+    const keyId = deps.env("APNS_KEY_ID");
+    const teamId = deps.env("APNS_TEAM_ID");
+    const privateKey = deps.env("APNS_PRIVATE_KEY");
     if (!keyId || !teamId || !privateKey) {
       return json({ ok: true, sent: 0, skipped: "apns_not_configured" });
     }
 
     // Recipient's devices (admin read — RLS would hide another user's rows).
-    const { data: tokenRows } = await admin
-      .from("device_tokens")
-      .select("token")
-      .eq("user_id", payload.recipientId);
-    const tokens = (tokenRows ?? []).map((r: { token: string }) => r.token);
+    const tokens = await db.deviceTokens(payload.recipientId);
     if (tokens.length === 0) {
       return json({ ok: true, sent: 0, skipped: "no_devices" });
     }
 
     // Resolve display context for the copy.
-    const { data: senderProfile } = await admin
-      .from("profiles")
-      .select("name, username, email")
-      .eq("id", senderId)
-      .maybeSingle();
+    const senderProfile = await db.senderProfile(senderId);
     const senderName =
       senderProfile?.name?.trim() ||
       (senderProfile?.username ? `@${senderProfile.username}` : "") ||
@@ -349,20 +380,16 @@ Deno.serve(async (req) => {
 
     let circleName = "your circle";
     if (payload.circleId) {
-      const { data: circle } = await admin
-        .from("circles")
-        .select("name")
-        .eq("id", payload.circleId)
-        .maybeSingle();
-      if (circle?.name) circleName = circle.name;
+      const name = await db.circleName(payload.circleId);
+      if (name) circleName = name;
     }
 
     const copy = buildCopy(payload.type, senderName, circleName, payload.preview, senderId, payload.circleId, payload.messageId);
 
     // Truthful badge: the real number of things waiting for the recipient
     // (unread direct messages + pending friend requests), never a
-    // hardcoded constant. Counted with head-only queries so no rows move.
-    const badge = await countBadge(admin, payload.recipientId);
+    // hardcoded constant.
+    const badge = await countBadge(db, payload.recipientId);
 
     const apsPayload = {
       aps: {
@@ -373,20 +400,20 @@ Deno.serve(async (req) => {
       ...copy.data,
     };
 
-    const providerToken = await makeProviderToken(keyId, teamId, privateKey);
-    const bundleId = Deno.env.get("APNS_BUNDLE_ID") ?? DEFAULT_BUNDLE_ID;
+    const bundleId = deps.env("APNS_BUNDLE_ID") ?? DEFAULT_BUNDLE_ID;
+    const send = await deps.apns({ keyId, teamId, privateKey, bundleId });
     const primaryHost =
-      (Deno.env.get("APNS_ENVIRONMENT") ?? "production") === "sandbox" ? APNS_SANDBOX_HOST : APNS_PROD_HOST;
+      (deps.env("APNS_ENVIRONMENT") ?? "production") === "sandbox" ? APNS_SANDBOX_HOST : APNS_PROD_HOST;
     const fallbackHost = primaryHost === APNS_PROD_HOST ? APNS_SANDBOX_HOST : APNS_PROD_HOST;
 
     let sent = 0;
     const staleTokens: string[] = [];
     for (const token of tokens) {
-      let result = await postToApns(primaryHost, token, providerToken, bundleId, apsPayload);
+      let result = await send(primaryHost, token, apsPayload);
       // A token minted for the other environment fails with BadDeviceToken —
       // retry the opposite host so dev and production builds both deliver.
       if (result.status === 400 && result.reason === "BadDeviceToken") {
-        result = await postToApns(fallbackHost, token, providerToken, bundleId, apsPayload);
+        result = await send(fallbackHost, token, apsPayload);
       }
       if (result.status === 200) {
         sent += 1;
@@ -399,7 +426,7 @@ Deno.serve(async (req) => {
     }
 
     if (staleTokens.length > 0) {
-      await admin.from("device_tokens").delete().in("token", staleTokens);
+      await db.deleteDeviceTokens(staleTokens);
     }
 
     return json({ ok: true, sent });
@@ -410,30 +437,108 @@ Deno.serve(async (req) => {
     console.error(err);
     return json({ error: "Internal server error" }, 500);
   }
-});
+}
 
 /** The recipient's real badge number: unread direct messages plus
  *  pending friend requests. Falls back to 1 (something *did* just
  *  happen) if either count query fails. */
-// deno-lint-ignore no-explicit-any
-async function countBadge(admin: any, recipientId: string): Promise<number> {
+async function countBadge(db: PushStore, recipientId: string): Promise<number> {
   try {
-    const [{ count: unread }, { count: requests }] = await Promise.all([
-      admin
-        .from("direct_messages")
-        .select("id", { count: "exact", head: true })
-        .eq("recipient_id", recipientId)
-        .is("read_at", null),
-      admin
-        .from("friend_requests")
-        .select("id", { count: "exact", head: true })
-        .eq("addressee_id", recipientId)
-        .eq("status", "pending"),
+    const [unread, requests] = await Promise.all([
+      db.unreadDirectMessages(recipientId),
+      db.pendingFriendRequests(recipientId),
     ]);
     return Math.max(1, (unread ?? 0) + (requests ?? 0));
   } catch {
     return 1;
   }
+}
+
+/** Production store backed by the Supabase admin client. */
+// deno-lint-ignore no-explicit-any
+export function supabaseStore(admin: any): PushStore {
+  const count = async (query: PromiseLike<{ count: number | null; error: unknown }>): Promise<number> => {
+    const { count, error } = await query;
+    if (error) throw error;
+    return count ?? 0;
+  };
+  return {
+    async isBlocked(a, b) {
+      const { data } = await admin
+        .from("blocks")
+        .select("id")
+        .or(`and(blocker_id.eq.${a},blocked_id.eq.${b}),and(blocker_id.eq.${b},blocked_id.eq.${a})`)
+        .limit(1);
+      return !!data && data.length > 0;
+    },
+    async isMuted(muterId, mutedId) {
+      const { data } = await admin
+        .from("mutes")
+        .select("muted_id")
+        .eq("muter_id", muterId)
+        .eq("muted_id", mutedId)
+        .limit(1);
+      return !!data && data.length > 0;
+    },
+    async disabledKinds(userId) {
+      const { data } = await admin
+        .from("notification_preferences")
+        .select("disabled_kinds")
+        .eq("user_id", userId)
+        .maybeSingle();
+      return data?.disabled_kinds ?? [];
+    },
+    async deviceTokens(userId) {
+      const { data } = await admin.from("device_tokens").select("token").eq("user_id", userId);
+      return (data ?? []).map((r: { token: string }) => r.token);
+    },
+    async senderProfile(id) {
+      const { data } = await admin.from("profiles").select("name, username, email").eq("id", id).maybeSingle();
+      return data ?? null;
+    },
+    async circleName(id) {
+      const { data } = await admin.from("circles").select("name").eq("id", id).maybeSingle();
+      return data?.name ?? null;
+    },
+    unreadDirectMessages(userId) {
+      return count(
+        admin
+          .from("direct_messages")
+          .select("id", { count: "exact", head: true })
+          .eq("recipient_id", userId)
+          .is("read_at", null),
+      );
+    },
+    pendingFriendRequests(userId) {
+      return count(
+        admin
+          .from("friend_requests")
+          .select("id", { count: "exact", head: true })
+          .eq("addressee_id", userId)
+          .eq("status", "pending"),
+      );
+    },
+    async deleteDeviceTokens(tokens) {
+      await admin.from("device_tokens").delete().in("token", tokens);
+    },
+  };
+}
+
+/** Production dependencies: Rork JWT auth, Supabase admin client, real APNs. */
+export function productionDeps(): SendPushDeps {
+  return {
+    authenticate: (req) => requireAuth(req),
+    db: supabaseStore(createAdminClient()),
+    apns: async ({ keyId, teamId, privateKey, bundleId }) => {
+      const providerToken = await makeProviderToken(keyId, teamId, privateKey);
+      return (host, token, payload) => postToApns(host, token, providerToken, bundleId, payload);
+    },
+    env: (name) => Deno.env.get(name),
+  };
+}
+
+if (import.meta.main) {
+  Deno.serve((req) => handle(req, productionDeps()));
 }
 
 function json(body: unknown, status = 200): Response {
