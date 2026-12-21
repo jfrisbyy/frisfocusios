@@ -187,4 +187,46 @@ final class NavigationUITests: XCTestCase {
         XCTAssertFalse(closeCamera.exists, "on a deep page the swipe goes back, not to the camera")
         XCTAssertTrue(maya.waitForExistence(timeout: 5), "back on the Friends page")
     }
+
+    // MARK: REQ-044 — shake to undo
+
+    /// XCUITest cannot shake the simulator. The test posts a Darwin
+    /// notification; the DEBUG harness (Harness/HarnessMotion.swift) hands
+    /// the key window `motionEnded(.motionShake, with: nil)`, which is the
+    /// call UIKit makes on a real shake, so the app's own shake path runs.
+    private func shakeDevice() {
+        CFNotificationCenterPostNotification(
+            CFNotificationCenterGetDarwinNotifyCenter(),
+            CFNotificationName("com.frisfocus.harness.shake" as CFString),
+            nil, nil, true
+        )
+    }
+
+    @MainActor
+    func testShakeToUndo() throws {
+        let app = launch("home")
+        app.buttons["rail.work"].tap()
+        waitForZone(app, "work")
+
+        let row = app.buttons["Complete Email landlord about the radiator"]
+        row.waitToAppear()
+        // A reversible plan action: Plan options → Clear today's plan.
+        app.buttons["Plan options"].firstMatch.tap()
+        app.buttons["Clear today's plan"].firstMatch.waitToAppear().tap()
+        let confirm = app.buttons.matching(NSPredicate(format: "label == %@", "Clear today's plan")).element(boundBy: 0)
+        confirm.waitToAppear().tap()
+        row.waitToVanish(5)
+
+        shakeDevice()
+
+        let pill = app.staticTexts["Undone — Cleared today’s plan"]
+        XCTAssertTrue(pill.waitForExistence(timeout: 5), "the 'Undone — …' pill shows")
+        XCTAssertTrue(row.waitForExistence(timeout: 5), "the plan is back: the action was undone")
+
+        // Nothing left to undo: another shake changes nothing.
+        pill.waitToVanish(6)
+        shakeDevice()
+        XCTAssertFalse(app.anyElement(containing: "Undone —").waitForExistence(timeout: 2))
+        XCTAssertTrue(row.exists)
+    }
 }
