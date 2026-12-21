@@ -101,7 +101,7 @@ enum HarnessScenarios {
 /// Scenarios added by individual features live in extensions of this
 /// type (one file per feature is fine) and are appended here.
 enum HarnessExtraScenarios {
-    static var list: [HarnessScenario] { [] }
+    static var list: [HarnessScenario] { [] + onboarding }
 }
 
 enum HarnessFixtures {
@@ -155,6 +155,7 @@ enum HarnessFixtures {
         b.onRPC("search_people") { _, _, _ in .json([]) }
         b.onRPC("match_contact_keys") { _, _, _ in .json([]) }
         b.onRPC("esengo_has_product") { _, _, _ in .json(false) }
+        installAgeCheckFlag(b)
         installAuthServer(b)
     }
 
@@ -197,6 +198,8 @@ enum HarnessFixtures {
         let d = UserDefaults.standard
         d.set(true, forKey: "walkthrough.mechanicsTour.done.v1")
         d.set(WalkthroughLesson.all.map(\.id), forKey: "walkthrough.seenLessons.v1")
+        // Someone already using the app passed the age check on this install.
+        d.set(true, forKey: "ageGate.passed.v1")
     }
 
     @MainActor
