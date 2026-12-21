@@ -441,6 +441,7 @@ private struct WelcomePanel: View {
                     )
                 }
                 .buttonStyle(.plain)
+                .accessibilityIdentifier("welcome.demo")
 
                 Button {
                     UIImpactFeedbackGenerator(style: .light).impactOccurred()

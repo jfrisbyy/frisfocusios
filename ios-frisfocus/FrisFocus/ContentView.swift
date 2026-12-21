@@ -456,7 +456,10 @@ private struct DemoModePill: View {
             .shadow(color: .black.opacity(0.12), radius: 8, y: 3)
         }
         .buttonStyle(.plain)
-        .accessibilityLabel("This is a demo with sample data. Tap to exit and start for real.")
+        // Reads exactly what it shows; the hint carries the explanation.
+        .accessibilityLabel("Demo — a sample life · Exit")
+        .accessibilityHint("Sample data only. Tap to leave the demo and start for real.")
+        .accessibilityIdentifier("demo.pill")
     }
 }
 
