@@ -117,4 +117,30 @@ final class OnboardingUITests: XCTestCase {
         again.buttons["Skip"].tap()
         XCTAssertTrue(ageQuestion(again).waitForExistence(timeout: 10), "Skip should continue the flow")
     }
+
+    // MARK: REQ-018
+
+    @MainActor
+    func testManifestoReplay() throws {
+        let app = XCUIApplication.harness("home")
+        app.launch()
+        app.buttons["Profile"].firstMatch.waitToAppear(20).tap()
+        app.anyElement(containing: "Account & settings").waitToAppear().tap()
+        app.anyElement(containing: "Why FrisFocus").waitToAppear().tap()
+
+        app.anyElement(containing: "FrisFocus. For you.").waitToAppear()
+        XCTAssertTrue(app.buttons["Skip"].exists)
+        for heading in ["This isn't a habit tracker.", "Your life isn't a checklist.", "No two good days look alike."] {
+            app.swipeLeft()
+            app.anyElement(containing: heading).waitToAppear()
+        }
+        XCTAssertFalse(button(app, "Make it yours").exists, "the replay is not the onboarding flow")
+        let close = button(app, "Close").waitToAppear()
+        close.tap()
+
+        // Back on settings, still signed in, nothing else changed.
+        XCTAssertTrue(app.anyElement(containing: "Why FrisFocus").waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["Sign out"].exists)
+        XCTAssertFalse(app.anyElement(containing: "When were you born?").exists)
+    }
 }
