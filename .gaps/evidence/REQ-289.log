@@ -2,10 +2,10 @@
 gap: REQ-289
 command: for f in backend/functions/*/index.ts; do (command -v deno >/dev/null && deno check "$f" || npx -y deno check "$f") || exit 1; done
 command_sha256: 8f33bd5ac823ec1c630f72e4d5efeef012e4e97b47b8fb48f994636cc7a29077
-commit: 0bc646c367b916478428d84e24ebd524bfdcb49a
-tree: 778fe07d75c349a73c824e81ae75d95a1110a74e
-started: 2026-12-21T19:35:00+00:00
-finished: 2026-12-21T19:35:05+00:00
+commit: a5430670efd799a19f926c6b760f336b1883d40b
+tree: 47a0dafaedee634137d730fb8a4d058a8f44a843
+started: 2026-12-21T19:40:32+00:00
+finished: 2026-12-21T19:40:37+00:00
 exit_code: 0
 timed_out: false
 --- output ---

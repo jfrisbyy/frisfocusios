@@ -2,10 +2,10 @@
 gap: REQ-283
 command: bash scripts/verify/sql.sh backend/tests/sql/anon_rpcs.sql
 command_sha256: 52fefe5e73e140d345e8d3d027f4dc79f94c416566ec5239f019f937aa4319bf
-commit: 0bc646c367b916478428d84e24ebd524bfdcb49a
-tree: dc5652315e3195e19e008703414235b5bf92614c
-started: 2026-12-21T19:34:49+00:00
-finished: 2026-12-21T19:34:51+00:00
+commit: a5430670efd799a19f926c6b760f336b1883d40b
+tree: 47a0dafaedee634137d730fb8a4d058a8f44a843
+started: 2026-12-21T19:40:20+00:00
+finished: 2026-12-21T19:40:23+00:00
 exit_code: 0
 timed_out: false
 --- output ---

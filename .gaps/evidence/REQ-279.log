@@ -2,10 +2,10 @@
 gap: REQ-279
 command: bash scripts/verify/deno.sh _shared 'fails closed'
 command_sha256: b37f1503365422090ca8ceae4684d836efa049b0cf2fb6ebb1906891662f3a0b
-commit: 0bc646c367b916478428d84e24ebd524bfdcb49a
-tree: b51eba3876b1eb2bcf2a9335ea8d76a7dfdaa0c6
-started: 2026-12-21T19:34:41+00:00
-finished: 2026-12-21T19:34:42+00:00
+commit: a5430670efd799a19f926c6b760f336b1883d40b
+tree: 47a0dafaedee634137d730fb8a4d058a8f44a843
+started: 2026-12-21T19:40:13+00:00
+finished: 2026-12-21T19:40:14+00:00
 exit_code: 0
 timed_out: false
 --- output ---
@@ -20,7 +20,7 @@ quota fails closed when the ledger read errors ...
     at exitSanitizer (ext:cli/40_test.js:201:33)
     at outerWrapped (ext:cli/40_test.js:239:28)
 ----- post-test output end -----
-quota fails closed when the ledger read errors ... ok (4ms)
+quota fails closed when the ledger read errors ... ok (1ms)
 quota fails closed when the ledger write errors ...
 ------- post-test output -------
 [rateLimit] fn: metering unavailable, refusing Error: ledger write down
@@ -31,7 +31,7 @@ quota fails closed when the ledger write errors ...
     at async exitSanitizer (ext:cli/40_test.js:201:27)
     at async outerWrapped (ext:cli/40_test.js:239:22)
 ----- post-test output end -----
-quota fails closed when the ledger write errors ... ok (484µs)
+quota fails closed when the ledger write errors ... ok (285µs)
 quota fails closed when the ledger cannot even be built ...
 ------- post-test output -------
 [rateLimit] fn: metering unavailable, refusing Error: supabaseUrl is required.
@@ -46,7 +46,7 @@ quota fails closed when the ledger cannot even be built ...
     at exitSanitizer (ext:cli/40_test.js:201:33)
     at outerWrapped (ext:cli/40_test.js:239:28)
 ----- post-test output end -----
-quota fails closed when the ledger cannot even be built ... ok (879µs)
+quota fails closed when the ledger cannot even be built ... ok (752µs)
 quota fails closed: quotaResponse gives a friendly 503, and the gated model call never runs ...
 ------- post-test output -------
 [rateLimit] fn: metering unavailable, refusing Error: ledger read down
@@ -59,5 +59,5 @@ quota fails closed: quotaResponse gives a friendly 503, and the gated model call
 ----- post-test output end -----
 quota fails closed: quotaResponse gives a friendly 503, and the gated model call never runs ... ok (5ms)
 
-ok | 4 passed | 0 failed | 17 filtered out (195ms)
+ok | 4 passed | 0 failed | 17 filtered out (213ms)
 

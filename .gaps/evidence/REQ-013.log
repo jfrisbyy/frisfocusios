@@ -2,10 +2,10 @@
 gap: REQ-013
 command: bash scripts/verify/deno.sh delete-account 'partial failure'
 command_sha256: 04b6f634684f908200d2fa1b814aacfe0ab73d5239bb319078351a7631482582
-commit: 0bc646c367b916478428d84e24ebd524bfdcb49a
-tree: 144dd308cf5cb23606ea619151544de34e2a6812
-started: 2026-12-21T19:34:26+00:00
-finished: 2026-12-21T19:34:27+00:00
+commit: a5430670efd799a19f926c6b760f336b1883d40b
+tree: 47a0dafaedee634137d730fb8a4d058a8f44a843
+started: 2026-12-21T19:40:04+00:00
+finished: 2026-12-21T19:40:04+00:00
 exit_code: 0
 timed_out: false
 --- output ---
@@ -46,8 +46,8 @@ delete-account step failed [storage stories]: Error: injected storage fault on s
     at async exitSanitizer (ext:cli/40_test.js:201:27)
     at async outerWrapped (ext:cli/40_test.js:239:22)
 ----- post-test output end -----
-delete-account partial failure: lists the failed steps, keeps the profile, re-run finishes ... ok (43ms)
-delete-account partial failure: Supabase errors returned in the result are failures ... ok (625µs)
+delete-account partial failure: lists the failed steps, keeps the profile, re-run finishes ... ok (47ms)
+delete-account partial failure: Supabase errors returned in the result are failures ... ok (349µs)
 
-ok | 2 passed | 0 failed | 5 filtered out (176ms)
+ok | 2 passed | 0 failed | 5 filtered out (168ms)
 

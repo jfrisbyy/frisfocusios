@@ -145,3 +145,17 @@ One line per completed step. Newest last. Read this first at the start of every 
 - REQ-288 types.ts matches the schema: passed (2026-12-21)
 - REQ-299 Signal zone retired (needs Mac build check): passed (2026-12-21)
 - REQ-300 Local DirectShare path retired (needs Mac build check): passed (2026-12-21)
+
+## STALLED (2026-12-21T19:44:02+00:00)
+The finish-gaps gate blocked 20 times in a row with no new commits, no code changes and no status changes, so it let the agent stop.
+Human: read the last failure below, then fix, re-scope, or `touch .gaps/PAUSE`.
+```
+Vision: 51/393 requirements verified (13.0%); agent-owned 51/381
+330 agent requirement(s) not verified. Next: REQ-001 [Accounts] Apple button uses native Sign in with Apple
+Acceptance criteria:
+  - GIVEN the account step WHEN the person taps Sign in with Apple THEN the app requests an ASAuthorizationAppleIDCredential and exchanges it with Rork Auth (no web OAuth session is opened)
+Verify: bash scripts/verify/ios.sh REQ-001 FrisFocusTests/AuthManagerTests/testAppleUsesNativeCredential
+Also open: REQ-002, REQ-003, REQ-004, REQ-005, REQ-006, REQ-007, REQ-008
+
+Do not stop. Break it into gaps (`python3 .gaps/bin/gaps.py add --requirement REQ-001 --title ... --criteria ... --verify ...`), work them test-first, then `python3 .gaps/bin/gaps.py verify REQ-001`. If it truly cannot be met without the human (account, key, payment, product decision): `python3 .gaps/bin/gaps.py block REQ-001 "<exact evidence and what the human must do>"`.
+```

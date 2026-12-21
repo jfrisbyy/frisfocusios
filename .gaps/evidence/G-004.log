@@ -2,21 +2,21 @@
 gap: G-004
 command: bash scripts/verify/deno.sh _shared 'quota'
 command_sha256: 128b3566f4a8125ed28e5b30b90c44e1c407e4ae8d44eabec26333c4a5f85385
-commit: 0bc646c367b916478428d84e24ebd524bfdcb49a
-tree: f19fc40f0c820c81b6ece723cb5e7be559760552
-started: 2026-12-21T19:33:41+00:00
-finished: 2026-12-21T19:33:42+00:00
+commit: a5430670efd799a19f926c6b760f336b1883d40b
+tree: 47a0dafaedee634137d730fb8a4d058a8f44a843
+started: 2026-12-21T19:39:22+00:00
+finished: 2026-12-21T19:39:24+00:00
 exit_code: 0
 timed_out: false
 --- output ---
 running 11 tests from ./backend/functions/_shared/rateLimit_test.ts
-quota: under both limits is allowed and recorded ... ok (915µs)
-quota: at the hourly limit refuses with window hour and Retry-After, not recorded ... ok (139µs)
-quota: at the daily limit refuses with window day and Retry-After, not recorded ... ok (115µs)
-quota: calls older than the windows do not count ... ok (119µs)
-quota: windows are per user and per function ... ok (109µs)
-quota: repeated calls stop exactly at the hourly limit ... ok (168µs)
-quota: quotaResponse returns 429 with Retry-After and a friendly message ... ok (5ms)
+quota: under both limits is allowed and recorded ... ok (1ms)
+quota: at the hourly limit refuses with window hour and Retry-After, not recorded ... ok (129µs)
+quota: at the daily limit refuses with window day and Retry-After, not recorded ... ok (322µs)
+quota: calls older than the windows do not count ... ok (1ms)
+quota: windows are per user and per function ... ok (250µs)
+quota: repeated calls stop exactly at the hourly limit ... ok (262µs)
+quota: quotaResponse returns 429 with Retry-After and a friendly message ... ok (7ms)
 quota fails closed when the ledger read errors ...
 ------- post-test output -------
 [rateLimit] fn: metering unavailable, refusing Error: ledger read down
@@ -27,7 +27,7 @@ quota fails closed when the ledger read errors ...
     at exitSanitizer (ext:cli/40_test.js:201:33)
     at outerWrapped (ext:cli/40_test.js:239:28)
 ----- post-test output end -----
-quota fails closed when the ledger read errors ... ok (895µs)
+quota fails closed when the ledger read errors ... ok (1ms)
 quota fails closed when the ledger write errors ...
 ------- post-test output -------
 [rateLimit] fn: metering unavailable, refusing Error: ledger write down
@@ -38,7 +38,7 @@ quota fails closed when the ledger write errors ...
     at async exitSanitizer (ext:cli/40_test.js:201:27)
     at async outerWrapped (ext:cli/40_test.js:239:22)
 ----- post-test output end -----
-quota fails closed when the ledger write errors ... ok (286µs)
+quota fails closed when the ledger write errors ... ok (315µs)
 quota fails closed when the ledger cannot even be built ...
 ------- post-test output -------
 [rateLimit] fn: metering unavailable, refusing Error: supabaseUrl is required.
@@ -53,7 +53,7 @@ quota fails closed when the ledger cannot even be built ...
     at exitSanitizer (ext:cli/40_test.js:201:33)
     at outerWrapped (ext:cli/40_test.js:239:28)
 ----- post-test output end -----
-quota fails closed when the ledger cannot even be built ... ok (618µs)
+quota fails closed when the ledger cannot even be built ... ok (1ms)
 quota fails closed: quotaResponse gives a friendly 503, and the gated model call never runs ...
 ------- post-test output -------
 [rateLimit] fn: metering unavailable, refusing Error: ledger read down
@@ -64,7 +64,7 @@ quota fails closed: quotaResponse gives a friendly 503, and the gated model call
     at exitSanitizer (ext:cli/40_test.js:201:33)
     at outerWrapped (ext:cli/40_test.js:239:28)
 ----- post-test output end -----
-quota fails closed: quotaResponse gives a friendly 503, and the gated model call never runs ... ok (487µs)
+quota fails closed: quotaResponse gives a friendly 503, and the gated model call never runs ... ok (767µs)
 
-ok | 11 passed | 0 failed | 8 filtered out (138ms)
+ok | 11 passed | 0 failed | 10 filtered out (205ms)
 

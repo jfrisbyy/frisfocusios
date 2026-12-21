@@ -2,10 +2,10 @@
 gap: G-033
 command: bash scripts/verify/sql.sh backend/tests/sql/ai_usage_prune.sql && grep -rlqE "cron\.schedule\(.*prune_ai_usage" backend/migrations
 command_sha256: 8fdcf84eaa2706414afc3c8e248c3cc9a63e16bfae5579605cc08c02a10d0899
-commit: 0bc646c367b916478428d84e24ebd524bfdcb49a
-tree: be91a0829fe7182a95c5f8394081e895a71b140f
-started: 2026-12-21T19:34:08+00:00
-finished: 2026-12-21T19:34:11+00:00
+commit: a5430670efd799a19f926c6b760f336b1883d40b
+tree: 47a0dafaedee634137d730fb8a4d058a8f44a843
+started: 2026-12-21T19:39:49+00:00
+finished: 2026-12-21T19:39:51+00:00
 exit_code: 0
 timed_out: false
 --- output ---
