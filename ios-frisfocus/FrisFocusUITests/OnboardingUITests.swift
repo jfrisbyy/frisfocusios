@@ -246,4 +246,79 @@ final class OnboardingUITests: XCTestCase {
         XCTAssertTrue(claimName(newcomer).waitForExistence(timeout: 10), "no handle should land on Claim name")
         XCTAssertFalse(fork(newcomer).exists)
     }
+
+    // MARK: REQ-024
+
+    private func handleField(_ app: XCUIApplication) -> XCUIElement { app.textFields["claimHandleField"] }
+    private func handleStatus(_ app: XCUIApplication) -> XCUIElement { app.staticTexts["claimHandleStatus"] }
+
+    private func retype(_ app: XCUIApplication, _ text: String) {
+        let field = handleField(app)
+        field.tap()
+        let current = (field.value as? String) ?? ""
+        field.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: current.count + 2))
+        field.typeText(text)
+    }
+
+    private func waitForStatus(_ app: XCUIApplication, containing text: String, timeout: TimeInterval = 8) -> Bool {
+        // Polled tightly: the Checking beat is short and an expectation
+        // only re-evaluates about once a second.
+        let status = handleStatus(app)
+        let end = Date().addingTimeInterval(timeout)
+        while Date() < end {
+            if status.exists, status.label.localizedCaseInsensitiveContains(text) { return true }
+            usleep(50_000)
+        }
+        return false
+    }
+
+    @MainActor
+    func testClaimHandleValidation() throws {
+        let app = XCUIApplication.harness("claimName")
+        app.launch()
+        claimName(app).waitToAppear(20)
+        handleField(app).waitToAppear()
+
+        // Too short.
+        retype(app, "ab")
+        XCTAssertTrue(waitForStatus(app, containing: "Use 3–20 letters, numbers, or _"), "2 chars should read invalid: \(handleStatus(app).label)")
+        XCTAssertFalse(app.buttons["Continue"].isEnabled)
+
+        // Taken (someone already has @maya), with a live Checking beat first.
+        retype(app, "maya")
+        XCTAssertTrue(waitForStatus(app, containing: "Checking", timeout: 3), "no Checking badge")
+        XCTAssertTrue(waitForStatus(app, containing: "Taken"), "@maya should read Taken: \(handleStatus(app).label)")
+        XCTAssertFalse(app.buttons["Continue"].isEnabled)
+
+        // Only lowercase letters, digits and _ are kept.
+        retype(app, "Ro-bin! 7_x")
+        XCTAssertEqual(handleField(app).value as? String, "robin7_x")
+        XCTAssertTrue(waitForStatus(app, containing: "@robin7_x is available"), "a free handle should read available: \(handleStatus(app).label)")
+        XCTAssertTrue(app.buttons["Continue"].isEnabled)
+
+        // At most 20.
+        retype(app, "abcdefghijklmnopqrstuvwxyz")
+        XCTAssertEqual(handleField(app).value as? String, "abcdefghijklmnopqrst")
+        XCTAssertTrue(waitForStatus(app, containing: "is available"))
+    }
+
+    @MainActor
+    func testClaimHandleTakenOnSave() throws {
+        let app = XCUIApplication.harness("claimNameRace")
+        app.launch()
+        claimName(app).waitToAppear(20)
+        retype(app, "robin_new")
+        XCTAssertTrue(waitForStatus(app, containing: "@robin_new is available"))
+
+        app.buttons["Continue"].tap()
+        let alert = app.alerts["Couldn't save"].waitToAppear(10)
+        XCTAssertTrue(alert.staticTexts["That @username is already taken. Try another."].exists)
+        alert.buttons["OK"].tap()
+
+        // Still on the step, and the badge now tells the truth.
+        XCTAssertTrue(claimName(app).exists)
+        XCTAssertTrue(waitForStatus(app, containing: "Taken"), "the badge should now read Taken: \(handleStatus(app).label)")
+        XCTAssertFalse(fork(app).exists)
+        XCTAssertEqual(handleField(app).value as? String, "robin_new", "the typed handle should stay")
+    }
 }
