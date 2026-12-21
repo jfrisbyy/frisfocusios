@@ -37,7 +37,6 @@ struct CirclesView: View {
 
     // MARK: - Sheet + navigation state
 
-    @State private var showCaptureSheet: Bool = false
     @Binding var showProfileSheet: Bool
     @State private var showStartTogether: Bool = false
     @State private var pendingCreate: CreateKind? = nil
@@ -166,7 +165,6 @@ struct CirclesView: View {
 
                 SundialNavView(
                     active: .circles,
-                    onCaptureTap: { showCaptureSheet = true },
                     onHomeTap: {
                         UIImpactFeedbackGenerator(style: .light).impactOccurred()
                         dismiss()
@@ -194,12 +192,6 @@ struct CirclesView: View {
             // proof camera stays reachable from Today's Plan and the
             // capture affordances on this page.
             .edgeSwipeBack()
-            .sheet(isPresented: $showCaptureSheet) {
-                CaptureSheetView()
-                    .presentationDetents([.fraction(0.5)])
-                    .presentationDragIndicator(.visible)
-                    .presentationCornerRadius(28)
-            }
             .fullScreenCover(isPresented: $showStoryCapture) {
                 CaptureView(mode: .generalPost)
             }

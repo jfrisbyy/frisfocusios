@@ -2,17 +2,17 @@
 gap: G-030
 command: bash scripts/verify/deno.sh season-setup 'quota limits'
 command_sha256: 551f3d5bd1058f7a8e76b3a5384617009ef23bb5232bd23aabf70642261b07f4
-commit: eff9f41af436917849c69bfb9fe29dc799247e73
-tree: 262eecbcaacd8e7db3d8a807444705a88cf60163
-started: 2026-12-21T19:20:59+00:00
-finished: 2026-12-21T19:20:59+00:00
+commit: 0bc646c367b916478428d84e24ebd524bfdcb49a
+tree: 493a4363dd3f410b81de5e8b200bb375f5ff4ff1
+started: 2026-12-21T19:34:05+00:00
+finished: 2026-12-21T19:34:06+00:00
 exit_code: 0
 timed_out: false
 --- output ---
 running 4 tests from ./backend/functions/season-setup/index_test.ts
-quota limits are 80 per hour and 200 per day ... ok (482µs)
-quota limits: call 81 in an hour gets 429 without calling the model ... ok (19ms)
-quota limits: call 201 in a day gets 429 without calling the model ... ok (680µs)
+quota limits are 80 per hour and 200 per day ... ok (678µs)
+quota limits: call 81 in an hour gets 429 without calling the model ... ok (25ms)
+quota limits: call 201 in a day gets 429 without calling the model ... ok (1ms)
 quota limits: an unreadable ledger fails closed with 503 and no model call ...
 ------- output -------
 [rateLimit] season-setup: metering unavailable, refusing Error: db down
@@ -26,5 +26,5 @@ quota limits: an unreadable ledger fails closed with 503 and no model call ...
 ----- output end -----
 quota limits: an unreadable ledger fails closed with 503 and no model call ... ok (1ms)
 
-ok | 4 passed | 0 failed | 9 filtered out (26ms)
+ok | 4 passed | 0 failed | 9 filtered out (37ms)
 

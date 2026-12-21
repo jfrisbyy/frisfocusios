@@ -2,10 +2,10 @@
 gap: REQ-280
 command: bash scripts/verify/sql.sh backend/tests/sql/ai_usage_prune.sql && grep -rlqE "cron\.schedule\(.*prune_ai_usage" backend/migrations
 command_sha256: 8fdcf84eaa2706414afc3c8e248c3cc9a63e16bfae5579605cc08c02a10d0899
-commit: eff9f41af436917849c69bfb9fe29dc799247e73
-tree: cfe636691262c916ff26912759fd87289d54638d
-started: 2026-12-21T19:26:59+00:00
-finished: 2026-12-21T19:27:01+00:00
+commit: 0bc646c367b916478428d84e24ebd524bfdcb49a
+tree: b51eba3876b1eb2bcf2a9335ea8d76a7dfdaa0c6
+started: 2026-12-21T19:34:42+00:00
+finished: 2026-12-21T19:34:45+00:00
 exit_code: 0
 timed_out: false
 --- output ---

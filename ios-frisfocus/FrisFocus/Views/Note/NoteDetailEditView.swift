@@ -43,7 +43,6 @@ struct NoteDetailEditView: View {
     @State private var showTagPicker: Bool = false
     @State private var showRecorder: Bool = false
     @State private var showDeleteConfirm: Bool = false
-    @State private var showCaptureSheet: Bool = false
     @State private var photoItems: [PhotosPickerItem] = []
 
     /// Proof pending removal confirmation — set when the user taps × on a
@@ -130,7 +129,6 @@ struct NoteDetailEditView: View {
             if !keyboardVisible {
                 SundialNavView(
                     active: .subPage,
-                    onCaptureTap: { showCaptureSheet = true },
                     onHomeTap: { dismiss() },
                     onCirclesTap: { dismiss() }
                 )
@@ -177,12 +175,6 @@ struct NoteDetailEditView: View {
             VoiceMemoRecorderSheet { completed in
                 appendVoiceMemo(completed)
             }
-        }
-        .sheet(isPresented: $showCaptureSheet) {
-            CaptureSheetView()
-                .presentationDetents([.fraction(0.5)])
-                .presentationDragIndicator(.visible)
-                .presentationCornerRadius(28)
         }
         .confirmationDialog(
             "Delete this note?",

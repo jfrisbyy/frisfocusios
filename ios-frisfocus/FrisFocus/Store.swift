@@ -1399,19 +1399,6 @@ extension Store {
             .reduce(0, +)
     }
 
-    /// Sun brightness — score / goal ratio, floored at 5 %, capped at 100 %.
-    /// Drives the global opacity of every sun layer.
-    var sunBrightness: Double {
-        let goal = max(1, currentSeason.dailyGoal)
-        let progress = Double(todayScore) / Double(goal)
-        return max(0.05, min(progress, 1.0))
-    }
-
-    /// Sun scale — grows from 60 % at zero points to 100 % at goal.
-    var sunScale: Double {
-        0.6 + (sunBrightness * 0.4)
-    }
-
     /// The italic line that sits under the score. Reads the score against
     /// the goal and the current hour to choose a fitting phrase.
     var forwardSentence: String {
@@ -1810,23 +1797,6 @@ extension Store {
         return items
     }
 
-    /// Everything else from `todos`: future-dated items, undated items,
-    /// and pointless list-only items. Whatever doesn't qualify for
-    /// Today's Plan falls into Loose Ends. (The Loose Ends section is
-    /// removed from the homepage in Prompt 2g; the property survives
-    /// for now as a transitional read.)
-    var looseEnds: [Todo] {
-        let cal = Calendar.current
-        let today = self.today
-        return todos.filter { todo in
-            if let due = todo.dueDate, todo.pointValue != nil,
-               cal.isDate(due, inSameDayAs: today) || due < today {
-                return false
-            }
-            return true
-        }
-    }
-
     /// Dynamic subline for the unified Today's Plan section. Counts read
     /// live from the store and parts drop out when their count is zero.
     /// When the plan is empty, returns a quiet placeholder so the section
@@ -1838,7 +1808,7 @@ extension Store {
         }
         let blockCount = planBucketsToday.count
         let cadenceCount = todaysCadenceLinks.count
-        let alertCount = alerts.count
+        let needsYouCount = rankedNeedsYou.count
 
         if pinned == 0 && todoCount == 0 && blockCount == 0 && cadenceCount == 0 {
             return "no plan locked in yet"
@@ -1857,126 +1827,12 @@ extension Store {
         if cadenceCount > 0 {
             parts.append("\(cadenceCount) from Cadence")
         }
-        if alertCount > 0 {
-            parts.append("\(alertCount) need\(alertCount == 1 ? "s" : "") you")
+        if needsYouCount > 0 {
+            parts.append("\(needsYouCount) need\(needsYouCount == 1 ? "s" : "") you")
         }
         return parts.joined(separator: " · ")
     }
 
-    /// The Needs You list — Must-Dos that haven't been logged today
-    /// (after 10 AM) plus Should-Do drift across non-Quiet categories
-    /// where the most recent log is 7+ days old. Limited to one drift
-    /// alert per category to avoid flooding the section.
-    var alerts: [AlertItem] {
-        // A past day is history — nothing "needs you" there.
-        guard !isViewingPast else { return [] }
-        var result: [AlertItem] = []
-        let cal = Calendar.current
-        let now = Date()
-        let hour = cal.component(.hour, from: now)
-
-        // Quiet hours: nothing surfaces before 10 AM or after 10 PM so a
-        // reminder is always a gentle daytime nudge, never late-night
-        // pressure.
-        guard hour >= 10 && hour < 22 else { return [] }
-
-        // 1. Higher-value unfinished tasks pinned for today. Value-based
-        //    (replaces the retired MUST/SHOULD/COULD tiers): only items
-        //    worth at least the reminder threshold surface, so low-value
-        //    habits never nag. Highest value first.
-        let highValueOpen = tasks
-            .filter {
-                $0.isPinnedToday
-                    && $0.nominalValue >= reminderValueThreshold
-                    && !hasLogEntryToday(forTaskId: $0.id)
-            }
-            .sorted { $0.nominalValue > $1.nominalValue }
-
-        for task in highValueOpen {
-            let hasSkip = (task.skipPenalty ?? 0) < 0
-            let subtitle: String = {
-                if let penalty = task.skipPenalty, penalty < 0 {
-                    return "Worth \(task.nominalValue) · skipping pulls \u{2212}\(abs(penalty)) from the day"
-                }
-                return "Worth \(task.nominalValue) · still open today"
-            }()
-            result.append(AlertItem(
-                severity: hasSkip ? .red : .amber,
-                title: "\(task.title) is still open.",
-                subtitle: subtitle
-            ))
-        }
-
-        // Linked Cadence routines with an opt-in skip penalty not yet
-        // run. Value/penalty-based now — the retired tier no longer gates
-        // this. Routines without a skip penalty enrich, never pressure.
-        for link in todaysCadenceLinks where (link.skipPenalty ?? 0) < 0 {
-            guard !isCadenceLinkEarnedToday(link) else { continue }
-            let penalty = abs(link.skipPenalty ?? 0)
-            result.append(AlertItem(
-                severity: .red,
-                title: "\(link.routineName) hasn\u{2019}t been run \(link.runWord).",
-                subtitle: "Skipping it pulls \u{2212}\(penalty) from the day"
-            ))
-        }
-
-        // 2. Category drift in non-Quiet categories: the most recent
-        //    completion of a meaningful (>= threshold) task is 7+ days
-        //    ago (or never). One drift alert per category.
-        let quietCategories: Set<Category> = Set(
-            currentSeason.categories
-                .filter { $0.tier == .quiet }
-                .map(\.category)
-        )
-        var coveredCategories: Set<Category> = []
-
-        for task in tasks where !quietCategories.contains(task.category) && task.nominalValue >= reminderValueThreshold {
-            guard !coveredCategories.contains(task.category) else { continue }
-
-            let mostRecent = logEntries
-                .filter { $0.taskId == task.id && $0.entryType == .completed }
-                .map(\.date)
-                .max()
-
-            let daysSince: Int = {
-                guard let mostRecent else { return Int.max }
-                return cal.dateComponents([.day], from: mostRecent, to: now).day ?? Int.max
-            }()
-
-            guard daysSince >= 7 else { continue }
-            coveredCategories.insert(task.category)
-
-            let timePhrase: String = {
-                if daysSince >= 30 { return "in a while" }
-                return "in \(daysSince) days"
-            }()
-
-            result.append(AlertItem(
-                severity: .amber,
-                title: "No \(categoryDisplayName(task.category)) time logged \(timePhrase).",
-                subtitle: driftSubtitle(for: task.category)
-            ))
-        }
-
-        return result
-    }
-
-    /// True when the Needs You section should render at all.
-    var hasAlerts: Bool { !alerts.isEmpty }
-
-    /// Editorial nudge copy paired to each category for drift alerts.
-    private func driftSubtitle(for category: Category) -> String {
-        switch category {
-        case .creative: return "The EP doesn\u{2019}t write itself. Worth 15 min today?"
-        case .spiritual: return "Quiet time matters. A few minutes is enough."
-        case .fitness: return "The body forgets. Time for a session?"
-        case .health: return "Small habits compound. Pick one to do today."
-        case .work: return "Pick one small thing \u{2014} 30 minutes."
-        case .apartment: return "Small fixes pile up if you let them."
-        case .learning: return "The thread drops fast. Ten minutes holds it."
-        case .people: return "One message is enough to keep it alive."
-        }
-    }
 
     // MARK: - Notes
 
@@ -2366,59 +2222,6 @@ extension Store {
         guard !alreadyRecorded else { return }
 
         recordGoalCrossedSignal(score: scoreAfter, goal: goal)
-    }
-
-    /// Pin (or clear) a user-written headline for today. Clears any
-    /// prior override fact created today before appending the new one
-    /// so we never end up with stacked overrides. Passing `nil` (or
-    /// an empty/whitespace-only string) removes the override and
-    /// lets the generated headline surface again.
-    func setMySignalOverride(_ text: String?) {
-        let cal = Calendar.current
-        let today = cal.startOfDay(for: Date())
-
-        signalFacts.removeAll { fact in
-            fact.ownerId == currentUserId
-                && cal.isDate(fact.date, inSameDayAs: today)
-                && fact.userOverrideText != nil
-        }
-
-        let trimmed = text?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
-        if !trimmed.isEmpty {
-            var fact = SignalFact(
-                ownerId: currentUserId,
-                kind: .mustDo,
-                date: Date()
-            )
-            fact.userOverrideText = trimmed
-            signalFacts.append(fact)
-        }
-        persistAll()
-    }
-
-    /// The headline string for a friend, as *this* user is allowed to
-    /// see it. Prefers the engine's render of any locally-known
-    /// signal facts; falls back to the friend's seeded snapshot
-    /// fields (`todayScore`, `hitGoalToday`) when no facts exist —
-    /// still gated by `sharesWithMe`. Returns a quiet floor as a
-    /// last resort so a friend card always has something to render.
-    func headlineFromFriend(_ friend: Friend) -> String {
-        let theirFacts = signalFacts.filter { $0.ownerId == friend.id }
-        if !theirFacts.isEmpty {
-            return SignalEngine.headline(
-                for: friend.id,
-                facts: theirFacts,
-                clearance: friend.sharesWithMe
-            )
-        }
-
-        if friend.sharesWithMe.shareScore, let s = friend.todayScore {
-            return "\(s) logged today"
-        }
-        if friend.sharesWithMe.shareGoalStatus, let hit = friend.hitGoalToday {
-            return hit ? "Hit today\u{2019}s goal" : "Working toward today\u{2019}s goal"
-        }
-        return "Quiet today"
     }
 
     // MARK: - Circle task actions
@@ -4209,18 +4012,6 @@ extension Store {
         consumedCadenceEventIds = []
     }
 
-    /// "Start my season": clean slate, nameless placeholder season,
-    /// `.clean` mode. `needsSeasonSetup` then drives the jump into
-    /// guided setup.
-    func startCleanSeason() {
-        wipeAllData()
-        currentSeason = Store.emptySeason()
-        appMode = .clean
-        persistAppMode()
-        markAllDirty()
-        flushPendingSaves()
-    }
-
     /// "Explore a demo first": load the full sample sandbox and enter
     /// `.demo` mode so the marker shows. Pre-auth by design — nothing
     /// here ever touches the network or a real account.
@@ -4803,81 +4594,6 @@ extension Store {
         return created
     }
 
-    /// Send privately to one or more friends. Thin wrapper over
-    /// `sendDirect` kept for existing call sites.
-    @discardableResult
-    func sendDirectToFriends(
-        imageData: Data?,
-        type: MediaType,
-        caption: String?,
-        friendIds: [UUID],
-        durationSeconds: Double? = nil
-    ) -> [DirectShare] {
-        sendDirect(
-            imageData: imageData,
-            type: type,
-            caption: caption,
-            friendIds: friendIds,
-            circleIds: [],
-            durationSeconds: durationSeconds
-        )
-    }
-
-    /// Send privately to everyone in a circle. Thin wrapper over
-    /// `sendDirect`; returns the single created share.
-    @discardableResult
-    func sendDirectToCircle(
-        imageData: Data?,
-        type: MediaType,
-        caption: String?,
-        circleId: UUID,
-        durationSeconds: Double? = nil
-    ) -> DirectShare? {
-        sendDirect(
-            imageData: imageData,
-            type: type,
-            caption: caption,
-            friendIds: [],
-            circleIds: [circleId],
-            durationSeconds: durationSeconds
-        ).first
-    }
-
-    /// Every direct share involving the current user — outgoing (sent
-    /// by me) and incoming (sent to me) — newest first. Drives the
-    /// Direct surface.
-    var myDirectShares: [DirectShare] {
-        directShares
-            .filter { $0.authorId == currentUserId || $0.recipientFriendId == currentUserId }
-            .sorted { $0.createdAt > $1.createdAt }
-    }
-
-    /// Count of incoming shares the user hasn't opened yet. Drives the
-    /// "new" dot on the Direct entry.
-    var unreadDirectCount: Int {
-        directShares.filter {
-            $0.authorId != currentUserId
-                && $0.recipientFriendId == currentUserId
-                && $0.readAt == nil
-        }.count
-    }
-
-    /// Stamp an incoming share as opened. Idempotent; outgoing shares
-    /// are ignored.
-    func markDirectShareRead(_ id: UUID) {
-        guard let idx = directShares.firstIndex(where: { $0.id == id }),
-              directShares[idx].authorId != currentUserId,
-              directShares[idx].readAt == nil else { return }
-        directShares[idx].readAt = Date()
-        persistAll()
-    }
-
-    /// The media asset backing a direct share, if any.
-    func mediaAsset(forDirectShare share: DirectShare) -> MediaAsset? {
-        guard let id = share.mediaId else { return nil }
-        return mediaAssets.first { $0.id == id }
-    }
-
     /// Lookup a media asset by id.
     func media(by id: UUID) -> MediaAsset? {
         mediaAssets.first { $0.id == id }
@@ -4914,53 +4630,6 @@ extension Store {
     /// same caption-card fallback when its image file is gone.
     var myStoryThumbCaption: String? {
         activeMyStories.last(where: { $0.mediaId != nil })?.caption
-    }
-
-    /// "To Maya" / "To Morning Run" / "From Aaron" — the counterpart
-    /// label for a direct share, from the current user's point of view.
-    func directShareCounterpartLabel(_ share: DirectShare) -> String {
-        if share.authorId == currentUserId {
-            if let circleId = share.circleId {
-                return "To \(circle(by: circleId)?.name ?? "circle")"
-            }
-            if let rid = share.recipientFriendId {
-                return "To \(friend(by: rid)?.displayName ?? "friend")"
-            }
-            return "Sent"
-        }
-        return "From \(friend(by: share.authorId)?.displayName ?? "friend")"
-    }
-
-    /// The Proofs inbox, regrouped by person: one entry per friend the
-    /// user has traded 1:1 proofs/notes with, newest conversation
-    /// first. Circle sends are intentionally excluded — this surface is
-    /// person-to-person only; circle proofs live in the circle.
-    var directConversations: [DirectConversation] {
-        var latestByFriend: [UUID: DirectShare] = [:]
-        for share in directShares where share.circleId == nil {
-            let counterpartId: UUID?
-            if share.authorId == currentUserId {
-                counterpartId = share.recipientFriendId
-            } else if share.recipientFriendId == currentUserId {
-                counterpartId = share.authorId
-            } else {
-                counterpartId = nil
-            }
-            guard let fid = counterpartId else { continue }
-            if let existing = latestByFriend[fid], existing.createdAt >= share.createdAt {
-                continue
-            }
-            latestByFriend[fid] = share
-        }
-        return latestByFriend.compactMap { fid, latest -> DirectConversation? in
-            guard let friend = friend(by: fid) else { return nil }
-            return DirectConversation(
-                friend: friend,
-                latest: latest,
-                unreadCount: unreadCount(fromFriendId: fid)
-            )
-        }
-        .sorted { $0.latest.createdAt > $1.latest.createdAt }
     }
 
     /// Mark a received cheer as read. Cheers stay visible for the
@@ -5578,20 +5247,6 @@ extension Store {
 
     // MARK: - 1:1 proof / message thread
 
-    /// Every proof + message exchanged 1:1 with this friend (both
-    /// directions), oldest → newest so a thread reads top to bottom.
-    /// Circle sends are excluded — this is the private thread.
-    func thread(withFriendId friendId: UUID) -> [DirectShare] {
-        directShares
-            .filter { share in
-                share.circleId == nil && (
-                    (share.authorId == currentUserId && share.recipientFriendId == friendId) ||
-                    (share.authorId == friendId && share.recipientFriendId == currentUserId)
-                )
-            }
-            .sorted { $0.createdAt < $1.createdAt }
-    }
-
     /// Count of unopened incoming shares from this friend.
     func unreadCount(fromFriendId friendId: UUID) -> Int {
         directShares.filter {
@@ -5599,101 +5254,6 @@ extension Store {
                 && $0.recipientFriendId == currentUserId
                 && $0.readAt == nil
         }.count
-    }
-
-    /// Most recent unopened incoming share from this friend, if any.
-    /// Drives the activity-row "lit" affordance + preview line.
-    func latestUnread(fromFriendId friendId: UUID) -> DirectShare? {
-        directShares
-            .filter { $0.authorId == friendId && $0.recipientFriendId == currentUserId && $0.readAt == nil }
-            .max { $0.createdAt < $1.createdAt }
-    }
-
-    /// The newest share in the 1:1 thread, either direction.
-    func latestShare(withFriendId friendId: UUID) -> DirectShare? {
-        thread(withFriendId: friendId).last
-    }
-
-    /// Mark every incoming share from this friend as read. Idempotent.
-    func markThreadRead(withFriendId friendId: UUID) {
-        var changed = false
-        for idx in directShares.indices
-        where directShares[idx].authorId == friendId
-            && directShares[idx].recipientFriendId == currentUserId
-            && directShares[idx].readAt == nil {
-            directShares[idx].readAt = Date()
-            changed = true
-        }
-        if changed { persistAll() }
-    }
-
-    /// Send a text-only note (a calm "message") to a friend in their
-    /// 1:1 thread. Empty strings drop silently.
-    func sendNote(toFriendId friendId: UUID, text: String) {
-        let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !trimmed.isEmpty, friend(by: friendId) != nil else { return }
-        directShares.insert(
-            DirectShare(
-                authorId: currentUserId,
-                recipientFriendId: friendId,
-                circleId: nil,
-                caption: trimmed,
-                mediaId: nil,
-                createdAt: Date()
-            ),
-            at: 0
-        )
-        persistAll()
-    }
-
-    // MARK: - Proof watching
-
-    /// Incoming proofs from this friend the user hasn't watched yet,
-    /// oldest → newest. Drives the chat pill's "tap to view" state and
-    /// the play queue (watch several in a row).
-    func unwatchedProofs(fromFriendId friendId: UUID) -> [DirectShare] {
-        directShares
-            .filter {
-                $0.circleId == nil
-                    && $0.isProof
-                    && $0.authorId == friendId
-                    && $0.recipientFriendId == currentUserId
-                    && $0.viewedAt == nil
-            }
-            .sorted { $0.createdAt < $1.createdAt }
-    }
-
-    /// The ordered run of proofs to play when the user taps `share` in
-    /// the thread. Tapping an unwatched incoming proof rolls the whole
-    /// run of that friend's unwatched proofs from the tapped one onward
-    /// (watch several in a row); tapping your own or an already-watched
-    /// proof just replays that single one.
-    func proofPlayQueue(startingAt share: DirectShare) -> [DirectShare] {
-        guard share.isProof else { return [] }
-        let isIncomingUnwatched = share.authorId != currentUserId
-            && share.recipientFriendId == currentUserId
-            && share.viewedAt == nil
-        guard isIncomingUnwatched else { return [share] }
-        let queue = unwatchedProofs(fromFriendId: share.authorId)
-        guard let idx = queue.firstIndex(where: { $0.id == share.id }) else { return [share] }
-        return Array(queue[idx...])
-    }
-
-    /// Stamp a proof as watched. Also clears its incoming `readAt` so
-    /// the conversation badge can never disagree with the watched
-    /// state. Idempotent; safe to call on any share.
-    func markProofViewed(_ id: UUID) {
-        guard let idx = directShares.firstIndex(where: { $0.id == id }) else { return }
-        var changed = false
-        if directShares[idx].viewedAt == nil {
-            directShares[idx].viewedAt = Date()
-            changed = true
-        }
-        if directShares[idx].authorId != currentUserId && directShares[idx].readAt == nil {
-            directShares[idx].readAt = Date()
-            changed = true
-        }
-        if changed { persistAll() }
     }
 
     // MARK: - Own-story seen count

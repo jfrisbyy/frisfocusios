@@ -2,10 +2,10 @@
 gap: REQ-286
 command: bash scripts/verify/sql.sh backend/tests/sql/own_rows.sql
 command_sha256: b8314bd706a2e34fe18af2d33889bb71631ab5f57cfa9be89f16b8d4470d0ea9
-commit: 186104d88a385d3423c6eec8c85a9a2940f676c9
-tree: 5716fec53db9827cd6183097d5ff6c26e4cf87f3
-started: 2026-12-21T19:28:48+00:00
-finished: 2026-12-21T19:28:50+00:00
+commit: 0bc646c367b916478428d84e24ebd524bfdcb49a
+tree: 778fe07d75c349a73c824e81ae75d95a1110a74e
+started: 2026-12-21T19:34:56+00:00
+finished: 2026-12-21T19:34:58+00:00
 exit_code: 0
 timed_out: false
 --- output ---

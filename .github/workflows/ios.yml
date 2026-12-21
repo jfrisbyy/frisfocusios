@@ -158,3 +158,10 @@ jobs:
             sudo -E bash scripts/verify/sql.sh "$t" || status=1
           done
           exit $status
+
+      - name: types.ts matches the migrated schema
+        run: |
+          export SQL_SCHEMA_OUT="$RUNNER_TEMP/frisfocus-schema.txt"
+          sudo -E bash scripts/verify/sql.sh backend/tests/sql/migrations_apply.sql
+          sudo chmod a+r "$SQL_SCHEMA_OUT"
+          (cd backend/functions/_shared && deno test --allow-env --allow-read --allow-net --filter 'types match schema')

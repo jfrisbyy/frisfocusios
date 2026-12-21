@@ -35,8 +35,9 @@ enum SundialDestination: Equatable {
 
 struct SundialNavView: View {
     let active: SundialDestination
-    /// Retained for call-site compatibility; no longer surfaced in the
-    /// minimal pill (capture moved into Today's Plan).
+    /// Dead: never surfaced in the minimal pill (capture moved into
+    /// Today's Plan). Its last caller is CircleDetailView; delete this
+    /// parameter together with that argument.
     var onCaptureTap: () -> Void = {}
     let onHomeTap: () -> Void
     let onCirclesTap: () -> Void

@@ -1253,11 +1253,12 @@ struct SharePreviewView: View {
                 )
             }
             if !audience.friendIds.isEmpty {
-                store.sendDirectToFriends(
+                store.sendDirect(
                     imageData: mediaData,
                     type: mediaType,
                     caption: nil,
                     friendIds: Array(audience.friendIds),
+                    circleIds: [],
                     durationSeconds: duration
                 )
             }

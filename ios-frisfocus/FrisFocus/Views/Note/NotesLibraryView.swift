@@ -35,7 +35,6 @@ struct NotesLibraryView: View {
     @State private var query: String = ""
     @State private var pushedFolder: NoteFolder? = nil
     @State private var showManage: Bool = false
-    @State private var showCaptureSheet: Bool = false
 
     var body: some View {
         ZStack(alignment: .bottom) {
@@ -76,7 +75,6 @@ struct NotesLibraryView: View {
 
             SundialNavView(
                 active: .subPage,
-                onCaptureTap: { showCaptureSheet = true },
                 onHomeTap: {
                     UIImpactFeedbackGenerator(style: .light).impactOccurred()
                     dismiss()
@@ -95,12 +93,6 @@ struct NotesLibraryView: View {
         .sheet(isPresented: $showManage) {
             ManageFoldersSheetView()
                 .presentationDetents([.large])
-        }
-        .sheet(isPresented: $showCaptureSheet) {
-            CaptureSheetView()
-                .presentationDetents([.fraction(0.5)])
-                .presentationDragIndicator(.visible)
-                .presentationCornerRadius(28)
         }
     }
 

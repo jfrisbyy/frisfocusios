@@ -2,10 +2,10 @@
 gap: REQ-285
 command: bash scripts/verify/sql.sh backend/tests/sql/diagnostics.sql
 command_sha256: 2bfd9c5cb196afbe29ac1779ba918c3b31eaea148512823649e3b3c246909537
-commit: 186104d88a385d3423c6eec8c85a9a2940f676c9
-tree: 5716fec53db9827cd6183097d5ff6c26e4cf87f3
-started: 2026-12-21T19:28:46+00:00
-finished: 2026-12-21T19:28:48+00:00
+commit: 0bc646c367b916478428d84e24ebd524bfdcb49a
+tree: dc5652315e3195e19e008703414235b5bf92614c
+started: 2026-12-21T19:34:53+00:00
+finished: 2026-12-21T19:34:56+00:00
 exit_code: 0
 timed_out: false
 --- output ---

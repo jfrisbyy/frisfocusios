@@ -18,8 +18,8 @@
 import Foundation
 
 /// Pure-function helper, no state. Each call is `(facts, clearance)`
-/// in, `String` out. The Store calls into this from
-/// `headlineFromFriend(_:)` so views stay simple.
+/// in, `String` out. The sharing-settings "how friends see you"
+/// preview calls into this directly.
 struct SignalEngine {
 
     /// Lower number = higher priority. Thresholds always win.

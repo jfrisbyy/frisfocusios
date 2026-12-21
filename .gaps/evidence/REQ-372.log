@@ -2,17 +2,17 @@
 gap: REQ-372
 command: bash scripts/verify/deno.sh season-setup 'quota limits' && bash scripts/verify/deno.sh task-tune 'quota limits' && bash scripts/verify/deno.sh todays-read 'quota limits'
 command_sha256: c0c103bf0f9c7c44b21eb55e7f63e7508ec2a6717ce260b5d8af8b4888d39c3d
-commit: 9ce198356a0465ece311f052eff0e4c31e6fbe46
-tree: 0bd23cb1442a2b542d2f05588a47235822026f1e
-started: 2026-12-21T19:19:48+00:00
-finished: 2026-12-21T19:19:50+00:00
+commit: 0bc646c367b916478428d84e24ebd524bfdcb49a
+tree: 21a3466a5a78a74a533d86c027a1c80200bd6b49
+started: 2026-12-21T19:35:06+00:00
+finished: 2026-12-21T19:35:09+00:00
 exit_code: 0
 timed_out: false
 --- output ---
 running 4 tests from ./backend/functions/season-setup/index_test.ts
-quota limits are 80 per hour and 200 per day ... ok (574µs)
-quota limits: call 81 in an hour gets 429 without calling the model ... ok (16ms)
-quota limits: call 201 in a day gets 429 without calling the model ... ok (721µs)
+quota limits are 80 per hour and 200 per day ... ok (474µs)
+quota limits: call 81 in an hour gets 429 without calling the model ... ok (17ms)
+quota limits: call 201 in a day gets 429 without calling the model ... ok (722µs)
 quota limits: an unreadable ledger fails closed with 503 and no model call ...
 ------- output -------
 [rateLimit] season-setup: metering unavailable, refusing Error: db down
@@ -26,11 +26,11 @@ quota limits: an unreadable ledger fails closed with 503 and no model call ...
 ----- output end -----
 quota limits: an unreadable ledger fails closed with 503 and no model call ... ok (1ms)
 
-ok | 4 passed | 0 failed | 9 filtered out (24ms)
+ok | 4 passed | 0 failed | 9 filtered out (23ms)
 running 4 tests from ./backend/functions/task-tune/quota_test.ts
-quota limits: task-tune allows 60 per hour and 150 per day ... ok (2ms)
-quota limits: the 61st call in an hour gets 429 and the model is not called ... ok (8ms)
-quota limits: the 151st call in a day gets 429 and the model is not called ... ok (846µs)
+quota limits: task-tune allows 60 per hour and 150 per day ... ok (729µs)
+quota limits: the 61st call in an hour gets 429 and the model is not called ... ok (11ms)
+quota limits: the 151st call in a day gets 429 and the model is not called ... ok (1ms)
 quota limits: a failing ledger refuses with 503 and the model is not called ...
 ------- post-test output -------
 [rateLimit] task-tune: metering unavailable, refusing Error: db down
@@ -42,13 +42,13 @@ quota limits: a failing ledger refuses with 503 and the model is not called ...
     at async exitSanitizer (ext:cli/40_test.js:201:27)
     at async outerWrapped (ext:cli/40_test.js:239:22)
 ----- post-test output end -----
-quota limits: a failing ledger refuses with 503 and the model is not called ... ok (1ms)
+quota limits: a failing ledger refuses with 503 and the model is not called ... ok (2ms)
 
-ok | 4 passed | 0 failed | 10 filtered out (227ms)
+ok | 4 passed | 0 failed | 10 filtered out (278ms)
 running 4 tests from ./backend/functions/todays-read/index_test.ts
-quota limits are 10 per hour and 30 per day ... ok (446µs)
-quota limits: the 11th call within an hour gets 429 without calling the model ... ok (9ms)
-quota limits: the 31st call within a day gets 429 without calling the model ... ok (2ms)
+quota limits are 10 per hour and 30 per day ... ok (547µs)
+quota limits: the 11th call within an hour gets 429 without calling the model ... ok (11ms)
+quota limits: the 31st call within a day gets 429 without calling the model ... ok (3ms)
 quota limits: a failing ledger refuses with 503 and never calls the model ...
 ------- output -------
 [rateLimit] todays-read: metering unavailable, refusing Error: db down
@@ -60,7 +60,7 @@ quota limits: a failing ledger refuses with 503 and never calls the model ...
     at async exitSanitizer (ext:cli/40_test.js:201:27)
     at async outerWrapped (ext:cli/40_test.js:239:22)
 ----- output end -----
-quota limits: a failing ledger refuses with 503 and never calls the model ... ok (1ms)
+quota limits: a failing ledger refuses with 503 and never calls the model ... ok (2ms)
 
-ok | 4 passed | 0 failed | 7 filtered out (18ms)
+ok | 4 passed | 0 failed | 7 filtered out (23ms)
 

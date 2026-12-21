@@ -2,18 +2,18 @@
 gap: REQ-012
 command: bash scripts/verify/deno.sh delete-account 'erases everything' && bash scripts/verify/sql.sh backend/tests/sql/account_delete_coverage.sql
 command_sha256: df284be2582b08a4680e4b55630aa6c6a3f951dd9f4c45a913e9718e74d3cf9b
-commit: 4671ea4100a7dd7d71870facee32996bfc330b1c
-tree: 1ec919cbcc5df7b5d5842b7966696f02511fbe9b
-started: 2026-12-21T19:33:19+00:00
-finished: 2026-12-21T19:33:22+00:00
+commit: 0bc646c367b916478428d84e24ebd524bfdcb49a
+tree: 47a0dafaedee634137d730fb8a4d058a8f44a843
+started: 2026-12-21T19:38:31+00:00
+finished: 2026-12-21T19:38:34+00:00
 exit_code: 0
 timed_out: false
 --- output ---
 running 2 tests from ./backend/functions/delete-account/index_test.ts
-delete-account erases everything: every user-owned table and bucket, profile last ... ok (41ms)
-delete-account erases everything: every bucket in the migrations is covered ... ok (8ms)
+delete-account erases everything: every user-owned table and bucket, profile last ... ok (35ms)
+delete-account erases everything: every bucket in the migrations is covered ... ok (7ms)
 
-ok | 2 passed | 0 failed | 5 filtered out (170ms)
+ok | 2 passed | 0 failed | 5 filtered out (175ms)
 == backend/tests/sql/account_delete_coverage.sql
 all SQL checks passed
 

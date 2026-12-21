@@ -23,7 +23,6 @@ struct FolderDetailView: View {
     @Environment(\.dismiss) private var dismiss
 
     @State private var showManage: Bool = false
-    @State private var showCaptureSheet: Bool = false
 
     var body: some View {
         ZStack(alignment: .bottom) {
@@ -43,7 +42,6 @@ struct FolderDetailView: View {
 
             SundialNavView(
                 active: .subPage,
-                onCaptureTap: { showCaptureSheet = true },
                 onHomeTap: {
                     UIImpactFeedbackGenerator(style: .light).impactOccurred()
                     dismiss()
@@ -59,12 +57,6 @@ struct FolderDetailView: View {
         .sheet(isPresented: $showManage) {
             ManageFoldersSheetView()
                 .presentationDetents([.large])
-        }
-        .sheet(isPresented: $showCaptureSheet) {
-            CaptureSheetView()
-                .presentationDetents([.fraction(0.5)])
-                .presentationDragIndicator(.visible)
-                .presentationCornerRadius(28)
         }
     }
 

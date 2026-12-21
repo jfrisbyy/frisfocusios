@@ -1,0 +1,35 @@
+# finish-gaps evidence
+gap: REQ-288
+command: SQL_SCHEMA_OUT="${TMPDIR:-/tmp}/frisfocus-schema.txt" bash scripts/verify/sql.sh backend/tests/sql/migrations_apply.sql && SQL_SCHEMA_OUT="${TMPDIR:-/tmp}/frisfocus-schema.txt" bash scripts/verify/deno.sh _shared 'types match schema'
+command_sha256: 0a956b25a45468a87c5c80eece3a6a2999c728bfc2d4951a4aaea131f274cc12
+commit: 0bc646c367b916478428d84e24ebd524bfdcb49a
+tree: 47a0dafaedee634137d730fb8a4d058a8f44a843
+started: 2026-12-21T19:38:22+00:00
+finished: 2026-12-21T19:38:26+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+== backend/tests/sql/migrations_apply.sql
+all SQL checks passed
+running 1 test from ./backend/functions/_shared/types_test.ts
+types match schema ... ok (40ms)
+
+ok | 1 passed | 0 failed | 20 filtered out (192ms)
+
+psql:backend/migrations/20260609214038_diagnose-cadence-routines-readonly.sql:26: WARNING:  CADENCE_DIAG counts routines=0 events=0 entitlements=0 profiles=0
+psql:backend/migrations/20260609221210_diag-esengo-readside-2.sql:20: WARNING:  ESENGODIAG db=postgres routines=0 events=0 unconsumed=0 entitlements=0 profiles=0
+psql:backend/migrations/20260609222053_esengo-readside-diagnostic.sql:22: WARNING:  ESENGO_DIAG counts routines=0 events=0 entitlements=0 profiles=0
+psql:backend/migrations/20260610033018_esengo-readside-diagnostic.sql:33: WARNING:  ESENGO_DIAG profiles_total=0
+psql:backend/migrations/20260610033018_esengo-readside-diagnostic.sql:33: WARNING:  ESENGO_DIAG routines_total=0
+psql:backend/migrations/20260610033018_esengo-readside-diagnostic.sql:33: WARNING:  ESENGO_DIAG events_total=0
+psql:backend/migrations/20260610033018_esengo-readside-diagnostic.sql:33: WARNING:  ESENGO_DIAG entitlements_total=0
+psql:backend/migrations/20260610033018_esengo-readside-diagnostic.sql:33: WARNING:  ESENGO_DIAG user_id_fn=[CREATE OR REPLACE FUNCTION public.user_id()
+ RETURNS text
+ LANGUAGE sql
+ STABLE
+ SET search_path TO 'public', 'pg_catalog'
+AS $function$
+  select nullif(current_setting('request.jwt.claims', true)::json->>'sub', '')::text;
+$function$
+]
+

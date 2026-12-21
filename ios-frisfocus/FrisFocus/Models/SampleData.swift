@@ -84,34 +84,6 @@ struct OneShotItem: Identifiable {
     let isHero: Bool      // true for the "Call grandma" card in Today's Few
 }
 
-// MARK: - Alert
-
-enum AlertSeverity {
-    case red
-    case amber
-
-    var color: Color {
-        switch self {
-        case .red: return Theme.alertRed
-        case .amber: return Theme.alertAmber
-        }
-    }
-
-    var iconName: String {
-        switch self {
-        case .red: return "exclamationmark.triangle"
-        case .amber: return "clock.badge.exclamationmark"
-        }
-    }
-}
-
-struct AlertItem: Identifiable {
-    let id = UUID()
-    let severity: AlertSeverity
-    let title: String
-    let subtitle: String
-}
-
 // MARK: - Note zone
 
 struct NoteEntry: Identifiable {
@@ -121,30 +93,11 @@ struct NoteEntry: Identifiable {
     let body: String
 }
 
-struct VoiceMemo: Identifiable {
-    let id = UUID()
-    let duration: String   // e.g. "1:47"
-    let subtitle: String
-}
-
 struct FolderTag: Identifiable {
     let id = UUID()
     let name: String
     let backgroundColor: Color
     let textColor: Color
-}
-
-// MARK: - Signal zone
-
-struct CircleEntry: Identifiable {
-    let id = UUID()
-    let initial: String
-    let avatarColor: Color
-    let name: String
-    let dayScore: Int
-    let season: String
-    let hasFlame: Bool
-    let status: String
 }
 
 // MARK: - Sample data container
@@ -187,27 +140,6 @@ enum SampleData {
         isHero: true
     )
 
-    // Loose Ends
-    static let looseEnds: [OneShotItem] = [
-        OneShotItem(title: "Doctor — annual physical", due: "Thu 2pm", points: 6, isHero: false),
-        OneShotItem(title: "Email landlord about the radiator", due: "today", points: 2, isHero: false),
-        OneShotItem(title: "Replace bathroom lightbulb", due: "no rush", points: nil, isHero: false)
-    ]
-
-    // Needs You
-    static let alerts: [AlertItem] = [
-        AlertItem(
-            severity: .red,
-            title: "Morning prayer + reading hasn’t been logged today.",
-            subtitle: "Must-Do · skipping it pulls −5 from the day"
-        ),
-        AlertItem(
-            severity: .amber,
-            title: "No Creative time logged in 6 days.",
-            subtitle: "The EP doesn’t write itself. Worth 15 min today?"
-        )
-    ]
-
     // Note zone
     static let noteEntry = NoteEntry(
         time: "8:14 AM",
@@ -215,36 +147,9 @@ enum SampleData {
         body: "Slept rough. Mind kept circling the v2 onboarding — the empty state copy still isn’t right. Going to lift first to clear it, then sit with the screen. Don’t open Slack until after."
     )
 
-    static let voiceMemo = VoiceMemo(
-        duration: "1:47",
-        subtitle: "A verse idea for Northup that came on the walk"
-    )
-
     static let folders: [FolderTag] = [
         FolderTag(name: "Songs", backgroundColor: Theme.folderSongsBg, textColor: Theme.folderSongsText),
         FolderTag(name: "Prayer", backgroundColor: Theme.folderPrayerBg, textColor: Theme.folderPrayerText),
         FolderTag(name: "Work", backgroundColor: Theme.folderWorkBg, textColor: Theme.folderWorkText)
-    ]
-
-    // Signal zone
-    static let circleEntries: [CircleEntry] = [
-        CircleEntry(
-            initial: "A",
-            avatarColor: Theme.alertGreen,
-            name: "Aaron",
-            dayScore: 38,
-            season: "Heal Season",
-            hasFlame: true,
-            status: "Hit gym + got back to writing for the first time in a week. Trying to remember it doesn’t have to be perfect."
-        ),
-        CircleEntry(
-            initial: "M",
-            avatarColor: Theme.categoryCreative,
-            name: "Madison",
-            dayScore: 12,
-            season: "Reset Season",
-            hasFlame: false,
-            status: "Slow morning. Just got out of bed lol. Going to lock in this afternoon though."
-        )
     ]
 }

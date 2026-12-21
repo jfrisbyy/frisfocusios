@@ -58,13 +58,19 @@ struct DirectShare: Codable, Identifiable {
     var isProofWatched: Bool { viewedAt != nil }
 }
 
-/// One row in the Proofs inbox — a person you've privately traded
-/// proofs/notes with, plus the most recent exchange (for the preview
-/// line + timestamp) and how many of their sends are still unread.
-/// Derived from `DirectShare`s on demand; never persisted.
-struct DirectConversation: Identifiable {
-    let friend: Friend
-    let latest: DirectShare
-    let unreadCount: Int
-    var id: UUID { friend.id }
+/// Shared formatting for direct-share timestamps (proof player, Proofs
+/// inbox rows).
+nonisolated enum DirectShareFormat {
+    /// "just now" / "12 min ago" / "3 hr ago" / "2 d ago" — warmth of
+    /// elapsed time rather than a countdown, matching the story player.
+    static func elapsed(from date: Date) -> String {
+        let seconds = Int(Date().timeIntervalSince(date))
+        if seconds < 60 { return "just now" }
+        let minutes = seconds / 60
+        if minutes < 60 { return "\(minutes) min ago" }
+        let hours = minutes / 60
+        if hours < 24 { return "\(hours) hr ago" }
+        let days = hours / 24
+        return days == 1 ? "1 d ago" : "\(days) d ago"
+    }
 }

@@ -18,6 +18,35 @@ export type Database = {
   }
   public: {
     Tables: {
+      ai_usage: {
+        Row: {
+          created_at: string
+          fn: string
+          id: number
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          fn: string
+          id?: number
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          fn?: string
+          id?: number
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ai_usage_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       blocks: {
         Row: {
           blocked_id: string
@@ -57,6 +86,7 @@ export type Database = {
       cadence_outcome_events: {
         Row: {
           account_id: string
+          client_event_id: string | null
           consumed_by_frisfocus: boolean
           created_at: string
           event_type: string
@@ -69,6 +99,7 @@ export type Database = {
         }
         Insert: {
           account_id: string
+          client_event_id?: string | null
           consumed_by_frisfocus?: boolean
           created_at?: string
           event_type: string
@@ -81,6 +112,7 @@ export type Database = {
         }
         Update: {
           account_id?: string
+          client_event_id?: string | null
           consumed_by_frisfocus?: boolean
           created_at?: string
           event_type?: string
@@ -694,6 +726,42 @@ export type Database = {
           },
         ]
       }
+      diagnostics_events: {
+        Row: {
+          app_version: string | null
+          created_at: string
+          detail: Json | null
+          id: string
+          install_id: string
+          kind: string
+          name: string
+          occurred_at: string
+          os_version: string | null
+        }
+        Insert: {
+          app_version?: string | null
+          created_at?: string
+          detail?: Json | null
+          id?: string
+          install_id: string
+          kind: string
+          name: string
+          occurred_at: string
+          os_version?: string | null
+        }
+        Update: {
+          app_version?: string | null
+          created_at?: string
+          detail?: Json | null
+          id?: string
+          install_id?: string
+          kind?: string
+          name?: string
+          occurred_at?: string
+          os_version?: string | null
+        }
+        Relationships: []
+      }
       direct_messages: {
         Row: {
           body: string | null
@@ -872,6 +940,51 @@ export type Database = {
           },
           {
             foreignKeyName: "focus_participants_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      focus_shared_tasks: {
+        Row: {
+          block_id: string
+          created_at: string
+          done: boolean
+          id: string
+          task_id: string
+          title: string
+          user_id: string
+        }
+        Insert: {
+          block_id: string
+          created_at?: string
+          done?: boolean
+          id?: string
+          task_id: string
+          title: string
+          user_id: string
+        }
+        Update: {
+          block_id?: string
+          created_at?: string
+          done?: boolean
+          id?: string
+          task_id?: string
+          title?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "focus_shared_tasks_block_id_fkey"
+            columns: ["block_id"]
+            isOneToOne: false
+            referencedRelation: "focus_blocks"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "focus_shared_tasks_user_id_fkey"
             columns: ["user_id"]
             isOneToOne: false
             referencedRelation: "profiles"
@@ -1077,6 +1190,68 @@ export type Database = {
           },
         ]
       }
+      moderation_actions: {
+        Row: {
+          action: string
+          created_at: string
+          id: number
+          moderator_id: string
+          note: string | null
+          report_id: string | null
+          subject_user_id: string | null
+          target_id: string | null
+          target_kind: string | null
+        }
+        Insert: {
+          action: string
+          created_at?: string
+          id?: number
+          moderator_id: string
+          note?: string | null
+          report_id?: string | null
+          subject_user_id?: string | null
+          target_id?: string | null
+          target_kind?: string | null
+        }
+        Update: {
+          action?: string
+          created_at?: string
+          id?: number
+          moderator_id?: string
+          note?: string | null
+          report_id?: string | null
+          subject_user_id?: string | null
+          target_id?: string | null
+          target_kind?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "moderation_actions_report_id_fkey"
+            columns: ["report_id"]
+            isOneToOne: false
+            referencedRelation: "reports"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      mutes: {
+        Row: {
+          created_at: string
+          muted_id: string
+          muter_id: string
+        }
+        Insert: {
+          created_at?: string
+          muted_id: string
+          muter_id: string
+        }
+        Update: {
+          created_at?: string
+          muted_id?: string
+          muter_id?: string
+        }
+        Relationships: []
+      }
       note_folders: {
         Row: {
           color_key: string
@@ -1142,6 +1317,32 @@ export type Database = {
           voice_memos?: Json
         }
         Relationships: []
+      }
+      notification_preferences: {
+        Row: {
+          disabled_kinds: string[]
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          disabled_kinds?: string[]
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          disabled_kinds?: string[]
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "notification_preferences_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       pact_completions: {
         Row: {
@@ -1316,41 +1517,129 @@ export type Database = {
         }
         Relationships: []
       }
+      proof_library: {
+        Row: {
+          caption: string | null
+          captured_at: string
+          created_at: string
+          duration: number | null
+          id: string
+          kind: string
+          media_path: string | null
+          milestone_id: string | null
+          note_id: string | null
+          shared_to: string[]
+          task_id: string | null
+          todo_id: string | null
+          user_id: string
+        }
+        Insert: {
+          caption?: string | null
+          captured_at: string
+          created_at?: string
+          duration?: number | null
+          id?: string
+          kind: string
+          media_path?: string | null
+          milestone_id?: string | null
+          note_id?: string | null
+          shared_to?: string[]
+          task_id?: string | null
+          todo_id?: string | null
+          user_id: string
+        }
+        Update: {
+          caption?: string | null
+          captured_at?: string
+          created_at?: string
+          duration?: number | null
+          id?: string
+          kind?: string
+          media_path?: string | null
+          milestone_id?: string | null
+          note_id?: string | null
+          shared_to?: string[]
+          task_id?: string | null
+          todo_id?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "proof_library_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       reports: {
         Row: {
+          circle_id: string | null
           created_at: string
           details: string | null
+          golden_hour_post_id: string | null
           id: string
           message_id: string | null
           reason: string
           reported_user_id: string | null
           reporter_id: string
+          reviewed_at: string | null
+          reviewer_id: string | null
+          reviewer_note: string | null
+          status: string
           story_comment_id: string | null
           story_post_id: string | null
         }
         Insert: {
+          circle_id?: string | null
           created_at?: string
           details?: string | null
+          golden_hour_post_id?: string | null
           id?: string
           message_id?: string | null
           reason: string
           reported_user_id?: string | null
           reporter_id: string
+          reviewed_at?: string | null
+          reviewer_id?: string | null
+          reviewer_note?: string | null
+          status?: string
           story_comment_id?: string | null
           story_post_id?: string | null
         }
         Update: {
+          circle_id?: string | null
           created_at?: string
           details?: string | null
+          golden_hour_post_id?: string | null
           id?: string
           message_id?: string | null
           reason?: string
           reported_user_id?: string | null
           reporter_id?: string
+          reviewed_at?: string | null
+          reviewer_id?: string | null
+          reviewer_note?: string | null
+          status?: string
           story_comment_id?: string | null
           story_post_id?: string | null
         }
         Relationships: [
+          {
+            foreignKeyName: "reports_circle_id_fkey"
+            columns: ["circle_id"]
+            isOneToOne: false
+            referencedRelation: "circles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "reports_golden_hour_post_id_fkey"
+            columns: ["golden_hour_post_id"]
+            isOneToOne: false
+            referencedRelation: "golden_hour_posts"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "reports_message_id_fkey"
             columns: ["message_id"]
@@ -1622,23 +1911,60 @@ export type Database = {
           },
         ]
       }
-      test_engine_state: {
+      suspensions: {
         Row: {
-          data: Json
-          id: string
-          last_run_at: string | null
+          created_at: string
+          reason: string | null
+          user_id: string
         }
         Insert: {
-          data?: Json
-          id: string
-          last_run_at?: string | null
+          created_at?: string
+          reason?: string | null
+          user_id: string
         }
         Update: {
-          data?: Json
-          id?: string
-          last_run_at?: string | null
+          created_at?: string
+          reason?: string | null
+          user_id?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "suspensions_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      walkthrough_progress: {
+        Row: {
+          seen_lessons: string[]
+          tour_completed: boolean
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          seen_lessons?: string[]
+          tour_completed?: boolean
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          seen_lessons?: string[]
+          tour_completed?: boolean
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "walkthrough_progress_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
       }
     }
     Views: {
@@ -1647,6 +1973,9 @@ export type Database = {
     Functions: {
       are_friends: { Args: { other_id: string }; Returns: boolean }
       can_see_story: { Args: { p_post_id: string }; Returns: boolean }
+      can_see_story_media: { Args: { p_name: string }; Returns: boolean }
+      circle_join_rule: { Args: { p_circle_id: string }; Returns: string }
+      claim_device_token: { Args: { p_token: string }; Returns: undefined }
       discover_public_circles: {
         Args: { search?: string }
         Returns: {
@@ -1676,10 +2005,29 @@ export type Database = {
           user_id: string
         }[]
       }
+      golden_hour_fire_at: {
+        Args: { p_circle_id: string; p_day: string }
+        Returns: string
+      }
+      golden_hour_media_unblocked: {
+        Args: { p_name: string }
+        Returns: boolean
+      }
+      golden_hour_post_guard: { Args: never; Returns: unknown }
+      golden_hour_surprise_minute: {
+        Args: { p_circle_id: string; p_day: string }
+        Returns: number
+      }
+      has_golden_hour_post: {
+        Args: { p_circle_id: string; p_day: string }
+        Returns: boolean
+      }
       in_focus_block: { Args: { p_block_id: string }; Returns: boolean }
       is_blocked: { Args: { other_id: string }; Returns: boolean }
       is_circle_member: { Args: { p_circle_id: string }; Returns: boolean }
+      is_muted: { Args: { other_id: string }; Returns: boolean }
       is_pact_member: { Args: { p_pact_id: string }; Returns: boolean }
+      is_suspended: { Args: { p_user_id: string }; Returns: boolean }
       match_contact_keys: {
         Args: { p_emails: string[]; p_phone_hashes: string[] }
         Returns: {
@@ -1694,6 +2042,8 @@ export type Database = {
       }
       my_circle_role: { Args: { p_circle_id: string }; Returns: string }
       owns_circle: { Args: { p_circle_id: string }; Returns: boolean }
+      prune_ai_usage: { Args: never; Returns: undefined }
+      run_media_sweep: { Args: { p_function: string }; Returns: undefined }
       search_people: {
         Args: { q: string }
         Returns: {
@@ -1705,6 +2055,14 @@ export type Database = {
         }[]
       }
       shares_circle_with: { Args: { other_id: string }; Returns: boolean }
+      touch_focus_participant_for_shared_tasks: {
+        Args: never
+        Returns: unknown
+      }
+      transfer_circle_ownership: {
+        Args: { p_circle_id: string; p_to_user: string }
+        Returns: undefined
+      }
       try_jsonb: { Args: { t: string }; Returns: Json }
       user_id: { Args: never; Returns: string }
     }

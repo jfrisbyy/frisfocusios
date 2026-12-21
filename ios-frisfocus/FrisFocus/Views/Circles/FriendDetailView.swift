@@ -187,7 +187,6 @@ struct FriendDetailView: View {
 
             SundialNavView(
                 active: .subPage,
-                onCaptureTap: {},
                 onHomeTap: {
                     UIImpactFeedbackGenerator(style: .light).impactOccurred()
                     dismiss()

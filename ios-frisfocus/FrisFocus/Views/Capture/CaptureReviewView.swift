@@ -2429,11 +2429,12 @@ struct CaptureReviewView: View {
                 )
             }
             if !audience.friendIds.isEmpty {
-                store.sendDirectToFriends(
+                store.sendDirect(
                     imageData: mediaData,
                     type: mediaType,
                     caption: captionToSend,
                     friendIds: Array(audience.friendIds),
+                    circleIds: [],
                     durationSeconds: duration
                 )
             }

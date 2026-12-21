@@ -2,29 +2,29 @@
 gap: REQ-145
 command: bash scripts/verify/deno.sh season-setup 'validateRubric'
 command_sha256: 2ad8faf3b4fc6512d6abc4f37094fff25b34bfbf5004b3329d159419a92ad21d
-commit: 9ce198356a0465ece311f052eff0e4c31e6fbe46
-tree: 0bd23cb1442a2b542d2f05588a47235822026f1e
-started: 2026-12-21T19:19:47+00:00
-finished: 2026-12-21T19:19:48+00:00
+commit: 0bc646c367b916478428d84e24ebd524bfdcb49a
+tree: 443687ee19533ec95519c4ecf7e5f573d9173905
+started: 2026-12-21T19:34:30+00:00
+finished: 2026-12-21T19:34:31+00:00
 exit_code: 0
 timed_out: false
 --- output ---
 running 7 tests from ./backend/functions/season-setup/index_test.ts
-validateRubric caps categories at 8 and tasks at 30 ... ok (1ms)
-validateRubric clamps task values, tiers, negatives and milestones ... ok (714µs)
-validateRubric drops rules that reference unknown tasks ... ok (620µs)
-validateRubric: handler clamps season length to 14-365 ... ok (8ms)
+validateRubric caps categories at 8 and tasks at 30 ... ok (2ms)
+validateRubric clamps task values, tiers, negatives and milestones ... ok (932µs)
+validateRubric drops rules that reference unknown tasks ... ok (750µs)
+validateRubric: handler clamps season length to 14-365 ... ok (11ms)
 validateRubric: handler runs the validator on a finished rubric ... ok (2ms)
 validateRubric: malformed model JSON retries once then returns 502 ...
 ------- output -------
 season-setup: malformed model output, retrying once
 ----- output end -----
-validateRubric: malformed model JSON retries once then returns 502 ... ok (869µs)
+validateRubric: malformed model JSON retries once then returns 502 ... ok (841µs)
 validateRubric: malformed then valid JSON succeeds on the retry ...
 ------- output -------
 season-setup: malformed model output, retrying once
 ----- output end -----
-validateRubric: malformed then valid JSON succeeds on the retry ... ok (337µs)
+validateRubric: malformed then valid JSON succeeds on the retry ... ok (333µs)
 
-ok | 7 passed | 0 failed | 6 filtered out (21ms)
+ok | 7 passed | 0 failed | 6 filtered out (26ms)
 

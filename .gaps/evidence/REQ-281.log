@@ -2,10 +2,10 @@
 gap: REQ-281
 command: ! test -e backend/functions/openrouter-chat && ! test -e backend/functions/test-user-engine && ! grep -rn 'openrouter-chat\|test-user-engine\|test_engine_state' ios-frisfocus backend/functions && bash scripts/verify/sql.sh backend/tests/sql/retired_tables.sql
 command_sha256: 704920026cb4841d38fc761658143101147dbecdaacb4cd47752dc5553f723f6
-commit: eff9f41af436917849c69bfb9fe29dc799247e73
-tree: 818bd6a7f2667f691d9e60671fcc7ef254d76ee5
-started: 2026-12-21T19:26:20+00:00
-finished: 2026-12-21T19:26:22+00:00
+commit: 0bc646c367b916478428d84e24ebd524bfdcb49a
+tree: dc5652315e3195e19e008703414235b5bf92614c
+started: 2026-12-21T19:34:45+00:00
+finished: 2026-12-21T19:34:47+00:00
 exit_code: 0
 timed_out: false
 --- output ---
