@@ -251,6 +251,20 @@ struct HomeView: View {
 
                         RidgeSeamView()
 
+                        // Time machine: the travelled day's full record
+                        // (every entry with its proofs, tasks, to-dos,
+                        // notes, milestone movement), editable behind
+                        // the "editing a previous day" confirmation.
+                        if let day = store.viewingDay {
+                            PastDaySnapshotView(date: day, showsScoreCard: false)
+                                .padding(.horizontal, Theme.pageHorizontalPadding)
+                                .padding(.top, 20)
+                                .frame(maxWidth: .infinity)
+                                .background(Theme.warmWheat)
+                                .accessibilityElement(children: .contain)
+                                .accessibilityIdentifier("pastDay.record")
+                        }
+
                         WorkZoneView()
                             .id(HomeZone.work.anchorID)
                             .background(zoneTracker(.work))
