@@ -1,0 +1,11 @@
+{
+  "name": "python",
+  "build": "python3 -m compileall -q .",
+  "test_one": "python3 -m unittest tests.test_module.TestClass.test_name",
+  "test_all": "python3 -m unittest discover -s tests",
+  "verify_templates": {
+    "unittest_case": "python3 -m unittest {module}.{TestClass}.{test_name}",
+    "pytest_case": "python3 -m pytest {file}::{test_name} -q"
+  },
+  "test_globs_extra": []
+}

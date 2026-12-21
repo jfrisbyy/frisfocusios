@@ -1,0 +1,3 @@
+PROGRESS.md
+.claude/settings.json
+CLAUDE.md

@@ -1,0 +1,12 @@
+{
+  "name": "node",
+  "build": "npm run build --if-present",
+  "test_one": "npx jest path/to/file.test.ts -t \"test name\"",
+  "test_all": "npm test",
+  "verify_templates": {
+    "jest_case": "npx jest {file} -t \"{test_name}\"",
+    "vitest_case": "npx vitest run {file} -t \"{test_name}\"",
+    "playwright_case": "npx playwright test {file} -g \"{test_name}\" --trace off"
+  },
+  "test_globs_extra": []
+}

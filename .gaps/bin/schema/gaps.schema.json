@@ -1,0 +1,360 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://finish-gaps.local/gaps.schema.json",
+  "title": "finish-gaps GAPS.json",
+  "type": "object",
+  "required": [
+    "version",
+    "project",
+    "approved",
+    "approved_hash",
+    "gaps"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "project": {
+      "type": "string"
+    },
+    "approved": {
+      "type": "boolean"
+    },
+    "approved_hash": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "approved_commit": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "approved_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "global_checks": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "config": {
+      "type": "object",
+      "properties": {
+        "reverify": {
+          "enum": [
+            "always",
+            "changed",
+            "final-only"
+          ]
+        },
+        "stall_limit": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "gate_timeout_sec": {
+          "type": "integer",
+          "minimum": 10
+        },
+        "command_timeout_sec": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "test_globs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "skip_guard_exclude": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "commit_evidence": {
+          "type": "boolean"
+        },
+        "max_audit_rounds": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "gaps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "acceptance_criteria",
+          "verify_command",
+          "owner",
+          "status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^G-[A-Z]?[0-9]{2,}$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": {
+            "type": "string"
+          },
+          "acceptance_criteria": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          },
+          "verify_command": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "owner": {
+            "enum": [
+              "agent",
+              "human"
+            ]
+          },
+          "priority": {
+            "type": "integer"
+          },
+          "status": {
+            "enum": [
+              "todo",
+              "in_progress",
+              "passed",
+              "blocked"
+            ]
+          },
+          "blocker": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "evidence": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "requirement": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^REQ-[0-9]{3,}$"
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "blocked"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "blocker": {
+                  "type": "string",
+                  "minLength": 40
+                }
+              },
+              "required": [
+                "blocker"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "owner": {
+                  "const": "agent"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "verify_command": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mode": {
+      "enum": [
+        "list",
+        "vision"
+      ],
+      "default": "list"
+    },
+    "vision_sources": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "vision mode: docs that define the product"
+    },
+    "requirements": {
+      "type": "array",
+      "description": "vision mode: the approved ledger that defines 100%",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "acceptance_criteria",
+          "verify_command",
+          "owner",
+          "status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^REQ-[0-9]{3,}$"
+          },
+          "area": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": {
+            "type": "string"
+          },
+          "acceptance_criteria": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          },
+          "verify_command": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "owner": {
+            "enum": [
+              "agent",
+              "human"
+            ]
+          },
+          "status": {
+            "enum": [
+              "todo",
+              "in_progress",
+              "passed",
+              "blocked"
+            ]
+          },
+          "blocker": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "evidence": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "blocked"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "blocker": {
+                  "type": "string",
+                  "minLength": 40
+                }
+              },
+              "required": [
+                "blocker"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "owner": {
+                  "const": "agent"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "verify_command": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "mode": {
+            "const": "vision"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      },
+      "then": {
+        "required": [
+          "requirements",
+          "vision_sources"
+        ],
+        "properties": {
+          "gaps": {
+            "items": {
+              "required": [
+                "requirement"
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}

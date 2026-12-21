@@ -1,0 +1,24 @@
+{
+  "name": "ios-swiftui",
+  "requires": ["xcodebuild", "xcrun"],
+  "detect": {
+    "schemes": "xcodebuild -list -json",
+    "simulator": "xcrun simctl list devices available -j"
+  },
+  "env_file": ".gaps/env",
+  "build": "xcodebuild -scheme \"$SCHEME\" -destination \"platform=iOS Simulator,id=$SIM_UDID\" -quiet build",
+  "test_one": "xcodebuild test -scheme \"$SCHEME\" -destination \"platform=iOS Simulator,id=$SIM_UDID\" -only-testing:Target/Class/testName -quiet",
+  "test_all": "xcodebuild test -scheme \"$SCHEME\" -destination \"platform=iOS Simulator,id=$SIM_UDID\" -quiet",
+  "verify_templates": {
+    "unit_case": "rm -rf .gaps/evidence/{id}.xcresult && xcodebuild test -scheme \"$SCHEME\" -destination \"platform=iOS Simulator,id=$SIM_UDID\" -only-testing:{UnitTarget}/{TestClass}/{testName} -resultBundlePath .gaps/evidence/{id}.xcresult -quiet",
+    "ui_case": "rm -rf .gaps/evidence/{id}.xcresult && xcodebuild test -scheme \"$SCHEME\" -destination \"platform=iOS Simulator,id=$SIM_UDID\" -only-testing:{UITarget}/{TestClass}/{testName} -resultBundlePath .gaps/evidence/{id}.xcresult -quiet",
+    "ui_case_with_screenshot": "rm -rf .gaps/evidence/{id}.xcresult && xcodebuild test -scheme \"$SCHEME\" -destination \"platform=iOS Simulator,id=$SIM_UDID\" -only-testing:{UITarget}/{TestClass}/{testName} -resultBundlePath .gaps/evidence/{id}.xcresult -quiet && xcrun simctl io \"$SIM_UDID\" screenshot .gaps/evidence/{id}.png"
+  },
+  "human_owned": [
+    "real-device checks",
+    "code signing, certificates, provisioning profiles",
+    "App Store Connect and TestFlight setup",
+    "Apple ID / 2FA logins"
+  ],
+  "notes": "Always use -only-testing in verify commands so the gate's re-verify stays fast."
+}

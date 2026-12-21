@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$(git rev-parse --show-toplevel 2>/dev/null || echo \"$CLAUDE_PROJECT_DIR\")/.gaps/bin/adapters/claude/stop_hook.sh\"",
+            "timeout": 960
+          }
+        ]
+      }
+    ]
+  }
+}
