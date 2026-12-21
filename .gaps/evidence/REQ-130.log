@@ -1,0 +1,12 @@
+# finish-gaps evidence
+gap: REQ-130
+command: ! grep -rniE 'target week' ios-frisfocus/FrisFocus --include=*.swift
+command_sha256: ba119940317f74f1183d6e47433d5669d8cdf16d3203a8605607ca46a96eaa43
+commit: aba96c350505607952d4f64650673e9920132de8
+tree: f5ee7851e56367208f2988c64a5bfc6d23698666
+started: 2026-12-21T18:16:20+00:00
+finished: 2026-12-21T18:16:20+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+

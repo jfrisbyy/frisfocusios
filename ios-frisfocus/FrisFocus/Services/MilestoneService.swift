@@ -327,7 +327,7 @@ extension Store {
     // MARK: - Nudges
 
     /// Re-schedule the single gentle local notification per milestone
-    /// whose target week hasn't started yet; cancel the rest.
+    /// whose target date hasn't arrived yet; cancel the rest.
     func refreshMilestoneNudges() {
         MilestoneNudgeService.refresh(for: currentSeason)
     }

@@ -4,7 +4,7 @@
 //
 //  Zone 4 — the season's big goals as a vertical journey on the same
 //  warm paper as the note zone above it. Each milestone is a pinned
-//  card with its target week, reward, step progress, and journey
+//  card with its target date, reward, step progress, and journey
 //  thumbnails; the next one in motion gets a warm glow. Tapping a card
 //  pushes the full milestone page; the "+ New milestone" pill matches
 //  the New Note pill above.

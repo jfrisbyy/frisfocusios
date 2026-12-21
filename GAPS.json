@@ -9,7 +9,99 @@
     "bash scripts/verify/global.sh"
   ],
   "config": {},
-  "gaps": [],
+  "gaps": [
+    {
+      "id": "G-001",
+      "title": "Import the live migration history into backend/migrations",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN the 78 migrations in the live supabase_migrations.schema_migrations ledger WHEN imported THEN backend/migrations holds one file per version named <version>_<name>.sql whose content is byte-identical to the live statements (md5 checked), and the 18 older repo files that duplicate live migrations under other version numbers are removed"
+      ],
+      "verify_command": "python3 scripts/verify/check_migration_ledger.py",
+      "owner": "agent",
+      "priority": 1,
+      "status": "todo",
+      "blocker": null,
+      "evidence": null,
+      "requirement": "REQ-277"
+    },
+    {
+      "id": "G-002",
+      "title": "Local Supabase shim for SQL tests",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a vanilla Postgres 16 WHEN sql.sh starts THEN a test-only shim provides the anon/authenticated/service_role roles, auth.uid()/auth.jwt(), the storage schema (buckets, objects, foldername), stub cron/net/vault schemas and the supabase_realtime publication, so live migrations apply unchanged"
+      ],
+      "verify_command": "bash scripts/verify/sql.sh backend/tests/sql/shim_smoke.sql",
+      "owner": "agent",
+      "priority": 2,
+      "status": "todo",
+      "blocker": null,
+      "evidence": null,
+      "requirement": "REQ-277"
+    },
+    {
+      "id": "G-003",
+      "title": "migrations_apply test",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN all migrations applied on the shim WHEN migrations_apply.sql runs THEN every live public table (49) and storage bucket (6) exists and RLS is enabled on every public table"
+      ],
+      "verify_command": "bash scripts/verify/sql.sh backend/tests/sql/migrations_apply.sql",
+      "owner": "agent",
+      "priority": 3,
+      "status": "todo",
+      "blocker": null,
+      "evidence": null,
+      "requirement": "REQ-277"
+    },
+    {
+      "id": "G-004",
+      "title": "Testable quota with rolling windows",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN consumeQuota with an injected usage ledger WHEN a user is at the hourly or daily limit THEN it refuses with the window and a Retry-After, and quotaResponse returns 429 with Retry-After and a friendly message",
+        "AND a refused call is not recorded in the ledger"
+      ],
+      "verify_command": "bash scripts/verify/deno.sh _shared 'quota'",
+      "owner": "agent",
+      "priority": 4,
+      "status": "todo",
+      "blocker": null,
+      "evidence": null,
+      "requirement": "REQ-278"
+    },
+    {
+      "id": "G-005",
+      "title": "Quota fails closed",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN the ledger read or write errors WHEN consumeQuota runs THEN it reports unavailable (not allowed) and the metered function returns a friendly 503 without calling the model"
+      ],
+      "verify_command": "bash scripts/verify/deno.sh _shared 'fails closed'",
+      "owner": "agent",
+      "priority": 5,
+      "status": "todo",
+      "blocker": null,
+      "evidence": null,
+      "requirement": "REQ-279"
+    },
+    {
+      "id": "G-006",
+      "title": "requireAuth rejects bad tokens",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN requireAuth with an injected key set WHEN the token is missing, malformed, expired, wrongly signed or from another issuer THEN it throws AuthError, and a valid token returns the sub; every function but invite calls requireAuth and answers 401 Unauthorized"
+      ],
+      "verify_command": "bash scripts/verify/deno.sh _shared 'auth' && for f in backend/functions/*/index.ts; do case $f in */invite/*|*/_shared/*) continue;; esac; grep -q 'requireAuth(' \"$f\" || { echo \"no requireAuth in $f\"; exit 1; }; done",
+      "owner": "agent",
+      "priority": 6,
+      "status": "todo",
+      "blocker": null,
+      "evidence": null,
+      "requirement": "REQ-282"
+    }
+  ],
   "vision_sources": [
     "VISION.md"
   ],
@@ -1840,9 +1932,9 @@
       ],
       "verify_command": "! grep -rniE 'target week' ios-frisfocus/FrisFocus --include=*.swift",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-130.log"
     },
     {
       "id": "REQ-131",
@@ -4077,9 +4169,9 @@
       ],
       "verify_command": "for f in backend/functions/*/index.ts; do (command -v deno >/dev/null && deno check \"$f\" || npx -y deno check \"$f\") || exit 1; done",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-289.log"
     },
     {
       "id": "REQ-290",

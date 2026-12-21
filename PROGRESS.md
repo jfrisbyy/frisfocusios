@@ -4,3 +4,7 @@ One line per completed step. Newest last. Read this first at the start of every 
 
 - 2026-12-21T18:06:49+00:00 gap list approved at 6bff838866 hash 9a7855fad176
 - 2026-12-21T18:09:05+00:00 gap list approved at 8b47fc9fa1 hash 028700159dd1
+- 2026-12-21T18:15:30+00:00 REQ-289 passed at aba96c3505 (Every function type-checks)
+- 2026-12-21T18:16:20+00:00 REQ-130 passed at aba96c3505 (No 'target week' wording remains)
+- REQ-289 Every function type-checks: passed (2026-12-21)
+- REQ-130 No 'target week' wording remains: passed (2026-12-21)

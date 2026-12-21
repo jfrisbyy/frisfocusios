@@ -2,7 +2,7 @@
 //  MilestoneNudgeService.swift
 //  FrisFocus
 //
-//  One gentle local notification per milestone: when its target week
+//  One gentle local notification per milestone: when its target date
 //  arrives and it isn't done yet, a single nudge reminds the user it's
 //  in motion. Never repeats — scheduling uses a stable identifier per
 //  milestone, so refreshes replace rather than stack, and completing
@@ -30,7 +30,7 @@ enum MilestoneNudgeService {
     }
 
     /// Re-schedule pending nudges to match the season's current
-    /// milestones. Completed milestones, past target weeks, and deleted
+    /// milestones. Completed milestones, past target dates, and deleted
     /// milestones all lose their pending nudge. Safe to call often.
     static func refresh(for season: Season) {
         let center = UNUserNotificationCenter.current()

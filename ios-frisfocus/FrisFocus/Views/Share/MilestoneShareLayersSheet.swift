@@ -77,7 +77,7 @@ struct MilestoneShareLayersSheet: View {
                     Text("Timeline")
                         .font(.sans(15, weight: .medium))
                         .foregroundStyle(Theme.textPrimary)
-                    Text("Target week and the landing date")
+                    Text("Target date")
                         .font(.sans(12, weight: .regular))
                         .foregroundStyle(Theme.textPrimary.opacity(0.5))
                 }

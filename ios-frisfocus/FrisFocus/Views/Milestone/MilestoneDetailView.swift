@@ -2,7 +2,7 @@
 //  MilestoneDetailView.swift
 //  FrisFocus
 //
-//  One milestone's full page: header with title, target week, reward,
+//  One milestone's full page: header with title, target date, reward,
 //  and progress; then three living sections — Steps (checkable smaller
 //  goals, reorderable), Journey (the chronological photo / voice-memo
 //  timeline documenting the process), and Notes (journal entries linked

@@ -2,7 +2,7 @@
 //  MilestoneComposerSheet.swift
 //  FrisFocus
 //
-//  Create or edit a milestone — title, target week, reward, and the
+//  Create or edit a milestone — title, target date, reward, and the
 //  per-milestone "points per step" choice. Styled on the warm paper
 //  rather than a stock grouped form, matching the rest of the app's
 //  quiet editorial language.
