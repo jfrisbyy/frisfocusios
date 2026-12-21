@@ -90,7 +90,7 @@ enum LegalDocument: String, Identifiable, CaseIterable {
         ),
         LegalSection(
             heading: "Deleting your account",
-            body: "You can delete your account in the app (You → Delete account). This permanently erases your profile, seasons, notes, messages, stories, circles, and friendships. There is no grace period and no backup copy."
+            body: AccountCopy.policyParagraph
         ),
         LegalSection(
             heading: "Questions or concerns",

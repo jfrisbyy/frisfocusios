@@ -57,7 +57,7 @@ nonisolated enum StorageUploadClient {
         contentType: String,
         onProgress: @escaping @Sendable (Double) -> Void
     ) async throws {
-        let base = Config.EXPO_PUBLIC_SUPABASE_URL
+        let base = AppEnv.supabaseURL
         let encodedPath = path
             .split(separator: "/")
             .map { $0.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? String($0) }
@@ -68,7 +68,7 @@ nonisolated enum StorageUploadClient {
 
         var request = URLRequest(url: url)
         request.httpMethod = "POST"
-        let anonKey = Config.EXPO_PUBLIC_SUPABASE_ANON_KEY
+        let anonKey = AppEnv.supabaseAnonKey
         let token = KeychainHelper.get("access_token") ?? anonKey
         request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
         request.setValue(anonKey, forHTTPHeaderField: "apikey")

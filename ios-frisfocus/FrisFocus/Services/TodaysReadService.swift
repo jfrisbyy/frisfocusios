@@ -29,7 +29,7 @@ private nonisolated struct ReadErrorBody: Decodable, Sendable {
 
 nonisolated enum TodaysReadService {
     private static var functionURL: URL {
-        URL(string: "\(Config.EXPO_PUBLIC_SUPABASE_URL)/functions/v1/todays-read")!
+        URL(string: "\(AppEnv.supabaseURL)/functions/v1/todays-read")!
     }
 
     /// POST the pre-encoded day snapshot, return the parsed read payload.
@@ -40,7 +40,7 @@ nonisolated enum TodaysReadService {
         var request = URLRequest(url: functionURL)
         request.httpMethod = "POST"
         request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
-        request.setValue(Config.EXPO_PUBLIC_SUPABASE_ANON_KEY, forHTTPHeaderField: "apikey")
+        request.setValue(AppEnv.supabaseAnonKey, forHTTPHeaderField: "apikey")
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
         request.timeoutInterval = 60
         request.httpBody = snapshot

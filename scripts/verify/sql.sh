@@ -24,12 +24,12 @@ for e in pg_cron pg_net; do
 done
 work=$(mktemp -d); chmod 777 "$work"
 as=(); [ "$(id -u)" = 0 ] && as=(runuser -u postgres --)
-cleanup() { "${as[@]}" "$BIN/pg_ctl" -D "$work/db" -m immediate stop >/dev/null 2>&1 || true; rm -rf "$work"; }
+cleanup() { ${as[@]+"${as[@]}"} "$BIN/pg_ctl" -D "$work/db" -m immediate stop >/dev/null 2>&1 || true; rm -rf "$work"; }
 trap cleanup EXIT
-"${as[@]}" "$BIN/initdb" -D "$work/db" -U postgres -A trust >/dev/null
-"${as[@]}" "$BIN/pg_ctl" -D "$work/db" -o "-k $work -p 54329 -c listen_addresses='' -c wal_level=logical" -w start >/dev/null
+${as[@]+"${as[@]}"} "$BIN/initdb" -D "$work/db" -U postgres -A trust >/dev/null
+${as[@]+"${as[@]}"} "$BIN/pg_ctl" -D "$work/db" -o "-k $work -p 54329 -c listen_addresses='' -c wal_level=logical" -w start >/dev/null
 export PGOPTIONS="-c client_min_messages=warning"
-PSQL=("${as[@]}" "$BIN/psql" -h "$work" -p 54329 -U postgres -d postgres -v ON_ERROR_STOP=1 -q -X)
+PSQL=(${as[@]+"${as[@]}"} "$BIN/psql" -h "$work" -p 54329 -U postgres -d postgres -v ON_ERROR_STOP=1 -q -X)
 "${PSQL[@]}" -f backend/tests/sql/shim/shim.sql >/dev/null || { echo "test shim failed to load"; exit 1; }
 for m in backend/migrations/*.sql; do
   "${PSQL[@]}" -f "$m" >/dev/null || { echo "migration failed: $m"; exit 1; }

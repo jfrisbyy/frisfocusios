@@ -18,11 +18,22 @@ struct ProfileSheetView: View {
     @Environment(ProfileStore.self) private var profileStore
     @Environment(Store.self) private var store
     @Environment(CadenceLinkService.self) private var cadence
+    @Environment(SeasonSyncService.self) private var seasonSync
+    @Environment(NotesSyncService.self) private var notesSync
+    @Environment(ProofLibrarySyncService.self) private var proofLibrarySync
+    @Environment(SocialSyncService.self) private var socialSync
+    @Environment(WalkthroughManager.self) private var walkthrough
 
     /// Presents the real Proofs inbox over the hub (a self-contained
     /// surface with its own header), reached from the "Proofs" row.
     @State private var showProofs: Bool = false
     @State private var showDeleteConfirm: Bool = false
+    @State private var showDeleteError: Bool = false
+
+    private var lifecycleServices: AccountLifecycle.Services {
+        .init(auth: auth, store: store, seasonSync: seasonSync, notesSync: notesSync,
+              proofLibrarySync: proofLibrarySync, socialSync: socialSync, walkthrough: walkthrough)
+    }
     @State private var isDeleting: Bool = false
 
     var body: some View {
@@ -61,14 +72,19 @@ struct ProfileSheetView: View {
                 Button("Delete account", role: .destructive) {
                     Task {
                         isDeleting = true
-                        let ok = await auth.deleteAccount()
+                        let outcome = await AccountLifecycle.deleteAccount(lifecycleServices)
                         isDeleting = false
-                        if ok { dismiss() }
+                        if outcome == .deleted { dismiss() } else { showDeleteError = true }
                     }
                 }
                 Button("Cancel", role: .cancel) { }
             } message: {
-                Text("This permanently erases your profile, proofs, messages, circles, and friends. This can't be undone.")
+                Text(AccountCopy.confirmMessage)
+            }
+            .alert("Account not deleted", isPresented: $showDeleteError) {
+                Button("OK") { }
+            } message: {
+                Text(auth.deleteAccountError ?? "Couldn't delete your account. Please try again.")
             }
             .sheet(isPresented: $showProofs) {
                 ProofsInboxView()
@@ -418,7 +434,10 @@ struct ProfileSheetView: View {
     private var quietFooter: some View {
         VStack(spacing: 14) {
             Button {
-                Task { await auth.signOut() }
+                Task {
+                    await AccountLifecycle.signOut(lifecycleServices)
+                    dismiss()
+                }
             } label: {
                 Text("Sign out")
                     .font(.sans(15, weight: .medium))

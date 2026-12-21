@@ -60,7 +60,7 @@ private nonisolated struct SetupErrorBody: Decodable, Sendable {
 
 enum SeasonSetupAI {
     private nonisolated static var functionURL: URL {
-        URL(string: "\(Config.EXPO_PUBLIC_SUPABASE_URL)/functions/v1/season-setup")!
+        URL(string: "\(AppEnv.supabaseURL)/functions/v1/season-setup")!
     }
 
     /// Send the running history; receive the next assistant turn. An empty
@@ -78,7 +78,7 @@ enum SeasonSetupAI {
         var request = URLRequest(url: functionURL)
         request.httpMethod = "POST"
         request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
-        request.setValue(Config.EXPO_PUBLIC_SUPABASE_ANON_KEY, forHTTPHeaderField: "apikey")
+        request.setValue(AppEnv.supabaseAnonKey, forHTTPHeaderField: "apikey")
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
         request.timeoutInterval = 120
         request.httpBody = try JSONEncoder().encode(

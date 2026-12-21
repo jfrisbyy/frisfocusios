@@ -24,7 +24,7 @@ enum InviteLink {
     /// Base for the hosted landing page. Falls back to the project's
     /// live URL if the build-time config value is absent.
     private nonisolated static var functionsBase: String {
-        let configured = Config.EXPO_PUBLIC_SUPABASE_URL
+        let configured = AppEnv.supabaseURL
         return configured.isEmpty ? "https://pgrsrgctuclcmbhqnlqo.supabase.co" : configured
     }
 

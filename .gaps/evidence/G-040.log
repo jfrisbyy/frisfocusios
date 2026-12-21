@@ -1,0 +1,21 @@
+# finish-gaps evidence
+gap: G-040
+command: bash scripts/verify/ios.sh G-040 FrisFocusTests/AuthManagerTests/testRefreshWhenExpiringSoon
+command_sha256: ffcd57e06e846b0e0f818572fc0501112d208f80abfd2d6f68bbbe578b630efc
+commit: 0169e232a839ebaca64bdad7bb47ade8f68ee0f9
+tree: 371fcb4bbdfec4242cbb975365c79938649c6595
+started: 2026-12-21T22:05:00+00:00
+finished: 2026-12-21T22:05:21+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/G-040.xcresult
+
+Testing started
+passed: FrisFocusTests/AuthManagerTests/testRefreshWhenExpiringSoon
+
+2026-12-21 17:05:18.493 xcodebuild[17622:409459] [MT] IDETestOperationsObserverDebug: 13.454 elapsed -- Testing started completed.
+2026-12-21 17:05:18.493 xcodebuild[17622:409459] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-21 17:05:18.493 xcodebuild[17622:409459] [MT] IDETestOperationsObserverDebug: 13.454 sec, +13.454 sec -- end
+

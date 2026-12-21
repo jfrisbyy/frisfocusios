@@ -7,6 +7,12 @@ import SwiftUI
 
 @main
 struct FrisFocusApp: App {
+    #if DEBUG
+    /// Declared first so it runs before any other property is created:
+    /// under a UI or unit test it points the app at the stub backend and
+    /// lays down the test's starting state. Absent from Release builds.
+    private let harnessBooted: Bool = { TestHarness.bootIfNeeded(); return true }()
+    #endif
     @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @State private var store = Store()
     @State private var authManager = AuthManager()

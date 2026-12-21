@@ -15,6 +15,9 @@ import Security
 
 enum KeychainHelper {
     nonisolated static func set(_ key: String, value: String) {
+        #if DEBUG
+        if TestHarness.isActive { TestHarness.keychain.set(value, forKey: key); return }
+        #endif
         guard let data = value.data(using: .utf8) else { return }
 
         let query: [String: Any] = [
@@ -28,6 +31,9 @@ enum KeychainHelper {
     }
 
     nonisolated static func get(_ key: String) -> String? {
+        #if DEBUG
+        if TestHarness.isActive { return TestHarness.keychain.string(forKey: key) }
+        #endif
         let query: [String: Any] = [
             kSecClass as String: kSecClassGenericPassword,
             kSecAttrAccount as String: key,
@@ -45,6 +51,9 @@ enum KeychainHelper {
     }
 
     nonisolated static func delete(_ key: String) {
+        #if DEBUG
+        if TestHarness.isActive { TestHarness.keychain.removeObject(forKey: key); return }
+        #endif
         let query: [String: Any] = [
             kSecClass as String: kSecClassGenericPassword,
             kSecAttrAccount as String: key

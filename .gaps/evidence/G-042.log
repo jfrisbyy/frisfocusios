@@ -1,0 +1,21 @@
+# finish-gaps evidence
+gap: G-042
+command: bash scripts/verify/ios.sh G-042 FrisFocusTests/AuthManagerTests/testRefreshNetworkFailureKeepsSession
+command_sha256: 427c335db7367166ad5f8cc7526d48515b9bcf1ad3c97334375a177e5079c7fd
+commit: 0169e232a839ebaca64bdad7bb47ade8f68ee0f9
+tree: 371fcb4bbdfec4242cbb975365c79938649c6595
+started: 2026-12-21T22:06:56+00:00
+finished: 2026-12-21T22:07:17+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/G-042.xcresult
+
+Testing started
+passed: FrisFocusTests/AuthManagerTests/testRefreshNetworkFailureKeepsSession
+
+2026-12-21 17:07:14.375 xcodebuild[18944:424170] [MT] IDETestOperationsObserverDebug: 14.012 elapsed -- Testing started completed.
+2026-12-21 17:07:14.375 xcodebuild[18944:424170] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-21 17:07:14.375 xcodebuild[18944:424170] [MT] IDETestOperationsObserverDebug: 14.012 sec, +14.012 sec -- end
+

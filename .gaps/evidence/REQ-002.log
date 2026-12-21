@@ -1,0 +1,21 @@
+# finish-gaps evidence
+gap: REQ-002
+command: bash scripts/verify/ios.sh REQ-002 FrisFocusTests/AuthManagerTests/testGooglePKCERequest
+command_sha256: 51593e5f9afa7ec7552a35908404561598e3841ac3e7245b0b409c3a426213c1
+commit: 0169e232a839ebaca64bdad7bb47ade8f68ee0f9
+tree: 371fcb4bbdfec4242cbb975365c79938649c6595
+started: 2026-12-21T21:52:41+00:00
+finished: 2026-12-21T21:53:01+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/REQ-002.xcresult
+
+Testing started
+passed: FrisFocusTests/AuthManagerTests/testGooglePKCERequest
+
+2026-12-21 16:52:58.447 xcodebuild[16023:392194] [MT] IDETestOperationsObserverDebug: 12.589 elapsed -- Testing started completed.
+2026-12-21 16:52:58.447 xcodebuild[16023:392194] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-21 16:52:58.447 xcodebuild[16023:392194] [MT] IDETestOperationsObserverDebug: 12.589 sec, +12.589 sec -- end
+

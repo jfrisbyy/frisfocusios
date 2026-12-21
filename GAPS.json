@@ -535,6 +535,112 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-035.log",
       "requirement": "REQ-171"
+    },
+    {
+      "id": "G-036",
+      "title": "DEBUG-only stub backend and seeded scenarios for tests",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN -FFHarness -FFScenario home WHEN the app launches THEN it is signed in on the stub backend with the seeded season",
+        "GIVEN a Release build THEN no harness code is compiled in"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-036 FrisFocusUITests/HarnessUITests/testStubbedSignedInLaunch FrisFocusTests/HarnessTests/testStubDisabledInRelease FrisFocusTests/HarnessTests/testSupabaseQueriesHitTheStub",
+      "owner": "agent",
+      "priority": 36,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-036.log",
+      "requirement": "REQ-374"
+    },
+    {
+      "id": "G-037",
+      "title": "Google PKCE sign-in with a testable browser seam",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN Google is chosen WHEN the auth request is built THEN it carries a S256 code_challenge and the rork-<projectID> callback, and the code exchange sends the matching verifier"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-037 FrisFocusTests/AuthManagerTests/testGooglePKCERequest",
+      "owner": "agent",
+      "priority": 37,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-037.log",
+      "requirement": "REQ-002"
+    },
+    {
+      "id": "G-038",
+      "title": "Profile upsert on sign-in and restore",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a successful sign-in or restore WHEN the session is established THEN profiles is upserted with id, email, name and avatar_url"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-038 FrisFocusTests/AuthManagerTests/testSignInUpsertsProfile",
+      "owner": "agent",
+      "priority": 38,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-038.log",
+      "requirement": "REQ-003"
+    },
+    {
+      "id": "G-039",
+      "title": "Session restore from token or refresh",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a valid stored access token WHEN the app launches THEN the user is signed in without any prompt; GIVEN only a valid refresh token THEN a refresh restores the session"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-039 FrisFocusTests/AuthManagerTests/testRestoreWithValidToken FrisFocusTests/AuthManagerTests/testRestoreViaRefresh",
+      "owner": "agent",
+      "priority": 39,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-039.log",
+      "requirement": "REQ-004"
+    },
+    {
+      "id": "G-040",
+      "title": "Proactive refresh under 15 minutes",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN an access token with under 15 minutes left WHEN the app comes to the foreground THEN the token is refreshed"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-040 FrisFocusTests/AuthManagerTests/testRefreshWhenExpiringSoon",
+      "owner": "agent",
+      "priority": 40,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-040.log",
+      "requirement": "REQ-005"
+    },
+    {
+      "id": "G-041",
+      "title": "Session-expired banner scenario and UI test",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN the refresh endpoint returns 4xx WHEN the app restores THEN the person is signed out and Home shows 'You've been signed out. Your days are safe on this phone…' with inline Apple and Google buttons"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-041 FrisFocusUITests/SessionUITests/testRejectedRefreshShowsExpiredBanner",
+      "owner": "agent",
+      "priority": 41,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-041.log",
+      "requirement": "REQ-006"
+    },
+    {
+      "id": "G-042",
+      "title": "Refresh network/5xx failure keeps the session",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN the refresh fails with a network error or 5xx WHEN the app restores THEN tokens are kept, no banner shows, and the next foreground retries"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-042 FrisFocusTests/AuthManagerTests/testRefreshNetworkFailureKeepsSession",
+      "owner": "agent",
+      "priority": 42,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-042.log",
+      "requirement": "REQ-007"
     }
   ],
   "vision_sources": [
@@ -551,8 +657,8 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-001 FrisFocusTests/AuthManagerTests/testAppleUsesNativeCredential",
       "owner": "agent",
-      "status": "todo",
-      "blocker": null,
+      "status": "blocked",
+      "blocker": "Rork Auth exposes only /oauth/initiate, /oauth/poll-code, /oauth/token and /oauth/refresh (ios-frisfocus/FrisFocus/Services/AuthManager.swift); none accepts a native ASAuthorizationAppleIDCredential (identity token + authorization code), and no public Rork Auth docs describe one (web search for a Rork Auth native Apple exchange endpoint returned nothing). Building the client against a guessed endpoint would ship a broken Apple button. Human: (1) get from Rork the endpoint, request body and response for exchanging an Apple identityToken/authorizationCode for a Rork access+refresh token (or confirm it does not exist and choose: keep web OAuth for Apple, or move auth off Rork); (2) enable the Sign in with Apple capability for com.frisfocus.app in the Apple Developer portal and add com.apple.developer.applesignin to FrisFocus.entitlements. Then reopen REQ-001 and Claude implements ASAuthorizationController + AuthManagerTests/testAppleUsesNativeCredential against that contract.",
       "evidence": null
     },
     {
@@ -565,9 +671,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-002 FrisFocusTests/AuthManagerTests/testGooglePKCERequest",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-002.log"
     },
     {
       "id": "REQ-003",
@@ -579,9 +685,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-003 FrisFocusTests/AuthManagerTests/testSignInUpsertsProfile",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-003.log"
     },
     {
       "id": "REQ-004",
@@ -593,9 +699,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-004 FrisFocusTests/AuthManagerTests/testRestoreWithValidToken FrisFocusTests/AuthManagerTests/testRestoreViaRefresh",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-004.log"
     },
     {
       "id": "REQ-005",
@@ -607,9 +713,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-005 FrisFocusTests/AuthManagerTests/testRefreshWhenExpiringSoon",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-005.log"
     },
     {
       "id": "REQ-006",
@@ -621,9 +727,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-006 FrisFocusUITests/SessionUITests/testRejectedRefreshShowsExpiredBanner",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-006.log"
     },
     {
       "id": "REQ-007",
@@ -635,9 +741,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-007 FrisFocusTests/AuthManagerTests/testRefreshNetworkFailureKeepsSession",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-007.log"
     },
     {
       "id": "REQ-008",
@@ -5795,9 +5901,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-374 FrisFocusUITests/HarnessUITests/testStubbedSignedInLaunch FrisFocusTests/HarnessTests/testStubDisabledInRelease",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-374.log"
     },
     {
       "id": "REQ-375",

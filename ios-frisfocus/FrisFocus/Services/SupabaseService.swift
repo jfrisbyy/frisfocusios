@@ -17,13 +17,14 @@ import Foundation
 import Supabase
 
 let supabase = SupabaseClient(
-    supabaseURL: URL(string: Config.EXPO_PUBLIC_SUPABASE_URL)!,
-    supabaseKey: Config.EXPO_PUBLIC_SUPABASE_ANON_KEY,
+    supabaseURL: URL(string: AppEnv.supabaseURL)!,
+    supabaseKey: AppEnv.supabaseAnonKey,
     options: .init(
         auth: .init(
             accessToken: {
                 KeychainHelper.get("access_token")
             }
-        )
+        ),
+        global: .init(session: AppEnv.urlSession)
     )
 )

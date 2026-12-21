@@ -4038,6 +4038,31 @@ extension Store {
         flushPendingSaves()
     }
 
+    /// Sign-out and delete account: erase everything this install holds
+    /// about the person, so a different account signing in on the same
+    /// phone starts from nothing (VISION §1). Keeps only what belongs to
+    /// the handset, not the person: the anonymous diagnostics install id
+    /// and queue, the age-check outcome, and Rork's simulator hint.
+    func wipeForAccountChange() {
+        let keepPrefixes = ["diagnostics.", "ageGate.", "RORK_DEVELOPER_HINT", Keys.currentUserId]
+        let defaults = userDefaults
+        let kept = defaults.dictionaryRepresentation().filter { key, _ in
+            keepPrefixes.contains { key.hasPrefix($0) }
+        }
+        wipeAllData()
+        pastSeasons = []
+        currentSeason = Store.emptySeason()
+        appMode = .uninitialized
+        if let domain = Bundle.main.bundleIdentifier {
+            defaults.removePersistentDomain(forName: domain)
+        }
+        for (k, v) in kept { defaults.set(v, forKey: k) }
+        flushPendingSaves()
+        // `flushPendingSaves` rewrote the now-empty slices; the mode key
+        // stays absent so the welcome screen shows.
+        defaults.removeObject(forKey: Keys.appMode)
+    }
+
     /// A returning user signed in from the welcome intro. Leave the
     /// empty placeholder season in place — the account's real season,
     /// journal, circles, and friends restore over the cloud sync — and

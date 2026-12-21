@@ -153,7 +153,7 @@ private nonisolated struct TuneErrorBody: Decodable, Sendable {
 
 enum TaskTuneAI {
     private nonisolated static var functionURL: URL {
-        URL(string: "\(Config.EXPO_PUBLIC_SUPABASE_URL)/functions/v1/task-tune")!
+        URL(string: "\(AppEnv.supabaseURL)/functions/v1/task-tune")!
     }
 
     /// Send the item + running history; receive the next coaching turn.
@@ -168,7 +168,7 @@ enum TaskTuneAI {
         var request = URLRequest(url: functionURL)
         request.httpMethod = "POST"
         request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
-        request.setValue(Config.EXPO_PUBLIC_SUPABASE_ANON_KEY, forHTTPHeaderField: "apikey")
+        request.setValue(AppEnv.supabaseAnonKey, forHTTPHeaderField: "apikey")
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
         request.timeoutInterval = 90
         request.httpBody = try JSONEncoder().encode(TuneRequestBody(messages: history, item: item))

@@ -24,11 +24,18 @@ class AuthManager {
     /// visible "sign back in" banner instead of silently looking empty.
     var sessionExpired = false
 
-    private let authURL = Config.EXPO_PUBLIC_RORK_AUTH_URL
-    private let appKey = Config.EXPO_PUBLIC_RORK_APP_KEY
-    private let projectID = Config.EXPO_PUBLIC_PROJECT_ID
+    private let authURL = AppEnv.authURL
+    private let appKey = AppEnv.rorkAppKey
+    private let projectID = AppEnv.projectID
     private var codeVerifier: String?
     private var webAuthSession: ASWebAuthenticationSession?
+    /// Presents the provider's authorize page and returns the code from
+    /// the `rork-<projectID>://` callback. Nil uses
+    /// ASWebAuthenticationSession; tests supply their own browser.
+    var webAuthPresenter: ((_ authURL: URL, _ callbackScheme: String) async throws -> String)?
+
+    /// The custom scheme Rork Auth redirects back to.
+    var callbackScheme: String { "rork-\(projectID)" }
     // Injected by Rork into UserDefaults at install time on the iOS Simulator
     // only. Tells the backend which developer's browser tab should receive the
     // OAuth popup. Absent on real devices and in non-Rork environments — that
@@ -70,6 +77,12 @@ class AuthManager {
     }
 
     init() {
+        #if DEBUG
+        // UI tests can't drive a real browser sheet: the harness's
+        // "browser" approves at once and the stub auth server issues the
+        // tokens. Unit tests supply their own.
+        if TestHarness.isUITest { webAuthPresenter = { _, _ in "harness-code" } }
+        #endif
         Task { await checkAuth() }
     }
 
@@ -278,7 +291,11 @@ class AuthManager {
     /// Used both for the native real-device path and as the in-sim fallback
     /// when the developer declined the host-browser popup.
     private func runWebAuthSession(authURL authURLString: String) async throws -> String {
-        let callbackScheme = "rork-\(projectID)"
+        let callbackScheme = self.callbackScheme
+        if let webAuthPresenter {
+            guard let url = URL(string: authURLString) else { throw AuthError.invalidURL }
+            return try await webAuthPresenter(url, callbackScheme)
+        }
         return try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<String, Error>) in
             guard let url = URL(string: authURLString) else {
                 continuation.resume(throwing: AuthError.invalidURL)
@@ -462,22 +479,35 @@ class AuthManager {
         sessionExpired = false
     }
 
-    /// Permanently erase all of the user's data via the `delete-account`
-    /// edge function, then sign out locally. Returns true on success.
+    /// Ask the `delete-account` edge function to erase everything the
+    /// person owns. Returns true only when the server says it finished.
+    /// A partial failure (the function lists failed steps) reads "Some
+    /// data couldn't be removed. Try again." — re-running is safe. The
+    /// caller (`AccountLifecycle`) signs out and wipes the phone on success.
     @MainActor
-    func deleteAccount() async -> Bool {
+    func deleteAccountOnServer() async -> Bool {
+        deleteAccountError = nil
         do {
             let _: DeleteAccountResponse = try await supabase.functions.invoke(
                 "delete-account",
                 options: .init(method: .post)
             )
-            await signOut()
             return true
+        } catch let FunctionsError.httpError(_, data) {
+            if let body = try? JSONDecoder().decode(DeleteAccountResponse.self, from: data), !(body.failed ?? []).isEmpty {
+                deleteAccountError = "Some data couldn't be removed. Try again."
+            } else {
+                deleteAccountError = "Couldn't delete your account. Please try again."
+            }
+            return false
         } catch {
-            setError("Couldn't delete your account. Please try again.")
+            deleteAccountError = "Couldn't delete your account. Please try again."
             return false
         }
     }
+
+    /// Why the last delete attempt didn't finish, for the settings alert.
+    var deleteAccountError: String?
 
     private func setError(_ message: String) {
         errorMessage = message
@@ -537,6 +567,7 @@ nonisolated struct ProfileUpsert: Encodable, Sendable {
 
 nonisolated struct DeleteAccountResponse: Codable, Sendable {
     let ok: Bool?
+    var failed: [String]? = nil
 }
 
 private struct InitiateResponse: Codable {

@@ -189,6 +189,13 @@ nonisolated struct WalkthroughLesson: Identifiable, Equatable {
         message: "There are enough days behind you now for this to mean something. Week, month, season — the same days, seen from further back.",
         icon: "chart.bar"
     )
+
+    /// Every concept lesson, in the order VISION §4 lists them.
+    static let all: [WalkthroughLesson] = [
+        dayShape, fullDay, pointsPrivate, peoplePrivacy, theRead, shareAttribution,
+        firstProof, goldenHourWindow, firstCircle, storiesExpire, whoSeesThis,
+        cheersAreTheReply, pactShape, safetyTools, tomorrowStartsNew, weekShape,
+    ]
 }
 
 /// What the server holds about someone's teaching progress.
@@ -410,6 +417,15 @@ final class WalkthroughManager {
     /// re-teaching something is worse than skipping it. The union is also
     /// the only merge that cannot resurrect a lesson someone has already
     /// dismissed on another device.
+    /// A different person may sign in next: forget this one's progress on
+    /// the phone (theirs stays on the server and comes back on sign-in).
+    func resetForAccountChange() {
+        myUserId = nil
+        seen = []
+        defaults.removeObject(forKey: seenKey)
+        defaults.removeObject(forKey: tourDoneKey)
+    }
+
     func setUserId(_ userId: String?) {
         guard myUserId != userId else { return }
         myUserId = userId

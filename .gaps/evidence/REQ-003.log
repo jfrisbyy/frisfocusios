@@ -1,0 +1,21 @@
+# finish-gaps evidence
+gap: REQ-003
+command: bash scripts/verify/ios.sh REQ-003 FrisFocusTests/AuthManagerTests/testSignInUpsertsProfile
+command_sha256: daad00df29f4e49b41d8a479982f1224b32465030bbacc25de4bb9ca8187e33d
+commit: 0169e232a839ebaca64bdad7bb47ade8f68ee0f9
+tree: 371fcb4bbdfec4242cbb975365c79938649c6595
+started: 2026-12-21T21:53:22+00:00
+finished: 2026-12-21T22:04:18+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/REQ-003.xcresult
+
+Testing started
+passed: FrisFocusTests/AuthManagerTests/testSignInUpsertsProfile
+
+2026-12-21 17:04:15.034 xcodebuild[16618:398415] [MT] IDETestOperationsObserverDebug: 291.715 elapsed -- Testing started completed.
+2026-12-21 17:04:15.034 xcodebuild[16618:398415] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-21 17:04:15.034 xcodebuild[16618:398415] [MT] IDETestOperationsObserverDebug: 291.715 sec, +291.715 sec -- end
+
