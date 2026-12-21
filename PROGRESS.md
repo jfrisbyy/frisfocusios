@@ -10,3 +10,7 @@ One line per completed step. Newest last. Read this first at the start of every 
 - REQ-130 No 'target week' wording remains: passed (2026-12-21)
 - 2026-12-21T18:17:28+00:00 REQ-290 passed at 1766745d10 (CI runs backend and SQL tests)
 - REQ-290 CI runs backend and SQL tests: passed (2026-12-21)
+- 2026-12-21T18:17:44+00:00 REQ-377 passed at 9e1a3f825e (Bundle id is com.frisfocus.app)
+- 2026-12-21T18:18:13+00:00 REQ-376 passed at 9e1a3f825e (Privacy manifest declares what the app collects)
+- REQ-376 Privacy manifest declares what the app collects: passed (2026-12-21)
+- REQ-377 Bundle id is com.frisfocus.app: passed (2026-12-21)

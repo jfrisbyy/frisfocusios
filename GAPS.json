@@ -5673,9 +5673,9 @@
       ],
       "verify_command": "python3 scripts/verify/check_privacy_manifest.py ios-frisfocus/PrivacyInfo.xcprivacy",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-376.log"
     },
     {
       "id": "REQ-377",
@@ -5687,9 +5687,9 @@
       ],
       "verify_command": "! grep -q 'PRODUCT_BUNDLE_IDENTIFIER = app.rork' ios-frisfocus/FrisFocus.xcodeproj/project.pbxproj && grep -q 'PRODUCT_BUNDLE_IDENTIFIER = com.frisfocus.app;' ios-frisfocus/FrisFocus.xcodeproj/project.pbxproj",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-377.log"
     },
     {
       "id": "REQ-378",

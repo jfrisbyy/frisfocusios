@@ -1,0 +1,13 @@
+# finish-gaps evidence
+gap: REQ-376
+command: python3 scripts/verify/check_privacy_manifest.py ios-frisfocus/PrivacyInfo.xcprivacy
+command_sha256: c13e2a31d10c393d2dc14f15b71a8b7aef01969b1cb5508dfc03e12eba1ee566
+commit: 9e1a3f825e76d58923a56893166a38af08cf14f4
+tree: 0f50c6c3c97fe3db25b0511ba5b8bc575095def5
+started: 2026-12-21T18:18:13+00:00
+finished: 2026-12-21T18:18:13+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+privacy manifest ok: 11 data types, 2 API categories
+
