@@ -136,7 +136,15 @@ private struct EdgeSwipeCameraModifier: ViewModifier {
             // the transition read as a jump rather than a movement.
             .offset(x: dragX)
             .simultaneousGesture(cameraGesture)
-            .fullScreenCover(isPresented: $showCamera, onDismiss: { dragX = 0 }) {
+            // The cover rises mid-drag, which cancels the touch: the
+            // gesture's `onEnded` never runs, so the per-drag latches are
+            // reset here. Without this every swipe after the first was
+            // ignored until the page was rebuilt.
+            .fullScreenCover(isPresented: $showCamera, onDismiss: {
+                dragX = 0
+                firedThisDrag = false
+                prewarmedThisDrag = false
+            }) {
                 // Opens on the clean, overlay-free page — swipe on the
                 // viewfinder to reach the season and milestone cards.
                 ShareCameraView(subject: .blank)

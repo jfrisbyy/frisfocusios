@@ -633,7 +633,10 @@ struct HomeView: View {
 
     private func handleRailTap(zone: HomeZone, proxy: ScrollViewProxy) {
         withAnimation(.easeInOut(duration: 0.4)) {
-            proxy.scrollTo(zone.anchorID, anchor: .top)
+            // Where the zone becomes current: its top, or for a short last
+            // zone whose top can't reach the screen's top, its share of the
+            // final stretch — so the rail always shows the zone it jumped to.
+            scrollPosition.scrollTo(y: scrollTracker.activationOffset(for: zone))
         }
     }
 

@@ -175,6 +175,7 @@ struct SundialNavView: View {
         .accessibilityLabel(
             badge > 0 ? "\(label), \(badge) unread" : label
         )
+        .accessibilityIdentifier("nav.\(label.lowercased())")
         .accessibilityAddTraits(isActive ? .isSelected : [])
     }
 
@@ -219,6 +220,7 @@ struct SundialNavView: View {
         .buttonStyle(.pressable)
         .accessibilityLabel(profileDot ? "Profile, new friend requests waiting" : "Profile")
         .accessibilityHint("Open profile, settings, and help")
+        .accessibilityIdentifier("nav.profile")
     }
 
     private var profileGlyph: some View {

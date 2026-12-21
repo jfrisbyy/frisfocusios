@@ -65,7 +65,10 @@ struct MoveDemoStage: View {
                 .strokeBorder(Theme.textPrimary.opacity(0.07), lineWidth: 0.5)
         )
         .clipShape(RoundedRectangle(cornerRadius: 13, style: .continuous))
-        .accessibilityHidden(true)
+        .accessibilityElement()
+        .accessibilityLabel("Looping demo")
+        .accessibilityAddTraits(.updatesFrequently)
+        .accessibilityIdentifier("help.demo.\(demo.rawValue)")
     }
 
     @ViewBuilder

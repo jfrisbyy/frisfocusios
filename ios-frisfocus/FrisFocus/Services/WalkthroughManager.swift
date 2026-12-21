@@ -311,7 +311,7 @@ final class WalkthroughManager {
 
     // MARK: - Storage
 
-    private let defaults = UserDefaults.standard
+    private let defaults: UserDefaults
     private let seenKey = "walkthrough.seenLessons.v1"
     private let tourDoneKey = "walkthrough.mechanicsTour.done.v1"
 
@@ -319,7 +319,10 @@ final class WalkthroughManager {
     /// cache stands alone.
     private var myUserId: String?
 
-    init() {
+    /// `defaults` is this install's storage (tests give each simulated
+    /// device its own).
+    init(defaults: UserDefaults = .standard) {
+        self.defaults = defaults
         seen = Set(defaults.stringArray(forKey: seenKey) ?? [])
     }
 
@@ -471,25 +474,65 @@ final class WalkthroughManager {
         }
     }
 
+    /// The push in flight, so pushes from this device run one at a time.
+    @ObservationIgnored private var pushTask: Task<Void, Never>?
+
     /// Fire-and-forget: the local cache is already authoritative for this
     /// launch, so a failed write costs a replay on another device at worst.
+    ///
+    /// The row is the union of every device's progress. Another device may
+    /// have written since this one last read, so each push re-reads the
+    /// row and merges into it rather than overwriting it with this phone's
+    /// (possibly stale) copy; what the other device added is adopted here
+    /// too.
     private func pushProgress() {
-        guard let myUserId else { return }
-        let payload = WalkthroughProgressUpsert(
-            userId: myUserId,
-            seenLessons: Array(seen),
-            tourCompleted: mechanicsTourCompleted,
-            updatedAt: ISO8601DateFormatter().string(from: Date())
-        )
-        Task {
-            do {
-                try await supabase
-                    .from("walkthrough_progress")
-                    .upsert(payload, onConflict: "user_id")
-                    .execute()
-            } catch {
-                Log.walkthrough.error("progress push failed: \(error)")
+        guard myUserId != nil else { return }
+        let previous = pushTask
+        pushTask = Task { [weak self] in
+            await previous?.value
+            await self?.mergeAndPush()
+        }
+    }
+
+    private func mergeAndPush() async {
+        guard let userId = myUserId else { return }
+        do {
+            let rows: [WalkthroughProgressRow] = try await supabase
+                .from("walkthrough_progress")
+                .select("seen_lessons, tour_completed")
+                .eq("user_id", value: userId)
+                .limit(1)
+                .execute()
+                .value
+            // Signed out (or someone else signed in) while the read ran.
+            guard myUserId == userId else { return }
+            if let row = rows.first {
+                let remoteSeen = Set(row.seenLessons ?? [])
+                if !remoteSeen.isSubset(of: seen) {
+                    seen.formUnion(remoteSeen)
+                    defaults.set(Array(seen), forKey: seenKey)
+                }
+                if row.tourCompleted == true, !mechanicsTourCompleted {
+                    defaults.set(true, forKey: tourDoneKey)
+                }
+                // Nothing this device knows is missing from the server.
+                if remoteSeen.isSuperset(of: seen),
+                   row.tourCompleted == true || !mechanicsTourCompleted {
+                    return
+                }
             }
+            let payload = WalkthroughProgressUpsert(
+                userId: userId,
+                seenLessons: seen.sorted(),
+                tourCompleted: mechanicsTourCompleted,
+                updatedAt: ISO8601DateFormatter().string(from: Date())
+            )
+            try await supabase
+                .from("walkthrough_progress")
+                .upsert(payload, onConflict: "user_id")
+                .execute()
+        } catch {
+            Log.walkthrough.error("progress push failed: \(error)")
         }
     }
 }

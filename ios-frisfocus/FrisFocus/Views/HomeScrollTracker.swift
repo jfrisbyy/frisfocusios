@@ -63,12 +63,33 @@ final class HomeScrollTracker {
         recompute()
     }
 
+    /// The scroll offset at which `zone` becomes the current one.
+    ///
+    /// Normally that is the zone's top. The last zones are often shorter
+    /// than the screen, so their tops can never reach the top edge: the
+    /// page stops scrolling first. Those zones share out the final stretch
+    /// of the scroll instead, ending exactly at the bottom, so the rail can
+    /// always reach (and show) every zone — and a rail tap lands on it.
+    func activationOffset(for zone: HomeZone) -> CGFloat {
+        let maxOffset = max(0, contentHeight - viewportHeight)
+        let zones = HomeZone.allCases.filter { zoneTops[$0] != nil }
+        guard let top = zoneTops[zone] else { return 0 }
+        guard maxOffset > 0, top > maxOffset - 0.5 else { return top }
+        let unreachable = zones.filter { (zoneTops[$0] ?? 0) > maxOffset - 0.5 }
+        guard let index = unreachable.firstIndex(of: zone) else { return top }
+        let reachableTops = zones.compactMap { zoneTops[$0] }.filter { $0 <= maxOffset - 0.5 }
+        let floor = reachableTops.max() ?? 0
+        let step = (maxOffset - floor) / CGFloat(unreachable.count)
+        return floor + step * CGFloat(index + 1)
+    }
+
     private func recompute() {
-        // Active zone = the last one whose top we've scrolled past.
+        // Active zone = the last one whose activation offset we've
+        // scrolled past (its top, unless the page can't scroll that far).
         var newActive: HomeZone = .sun
         for zone in HomeZone.allCases {
-            guard let top = zoneTops[zone], let h = zoneHeights[zone], h > 0 else { continue }
-            if scrollY >= top - 0.5 {
+            guard zoneTops[zone] != nil, let h = zoneHeights[zone], h > 0 else { continue }
+            if scrollY >= activationOffset(for: zone) - 0.5 {
                 newActive = zone
             }
         }

@@ -188,10 +188,10 @@ struct CirclesView: View {
             }
             .navigationBarBackButtonHidden(true)
             .toolbar(.hidden, for: .navigationBar)
-            // Standard iOS feel: a left-edge swipe goes back home. The
-            // proof camera stays reachable from Today's Plan and the
-            // capture affordances on this page.
-            .edgeSwipeBack()
+            // A root page, like Home: a swipe in from either edge opens
+            // the proof camera (VISION §4). Home is one tap away on the
+            // pill; deeper pages opened from here swipe back instead.
+            .edgeSwipeCamera()
             .fullScreenCover(isPresented: $showStoryCapture) {
                 CaptureView(mode: .generalPost)
             }
