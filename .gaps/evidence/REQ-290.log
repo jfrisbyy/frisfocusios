@@ -1,0 +1,12 @@
+# finish-gaps evidence
+gap: REQ-290
+command: y=$(grep -vE '^\s*#' .github/workflows/ios.yml) && echo "$y" | grep -q 'deno test' && echo "$y" | grep -q 'scripts/verify/sql.sh' && echo "$y" | grep -q 'xcodebuild test'
+command_sha256: da355174c2011e8c0b0c74eb8ce0583c663d6b764790d36813a776d1c3b2b145
+commit: 1766745d101cea60f8286fd36b0caeac9a05db30
+tree: dd0c6d5de8922e6dabbef66821befd96d16fb629
+started: 2026-12-21T18:17:28+00:00
+finished: 2026-12-21T18:17:28+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+

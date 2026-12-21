@@ -100,6 +100,291 @@
       "blocker": null,
       "evidence": null,
       "requirement": "REQ-282"
+    },
+    {
+      "id": "G-007",
+      "title": "delete-account handler erases every owned table and bucket",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN an injected fake database and storage holding rows for the user in every user-owned table (incl. mutes, notification_preferences, walkthrough_progress, ai_usage, proof_library) and objects in every bucket WHEN delete-account runs THEN each is deleted and the profile row is deleted last"
+      ],
+      "verify_command": "bash scripts/verify/deno.sh delete-account 'erases everything'",
+      "owner": "agent",
+      "priority": 7,
+      "status": "todo",
+      "blocker": null,
+      "evidence": null,
+      "requirement": "REQ-012"
+    },
+    {
+      "id": "G-008",
+      "title": "delete-account reports partial failure and re-runs cleanly",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN one deletion step errors WHEN delete-account runs THEN it returns non-2xx listing the failed steps; WHEN run again after the fault clears THEN it completes and returns ok"
+      ],
+      "verify_command": "bash scripts/verify/deno.sh delete-account 'partial failure'",
+      "owner": "agent",
+      "priority": 8,
+      "status": "todo",
+      "blocker": null,
+      "evidence": null,
+      "requirement": "REQ-013"
+    },
+    {
+      "id": "G-009",
+      "title": "delete-account keeps reports about the user anonymised",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN reports filed by and about the user WHEN delete-account runs THEN reports they filed are deleted and reports about them remain with reported_user_id null"
+      ],
+      "verify_command": "bash scripts/verify/deno.sh delete-account 'reports'",
+      "owner": "agent",
+      "priority": 9,
+      "status": "todo",
+      "blocker": null,
+      "evidence": null,
+      "requirement": "REQ-014"
+    },
+    {
+      "id": "G-010",
+      "title": "invite landing page tests",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN GET /invite?u=<id> WHEN valid THEN an HTML-escaped page with name, photo, @username and Open FrisFocus returns; invalid id gives the 'missing its code' page; non-GET/HEAD gives 405; Cache-Control max-age=300"
+      ],
+      "verify_command": "bash scripts/verify/deno.sh invite 'invite'",
+      "owner": "agent",
+      "priority": 10,
+      "status": "todo",
+      "blocker": null,
+      "evidence": null,
+      "requirement": "REQ-157"
+    },
+    {
+      "id": "G-011",
+      "title": "invite install link only when configured",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN INVITE_INSTALL_URL set WHEN the landing renders THEN a 'Get FrisFocus' link to it shows; unset, no such link"
+      ],
+      "verify_command": "bash scripts/verify/deno.sh invite 'install link'",
+      "owner": "agent",
+      "priority": 11,
+      "status": "todo",
+      "blocker": null,
+      "evidence": null,
+      "requirement": "REQ-354"
+    },
+    {
+      "id": "G-012",
+      "title": "golden-hour-sweep removes old media",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN posts older than 65 minutes with media WHEN golden-hour-sweep runs THEN their objects are removed and media_path nulled, rows kept, at most 200 per run, and a second run changes nothing"
+      ],
+      "verify_command": "bash scripts/verify/deno.sh golden-hour-sweep 'sweep'",
+      "owner": "agent",
+      "priority": 12,
+      "status": "todo",
+      "blocker": null,
+      "evidence": null,
+      "requirement": "REQ-208"
+    },
+    {
+      "id": "G-013",
+      "title": "moderation function rules",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN MODERATOR_USER_IDS empty THEN 503; a non-moderator THEN 404; a moderator GET THEN open reports oldest first; POST decision THEN the report is updated and a moderation_actions row written"
+      ],
+      "verify_command": "bash scripts/verify/deno.sh moderation 'moderation'",
+      "owner": "agent",
+      "priority": 13,
+      "status": "todo",
+      "blocker": null,
+      "evidence": null,
+      "requirement": "REQ-249"
+    },
+    {
+      "id": "G-014",
+      "title": "send-push skip order and server-side copy",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN self, blocked, muted, disabled, unconfigured or no-device cases WHEN send-push runs THEN it skips with that reason, checked in that order; otherwise the alert text is built server-side from the type and the client preview is clipped to 120 characters"
+      ],
+      "verify_command": "bash scripts/verify/deno.sh send-push 'skips'",
+      "owner": "agent",
+      "priority": 14,
+      "status": "todo",
+      "blocker": null,
+      "evidence": null,
+      "requirement": "REQ-263"
+    },
+    {
+      "id": "G-015",
+      "title": "send-push badge, route and dead tokens",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a delivery WHEN sent THEN the badge is unread DMs plus pending requests (at least 1), the payload carries the route, and a token answered 410/BadDeviceToken is deleted"
+      ],
+      "verify_command": "bash scripts/verify/deno.sh send-push 'delivery'",
+      "owner": "agent",
+      "priority": 15,
+      "status": "todo",
+      "blocker": null,
+      "evidence": null,
+      "requirement": "REQ-264"
+    },
+    {
+      "id": "G-016",
+      "title": "send-push skips muted senders",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN the recipient muted the sender WHEN send-push runs THEN no push is sent and the skip reason is muted"
+      ],
+      "verify_command": "bash scripts/verify/deno.sh send-push 'muted'",
+      "owner": "agent",
+      "priority": 16,
+      "status": "todo",
+      "blocker": null,
+      "evidence": null,
+      "requirement": "REQ-245"
+    },
+    {
+      "id": "G-017",
+      "title": "delete-account answers CORS preflight",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN an OPTIONS request with no JWT WHEN delete-account handles it THEN it returns 2xx with Access-Control-Allow-Origin, -Headers and -Methods"
+      ],
+      "verify_command": "bash scripts/verify/deno.sh delete-account 'cors'",
+      "owner": "agent",
+      "priority": 17,
+      "status": "todo",
+      "blocker": null,
+      "evidence": null,
+      "requirement": "REQ-373"
+    },
+    {
+      "id": "G-018",
+      "title": "golden-hour-sweep answers CORS preflight",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN an OPTIONS request with no JWT WHEN golden-hour-sweep handles it THEN it returns 2xx with Access-Control-Allow-Origin, -Headers and -Methods"
+      ],
+      "verify_command": "bash scripts/verify/deno.sh golden-hour-sweep 'cors'",
+      "owner": "agent",
+      "priority": 18,
+      "status": "todo",
+      "blocker": null,
+      "evidence": null,
+      "requirement": "REQ-373"
+    },
+    {
+      "id": "G-019",
+      "title": "stories-sweep answers CORS preflight",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN an OPTIONS request with no JWT WHEN stories-sweep handles it THEN it returns 2xx with Access-Control-Allow-Origin, -Headers and -Methods"
+      ],
+      "verify_command": "bash scripts/verify/deno.sh stories-sweep 'cors'",
+      "owner": "agent",
+      "priority": 19,
+      "status": "todo",
+      "blocker": null,
+      "evidence": null,
+      "requirement": "REQ-373"
+    },
+    {
+      "id": "G-020",
+      "title": "invite answers CORS preflight",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN an OPTIONS request with no JWT WHEN invite handles it THEN it returns 2xx with Access-Control-Allow-Origin, -Headers and -Methods"
+      ],
+      "verify_command": "bash scripts/verify/deno.sh invite 'cors'",
+      "owner": "agent",
+      "priority": 20,
+      "status": "todo",
+      "blocker": null,
+      "evidence": null,
+      "requirement": "REQ-373"
+    },
+    {
+      "id": "G-021",
+      "title": "moderation answers CORS preflight",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN an OPTIONS request with no JWT WHEN moderation handles it THEN it returns 2xx with Access-Control-Allow-Origin, -Headers and -Methods"
+      ],
+      "verify_command": "bash scripts/verify/deno.sh moderation 'cors'",
+      "owner": "agent",
+      "priority": 21,
+      "status": "todo",
+      "blocker": null,
+      "evidence": null,
+      "requirement": "REQ-373"
+    },
+    {
+      "id": "G-022",
+      "title": "season-setup answers CORS preflight",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN an OPTIONS request with no JWT WHEN season-setup handles it THEN it returns 2xx with Access-Control-Allow-Origin, -Headers and -Methods"
+      ],
+      "verify_command": "bash scripts/verify/deno.sh season-setup 'cors'",
+      "owner": "agent",
+      "priority": 22,
+      "status": "todo",
+      "blocker": null,
+      "evidence": null,
+      "requirement": "REQ-373"
+    },
+    {
+      "id": "G-023",
+      "title": "task-tune answers CORS preflight",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN an OPTIONS request with no JWT WHEN task-tune handles it THEN it returns 2xx with Access-Control-Allow-Origin, -Headers and -Methods"
+      ],
+      "verify_command": "bash scripts/verify/deno.sh task-tune 'cors'",
+      "owner": "agent",
+      "priority": 23,
+      "status": "todo",
+      "blocker": null,
+      "evidence": null,
+      "requirement": "REQ-373"
+    },
+    {
+      "id": "G-024",
+      "title": "todays-read answers CORS preflight",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN an OPTIONS request with no JWT WHEN todays-read handles it THEN it returns 2xx with Access-Control-Allow-Origin, -Headers and -Methods"
+      ],
+      "verify_command": "bash scripts/verify/deno.sh todays-read 'cors'",
+      "owner": "agent",
+      "priority": 24,
+      "status": "todo",
+      "blocker": null,
+      "evidence": null,
+      "requirement": "REQ-373"
+    },
+    {
+      "id": "G-025",
+      "title": "send-push answers CORS preflight",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN an OPTIONS request with no JWT WHEN send-push handles it THEN it returns 2xx with Access-Control-Allow-Origin, -Headers and -Methods"
+      ],
+      "verify_command": "bash scripts/verify/deno.sh send-push 'cors'",
+      "owner": "agent",
+      "priority": 25,
+      "status": "todo",
+      "blocker": null,
+      "evidence": null,
+      "requirement": "REQ-373"
     }
   ],
   "vision_sources": [
@@ -4184,9 +4469,9 @@
       ],
       "verify_command": "y=$(grep -vE '^\\s*#' .github/workflows/ios.yml) && echo \"$y\" | grep -q 'deno test' && echo \"$y\" | grep -q 'scripts/verify/sql.sh' && echo \"$y\" | grep -q 'xcodebuild test'",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-290.log"
     },
     {
       "id": "REQ-291",

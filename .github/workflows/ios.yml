@@ -136,3 +136,25 @@ jobs:
             echo "==> $f"
             deno check "$f"
           done
+
+      - name: Edge function tests
+        run: |
+          # Every function directory with tests runs them in full.
+          status=0
+          for d in backend/functions/*/; do
+            ls "$d"*_test.ts >/dev/null 2>&1 || continue
+            echo "==> $d"
+            (cd "$d" && deno test --allow-env --allow-read --allow-net) || status=1
+          done
+          exit $status
+
+      - name: Database rule tests
+        run: |
+          # Each SQL test gets a fresh local Postgres 16 with the Supabase
+          # test shim and every migration applied. sudo: the script installs
+          # the pg_cron/pg_net test stubs into Postgres's extension folder.
+          status=0
+          for t in backend/tests/sql/*.sql; do
+            sudo -E bash scripts/verify/sql.sh "$t" || status=1
+          done
+          exit $status

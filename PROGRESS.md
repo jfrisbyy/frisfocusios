@@ -8,3 +8,5 @@ One line per completed step. Newest last. Read this first at the start of every 
 - 2026-12-21T18:16:20+00:00 REQ-130 passed at aba96c3505 (No 'target week' wording remains)
 - REQ-289 Every function type-checks: passed (2026-12-21)
 - REQ-130 No 'target week' wording remains: passed (2026-12-21)
+- 2026-12-21T18:17:28+00:00 REQ-290 passed at 1766745d10 (CI runs backend and SQL tests)
+- REQ-290 CI runs backend and SQL tests: passed (2026-12-21)
