@@ -9,10 +9,19 @@ import type { Db, Row, Storage, Where } from "./index.ts";
 
 const MIGRATIONS = new URL("../../migrations/", import.meta.url);
 
+export type OnDelete = "cascade" | "set null" | "set default" | "restrict" | "no action";
+export interface ForeignKey {
+  table: string;
+  column: string;
+  onDelete: OnDelete;
+  /** Constraint name, so a later `drop constraint` can remove it. */
+  name: string;
+}
 export interface Column {
   name: string;
   type: string;
   referencesProfiles: boolean;
+  fk?: ForeignKey;
 }
 export type Schema = Map<string, Map<string, Column>>;
 
@@ -43,14 +52,44 @@ function splitTopLevel(body: string): string[] {
 const unq = (s: string) => s.replace(/"/g, "").replace(/^public\./i, "").toLowerCase();
 const CONSTRAINT_WORDS = new Set(["constraint", "primary", "unique", "foreign", "check", "exclude", "like"]);
 
-function parseColumn(def: string): Column | null {
+/** `references <table>(<col>) [on update ...] [on delete ...]`, or null. */
+function parseReference(text: string, name: string): ForeignKey | null {
+  const m =
+    /references\s+((?:"?public"?\.)?"?[a-z_][a-z0-9_]*"?)\s*(?:\(\s*"?(\w+)"?\s*\))?((?:\s+(?:on\s+(?:update|delete)\s+(?:cascade|set\s+null|set\s+default|restrict|no\s+action)|match\s+\w+|deferrable|not\s+deferrable|initially\s+\w+))*)/i
+      .exec(text);
+  if (!m) return null;
+  const del = /on\s+delete\s+(cascade|set\s+null|set\s+default|restrict|no\s+action)/i.exec(m[3] ?? "");
+  return {
+    table: unq(m[1]),
+    column: (m[2] ?? "id").toLowerCase(),
+    onDelete: (del ? del[1].toLowerCase().replace(/\s+/g, " ") : "no action") as OnDelete,
+    name,
+  };
+}
+
+function withFk(c: Column, fk: ForeignKey | null): Column {
+  if (fk) c.fk = fk;
+  else delete c.fk;
+  c.referencesProfiles = fk?.table === "profiles" && fk.column === "id";
+  return c;
+}
+
+function parseColumn(def: string, table: string): Column | null {
   const m = /^\s*("?[a-z_][a-z0-9_]*"?)\s+([a-z][a-z0-9_ ]*?(?:\[\])?)(?=\s|$|\()/i.exec(def);
   if (!m || CONSTRAINT_WORDS.has(m[1].toLowerCase())) return null;
-  return {
-    name: unq(m[1]),
-    type: m[2].trim().split(/\s+/)[0].toLowerCase(),
-    referencesProfiles: /references\s+(public\.)?"?profiles"?\s*\(\s*"?id"?\s*\)/i.test(def),
-  };
+  const name = unq(m[1]);
+  const named = /\bconstraint\s+"?(\w+)"?\s+references\b/i.exec(def);
+  const fk = parseReference(def, named ? named[1].toLowerCase() : `${table}_${name}_fkey`);
+  return withFk({ name, type: m[2].trim().split(/\s+/)[0].toLowerCase(), referencesProfiles: false }, fk);
+}
+
+/** `[constraint <name>] foreign key (<col>) references ...` (table level). */
+function parseTableFk(def: string, table: string): { column: string; fk: ForeignKey } | null {
+  const m = /^\s*(?:constraint\s+"?(\w+)"?\s+)?foreign\s+key\s*\(\s*"?(\w+)"?\s*\)\s*([\s\S]*)$/i.exec(def);
+  if (!m) return null;
+  const column = m[2].toLowerCase();
+  const fk = parseReference(m[3], m[1] ? m[1].toLowerCase() : `${table}_${column}_fkey`);
+  return fk ? { column, fk } : null;
 }
 
 export async function loadSchema(): Promise<Schema> {
@@ -66,16 +105,26 @@ export async function loadSchema(): Promise<Schema> {
       let m: RegExpExecArray | null;
       if ((m = new RegExp(String.raw`^create\s+table\s+${TBL}\s*\(([\s\S]*)\)`, "i").exec(s))) {
         if (/^\s*(storage|auth)\./i.test(m[1])) continue;
-        const cols = schema.get(unq(m[1])) ?? new Map<string, Column>();
-        for (const def of splitTopLevel(m[2])) {
-          const c = parseColumn(def);
+        const table = unq(m[1]);
+        // `create table if not exists` on an existing table is a no-op.
+        if (schema.has(table) && /^create\s+table\s+if\s+not\s+exists/i.test(s)) continue;
+        const cols = new Map<string, Column>();
+        const defs = splitTopLevel(m[2]);
+        for (const def of defs) {
+          const c = parseColumn(def, table);
           if (c) cols.set(c.name, c);
         }
-        schema.set(unq(m[1]), cols);
+        for (const def of defs) {
+          const t = parseTableFk(def, table);
+          const c = t && cols.get(t.column);
+          if (t && c) withFk(c, t.fk);
+        }
+        schema.set(table, cols);
       } else if ((m = new RegExp(String.raw`^drop\s+table\s+${TBL}`, "i").exec(s))) {
         schema.delete(unq(m[1]));
       } else if ((m = new RegExp(String.raw`^alter\s+table\s+${TBL}\s+([\s\S]*)$`, "i").exec(s))) {
-        const cols = schema.get(unq(m[1]));
+        const table = unq(m[1]);
+        const cols = schema.get(table);
         if (!cols) continue;
         const rename = /^rename\s+column\s+"?(\w+)"?\s+to\s+"?(\w+)"?/i.exec(m[2]);
         if (rename) {
@@ -89,15 +138,19 @@ export async function loadSchema(): Promise<Schema> {
         for (const action of splitTopLevel(m[2])) {
           const add = /^\s*add\s+column\s+(?:if\s+not\s+exists\s+)?([\s\S]*)$/i.exec(action);
           const drop = /^\s*drop\s+column\s+(?:if\s+exists\s+)?"?(\w+)"?/i.exec(action);
-          const fk = /^\s*add\s+constraint\s+\w+\s+foreign\s+key\s*\(\s*"?(\w+)"?\s*\)\s*references\s+(public\.)?"?profiles"?\s*\(\s*"?id"?\s*\)/i
-            .exec(action);
+          const dropCon = /^\s*drop\s+constraint\s+(?:if\s+exists\s+)?"?(\w+)"?/i.exec(action);
+          const addCon = /^\s*add\s+([\s\S]*)$/i.exec(action);
+          const tableFk = addCon && parseTableFk(addCon[1], table);
           if (add) {
-            const c = parseColumn(add[1]);
-            if (c) cols.set(c.name, c);
+            const c = parseColumn(add[1], table);
+            // `add column if not exists` keeps an existing column as is.
+            if (c && !(cols.has(c.name) && /if\s+not\s+exists/i.test(action))) cols.set(c.name, c);
           } else if (drop) cols.delete(drop[1].toLowerCase());
-          else if (fk) {
-            const c = cols.get(fk[1].toLowerCase());
-            if (c) c.referencesProfiles = true;
+          else if (dropCon) {
+            for (const c of cols.values()) if (c.fk?.name === dropCon[1].toLowerCase()) withFk(c, null);
+          } else if (tableFk) {
+            const c = cols.get(tableFk.column);
+            if (c) withFk(c, tableFk.fk);
           }
         }
       }
@@ -106,11 +159,20 @@ export async function loadSchema(): Promise<Schema> {
   return schema;
 }
 
+/** Text `*_id` columns whose name looks like a user id but that never hold
+ *  one, with the reason. Kept tiny on purpose: everything else that matches
+ *  the naming rule is treated as an account id. Mirrored in
+ *  backend/tests/sql/account_delete_coverage.sql. */
+export const NOT_ACCOUNT_IDS: Record<string, string> = {
+  "cadence_outcome_events.client_event_id": "client-generated dedup key for one event (20260909162838)",
+};
+
 /** Text columns that can hold a profile id (profile ids are Rork `sub` strings). */
 export function userColumns(schema: Schema): Array<{ table: string; column: string }> {
   const out: Array<{ table: string; column: string }> = [];
   for (const [table, cols] of schema) {
     for (const c of cols.values()) {
+      if (NOT_ACCOUNT_IDS[`${table}.${c.name}`] && !c.referencesProfiles) continue;
       const named = /(_id|_by)$|^user_[ab]$/.test(c.name);
       if (table === "profiles" && c.name === "id") out.push({ table, column: c.name });
       else if (c.referencesProfiles || (c.type === "text" && named)) out.push({ table, column: c.name });
@@ -190,8 +252,41 @@ export class FakeDb implements Db {
     } catch (e) {
       return Promise.reject(e);
     }
-    this.tables.set(table, this.rows(table).filter((r) => !matches(r, where)));
+    // One statement is atomic: a foreign key that blocks the delete
+    // (NO ACTION / RESTRICT) leaves every table as it was.
+    const snapshot = new Map([...this.tables].map(([t, rs]) => [t, rs.map((r) => ({ ...r }))]));
+    try {
+      this.deleteRows(table, (r) => matches(r, where));
+    } catch (e) {
+      this.tables = snapshot;
+      return Promise.reject(e);
+    }
     return Promise.resolve();
+  }
+
+  /** Delete rows and apply each referencing foreign key's ON DELETE action,
+   *  exactly as the migrations declare it (nothing is assumed to cascade). */
+  private deleteRows(table: string, pick: (r: Row) => boolean) {
+    const gone = this.rows(table).filter(pick);
+    if (gone.length === 0) return;
+    this.tables.set(table, this.rows(table).filter((r) => !pick(r)));
+    for (const [child, cols] of this.schema) {
+      for (const c of cols.values()) {
+        if (c.fk?.table !== table) continue;
+        const keys = new Set<unknown>(gone.map((r) => r[c.fk!.column]).filter((v) => v != null));
+        if (keys.size === 0) continue;
+        const refs = (r: Row) => keys.has(r[c.name]);
+        if (!this.rows(child).some(refs)) continue;
+        if (c.fk.onDelete === "cascade") this.deleteRows(child, refs);
+        else if (c.fk.onDelete === "set null") {
+          for (const r of this.rows(child)) if (refs(r)) r[c.name] = null;
+        } else {
+          throw new Error(
+            `update or delete on table "${table}" violates foreign key constraint "${c.fk.name}" on table "${child}"`,
+          );
+        }
+      }
+    }
   }
 
   update(table: string, patch: Row, where: Where): Promise<void> {

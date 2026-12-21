@@ -111,9 +111,9 @@
       "verify_command": "bash scripts/verify/deno.sh delete-account 'erases everything'",
       "owner": "agent",
       "priority": 7,
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null,
+      "evidence": ".gaps/evidence/G-007.log",
       "requirement": "REQ-012"
     },
     {
@@ -126,9 +126,9 @@
       "verify_command": "bash scripts/verify/deno.sh delete-account 'partial failure'",
       "owner": "agent",
       "priority": 8,
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null,
+      "evidence": ".gaps/evidence/G-008.log",
       "requirement": "REQ-013"
     },
     {
@@ -141,9 +141,9 @@
       "verify_command": "bash scripts/verify/deno.sh delete-account 'reports'",
       "owner": "agent",
       "priority": 9,
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null,
+      "evidence": ".gaps/evidence/G-009.log",
       "requirement": "REQ-014"
     },
     {
@@ -516,9 +516,9 @@
       "verify_command": "bash scripts/verify/sql.sh backend/tests/sql/account_delete_coverage.sql",
       "owner": "agent",
       "priority": 34,
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null,
+      "evidence": ".gaps/evidence/G-034.log",
       "requirement": "REQ-012"
     },
     {
@@ -707,9 +707,9 @@
       ],
       "verify_command": "bash scripts/verify/deno.sh delete-account 'erases everything' && bash scripts/verify/sql.sh backend/tests/sql/account_delete_coverage.sql",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-012.log"
     },
     {
       "id": "REQ-013",
@@ -721,9 +721,9 @@
       ],
       "verify_command": "bash scripts/verify/deno.sh delete-account 'partial failure'",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-013.log"
     },
     {
       "id": "REQ-014",
@@ -735,9 +735,9 @@
       ],
       "verify_command": "bash scripts/verify/deno.sh delete-account 'reports'",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-014.log"
     },
     {
       "id": "REQ-015",

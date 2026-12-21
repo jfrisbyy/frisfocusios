@@ -1,0 +1,36 @@
+# finish-gaps evidence
+gap: REQ-012
+command: bash scripts/verify/deno.sh delete-account 'erases everything' && bash scripts/verify/sql.sh backend/tests/sql/account_delete_coverage.sql
+command_sha256: df284be2582b08a4680e4b55630aa6c6a3f951dd9f4c45a913e9718e74d3cf9b
+commit: 4671ea4100a7dd7d71870facee32996bfc330b1c
+tree: 1ec919cbcc5df7b5d5842b7966696f02511fbe9b
+started: 2026-12-21T19:33:19+00:00
+finished: 2026-12-21T19:33:22+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+running 2 tests from ./backend/functions/delete-account/index_test.ts
+delete-account erases everything: every user-owned table and bucket, profile last ... ok (41ms)
+delete-account erases everything: every bucket in the migrations is covered ... ok (8ms)
+
+ok | 2 passed | 0 failed | 5 filtered out (170ms)
+== backend/tests/sql/account_delete_coverage.sql
+all SQL checks passed
+
+psql:backend/migrations/20260609214038_diagnose-cadence-routines-readonly.sql:26: WARNING:  CADENCE_DIAG counts routines=0 events=0 entitlements=0 profiles=0
+psql:backend/migrations/20260609221210_diag-esengo-readside-2.sql:20: WARNING:  ESENGODIAG db=postgres routines=0 events=0 unconsumed=0 entitlements=0 profiles=0
+psql:backend/migrations/20260609222053_esengo-readside-diagnostic.sql:22: WARNING:  ESENGO_DIAG counts routines=0 events=0 entitlements=0 profiles=0
+psql:backend/migrations/20260610033018_esengo-readside-diagnostic.sql:33: WARNING:  ESENGO_DIAG profiles_total=0
+psql:backend/migrations/20260610033018_esengo-readside-diagnostic.sql:33: WARNING:  ESENGO_DIAG routines_total=0
+psql:backend/migrations/20260610033018_esengo-readside-diagnostic.sql:33: WARNING:  ESENGO_DIAG events_total=0
+psql:backend/migrations/20260610033018_esengo-readside-diagnostic.sql:33: WARNING:  ESENGO_DIAG entitlements_total=0
+psql:backend/migrations/20260610033018_esengo-readside-diagnostic.sql:33: WARNING:  ESENGO_DIAG user_id_fn=[CREATE OR REPLACE FUNCTION public.user_id()
+ RETURNS text
+ LANGUAGE sql
+ STABLE
+ SET search_path TO 'public', 'pg_catalog'
+AS $function$
+  select nullif(current_setting('request.jwt.claims', true)::json->>'sub', '')::text;
+$function$
+]
+

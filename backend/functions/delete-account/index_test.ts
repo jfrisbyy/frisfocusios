@@ -16,6 +16,7 @@ const NULLED = new Set([
   "reports.reported_user_id",
   "reports.reviewer_id",
   "moderation_actions.subject_user_id",
+  "moderation_actions.target_id",
   "golden_hour_settings.updated_by",
 ]);
 
@@ -60,8 +61,10 @@ interface World {
   userCols: Map<string, string[]>;
   /** Row keys (`table#n`) that belong only to other people and must survive. */
   bystanders: Array<{ table: string; row: Record<string, unknown> }>;
-  /** Child rows of the user's owned parents, which must be gone. */
-  children: Array<{ table: string; tag: string }>;
+  /** Child rows of the user's owned parents: gone, or (where the schema
+   *  declares ON DELETE SET NULL, e.g. other people's reports about the
+   *  user's circle) kept with the link cleared. */
+  children: Array<{ table: string; tag: string; fk: string; keptNulled: boolean }>;
 }
 
 /** Seed a row in every user-owned column of every table, plus bystanders. */
@@ -123,7 +126,8 @@ async function world(): Promise<World> {
       if (!cols.has(fk) || table === parent.table || !s.has(parent.table)) continue;
       const r = row(table, OTHER, { [fk]: parent.id });
       db.insert(table, r);
-      children.push({ table, tag: String(r.id ?? JSON.stringify(r)) });
+      const keptNulled = cols.get(fk)!.fk?.table === parent.table && cols.get(fk)!.fk?.onDelete === "set null";
+      children.push({ table, tag: String(r.id ?? JSON.stringify(r)), fk, keptNulled });
     }
   }
 
@@ -158,9 +162,12 @@ function leftovers(w: World): string[] {
 
 function assertErased(w: World) {
   assertEquals(leftovers(w), [], "rows or objects still carry the deleted user's id");
-  for (const { table, tag } of w.children) {
-    const still = w.db.rows(table).some((r) => String(r.id ?? JSON.stringify(r)) === tag);
-    assert(!still, `${table} row inside something the user owned survived`);
+  for (const { table, tag, fk, keptNulled } of w.children) {
+    const still = w.db.rows(table).filter((r) => String(r.id ?? JSON.stringify(r)) === tag);
+    if (keptNulled) {
+      assertEquals(still.length, 1, `${table} row about something the user owned must be kept (ON DELETE SET NULL)`);
+      assertEquals(still[0][fk], null, `${table}.${fk} must be cleared`);
+    } else assert(still.length === 0, `${table} row inside something the user owned survived`);
   }
   for (const { table, row } of w.bystanders) {
     const alive = w.db.rows(table).some((r) => JSON.stringify(r) === JSON.stringify(row));

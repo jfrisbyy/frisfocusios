@@ -16,6 +16,14 @@
 //   • storage: avatars, story media, journal media, proof media,
 //     golden-hour media, proof-library media
 //
+// A few user-keyed tables are not touched here because the schema
+// cascades them from profiles (ON DELETE CASCADE), so they go with the
+// profile row: season_cards, share_tiers, focus_shared_tasks and
+// suspensions. backend/tests/sql/account_delete_coverage.sql checks, on the
+// migrated schema, that every user-id column either cascades / nulls from
+// profiles or is in its list of columns this function handles; keep that
+// list in sync when a step is added or removed here.
+//
 // Reports the user filed are removed; reports OTHERS filed about them
 // are kept (anonymised — reported_user_id cleared) so moderation
 // history survives without pointing at a deleted person.
@@ -191,6 +199,10 @@ export async function deleteAccount(uid: string, db: Db, storage: Storage): Prom
     // The moderation audit trail keeps its rows; actions about them lose
     // the name. (`moderator_id` is staff and NOT NULL: it stays.)
     await db.update("moderation_actions", { subject_user_id: null }, byUser("subject_user_id"));
+    // `target_id` is polymorphic (`target_kind`); when it names this user
+    // it is cleared the same way. Ids of other kinds are uuids and never
+    // equal a user id.
+    await db.update("moderation_actions", { target_id: null }, byUser("target_id"));
   });
   await step("device tokens", async () => {
     await db.delete("device_tokens", byUser("user_id"));

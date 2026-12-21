@@ -329,5 +329,25 @@
     "requirement": "REQ-280",
     "title": "Schedule the daily ai_usage prune",
     "verify_command": "bash scripts/verify/sql.sh backend/tests/sql/ai_usage_prune.sql && grep -rlqE \"cron\\.schedule\\(.*prune_ai_usage\" backend/migrations"
+  },
+  "G-034": {
+    "acceptance_criteria": [
+      "GIVEN the schema after all migrations WHEN every public column holding a user id is listed THEN each is ON DELETE CASCADE (or SET NULL where kept anonymised) from profiles, or is in the list delete-account handles explicitly"
+    ],
+    "id": "G-034",
+    "owner": "agent",
+    "requirement": "REQ-012",
+    "title": "Every user-id column cascades or is handled",
+    "verify_command": "bash scripts/verify/sql.sh backend/tests/sql/account_delete_coverage.sql"
+  },
+  "G-035": {
+    "acceptance_criteria": [
+      "GIVEN anon and authenticated roles WHEN profiles is queried THEN anon reads nothing, authenticated reads public columns only, email, season_card and is_test are unreadable, and other people's test accounts are not returned"
+    ],
+    "id": "G-035",
+    "owner": "agent",
+    "requirement": "REQ-171",
+    "title": "Profiles hide email, season_card and is_test; test accounts filtered by the database",
+    "verify_command": "bash scripts/verify/sql.sh backend/tests/sql/profiles_lockdown.sql"
   }
 }
