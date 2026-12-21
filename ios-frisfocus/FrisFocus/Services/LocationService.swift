@@ -38,6 +38,18 @@ final class LocationService: NSObject {
     /// start listening for a single coarse location update. Safe to call
     /// repeatedly — does nothing once permission has been granted or
     /// denied.
+    /// Read a coarse fix only if the person has already allowed location.
+    /// Never shows the permission prompt, so Home can call it on launch:
+    /// until a coordinate is known the sun uses 6:30 / 20:30.
+    func refreshIfAuthorized() {
+        switch authorizationStatus {
+        case .authorizedWhenInUse, .authorizedAlways:
+            manager.requestLocation()
+        default:
+            break
+        }
+    }
+
     func requestPermissionIfNeeded() {
         switch authorizationStatus {
         case .notDetermined:

@@ -2,10 +2,11 @@
 //  SolarCalculator.swift
 //  FrisFocus
 //
-//  Pure-math sunrise / sunset times for a given coordinate and date.
-//  Based on the "Sunrise/Sunset Algorithm" published by the U.S. Naval
-//  Observatory (Almanac for Computers, 1990). Accurate to a few minutes,
-//  which is plenty for choosing how to paint the sky.
+//  Pure-math sunrise / sunset times for a given coordinate and date,
+//  using the NOAA solar calculator equations (Jean Meeus, "Astronomical
+//  Algorithms"; the same math as NOAA's online Solar Calculator). Good to
+//  well under a minute at ordinary latitudes, which is plenty for
+//  choosing where to paint the sun.
 //
 //  Returns nil for polar days/nights where the sun never rises or never
 //  sets — callers fall back to fixed 6:30 / 20:30 in that case.
@@ -15,172 +16,148 @@ import Foundation
 
 nonisolated enum SolarCalculator {
 
-    /// Civil zenith — sun's centre is 0.833° below the horizon when it
-    /// "rises" or "sets" (accounts for atmospheric refraction).
+    /// Sun's centre 0.833° below the horizon at rise/set (refraction plus
+    /// the solar semi-diameter), as NOAA uses.
     private static let officialZenith: Double = 90.833
 
-    /// Returns the sunrise and sunset for `date` at the given coordinate
-    /// in the device's current timezone. Returns nil if the calculation
-    /// fails or the sun doesn't rise/set on this day at this latitude.
+    /// Sunrise and sunset on the local calendar day of `date` in
+    /// `timeZone` (the device's by default). Returns nil when the sun
+    /// doesn't rise or set that day at this latitude.
     static func sunriseSunset(
         for date: Date,
         latitude: Double,
-        longitude: Double
+        longitude: Double,
+        timeZone: TimeZone = .current
     ) -> (sunrise: Date, sunset: Date)? {
-        guard let utRise = utHour(for: date, latitude: latitude, longitude: longitude, rising: true),
-              let utSet  = utHour(for: date, latitude: latitude, longitude: longitude, rising: false)
-        else {
-            return nil
-        }
+        var local = Calendar(identifier: .gregorian)
+        local.timeZone = timeZone
+        let day = local.dateComponents([.year, .month, .day], from: date)
+        guard let y = day.year, let m = day.month, let d = day.day else { return nil }
 
-        var utcCal = Calendar(identifier: .gregorian)
-        utcCal.timeZone = TimeZone(secondsFromGMT: 0) ?? .gmt
+        var utc = Calendar(identifier: .gregorian)
+        utc.timeZone = TimeZone(secondsFromGMT: 0) ?? .gmt
+        // 0h UT on the same calendar date; events are minutes from here
+        // (negative or past 1440 when the local day straddles UTC days).
+        guard let midnightUT = utc.date(from: DateComponents(year: y, month: m, day: d)) else { return nil }
+        let jd = julianDay(year: y, month: m, day: d)
 
-        // The UT hours are wrapped to 0–24, so the event may actually
-        // belong to the UTC day before or after the user's local day
-        // (e.g. an 8:27 PM EDT sunset is 00:27 UTC *tomorrow*). Naively
-        // pinning both onto today's UTC day puts sunset ~24 h before
-        // sunrise in the Americas, or sunrise a day ahead far east of
-        // UTC. Resolve each event onto whichever adjacent UTC day makes
-        // it land inside the user's local calendar day.
-        guard let sunrise = resolveToLocalDay(utHour: utRise, near: date, utcCalendar: utcCal),
-              let sunset  = resolveToLocalDay(utHour: utSet,  near: date, utcCalendar: utcCal),
-              sunset > sunrise
-        else {
-            return nil
-        }
+        guard let riseMin = eventMinutesUTC(rising: true, jd: jd, latitude: latitude, longitude: longitude),
+              let setMin = eventMinutesUTC(rising: false, jd: jd, latitude: latitude, longitude: longitude)
+        else { return nil }
 
+        let sunrise = midnightUT.addingTimeInterval(riseMin * 60)
+        let sunset = midnightUT.addingTimeInterval(setMin * 60)
+        guard sunset > sunrise else { return nil }
         return (sunrise, sunset)
     }
 
-    /// Tries the UTC day of `date` and its neighbours, returning the
-    /// candidate that falls on the same *local* calendar day as `date`.
-    private static func resolveToLocalDay(
-        utHour: Double,
-        near date: Date,
-        utcCalendar: Calendar
-    ) -> Date? {
-        var localCal = Calendar(identifier: .gregorian)
-        localCal.timeZone = .current
+    // MARK: - NOAA equations
 
-        for dayOffset in [-1, 0, 1] {
-            guard let shifted = utcCalendar.date(byAdding: .day, value: dayOffset, to: date) else {
-                continue
-            }
-            let dayComponents = utcCalendar.dateComponents([.year, .month, .day], from: shifted)
-            guard let candidate = makeDate(
-                utHour: utHour,
-                dayComponents: dayComponents,
-                calendar: utcCalendar
-            ) else {
-                continue
-            }
-            if localCal.isDate(candidate, inSameDayAs: date) {
-                return candidate
-            }
-        }
-        return nil
-    }
-
-    // MARK: - Math
-
-    private static func utHour(
-        for date: Date,
-        latitude: Double,
-        longitude: Double,
-        rising: Bool
-    ) -> Double? {
-        let calendar = Calendar(identifier: .gregorian)
-        guard let dayOfYear = calendar.ordinality(of: .day, in: .year, for: date) else {
+    /// Minutes after 0h UT of `jd` at which the sun rises or sets, refined
+    /// once at the event's own instant. nil in polar day / night.
+    private static func eventMinutesUTC(rising: Bool, jd: Double, latitude: Double, longitude: Double) -> Double? {
+        guard let first = eventMinutes(rising: rising, at: jd, jd0: jd, latitude: latitude, longitude: longitude) else {
             return nil
         }
-        let N = Double(dayOfYear)
-
-        // 2. Longitude → hours
-        let lngHour = longitude / 15.0
-
-        // 3. Approximate time
-        let t: Double = rising
-            ? N + ((6.0 - lngHour) / 24.0)
-            : N + ((18.0 - lngHour) / 24.0)
-
-        // 4. Sun's mean anomaly
-        let M = (0.9856 * t) - 3.289
-
-        // 5. Sun's true longitude
-        var L = M
-            + (1.916 * sin(M.degreesToRadians))
-            + (0.020 * sin((2.0 * M).degreesToRadians))
-            + 282.634
-        L = wrap(L, lower: 0.0, upper: 360.0)
-
-        // 6. Sun's right ascension
-        var RA = atan(0.91764 * tan(L.degreesToRadians)).radiansToDegrees
-        RA = wrap(RA, lower: 0.0, upper: 360.0)
-
-        // 6b. RA must be in the same quadrant as L
-        let lQuadrant  = floor(L  / 90.0) * 90.0
-        let raQuadrant = floor(RA / 90.0) * 90.0
-        RA = RA + (lQuadrant - raQuadrant)
-        RA = RA / 15.0
-
-        // 7. Sun's declination
-        let sinDec = 0.39782 * sin(L.degreesToRadians)
-        let cosDec = cos(asin(sinDec))
-
-        // 8. Sun's local hour angle
-        let cosH = (cos(officialZenith.degreesToRadians) - (sinDec * sin(latitude.degreesToRadians)))
-                 / (cosDec * cos(latitude.degreesToRadians))
-        if cosH > 1.0 || cosH < -1.0 {
-            // Polar day or polar night.
-            return nil
+        var minutes = first
+        for _ in 0..<2 {
+            guard let refined = eventMinutes(rising: rising, at: jd + minutes / 1440.0, jd0: jd,
+                                             latitude: latitude, longitude: longitude) else { return nil }
+            minutes = refined
         }
-
-        var H = acos(cosH).radiansToDegrees
-        if rising {
-            H = 360.0 - H
-        }
-        H = H / 15.0
-
-        // 9. Local mean time of rising / setting
-        let T = H + RA - (0.06571 * t) - 6.622
-
-        // 10. Adjust to UTC
-        var UT = T - lngHour
-        UT = wrap(UT, lower: 0.0, upper: 24.0)
-
-        return UT
+        return minutes
     }
 
-    private static func makeDate(
-        utHour: Double,
-        dayComponents: DateComponents,
-        calendar: Calendar
-    ) -> Date? {
-        let totalSeconds = Int((utHour * 3600.0).rounded())
-        let hour = (totalSeconds / 3600) % 24
-        let minute = (totalSeconds % 3600) / 60
-        let second = totalSeconds % 60
-
-        var components = dayComponents
-        components.hour = hour
-        components.minute = minute
-        components.second = second
-        return calendar.date(from: components)
+    private static func eventMinutes(rising: Bool, at jd: Double, jd0: Double, latitude: Double, longitude: Double) -> Double? {
+        let t = julianCentury(jd)
+        let eqTime = equationOfTime(t)
+        let declination = sunDeclination(t)
+        guard var hourAngle = hourAngleSunrise(latitude: latitude, declination: declination) else { return nil }
+        if !rising { hourAngle = -hourAngle }
+        let delta = longitude + hourAngle.degrees
+        return 720 - 4 * delta - eqTime
     }
 
-    private static func wrap(_ value: Double, lower: Double, upper: Double) -> Double {
-        let range = upper - lower
-        var result = value
-        while result < lower { result += range }
-        while result >= upper { result -= range }
-        return result
+    static func julianDay(year: Int, month: Int, day: Int) -> Double {
+        var y = year, m = month
+        if m <= 2 { y -= 1; m += 12 }
+        let a = floor(Double(y) / 100)
+        let b = 2 - a + floor(a / 4)
+        return floor(365.25 * Double(y + 4716)) + floor(30.6001 * Double(m + 1)) + Double(day) + b - 1524.5
+    }
+
+    private static func julianCentury(_ jd: Double) -> Double { (jd - 2451545.0) / 36525.0 }
+
+    private static func geomMeanLongSun(_ t: Double) -> Double {
+        var l0 = 280.46646 + t * (36000.76983 + t * 0.0003032)
+        l0 = l0.truncatingRemainder(dividingBy: 360)
+        return l0 < 0 ? l0 + 360 : l0
+    }
+
+    private static func geomMeanAnomalySun(_ t: Double) -> Double {
+        357.52911 + t * (35999.05029 - 0.0001537 * t)
+    }
+
+    private static func eccentricityEarthOrbit(_ t: Double) -> Double {
+        0.016708634 - t * (0.000042037 + 0.0000001267 * t)
+    }
+
+    private static func sunEqOfCenter(_ t: Double) -> Double {
+        let m = geomMeanAnomalySun(t).radians
+        return sin(m) * (1.914602 - t * (0.004817 + 0.000014 * t))
+            + sin(2 * m) * (0.019993 - 0.000101 * t)
+            + sin(3 * m) * 0.000289
+    }
+
+    private static func sunApparentLong(_ t: Double) -> Double {
+        let trueLong = geomMeanLongSun(t) + sunEqOfCenter(t)
+        let omega = 125.04 - 1934.136 * t
+        return trueLong - 0.00569 - 0.00478 * sin(omega.radians)
+    }
+
+    private static func obliquityCorrection(_ t: Double) -> Double {
+        let seconds = 21.448 - t * (46.8150 + t * (0.00059 - t * 0.001813))
+        let e0 = 23.0 + (26.0 + seconds / 60.0) / 60.0
+        let omega = 125.04 - 1934.136 * t
+        return e0 + 0.00256 * cos(omega.radians)
+    }
+
+    private static func sunDeclination(_ t: Double) -> Double {
+        let e = obliquityCorrection(t).radians
+        let lambda = sunApparentLong(t).radians
+        return asin(sin(e) * sin(lambda)).degrees
+    }
+
+    /// Equation of time in minutes.
+    private static func equationOfTime(_ t: Double) -> Double {
+        let epsilon = obliquityCorrection(t).radians
+        let l0 = geomMeanLongSun(t).radians
+        let e = eccentricityEarthOrbit(t)
+        let m = geomMeanAnomalySun(t).radians
+        var y = tan(epsilon / 2)
+        y *= y
+        let eTime = y * sin(2 * l0)
+            - 2 * e * sin(m)
+            + 4 * e * y * sin(m) * cos(2 * l0)
+            - 0.5 * y * y * sin(4 * l0)
+            - 1.25 * e * e * sin(2 * m)
+        return eTime.degrees * 4
+    }
+
+    /// Hour angle of sunrise in radians; nil when the sun stays above or
+    /// below the horizon all day.
+    private static func hourAngleSunrise(latitude: Double, declination: Double) -> Double? {
+        let lat = latitude.radians
+        let dec = declination.radians
+        let arg = cos(officialZenith.radians) / (cos(lat) * cos(dec)) - tan(lat) * tan(dec)
+        guard arg >= -1, arg <= 1 else { return nil }
+        return acos(arg)
     }
 }
 
 // MARK: - Angle helpers
 
 nonisolated private extension Double {
-    var degreesToRadians: Double { self * .pi / 180.0 }
-    var radiansToDegrees: Double { self * 180.0 / .pi }
+    var radians: Double { self * .pi / 180.0 }
+    var degrees: Double { self * 180.0 / .pi }
 }
