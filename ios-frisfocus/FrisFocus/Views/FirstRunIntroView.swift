@@ -44,6 +44,22 @@ enum OnboardingProgress {
 
     static func clear() {
         UserDefaults.standard.removeObject(forKey: key)
+        UserDefaults.standard.removeObject(forKey: ageRouteKey)
+    }
+
+    /// Where the age check leads once passed: every route passes it
+    /// (Get started → account, Explore a demo → the demo, Sign in → the
+    /// signed-in account's next step). Kept so a force-quit on the
+    /// question resumes on the same road.
+    enum AgeRoute: String {
+        case account, demo, signedIn
+    }
+
+    private static let ageRouteKey = "onboarding.ageRoute.v1"
+
+    static var ageRoute: AgeRoute {
+        get { UserDefaults.standard.string(forKey: ageRouteKey).flatMap(AgeRoute.init(rawValue:)) ?? .account }
+        set { UserDefaults.standard.set(newValue.rawValue, forKey: ageRouteKey) }
     }
 }
 
@@ -54,6 +70,10 @@ struct FirstRunIntroView: View {
     @Environment(AuthManager.self) private var auth
     @Environment(ProfileStore.self) private var profileStore
     @Environment(SeasonSyncService.self) private var seasonSync
+    @Environment(NotesSyncService.self) private var notesSync
+    @Environment(ProofLibrarySyncService.self) private var proofLibrarySync
+    @Environment(SocialSyncService.self) private var socialSync
+    @Environment(WalkthroughManager.self) private var walkthrough
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     @State private var phase: Phase = .welcome
@@ -75,10 +95,7 @@ struct FirstRunIntroView: View {
                     DawnBackdrop(progress: 0).ignoresSafeArea()
                     WelcomePanel(
                         onStart: { advance(to: .manifesto) },
-                        onDemo: {
-                            OnboardingProgress.clear()
-                            store.startDemo()
-                        },
+                        onDemo: { startDemoThroughAgeCheck() },
                         onSignIn: { showSignIn = true }
                     )
                 }
@@ -86,15 +103,15 @@ struct FirstRunIntroView: View {
 
             case .manifesto:
                 ManifestoView(
-                    onContinue: { advance(to: .ageCheck) },
-                    onSkip: { advance(to: .ageCheck) }
+                    onContinue: { leaveManifesto() },
+                    onSkip: { leaveManifesto() }
                 )
                 .transition(.opacity)
 
             case .ageCheck:
                 ZStack {
                     DawnBackdrop(progress: 0.2).ignoresSafeArea()
-                    AgeCheckView(onPass: { advance(to: .account) })
+                    AgeCheckView(onPass: { agePassed() }, onBlocked: { ageBlocked() })
                         .onAppear { DiagnosticsService.shared.record(.ageCheckShown) }
                 }
                 .transition(stageTransition)
@@ -109,7 +126,11 @@ struct FirstRunIntroView: View {
             case .claimName:
                 ZStack {
                     TwoSunsBackdrop(progress: 0.45, warmth: 1).ignoresSafeArea()
-                    ClaimNameStep(onContinue: { advance(to: .fork) })
+                    ClaimNameStep(onContinue: {
+                        // The profile row exists now: carry the pass onto it.
+                        Task { await AgeGate.recordPassOnAccount() }
+                        advance(to: .fork)
+                    })
                 }
                 .transition(stageTransition)
 
@@ -263,6 +284,54 @@ struct FirstRunIntroView: View {
         }
     }
 
+    // MARK: Age check routes
+
+    /// Get started: the manifesto leads to the age check, unless this
+    /// install already passed it.
+    private func leaveManifesto() {
+        OnboardingProgress.ageRoute = .account
+        advance(to: AgeGate.hasPassed ? .account : .ageCheck)
+    }
+
+    /// Explore a demo first: the demo is behind the age check too.
+    private func startDemoThroughAgeCheck() {
+        if AgeGate.hasPassed {
+            OnboardingProgress.clear()
+            store.startDemo()
+        } else {
+            OnboardingProgress.ageRoute = .demo
+            advance(to: .ageCheck)
+        }
+    }
+
+    private func agePassed() {
+        switch OnboardingProgress.ageRoute {
+        case .account:
+            advance(to: .account)
+        case .demo:
+            OnboardingProgress.clear()
+            store.startDemo()
+        case .signedIn:
+            Task { await AgeGate.recordPassOnAccount() }
+            handleSignInSuccess()
+        }
+    }
+
+    /// Under the minimum after a sign-in: undo the session and erase
+    /// whatever the account restored. The block stays on the install.
+    private func ageBlocked() {
+        guard auth.user != nil else { return }
+        let services = AccountLifecycle.Services(
+            auth: auth, store: store, seasonSync: seasonSync, notesSync: notesSync,
+            proofLibrarySync: proofLibrarySync, socialSync: socialSync, walkthrough: walkthrough
+        )
+        Task {
+            await auth.signOut()
+            AccountLifecycle.wipeLocal(services)
+            profileStore.clear()
+        }
+    }
+
     // MARK: Sign-in resolution
 
     /// After any successful sign-in: load the profile, give the cloud
@@ -272,6 +341,14 @@ struct FirstRunIntroView: View {
         guard !resolving else { return }
         resolving = true
         Task {
+            // Every route passes the age check; an account that already
+            // passed on another phone (or this install) skips it.
+            if await AgeGate.needsCheckAfterSignIn() {
+                resolving = false
+                OnboardingProgress.ageRoute = .signedIn
+                advance(to: .ageCheck)
+                return
+            }
             if let myId = auth.user?.id {
                 await profileStore.load(myUserId: myId)
             }

@@ -177,4 +177,42 @@ final class OnboardingUITests: XCTestCase {
             assertNoWayPast()
         }
     }
+
+    // MARK: REQ-021
+
+    /// Sign in on a fresh phone with an account that never answered: the
+    /// age check comes before anything the account has.
+    @MainActor
+    func testSignInRouteAgeGated() throws {
+        let app = XCUIApplication.harness("freshWithAccounts", extra: ["-FFSignInAs", "00000000-0000-4000-8000-0000000000d3"])
+        app.launch()
+        signInFromWelcome(app)
+
+        XCTAssertTrue(ageQuestion(app).waitForExistence(timeout: 15), "Sign in must pass the age check")
+        XCTAssertFalse(claimName(app).exists)
+        XCTAssertFalse(fork(app).exists)
+
+        // A force-quit on the question doesn't route around it.
+        app.relaunchKeepingState()
+        XCTAssertTrue(ageQuestion(app).waitForExistence(timeout: 20), "a relaunch skipped the age check")
+        XCTAssertFalse(claimName(app).exists)
+
+        answerAge(app, year: "1990")
+        XCTAssertTrue(claimName(app).waitForExistence(timeout: 15), "after the age check the account carries on")
+    }
+
+    @MainActor
+    func testDemoRouteAgeGated() throws {
+        let app = XCUIApplication.harness("fresh")
+        app.launch()
+        welcome(app).waitToAppear(20)
+        button(app, "Explore a demo first").tap()
+
+        XCTAssertTrue(ageQuestion(app).waitForExistence(timeout: 10), "the demo must pass the age check")
+        XCTAssertFalse(app.anyElement(containing: "Demo — a sample life").exists, "the demo opened before the age check")
+
+        answerAge(app, year: "1990")
+        XCTAssertTrue(app.anyElement(containing: "Demo — a sample life").waitForExistence(timeout: 15), "the demo opens after a pass")
+        XCTAssertFalse(ageQuestion(app).exists)
+    }
 }
