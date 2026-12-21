@@ -71,4 +71,50 @@ final class OnboardingUITests: XCTestCase {
         app.relaunchKeepingState()
         XCTAssertTrue(welcome(app).waitForExistence(timeout: 20))
     }
+
+    // MARK: REQ-017
+
+    @MainActor
+    func testManifestoCards() throws {
+        let app = XCUIApplication.harness("fresh")
+        app.launch()
+        welcome(app).waitToAppear(20)
+        button(app, "Get started").tap()
+
+        let skip = app.buttons["Skip"]
+        // Card 1: the anchor.
+        app.anyElement(containing: "FrisFocus. For you.").waitToAppear()
+        XCTAssertTrue(skip.exists, "Skip on card 1")
+        XCTAssertFalse(button(app, "Make it yours").exists, "the CTA belongs to the last card")
+
+        // Card 2, by swiping.
+        app.swipeLeft()
+        app.anyElement(containing: "This isn't a habit tracker.").waitToAppear()
+        XCTAssertTrue(skip.exists, "Skip on card 2")
+
+        // Card 3: the tap-to-try task responds.
+        app.swipeLeft()
+        app.anyElement(containing: "Your life isn't a checklist.").waitToAppear()
+        XCTAssertTrue(skip.exists, "Skip on card 3")
+        let tryOne = button(app, "Tap to try one").waitToAppear()
+        tryOne.tap()
+        XCTAssertTrue(button(app, "That lifted your sun").waitForExistence(timeout: 5), "the tap-to-try card did not respond")
+
+        // Card 4, the last.
+        app.swipeLeft()
+        app.anyElement(containing: "No two good days look alike.").waitToAppear()
+        XCTAssertTrue(skip.exists, "Skip on card 4")
+        let cta = button(app, "Make it yours").waitToAppear()
+        cta.tap()
+        XCTAssertTrue(ageQuestion(app).waitForExistence(timeout: 10), "Make it yours should continue the flow")
+
+        // Skip from the first card continues too.
+        let again = XCUIApplication.harness("fresh")
+        again.launch()
+        welcome(again).waitToAppear(20)
+        button(again, "Get started").tap()
+        again.anyElement(containing: "FrisFocus. For you.").waitToAppear()
+        again.buttons["Skip"].tap()
+        XCTAssertTrue(ageQuestion(again).waitForExistence(timeout: 10), "Skip should continue the flow")
+    }
 }
