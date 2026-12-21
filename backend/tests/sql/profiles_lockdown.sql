@@ -33,3 +33,14 @@ begin
   end;
   reset role;
 end $$;
+-- Test accounts never surface to others, but their owner still sees their own row.
+insert into public.profiles (id, name, is_test) values ('tester', 'T', true);
+do $$
+begin
+  perform public._test_as('user-a');
+  assert not exists (select 1 from public.profiles where id = 'tester'), 'a test account is visible';
+  reset role;
+  perform public._test_as('tester');
+  assert exists (select 1 from public.profiles where id = 'tester'), 'a test account cannot see itself';
+  reset role;
+end $$;

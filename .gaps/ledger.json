@@ -1,1 +1,333 @@
-{}
+{
+  "G-001": {
+    "acceptance_criteria": [
+      "GIVEN the 78 migrations in the live supabase_migrations.schema_migrations ledger WHEN imported THEN backend/migrations holds one file per version named <version>_<name>.sql whose content is byte-identical to the live statements (md5 checked), and the 18 older repo files that duplicate live migrations under other version numbers are removed"
+    ],
+    "id": "G-001",
+    "owner": "agent",
+    "requirement": "REQ-277",
+    "title": "Import the live migration history into backend/migrations",
+    "verify_command": "python3 scripts/verify/check_migration_ledger.py"
+  },
+  "G-002": {
+    "acceptance_criteria": [
+      "GIVEN a vanilla Postgres 16 WHEN sql.sh starts THEN a test-only shim provides the anon/authenticated/service_role roles, auth.uid()/auth.jwt(), the storage schema (buckets, objects, foldername), stub cron/net/vault schemas and the supabase_realtime publication, so live migrations apply unchanged"
+    ],
+    "id": "G-002",
+    "owner": "agent",
+    "requirement": "REQ-277",
+    "title": "Local Supabase shim for SQL tests",
+    "verify_command": "bash scripts/verify/sql.sh backend/tests/sql/shim_smoke.sql"
+  },
+  "G-003": {
+    "acceptance_criteria": [
+      "GIVEN all migrations applied on the shim WHEN migrations_apply.sql runs THEN every live public table (49) and storage bucket (6) exists and RLS is enabled on every public table"
+    ],
+    "id": "G-003",
+    "owner": "agent",
+    "requirement": "REQ-277",
+    "title": "migrations_apply test",
+    "verify_command": "bash scripts/verify/sql.sh backend/tests/sql/migrations_apply.sql"
+  },
+  "G-004": {
+    "acceptance_criteria": [
+      "GIVEN consumeQuota with an injected usage ledger WHEN a user is at the hourly or daily limit THEN it refuses with the window and a Retry-After, and quotaResponse returns 429 with Retry-After and a friendly message",
+      "AND a refused call is not recorded in the ledger"
+    ],
+    "id": "G-004",
+    "owner": "agent",
+    "requirement": "REQ-278",
+    "title": "Testable quota with rolling windows",
+    "verify_command": "bash scripts/verify/deno.sh _shared 'quota'"
+  },
+  "G-005": {
+    "acceptance_criteria": [
+      "GIVEN the ledger read or write errors WHEN consumeQuota runs THEN it reports unavailable (not allowed) and the metered function returns a friendly 503 without calling the model"
+    ],
+    "id": "G-005",
+    "owner": "agent",
+    "requirement": "REQ-279",
+    "title": "Quota fails closed",
+    "verify_command": "bash scripts/verify/deno.sh _shared 'fails closed'"
+  },
+  "G-006": {
+    "acceptance_criteria": [
+      "GIVEN requireAuth with an injected key set WHEN the token is missing, malformed, expired, wrongly signed or from another issuer THEN it throws AuthError, and a valid token returns the sub; every function but invite calls requireAuth and answers 401 Unauthorized"
+    ],
+    "id": "G-006",
+    "owner": "agent",
+    "requirement": "REQ-282",
+    "title": "requireAuth rejects bad tokens",
+    "verify_command": "bash scripts/verify/deno.sh _shared 'auth' && for f in backend/functions/*/index.ts; do case $f in */invite/*|*/_shared/*) continue;; esac; grep -q 'requireAuth(' \"$f\" || { echo \"no requireAuth in $f\"; exit 1; }; done"
+  },
+  "G-007": {
+    "acceptance_criteria": [
+      "GIVEN an injected fake database and storage holding rows for the user in every user-owned table (incl. mutes, notification_preferences, walkthrough_progress, ai_usage, proof_library) and objects in every bucket WHEN delete-account runs THEN each is deleted and the profile row is deleted last"
+    ],
+    "id": "G-007",
+    "owner": "agent",
+    "requirement": "REQ-012",
+    "title": "delete-account handler erases every owned table and bucket",
+    "verify_command": "bash scripts/verify/deno.sh delete-account 'erases everything'"
+  },
+  "G-008": {
+    "acceptance_criteria": [
+      "GIVEN one deletion step errors WHEN delete-account runs THEN it returns non-2xx listing the failed steps; WHEN run again after the fault clears THEN it completes and returns ok"
+    ],
+    "id": "G-008",
+    "owner": "agent",
+    "requirement": "REQ-013",
+    "title": "delete-account reports partial failure and re-runs cleanly",
+    "verify_command": "bash scripts/verify/deno.sh delete-account 'partial failure'"
+  },
+  "G-009": {
+    "acceptance_criteria": [
+      "GIVEN reports filed by and about the user WHEN delete-account runs THEN reports they filed are deleted and reports about them remain with reported_user_id null"
+    ],
+    "id": "G-009",
+    "owner": "agent",
+    "requirement": "REQ-014",
+    "title": "delete-account keeps reports about the user anonymised",
+    "verify_command": "bash scripts/verify/deno.sh delete-account 'reports'"
+  },
+  "G-010": {
+    "acceptance_criteria": [
+      "GIVEN GET /invite?u=<id> WHEN valid THEN an HTML-escaped page with name, photo, @username and Open FrisFocus returns; invalid id gives the 'missing its code' page; non-GET/HEAD gives 405; Cache-Control max-age=300"
+    ],
+    "id": "G-010",
+    "owner": "agent",
+    "requirement": "REQ-157",
+    "title": "invite landing page tests",
+    "verify_command": "bash scripts/verify/deno.sh invite 'invite'"
+  },
+  "G-011": {
+    "acceptance_criteria": [
+      "GIVEN INVITE_INSTALL_URL set WHEN the landing renders THEN a 'Get FrisFocus' link to it shows; unset, no such link"
+    ],
+    "id": "G-011",
+    "owner": "agent",
+    "requirement": "REQ-354",
+    "title": "invite install link only when configured",
+    "verify_command": "bash scripts/verify/deno.sh invite 'install link'"
+  },
+  "G-012": {
+    "acceptance_criteria": [
+      "GIVEN posts older than 65 minutes with media WHEN golden-hour-sweep runs THEN their objects are removed and media_path nulled, rows kept, at most 200 per run, and a second run changes nothing"
+    ],
+    "id": "G-012",
+    "owner": "agent",
+    "requirement": "REQ-208",
+    "title": "golden-hour-sweep removes old media",
+    "verify_command": "bash scripts/verify/deno.sh golden-hour-sweep 'sweep'"
+  },
+  "G-013": {
+    "acceptance_criteria": [
+      "GIVEN MODERATOR_USER_IDS empty THEN 503; a non-moderator THEN 404; a moderator GET THEN open reports oldest first; POST decision THEN the report is updated and a moderation_actions row written"
+    ],
+    "id": "G-013",
+    "owner": "agent",
+    "requirement": "REQ-249",
+    "title": "moderation function rules",
+    "verify_command": "bash scripts/verify/deno.sh moderation 'moderation'"
+  },
+  "G-014": {
+    "acceptance_criteria": [
+      "GIVEN self, blocked, muted, disabled, unconfigured or no-device cases WHEN send-push runs THEN it skips with that reason, checked in that order; otherwise the alert text is built server-side from the type and the client preview is clipped to 120 characters"
+    ],
+    "id": "G-014",
+    "owner": "agent",
+    "requirement": "REQ-263",
+    "title": "send-push skip order and server-side copy",
+    "verify_command": "bash scripts/verify/deno.sh send-push 'skips'"
+  },
+  "G-015": {
+    "acceptance_criteria": [
+      "GIVEN a delivery WHEN sent THEN the badge is unread DMs plus pending requests (at least 1), the payload carries the route, and a token answered 410/BadDeviceToken is deleted"
+    ],
+    "id": "G-015",
+    "owner": "agent",
+    "requirement": "REQ-264",
+    "title": "send-push badge, route and dead tokens",
+    "verify_command": "bash scripts/verify/deno.sh send-push 'delivery'"
+  },
+  "G-016": {
+    "acceptance_criteria": [
+      "GIVEN the recipient muted the sender WHEN send-push runs THEN no push is sent and the skip reason is muted"
+    ],
+    "id": "G-016",
+    "owner": "agent",
+    "requirement": "REQ-245",
+    "title": "send-push skips muted senders",
+    "verify_command": "bash scripts/verify/deno.sh send-push 'muted'"
+  },
+  "G-017": {
+    "acceptance_criteria": [
+      "GIVEN an OPTIONS request with no JWT WHEN delete-account handles it THEN it returns 2xx with Access-Control-Allow-Origin, -Headers and -Methods"
+    ],
+    "id": "G-017",
+    "owner": "agent",
+    "requirement": "REQ-373",
+    "title": "delete-account answers CORS preflight",
+    "verify_command": "bash scripts/verify/deno.sh delete-account 'cors'"
+  },
+  "G-018": {
+    "acceptance_criteria": [
+      "GIVEN an OPTIONS request with no JWT WHEN golden-hour-sweep handles it THEN it returns 2xx with Access-Control-Allow-Origin, -Headers and -Methods"
+    ],
+    "id": "G-018",
+    "owner": "agent",
+    "requirement": "REQ-373",
+    "title": "golden-hour-sweep answers CORS preflight",
+    "verify_command": "bash scripts/verify/deno.sh golden-hour-sweep 'cors'"
+  },
+  "G-019": {
+    "acceptance_criteria": [
+      "GIVEN an OPTIONS request with no JWT WHEN stories-sweep handles it THEN it returns 2xx with Access-Control-Allow-Origin, -Headers and -Methods"
+    ],
+    "id": "G-019",
+    "owner": "agent",
+    "requirement": "REQ-373",
+    "title": "stories-sweep answers CORS preflight",
+    "verify_command": "bash scripts/verify/deno.sh stories-sweep 'cors'"
+  },
+  "G-020": {
+    "acceptance_criteria": [
+      "GIVEN an OPTIONS request with no JWT WHEN invite handles it THEN it returns 2xx with Access-Control-Allow-Origin, -Headers and -Methods"
+    ],
+    "id": "G-020",
+    "owner": "agent",
+    "requirement": "REQ-373",
+    "title": "invite answers CORS preflight",
+    "verify_command": "bash scripts/verify/deno.sh invite 'cors'"
+  },
+  "G-021": {
+    "acceptance_criteria": [
+      "GIVEN an OPTIONS request with no JWT WHEN moderation handles it THEN it returns 2xx with Access-Control-Allow-Origin, -Headers and -Methods"
+    ],
+    "id": "G-021",
+    "owner": "agent",
+    "requirement": "REQ-373",
+    "title": "moderation answers CORS preflight",
+    "verify_command": "bash scripts/verify/deno.sh moderation 'cors'"
+  },
+  "G-022": {
+    "acceptance_criteria": [
+      "GIVEN an OPTIONS request with no JWT WHEN season-setup handles it THEN it returns 2xx with Access-Control-Allow-Origin, -Headers and -Methods"
+    ],
+    "id": "G-022",
+    "owner": "agent",
+    "requirement": "REQ-373",
+    "title": "season-setup answers CORS preflight",
+    "verify_command": "bash scripts/verify/deno.sh season-setup 'cors'"
+  },
+  "G-023": {
+    "acceptance_criteria": [
+      "GIVEN an OPTIONS request with no JWT WHEN task-tune handles it THEN it returns 2xx with Access-Control-Allow-Origin, -Headers and -Methods"
+    ],
+    "id": "G-023",
+    "owner": "agent",
+    "requirement": "REQ-373",
+    "title": "task-tune answers CORS preflight",
+    "verify_command": "bash scripts/verify/deno.sh task-tune 'cors'"
+  },
+  "G-024": {
+    "acceptance_criteria": [
+      "GIVEN an OPTIONS request with no JWT WHEN todays-read handles it THEN it returns 2xx with Access-Control-Allow-Origin, -Headers and -Methods"
+    ],
+    "id": "G-024",
+    "owner": "agent",
+    "requirement": "REQ-373",
+    "title": "todays-read answers CORS preflight",
+    "verify_command": "bash scripts/verify/deno.sh todays-read 'cors'"
+  },
+  "G-025": {
+    "acceptance_criteria": [
+      "GIVEN an OPTIONS request with no JWT WHEN send-push handles it THEN it returns 2xx with Access-Control-Allow-Origin, -Headers and -Methods"
+    ],
+    "id": "G-025",
+    "owner": "agent",
+    "requirement": "REQ-373",
+    "title": "send-push answers CORS preflight",
+    "verify_command": "bash scripts/verify/deno.sh send-push 'cors'"
+  },
+  "G-026": {
+    "acceptance_criteria": [
+      "GIVEN the repo WHEN listed THEN backend/functions/openrouter-chat and test-user-engine and the unused iOS AIService client are gone, nothing references them, and a new migration drops public.test_engine_state"
+    ],
+    "id": "G-026",
+    "owner": "agent",
+    "requirement": "REQ-281",
+    "title": "Remove openrouter-chat, test-user-engine and test_engine_state",
+    "verify_command": "! test -e backend/functions/openrouter-chat && ! test -e backend/functions/test-user-engine && ! grep -rn 'openrouter-chat\\|test-user-engine\\|test_engine_state' ios-frisfocus backend/functions && bash scripts/verify/sql.sh backend/tests/sql/retired_tables.sql"
+  },
+  "G-027": {
+    "acceptance_criteria": [
+      "GIVEN model output with an unknown cta_type or tone WHEN parseRead runs THEN they become none and calm; malformed JSON makes the handler return 502"
+    ],
+    "id": "G-027",
+    "owner": "agent",
+    "requirement": "REQ-098",
+    "title": "todays-read parseRead coerces output",
+    "verify_command": "bash scripts/verify/deno.sh todays-read 'parseRead'"
+  },
+  "G-028": {
+    "acceptance_criteria": [
+      "GIVEN model output with unknown or out-of-range changes WHEN sanitizeChange runs THEN only reschedule 1-7d, shrink, reprice (1-100, within +-50%), pause 1-14d, drop for tasks and push_date, add_step, reprice, drop for milestones survive, clamped"
+    ],
+    "id": "G-028",
+    "owner": "agent",
+    "requirement": "REQ-101",
+    "title": "task-tune sanitizeChange whitelist and clamps",
+    "verify_command": "bash scripts/verify/deno.sh task-tune 'sanitizeChange'"
+  },
+  "G-029": {
+    "acceptance_criteria": [
+      "GIVEN model output exceeding limits or referencing unknown tasks WHEN validateRubric runs THEN categories <=8, tasks <=30, values and tiers clamp, bad rule references drop, length clamps to 14-365; malformed JSON retries once then the handler returns 502"
+    ],
+    "id": "G-029",
+    "owner": "agent",
+    "requirement": "REQ-145",
+    "title": "season-setup validateRubric limits",
+    "verify_command": "bash scripts/verify/deno.sh season-setup 'validateRubric'"
+  },
+  "G-030": {
+    "acceptance_criteria": [
+      "GIVEN season-setup WHEN its quota limits are read THEN they are 80 per hour and 200 per day, and the call past each limit gets 429 without calling the model"
+    ],
+    "id": "G-030",
+    "owner": "agent",
+    "requirement": "REQ-372",
+    "title": "season-setup quota limits are 80/h 200/day",
+    "verify_command": "bash scripts/verify/deno.sh season-setup 'quota limits'"
+  },
+  "G-031": {
+    "acceptance_criteria": [
+      "GIVEN task-tune WHEN its quota limits are read THEN they are 60 per hour and 150 per day, and the call past each limit gets 429 without calling the model"
+    ],
+    "id": "G-031",
+    "owner": "agent",
+    "requirement": "REQ-372",
+    "title": "task-tune quota limits are 60/h 150/day",
+    "verify_command": "bash scripts/verify/deno.sh task-tune 'quota limits'"
+  },
+  "G-032": {
+    "acceptance_criteria": [
+      "GIVEN todays-read WHEN its quota limits are read THEN they are 10 per hour and 30 per day, and the call past each limit gets 429 without calling the model"
+    ],
+    "id": "G-032",
+    "owner": "agent",
+    "requirement": "REQ-372",
+    "title": "todays-read quota limits are 10/h 30/day",
+    "verify_command": "bash scripts/verify/deno.sh todays-read 'quota limits'"
+  },
+  "G-033": {
+    "acceptance_criteria": [
+      "GIVEN prune_ai_usage WHEN run THEN rows older than 3 days go; a migration schedules it daily with pg_cron, and on a database without pg_cron the migration skips the schedule without error"
+    ],
+    "id": "G-033",
+    "owner": "agent",
+    "requirement": "REQ-280",
+    "title": "Schedule the daily ai_usage prune",
+    "verify_command": "bash scripts/verify/sql.sh backend/tests/sql/ai_usage_prune.sql && grep -rlqE \"cron\\.schedule\\(.*prune_ai_usage\" backend/migrations"
+  }
+}

@@ -505,6 +505,36 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-033.log",
       "requirement": "REQ-280"
+    },
+    {
+      "id": "G-034",
+      "title": "Every user-id column cascades or is handled",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN the schema after all migrations WHEN every public column holding a user id is listed THEN each is ON DELETE CASCADE (or SET NULL where kept anonymised) from profiles, or is in the list delete-account handles explicitly"
+      ],
+      "verify_command": "bash scripts/verify/sql.sh backend/tests/sql/account_delete_coverage.sql",
+      "owner": "agent",
+      "priority": 34,
+      "status": "todo",
+      "blocker": null,
+      "evidence": null,
+      "requirement": "REQ-012"
+    },
+    {
+      "id": "G-035",
+      "title": "Profiles hide email, season_card and is_test; test accounts filtered by the database",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN anon and authenticated roles WHEN profiles is queried THEN anon reads nothing, authenticated reads public columns only, email, season_card and is_test are unreadable, and other people's test accounts are not returned"
+      ],
+      "verify_command": "bash scripts/verify/sql.sh backend/tests/sql/profiles_lockdown.sql",
+      "owner": "agent",
+      "priority": 35,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-035.log",
+      "requirement": "REQ-171"
     }
   ],
   "vision_sources": [
@@ -2912,9 +2942,9 @@
       ],
       "verify_command": "bash scripts/verify/sql.sh backend/tests/sql/profiles_lockdown.sql",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-171.log"
     },
     {
       "id": "REQ-172",
@@ -4490,9 +4520,9 @@
       ],
       "verify_command": "bash scripts/verify/sql.sh backend/tests/sql/anon_rpcs.sql",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-283.log"
     },
     {
       "id": "REQ-284",
@@ -4504,9 +4534,9 @@
       ],
       "verify_command": "bash scripts/verify/sql.sh backend/tests/sql/definer_search_path.sql",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-284.log"
     },
     {
       "id": "REQ-285",
@@ -4518,9 +4548,9 @@
       ],
       "verify_command": "bash scripts/verify/sql.sh backend/tests/sql/diagnostics.sql",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-285.log"
     },
     {
       "id": "REQ-286",
@@ -4532,9 +4562,9 @@
       ],
       "verify_command": "bash scripts/verify/sql.sh backend/tests/sql/own_rows.sql",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-286.log"
     },
     {
       "id": "REQ-287",
@@ -4546,9 +4576,9 @@
       ],
       "verify_command": "bash scripts/verify/sql.sh backend/tests/sql/bucket_limits.sql",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-287.log"
     },
     {
       "id": "REQ-288",

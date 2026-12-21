@@ -112,7 +112,6 @@ final class DiscoverService {
             let newest: [RemoteProfile] = try await supabase
                 .from("profiles")
                 .select(Self.profileColumns)
-                .eq("is_test", value: false)
                 .order("created_at", ascending: false)
                 .limit(Self.newestLimit)
                 .execute()
@@ -129,7 +128,6 @@ final class DiscoverService {
                 let extra: [RemoteProfile] = try await supabase
                     .from("profiles")
                     .select(Self.profileColumns)
-                    .eq("is_test", value: false)
                     .in("id", values: Array(missingIds))
                     .execute()
                     .value
@@ -237,7 +235,6 @@ final class DiscoverService {
             let rows: [RemoteProfile] = try await supabase
                 .from("profiles")
                 .select(Self.profileColumns)
-                .eq("is_test", value: false)
                 .in("area_key", values: AreaGrid.neighborKeys(of: areaKey))
                 .limit(40)
                 .execute()
