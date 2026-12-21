@@ -131,4 +131,45 @@ final class AgeGateTests: StubTestCase {
             }
         }
     }
+
+    /// REQ-022: an account whose profile records a pass from another phone
+    /// skips the check on a phone that never asked; one without it is asked.
+    func testPassedAccountSkipsGate() async throws {
+        var me = HarnessFixtures.profile(TestHarness.meId, TestHarness.meName, TestHarness.meHandle)
+        me["age_check_passed"] = true
+        backend.insert("profiles", [me, HarnessFixtures.profile(HarnessFixtures.jun.id, HarnessFixtures.jun.name, HarnessFixtures.jun.handle)])
+
+        // A new phone: nothing answered here. The account passed elsewhere.
+        XCTAssertFalse(AgeGate.hasPassed)
+        signIn()
+        let needs = await AgeGate.needsCheckAfterSignIn()
+        XCTAssertFalse(needs, "an account that already passed must not see the age check")
+        XCTAssertFalse(requests(to: "/rpc/my_age_check_passed", method: "POST").isEmpty, "the account's flag was not consulted")
+        XCTAssertTrue(AgeGate.hasPassed, "the account's pass is remembered on this phone")
+
+        // Another account on a phone that never asked: the check shows.
+        clearLocalOutcome()
+        signIn(HarnessFixtures.jun.id)
+        let juns = await AgeGate.needsCheckAfterSignIn()
+        XCTAssertTrue(juns, "an account with no recorded pass must see the age check")
+
+        // Jun passes here: the pass lands on Jun's own profile only.
+        XCTAssertEqual(AgeGate.submit(birthDate: date(1990, 1, 2)), .passed)
+        await AgeGate.recordPassOnAccount()
+        let jun = backend.rows("profiles").first { ($0["id"] as? String) == HarnessFixtures.jun.id }
+        XCTAssertEqual(jun?["age_check_passed"] as? Bool, true)
+
+        // The flag can't be read: the account is unreadable → ask.
+        clearLocalOutcome()
+        backend.fail("my_age_check_passed")
+        let unreadable = await AgeGate.needsCheckAfterSignIn()
+        XCTAssertTrue(unreadable, "an unreadable flag must not skip the check")
+
+        // A blocked phone is always asked, whatever the account says.
+        backend.unfail("my_age_check_passed")
+        signIn()
+        AgeGate.recordBlock()
+        let blocked = await AgeGate.needsCheckAfterSignIn()
+        XCTAssertTrue(blocked)
+    }
 }
