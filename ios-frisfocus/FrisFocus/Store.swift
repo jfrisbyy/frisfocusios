@@ -1391,10 +1391,18 @@ extension Store {
     /// Sum of points earned this calendar week. The week boundary follows
     /// the user's calendar locale (Sunday in en_US, Monday elsewhere).
     var weekScore: Int {
-        let cal = Calendar.current
-        guard let week = cal.dateInterval(of: .weekOfYear, for: Date()) else { return 0 }
+        weekScore(containing: Date())
+    }
+
+    /// Sum of points earned in the calendar week holding `day`, with the
+    /// week's first day taken from `calendar` (its locale decides Sunday
+    /// or Monday). Entries before the season began never count, so a
+    /// season started mid-week opens its week at zero too.
+    func weekScore(containing day: Date, calendar: Calendar = .current) -> Int {
+        guard let week = calendar.dateInterval(of: .weekOfYear, for: day) else { return 0 }
+        let epoch = currentSeasonEpoch
         return logEntries
-            .filter { $0.date >= week.start && $0.date < week.end && countsTowardCurrentSeason($0) }
+            .filter { $0.date >= week.start && $0.date < week.end && $0.date >= epoch }
             .map { $0.pointsEarned }
             .reduce(0, +)
     }
