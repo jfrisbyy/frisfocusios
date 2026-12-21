@@ -2,69 +2,105 @@
 gap: G-004
 command: bash scripts/verify/deno.sh _shared 'quota'
 command_sha256: 128b3566f4a8125ed28e5b30b90c44e1c407e4ae8d44eabec26333c4a5f85385
-commit: a5430670efd799a19f926c6b760f336b1883d40b
-tree: 47a0dafaedee634137d730fb8a4d058a8f44a843
-started: 2026-12-21T19:39:22+00:00
-finished: 2026-12-21T19:39:24+00:00
+commit: 851b0b772fa33cafecefee038f8ca639db3a9db5
+tree: 28c977c2a6176dd9bf403fae970f38f53132e0d8
+started: 2026-12-21T22:19:15+00:00
+finished: 2026-12-21T22:19:26+00:00
 exit_code: 0
 timed_out: false
 --- output ---
+Download https://deno.land/std@0.224.0/assert/mod.ts
+Download https://deno.land/std@0.224.0/assert/assert_almost_equals.ts
+Download https://deno.land/std@0.224.0/assert/assert_array_includes.ts
+Download https://deno.land/std@0.224.0/assert/assert_equals.ts
+Download https://deno.land/std@0.224.0/assert/assert_exists.ts
+Download https://deno.land/std@0.224.0/assert/assert_false.ts
+Download https://deno.land/std@0.224.0/assert/assert_greater_or_equal.ts
+Download https://deno.land/std@0.224.0/assert/assert_greater.ts
+Download https://deno.land/std@0.224.0/assert/assert_instance_of.ts
+Download https://deno.land/std@0.224.0/assert/assert_is_error.ts
+Download https://deno.land/std@0.224.0/assert/assert_less_or_equal.ts
+Download https://deno.land/std@0.224.0/assert/assert_less.ts
+Download https://deno.land/std@0.224.0/assert/assert_match.ts
+Download https://deno.land/std@0.224.0/assert/assert_not_equals.ts
+Download https://deno.land/std@0.224.0/assert/assert_not_instance_of.ts
+Download https://deno.land/std@0.224.0/assert/assert_not_match.ts
+Download https://deno.land/std@0.224.0/assert/assert_not_strict_equals.ts
+Download https://deno.land/std@0.224.0/assert/assert_object_match.ts
+Download https://deno.land/std@0.224.0/assert/assert_rejects.ts
+Download https://deno.land/std@0.224.0/assert/assert_strict_equals.ts
+Download https://deno.land/std@0.224.0/assert/assert_string_includes.ts
+Download https://deno.land/std@0.224.0/assert/assert_throws.ts
+Download https://deno.land/std@0.224.0/assert/assert.ts
+Download https://deno.land/std@0.224.0/assert/assertion_error.ts
+Download https://deno.land/std@0.224.0/assert/equal.ts
+Download https://deno.land/std@0.224.0/assert/fail.ts
+Download https://deno.land/std@0.224.0/assert/unimplemented.ts
+Download https://deno.land/std@0.224.0/assert/unreachable.ts
+Download https://deno.land/std@0.224.0/internal/format.ts
+Download https://deno.land/std@0.224.0/internal/mod.ts
+Download https://deno.land/std@0.224.0/fmt/colors.ts
+Download https://deno.land/std@0.224.0/assert/_constants.ts
+Download https://deno.land/std@0.224.0/internal/diff.ts
+Check backend/functions/_shared/auth_test.ts
+Check backend/functions/_shared/rateLimit_test.ts
+Check backend/functions/_shared/types_test.ts
 running 11 tests from ./backend/functions/_shared/rateLimit_test.ts
-quota: under both limits is allowed and recorded ... ok (1ms)
-quota: at the hourly limit refuses with window hour and Retry-After, not recorded ... ok (129µs)
-quota: at the daily limit refuses with window day and Retry-After, not recorded ... ok (322µs)
-quota: calls older than the windows do not count ... ok (1ms)
-quota: windows are per user and per function ... ok (250µs)
-quota: repeated calls stop exactly at the hourly limit ... ok (262µs)
-quota: quotaResponse returns 429 with Retry-After and a friendly message ... ok (7ms)
+quota: under both limits is allowed and recorded ... ok (2ms)
+quota: at the hourly limit refuses with window hour and Retry-After, not recorded ... ok (282µs)
+quota: at the daily limit refuses with window day and Retry-After, not recorded ... ok (216µs)
+quota: calls older than the windows do not count ... ok (136µs)
+quota: windows are per user and per function ... ok (196µs)
+quota: repeated calls stop exactly at the hourly limit ... ok (341µs)
+quota: quotaResponse returns 429 with Retry-After and a friendly message ... ok (10ms)
 quota fails closed when the ledger read errors ...
 ------- post-test output -------
 [rateLimit] fn: metering unavailable, refusing Error: ledger read down
-    at Object.recent (file:///home/user/frisfocusios/backend/functions/_shared/rateLimit_test.ts:111:48)
-    at consumeQuota (file:///home/user/frisfocusios/backend/functions/_shared/rateLimit.ts:93:29)
-    at file:///home/user/frisfocusios/backend/functions/_shared/rateLimit_test.ts:125:21
+    at Object.recent (file:///Users/jordanfrisby/frisfocusios/backend/functions/_shared/rateLimit_test.ts:111:48)
+    at consumeQuota (file:///Users/jordanfrisby/frisfocusios/backend/functions/_shared/rateLimit.ts:93:29)
+    at file:///Users/jordanfrisby/frisfocusios/backend/functions/_shared/rateLimit_test.ts:125:21
     at innerWrapped (ext:cli/40_test.js:300:11)
     at exitSanitizer (ext:cli/40_test.js:201:33)
     at outerWrapped (ext:cli/40_test.js:239:28)
 ----- post-test output end -----
-quota fails closed when the ledger read errors ... ok (1ms)
+quota fails closed when the ledger read errors ... ok (2ms)
 quota fails closed when the ledger write errors ...
 ------- post-test output -------
 [rateLimit] fn: metering unavailable, refusing Error: ledger write down
-    at Object.record (file:///home/user/frisfocusios/backend/functions/_shared/rateLimit_test.ts:116:49)
-    at consumeQuota (file:///home/user/frisfocusios/backend/functions/_shared/rateLimit.ts:124:16)
-    at async file:///home/user/frisfocusios/backend/functions/_shared/rateLimit_test.ts:132:15
+    at Object.record (file:///Users/jordanfrisby/frisfocusios/backend/functions/_shared/rateLimit_test.ts:116:49)
+    at consumeQuota (file:///Users/jordanfrisby/frisfocusios/backend/functions/_shared/rateLimit.ts:124:16)
+    at async file:///Users/jordanfrisby/frisfocusios/backend/functions/_shared/rateLimit_test.ts:132:15
     at async innerWrapped (ext:cli/40_test.js:300:5)
     at async exitSanitizer (ext:cli/40_test.js:201:27)
     at async outerWrapped (ext:cli/40_test.js:239:22)
 ----- post-test output end -----
-quota fails closed when the ledger write errors ... ok (315µs)
+quota fails closed when the ledger write errors ... ok (313µs)
 quota fails closed when the ledger cannot even be built ...
 ------- post-test output -------
 [rateLimit] fn: metering unavailable, refusing Error: supabaseUrl is required.
     at ve (https://esm.sh/@supabase/supabase-js@2.121.0/denonext/supabase-js.mjs:2:10123)
     at new be (https://esm.sh/@supabase/supabase-js@2.121.0/denonext/supabase-js.mjs:2:10490)
     at Ue (https://esm.sh/@supabase/supabase-js@2.121.0/denonext/supabase-js.mjs:2:14365)
-    at createAdminClient (file:///home/user/frisfocusios/backend/functions/_shared/auth.ts:73:10)
-    at supabaseLedger (file:///home/user/frisfocusios/backend/functions/_shared/rateLimit.ts:37:17)
-    at consumeQuota (file:///home/user/frisfocusios/backend/functions/_shared/rateLimit.ts:89:28)
-    at file:///home/user/frisfocusios/backend/functions/_shared/rateLimit_test.ts:143:23
+    at createAdminClient (file:///Users/jordanfrisby/frisfocusios/backend/functions/_shared/auth.ts:73:10)
+    at supabaseLedger (file:///Users/jordanfrisby/frisfocusios/backend/functions/_shared/rateLimit.ts:37:17)
+    at consumeQuota (file:///Users/jordanfrisby/frisfocusios/backend/functions/_shared/rateLimit.ts:89:28)
+    at file:///Users/jordanfrisby/frisfocusios/backend/functions/_shared/rateLimit_test.ts:143:23
     at innerWrapped (ext:cli/40_test.js:300:11)
     at exitSanitizer (ext:cli/40_test.js:201:33)
     at outerWrapped (ext:cli/40_test.js:239:28)
 ----- post-test output end -----
-quota fails closed when the ledger cannot even be built ... ok (1ms)
+quota fails closed when the ledger cannot even be built ... ok (928µs)
 quota fails closed: quotaResponse gives a friendly 503, and the gated model call never runs ...
 ------- post-test output -------
 [rateLimit] fn: metering unavailable, refusing Error: ledger read down
-    at Object.recent (file:///home/user/frisfocusios/backend/functions/_shared/rateLimit_test.ts:111:48)
-    at consumeQuota (file:///home/user/frisfocusios/backend/functions/_shared/rateLimit.ts:93:29)
-    at file:///home/user/frisfocusios/backend/functions/_shared/rateLimit_test.ts:156:23
+    at Object.recent (file:///Users/jordanfrisby/frisfocusios/backend/functions/_shared/rateLimit_test.ts:111:48)
+    at consumeQuota (file:///Users/jordanfrisby/frisfocusios/backend/functions/_shared/rateLimit.ts:93:29)
+    at file:///Users/jordanfrisby/frisfocusios/backend/functions/_shared/rateLimit_test.ts:156:23
     at innerWrapped (ext:cli/40_test.js:300:11)
     at exitSanitizer (ext:cli/40_test.js:201:33)
     at outerWrapped (ext:cli/40_test.js:239:28)
 ----- post-test output end -----
-quota fails closed: quotaResponse gives a friendly 503, and the gated model call never runs ... ok (767µs)
+quota fails closed: quotaResponse gives a friendly 503, and the gated model call never runs ... ok (421µs)
 
-ok | 11 passed | 0 failed | 10 filtered out (205ms)
+ok | 11 passed | 0 failed | 10 filtered out (220ms)
 

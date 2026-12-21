@@ -1,0 +1,23 @@
+# finish-gaps evidence
+gap: REQ-011
+command: bash scripts/verify/ios.sh REQ-011 FrisFocusUITests/AccountUITests/testDeleteAccountPartialFailureMessage
+command_sha256: fd37523079f41ca4bf4b23cd4646e408c23baf601e8a94a11ca51169a2e35de2
+commit: 851b0b772fa33cafecefee038f8ca639db3a9db5
+tree: 28c977c2a6176dd9bf403fae970f38f53132e0d8
+started: 2026-12-21T22:16:12+00:00
+finished: 2026-12-21T22:18:13+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/REQ-011.xcresult
+
+Testing started
+passed: FrisFocusUITests/AccountUITests/testDeleteAccountPartialFailureMessage
+
+2026-12-21 17:17:45.711 xcodebuild[25162:478955] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-21 17:17:45.712 xcodebuild[25162:478955] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-21 17:18:09.740 xcodebuild[25162:478955] [MT] IDETestOperationsObserverDebug: 77.363 elapsed -- Testing started completed.
+2026-12-21 17:18:09.740 xcodebuild[25162:478955] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-21 17:18:09.740 xcodebuild[25162:478955] [MT] IDETestOperationsObserverDebug: 77.363 sec, +77.363 sec -- end
+

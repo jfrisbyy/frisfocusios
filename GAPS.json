@@ -641,6 +641,82 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-042.log",
       "requirement": "REQ-007"
+    },
+    {
+      "id": "G-043",
+      "title": "Sign-out flushes pending syncs then wipes the phone",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN unsynced season, notes and proof-library changes WHEN the person signs out THEN every pending queue is flushed before tokens are deleted",
+        "AND THEN all local data (season, days, tasks, notes, proof cache, capture draft, season-setup snapshot, onboarding progress, social mirror) is erased and the welcome screen shows"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-043 FrisFocusTests/AccountWipeTests/testSignOutFlushesThenWipes FrisFocusUITests/AccountUITests/testSignOutReturnsToWelcome",
+      "owner": "agent",
+      "priority": 43,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-043.log",
+      "requirement": "REQ-008"
+    },
+    {
+      "id": "G-044",
+      "title": "Second account on the same phone starts clean",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN account A signed out on this phone WHEN account B signs in THEN none of A's season, days, notes, friends or proofs are visible or synced into B"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-044 FrisFocusUITests/AccountUITests/testSecondAccountStartsClean",
+      "owner": "agent",
+      "priority": 44,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-044.log",
+      "requirement": "REQ-009"
+    },
+    {
+      "id": "G-045",
+      "title": "Delete account flow and erased-data copy",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN Account & settings WHEN the person taps Delete account and confirms THEN delete-account is called, local data is wiped, and the welcome screen shows; the confirm copy lists everything that is erased"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-045 FrisFocusUITests/AccountUITests/testDeleteAccountFlow",
+      "owner": "agent",
+      "priority": 45,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-045.log",
+      "requirement": "REQ-010"
+    },
+    {
+      "id": "G-046",
+      "title": "Delete account partial-failure message",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN delete-account returns an error WHEN the person deletes THEN the app shows 'Some data couldn't be removed. Try again.' and stays signed in"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-046 FrisFocusUITests/AccountUITests/testDeleteAccountPartialFailureMessage",
+      "owner": "agent",
+      "priority": 46,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-046.log",
+      "requirement": "REQ-011"
+    },
+    {
+      "id": "G-047",
+      "title": "Privacy Policy deletion copy matches the app",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN the in-app Privacy Policy WHEN it describes deleting an account THEN the path it names is 'Account & settings → Delete account' and the erased-data list matches the confirm alert"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-047 FrisFocusTests/LegalCopyTests/testDeletionCopyMatchesUI",
+      "owner": "agent",
+      "priority": 47,
+      "status": "todo",
+      "blocker": null,
+      "evidence": null,
+      "requirement": "REQ-015"
     }
   ],
   "vision_sources": [
@@ -756,9 +832,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-008 FrisFocusTests/AccountWipeTests/testSignOutFlushesThenWipes FrisFocusUITests/AccountUITests/testSignOutReturnsToWelcome",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-008.log"
     },
     {
       "id": "REQ-009",
@@ -770,9 +846,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-009 FrisFocusUITests/AccountUITests/testSecondAccountStartsClean",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-009.log"
     },
     {
       "id": "REQ-010",
@@ -784,9 +860,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-010 FrisFocusUITests/AccountUITests/testDeleteAccountFlow",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-010.log"
     },
     {
       "id": "REQ-011",
@@ -798,9 +874,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-011 FrisFocusUITests/AccountUITests/testDeleteAccountPartialFailureMessage",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-011.log"
     },
     {
       "id": "REQ-012",

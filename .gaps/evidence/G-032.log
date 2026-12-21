@@ -2,29 +2,29 @@
 gap: G-032
 command: bash scripts/verify/deno.sh todays-read 'quota limits'
 command_sha256: cab1de582ec3ce7fd46cf6d4544eee485a7406b1d0e14219104fba74802b7576
-commit: a5430670efd799a19f926c6b760f336b1883d40b
-tree: 47a0dafaedee634137d730fb8a4d058a8f44a843
-started: 2026-12-21T19:39:48+00:00
-finished: 2026-12-21T19:39:49+00:00
+commit: 851b0b772fa33cafecefee038f8ca639db3a9db5
+tree: 294006c1db992bb3296d1bee4cb9a863764f5546
+started: 2026-12-21T22:20:28+00:00
+finished: 2026-12-21T22:20:28+00:00
 exit_code: 0
 timed_out: false
 --- output ---
 running 4 tests from ./backend/functions/todays-read/index_test.ts
-quota limits are 10 per hour and 30 per day ... ok (546µs)
-quota limits: the 11th call within an hour gets 429 without calling the model ... ok (10ms)
-quota limits: the 31st call within a day gets 429 without calling the model ... ok (3ms)
+quota limits are 10 per hour and 30 per day ... ok (617µs)
+quota limits: the 11th call within an hour gets 429 without calling the model ... ok (13ms)
+quota limits: the 31st call within a day gets 429 without calling the model ... ok (2ms)
 quota limits: a failing ledger refuses with 503 and never calls the model ...
 ------- output -------
 [rateLimit] todays-read: metering unavailable, refusing Error: db down
-    at Object.recent (file:///home/user/frisfocusios/backend/functions/todays-read/index_test.ts:175:34)
-    at consumeQuota (file:///home/user/frisfocusios/backend/functions/_shared/rateLimit.ts:93:29)
-    at handle (file:///home/user/frisfocusios/backend/functions/todays-read/index.ts:130:25)
-    at async file:///home/user/frisfocusios/backend/functions/todays-read/index_test.ts:179:15
+    at Object.recent (file:///Users/jordanfrisby/frisfocusios/backend/functions/todays-read/index_test.ts:175:34)
+    at consumeQuota (file:///Users/jordanfrisby/frisfocusios/backend/functions/_shared/rateLimit.ts:93:29)
+    at handle (file:///Users/jordanfrisby/frisfocusios/backend/functions/todays-read/index.ts:130:25)
+    at async file:///Users/jordanfrisby/frisfocusios/backend/functions/todays-read/index_test.ts:179:15
     at async innerWrapped (ext:cli/40_test.js:300:5)
     at async exitSanitizer (ext:cli/40_test.js:201:27)
     at async outerWrapped (ext:cli/40_test.js:239:22)
 ----- output end -----
-quota limits: a failing ledger refuses with 503 and never calls the model ... ok (1ms)
+quota limits: a failing ledger refuses with 503 and never calls the model ... ok (2ms)
 
-ok | 4 passed | 0 failed | 7 filtered out (21ms)
+ok | 4 passed | 0 failed | 7 filtered out (47ms)
 
