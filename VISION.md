@@ -291,7 +291,8 @@ A non-dismissible cover, resumable after force-quit at every step.
 - **Nudge**: one local notification at 9 AM on the target date if not done; never repeats;
   cancelled on complete or delete; deep-links to the milestone.
 - **Milestone share** camera with a live overlay (flag mark, eyebrow, title; toggles for journey
-  strip, steps/LANDED, points, season name, timeline). External shares always carry "@USERNAME ·
+  strip, steps/LANDED, season name, timeline). **Decision:** no points toggle; a milestone share
+  never shows points. External shares always carry "@USERNAME ·
   FRISFOCUS"; in-app shares don't.
   - Milestone copy must stop referring to "target week" now that milestones use a target date.
 
@@ -428,17 +429,14 @@ confirmed; on-device snapshots as fallback.
   Language, Notifications, Why FrisFocus, Blocked and muted, Privacy Policy, Terms; footer Sign
   out and Delete account.
 
-## Open owner questions (from the ledger check)
+## Decisions from the ledger check
 
-1. **Points on milestone shares.** §11 lets a milestone share card show points, but §0 and §22
-   say points are never shown to anyone. Recommended: remove the points toggle; show steps and
-   LANDED only.
-2. **Time-boxed circles.** What happens when a 2-week / 30 / 60-day window ends? Recommended:
-   the circle closes to new activity, shows a closing card like pacts (each member's days kept,
-   no ranking), and stays readable in Our story; the owner can extend or restart it.
-3. **"Anywhere" in §24.** Should tappable people also cover the Golden Hour wall, grove trees,
-   Discover and search rows, Recent activity, cheers and contact matches? Recommended: yes, all
-   of them.
+- **Milestone shares never show points.** The points toggle is removed (see §11).
+- **Time-boxed circles end calmly.** When the window ends the circle closes to new activity and
+  shows a closing card like pacts (each member's days kept, no ranking); it stays readable in
+  Our story, and the owner can extend the window or restart it.
+- **Tappable people everywhere, including** the Golden Hour wall, grove trees, Discover and search
+  rows, Recent activity, cheers and contact matches (extends §24).
 
 ## 15. Circles
 

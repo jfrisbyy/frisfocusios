@@ -2,7 +2,7 @@
 
 Generated from `GAPS.json` by `scripts/ledger_review.py`. Do not edit by hand; it is rebuilt when the ledger changes.
 
-**Status:** NOT APPROVED (waiting for you) · 386 requirements · 374 for Claude · 12 for you · 320 checked on your Mac (Xcode) · 54 checked anywhere (Deno, Postgres, code checks)
+**Status:** NOT APPROVED (waiting for you) · 393 requirements · 381 for Claude · 12 for you · 327 checked on your Mac (Xcode) · 54 checked anywhere (Deno, Postgres, code checks)
 
 ## How to read this
 
@@ -22,13 +22,9 @@ The Stop gate is a hook. It runs on the machine that runs the Claude Code sessio
 python3 .gaps/bin/gaps.py approve
 ```
 
-## Answer before approving
+## Decisions from the ledger check
 
-Three questions from the ledger check (also in VISION.md, "Open owner questions"). Each changes requirements, so answer them first; the recommendation is in brackets.
-
-1. **Points on milestone shares**: §11 lets a share show points; §0 and §22 say points are never shown. [Remove the points toggle.]
-2. **Time-boxed circles**: what happens when the window ends? [Closing card like pacts, read-only in Our story, owner can extend or restart.]
-3. **Tappable people in more places**: Golden Hour wall, grove trees, Discover/search rows, Recent activity, cheers, contact matches? [Yes, all.]
+Recorded in VISION.md and the ledger: milestone shares never show points; time-boxed circles close with a pacts-style closing card and the owner can extend or restart; tappable people also cover the Golden Hour wall, grove trees, Discover/search/contact rows, Recent activity and cheers.
 
 ## Known limits of the checks
 
@@ -52,11 +48,11 @@ Three questions from the ledger check (also in VISION.md, "Open owner questions"
 | Needs You & AI | 11 | 0 |
 | Focus | 14 | 0 |
 | Notes & capture | 13 | 0 |
-| Milestones | 10 | 0 |
+| Milestones | 11 | 0 |
 | Seasons | 36 | 0 |
 | Friends | 17 | 0 |
 | Privacy | 6 | 0 |
-| Circles | 21 | 0 |
+| Circles | 24 | 0 |
 | Circle events | 9 | 0 |
 | Golden Hour | 16 | 0 |
 | Pacts | 7 | 0 |
@@ -65,7 +61,7 @@ Three questions from the ledger check (also in VISION.md, "Open owner questions"
 | Stories | 12 | 0 |
 | Share & cheers | 8 | 0 |
 | Moderation | 6 | 0 |
-| Tappable profiles | 10 | 0 |
+| Tappable profiles | 13 | 0 |
 | Notifications | 8 | 0 |
 | Widget | 2 | 0 |
 | Cadence | 5 | 1 |
@@ -908,9 +904,14 @@ Three questions from the ledger check (also in VISION.md, "Open owner questions"
   `bash scripts/verify/ios.sh REQ-337 FrisFocusTests/MilestoneTests/testStillSyncingPlaceholder`
 
 **REQ-338 · Milestone share overlay toggles**
-- GIVEN the milestone share camera WHEN journey strip, steps/LANDED, points, season name and timeline are toggled THEN the overlay shows exactly the enabled parts
+- GIVEN the milestone share camera WHEN journey strip, steps/LANDED, season name and timeline are toggled THEN the overlay shows exactly the enabled parts, and there is no points option and no point value on the card
 - Check: unit test · runs on: Mac
   `bash scripts/verify/ios.sh REQ-338 FrisFocusTests/ShareCardTests/testMilestoneOverlayToggles`
+
+**REQ-387 · Milestone shares never carry points**
+- GIVEN any milestone share card, in-app or external WHEN rendered THEN no point value appears and no layer can turn one on
+- Check: unit test · runs on: Mac
+  `bash scripts/verify/ios.sh REQ-387 FrisFocusTests/ShareCardTests/testMilestoneCardHasNoPoints`
 
 ### Seasons
 
@@ -1325,6 +1326,21 @@ Three questions from the ledger check (also in VISION.md, "Open owner questions"
 - GIVEN owner, admin and member WHEN promote/demote, visibility, join rule, blurb and header photo are changed THEN only owner/admin succeed (only the owner deletes the circle), the database refuses others, and another member's device shows the change after refresh
 - Check: unit test + SQL test · runs on: Mac
   `bash scripts/verify/sql.sh backend/tests/sql/circle_governance.sql && bash scripts/verify/ios.sh REQ-357 FrisFocusTests/CircleGovernanceSyncTests/testRolesAndSettingsSync`
+
+**REQ-388 · A time-boxed circle closes when its window ends**
+- GIVEN a time-boxed circle WHEN its end date passes THEN new check-offs, contributions and clips are refused (app and database) and the circle stays readable in Our story
+- Check: unit test + SQL test · runs on: Mac
+  `bash scripts/verify/ios.sh REQ-388 FrisFocusTests/CircleWindowTests/testClosedAfterWindow && bash scripts/verify/sql.sh backend/tests/sql/circle_window.sql`
+
+**REQ-389 · Closing card for a time-boxed circle**
+- GIVEN a circle whose window just ended WHEN a member next opens the app THEN a closing card shows each member's days kept side by side with no ranking, once
+- Check: UI test · runs on: Mac
+  `bash scripts/verify/ios.sh REQ-389 FrisFocusUITests/CirclesUITests/testClosingCard`
+
+**REQ-390 · Owner extends or restarts a closed circle**
+- GIVEN a closed time-boxed circle WHEN the owner extends the window or restarts it THEN it reopens for everyone with the new dates; members cannot do this
+- Check: UI test · runs on: Mac
+  `bash scripts/verify/ios.sh REQ-390 FrisFocusUITests/CirclesUITests/testExtendRestart`
 
 ### Circle events
 
@@ -1757,6 +1773,21 @@ Three questions from the ledger check (also in VISION.md, "Open owner questions"
 - GIVEN any surface showing you WHEN it renders THEN your photo or initial shows and tapping opens My profile; no initial is hard-coded
 - Check: UI test + code check · runs on: Mac
   `bash scripts/verify/ios.sh REQ-259 FrisFocusUITests/TappableProfileUITests/testOwnAvatar && ! (grep -rnE '"J"' ios-frisfocus/FrisFocus --include=*.swift | grep -v 'Walkthrough/MoveDemos.swift' | grep -v 'ProfileAvatarButton(initials: "J") {}')`
+
+**REQ-391 · Golden Hour wall and grove trees open profiles**
+- GIVEN the Golden Hour wall tiles/member strip and grove trees WHEN a person is tapped THEN their profile opens, while tile full-screen and long-press still work
+- Check: UI test · runs on: Mac
+  `bash scripts/verify/ios.sh REQ-391 FrisFocusUITests/TappableProfileUITests/testGoldenHourWall FrisFocusUITests/TappableProfileUITests/testGroveTrees`
+
+**REQ-392 · Discover, search and contact rows open profiles**
+- GIVEN Discover, username search and contact-match rows WHEN a person's photo or name is tapped THEN their profile (or the Discover preview for non-friends) opens, while the Add button still adds
+- Check: UI test · runs on: Mac
+  `bash scripts/verify/ios.sh REQ-392 FrisFocusUITests/TappableProfileUITests/testDiscoverAndSearchRows FrisFocusUITests/TappableProfileUITests/testContactRows`
+
+**REQ-393 · Recent activity and cheers open profiles**
+- GIVEN Recent activity rows and cheers (on Home and in cheer history) WHEN the person is tapped THEN their profile opens, while the row still opens the story
+- Check: UI test · runs on: Mac
+  `bash scripts/verify/ios.sh REQ-393 FrisFocusUITests/TappableProfileUITests/testRecentActivityAndCheers`
 
 ### Notifications
 

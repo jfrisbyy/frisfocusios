@@ -56,13 +56,9 @@ The Stop gate is a hook. It runs on the machine that runs the Claude Code sessio
 python3 .gaps/bin/gaps.py approve
 ```
 
-## Answer before approving
+## Decisions from the ledger check
 
-Three questions from the ledger check (also in VISION.md, "Open owner questions"). Each changes requirements, so answer them first; the recommendation is in brackets.
-
-1. **Points on milestone shares**: §11 lets a share show points; §0 and §22 say points are never shown. [Remove the points toggle.]
-2. **Time-boxed circles**: what happens when the window ends? [Closing card like pacts, read-only in Our story, owner can extend or restart.]
-3. **Tappable people in more places**: Golden Hour wall, grove trees, Discover/search rows, Recent activity, cheers, contact matches? [Yes, all.]
+Recorded in VISION.md and the ledger: milestone shares never show points; time-boxed circles close with a pacts-style closing card and the owner can extend or restart; tappable people also cover the Golden Hour wall, grove trees, Discover/search/contact rows, Recent activity and cheers.
 
 ## Known limits of the checks
 
