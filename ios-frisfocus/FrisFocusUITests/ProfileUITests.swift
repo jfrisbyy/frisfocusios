@@ -298,4 +298,49 @@ final class ProfileUITests: XCTestCase {
         XCTAssertFalse(shows(app, "days shown up"), "'0 days shown up' is not shown")
     }
 
+    // MARK: REQ-379
+
+    @MainActor
+    func testStatusLine() throws {
+        let app = XCUIApplication.harness("profileEdit", extra: ["-FFNoAnimations"])
+        app.launch()
+        openMyProfile(app)
+
+        // Empty: a witness line stands in, true to the day and never a judgement.
+        let witness = try XCTUnwrap(statusLine(app), "a witness line shows when the status is empty")
+        let witnessLines = ["Reached", "Came back after", "A strong week", "Showed up", "A quieter stretch"]
+        XCTAssertTrue(witnessLines.contains { witness.hasPrefix("\u{201C}\($0)") }, "a witness line, got \(witness)")
+
+        // Cancel leaves it alone.
+        app.buttons["Edit your status"].tap()
+        let alert = app.alerts["Your status"]
+        alert.waitToAppear()
+        XCTAssertTrue(alert.buttons["Save"].exists && alert.buttons["Clear"].exists)
+        alert.textFields.firstMatch.tap()
+        alert.textFields.firstMatch.typeText("never saved")
+        alert.buttons["Cancel"].tap()
+        alert.waitToVanish()
+        XCTAssertEqual(statusLine(app), witness)
+
+        // Save sets it, on the page and in the season.
+        app.buttons["Edit your status"].tap()
+        alert.waitToAppear()
+        alert.textFields.firstMatch.tap()
+        alert.textFields.firstMatch.typeText("rebuilding quietly")
+        alert.buttons["Save"].tap()
+        alert.waitToVanish()
+        XCTAssertEqual(statusLine(app), "\u{201C}rebuilding quietly\u{201D}")
+        XCTAssertEqual(waitForSeason(app) { $0["moodLine"] as? String == "rebuilding quietly" }["moodLine"] as? String,
+                       "rebuilding quietly")
+
+        // The alert opens on what is there; Clear removes it and the witness line returns.
+        app.buttons["Edit your status"].tap()
+        alert.waitToAppear()
+        XCTAssertEqual(alert.textFields.firstMatch.value as? String, "rebuilding quietly")
+        alert.buttons["Clear"].tap()
+        alert.waitToVanish()
+        XCTAssertEqual(statusLine(app), witness, "empty again: the witness line")
+        XCTAssertTrue(waitForSeason(app) { $0["moodLine"] is NSNull }["moodLine"] is NSNull, "the saved status is cleared")
+    }
+
 }
