@@ -20,6 +20,7 @@ enum HarnessCircleHandlers {
 
     static let rae = (id: "00000000-0000-4000-8000-0000000000d1", name: "Rae Stone", handle: "rae")
     static let tester = (id: "00000000-0000-4000-8000-0000000000d2", name: "Tess Probe", handle: "tessprobe")
+    static let kit = (id: "00000000-0000-4000-8000-0000000000f7", name: "Kit Vale", handle: "kit")
     static let longRunId = "00000000-0000-4000-8000-0000000000c2"
     static let bookClubId = "00000000-0000-4000-8000-0000000000c3"
     static let walkersId = "00000000-0000-4000-8000-0000000000c4"
@@ -97,6 +98,15 @@ enum HarnessCircleHandlers {
             "circleMembers": b.rows("circle_members").map { "\(s($0["circle_id"])):\(s($0["user_id"])):\(StubBackend.str($0["role"]) ?? "")" }.sorted(),
             "circleInvites": b.rows("circle_invitations").map { "\(s($0["circle_id"])):\(s($0["invitee_id"])):\(StubBackend.str($0["status"]) ?? "")" }.sorted(),
             "circleRequests": b.rows("circle_join_requests").map { "\(s($0["circle_id"])):\(s($0["requester_id"])):\(StubBackend.str($0["status"]) ?? "")" }.sorted(),
+            // "id|header_url|stored": the header photo each circle points at,
+            // and whether that object is really in Storage.
+            "circleHeaders": b.rows("circles").compactMap { c -> String? in
+                guard let url = StubBackend.str(c["header_url"]) else { return nil }
+                let marker = "/object/public/avatars/"
+                let path = url.range(of: marker).map { String(url[$0.upperBound...]) } ?? ""
+                let stored = !path.isEmpty && b.blob("avatars", path) != nil
+                return "\(s(c["id"]))|\(url)|\(stored ? "stored" : "missing")"
+            }.sorted(),
             "circles": b.rows("circles").map { c -> String in
                 var open = "open"
                 if (c["timeframe_kind"] as? String) == "time_boxed", let end = StubBackend.str(c["end_date"]),
@@ -294,6 +304,41 @@ extension HarnessExtraScenarios {
                 b.insert("circle_contributions", [
                     ["circle_id": H.milesId, "user_id": HarnessFixtures.maya.id, "amount": 10],
                     ["circle_id": H.milesId, "user_id": TestHarness.meId, "amount": 5],
+                ])
+            },
+            seedLocal: { HarnessFixtures.seedHome() }
+        ),
+        // The circle hero: Morning Pages with six members (me, Maya, Jun,
+        // Ola, Rae, Kit), a clip from Maya today I haven't watched, and two
+        // tasks I finished ("Write three pages" yesterday, "Read one chapter"
+        // today). Plus "Long Run", a collective circle Jun owns and I'm in.
+        HarnessScenario(
+            name: "circleHero", signedIn: true,
+            seedBackend: { b in
+                H.seedSocial(b)
+                let c = HarnessFixtures.circleId, me = TestHarness.meId
+                b.insert("profiles", [HarnessFixtures.profile(H.rae.id, H.rae.name, H.rae.handle),
+                                      HarnessFixtures.profile(H.kit.id, H.kit.name, H.kit.handle)])
+                b.insert("circle_members", [HarnessFixtures.jun.id, HarnessFixtures.ola.id, H.rae.id, H.kit.id].map {
+                    ["circle_id": c, "user_id": $0, "role": "member"]
+                })
+                let tasks = b.rows("circle_tasks").filter { s($0["circle_id"]) == s(c) }
+                func taskId(_ title: String) -> Any { tasks.first { ($0["title"] as? String) == title }?["id"] ?? "" }
+                b.insert("circle_task_completions", [
+                    ["circle_id": c, "task_id": taskId("Write three pages"), "user_id": me,
+                     "completed_on": H.day(1), "created_at": StubBackend.iso(Date().addingTimeInterval(-86_400))],
+                    ["circle_id": c, "task_id": taskId("Read one chapter"), "user_id": me,
+                     "completed_on": H.day(0), "created_at": StubBackend.iso(Date().addingTimeInterval(-600))],
+                ])
+                b.insert("story_posts", [[
+                    "author_id": HarnessFixtures.maya.id, "circle_id": c, "caption": "Pages, done",
+                    "created_at": StubBackend.iso(Date().addingTimeInterval(-1_800)),
+                ]])
+                b.insert("circles", [H.circle(H.longRunId, owner: HarnessFixtures.jun.id, name: "Long Run", type: "collective",
+                                              extra: ["collective_unit": "miles", "collective_target": 50])])
+                b.insert("circle_members", [
+                    ["circle_id": H.longRunId, "user_id": HarnessFixtures.jun.id, "role": "owner"],
+                    ["circle_id": H.longRunId, "user_id": me, "role": "member"],
                 ])
             },
             seedLocal: { HarnessFixtures.seedHome() }

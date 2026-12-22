@@ -120,4 +120,95 @@ final class CircleDetailUITests: XCTestCase {
                        "newest first, each with how it ended")
         XCTAssertTrue(app.anyElement(containing: "Nothing here is ever deleted").exists)
     }
+
+    // MARK: REQ-186 — the hero
+
+    /// The screen's colour at a point (in points), as 0...255 RGB.
+    func pixel(_ app: XCUIApplication, x: CGFloat, y: CGFloat) -> (r: Int, g: Int, b: Int) {
+        let image = app.screenshot().image
+        guard let cg = image.cgImage else { return (0, 0, 0) }
+        let px = Int(x * image.scale), py = Int(y * image.scale)
+        var data = [UInt8](repeating: 0, count: 4)
+        let ctx = CGContext(data: &data, width: 1, height: 1, bitsPerComponent: 8, bytesPerRow: 4,
+                            space: CGColorSpaceCreateDeviceRGB(),
+                            bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+        ctx.draw(cg, in: CGRect(x: -CGFloat(px), y: -CGFloat(cg.height - py - 1),
+                                width: CGFloat(cg.width), height: CGFloat(cg.height)))
+        return (Int(data[0]), Int(data[1]), Int(data[2]))
+    }
+
+    /// A point low in the hero sky, clear of the name and buttons.
+    func skySample(_ app: XCUIApplication) -> (r: Int, g: Int, b: Int) {
+        let w = app.windows.firstMatch.frame.width
+        return pixel(app, x: w - 14, y: 150)
+    }
+
+    func serverProbe(_ app: XCUIApplication) -> [String: Any] {
+        let probe = app.descendants(matching: .any)["harness.server"].firstMatch
+        guard probe.waitForExistence(timeout: 5), let raw = probe.value as? String,
+              let obj = try? JSONSerialization.jsonObject(with: Data(raw.utf8)) as? [String: Any] else { return [:] }
+        return obj
+    }
+
+    @MainActor
+    func testHero() throws {
+        let me = "00000000-0000-4000-8000-000000000001"
+        let morningPages = "00000000-0000-4000-8000-0000000000c1"
+        let app = XCUIApplication.harness("circleHero", extra: ["-FFStubPhotos", "-FFStubCamera"])
+        app.launch()
+        openFromFriends(app, "Morning Pages")
+
+        // Type-tinted sky: a parallel circle's dusk violet.
+        let sky = app.descendants(matching: .any)["circleHero.sky"]
+        XCTAssertEqual(sky.waitToAppear().value as? String, "parallel")
+        let violet = skySample(app)
+        XCTAssertGreaterThan(violet.r, violet.g + 8, "parallel sky leans red-violet: \(violet)")
+
+        // Member stack with +N.
+        let members = app.descendants(matching: .any)["circleHero.members"]
+        XCTAssertTrue(members.exists)
+        XCTAssertTrue(members.label.hasPrefix("6 members: "), members.label)
+        XCTAssertTrue(members.label.hasSuffix(", +2 more"), members.label)
+
+        // Our story, and the new-clip badge for Maya's clip I haven't watched.
+        XCTAssertTrue(app.buttons["Our story"].firstMatch.exists)
+        XCTAssertTrue(app.descendants(matching: .any)["circleHero.newStory"].exists, "new-clip badge")
+
+        // I own it: change the shared header photo. It uploads and the circle points at it.
+        let change = app.buttons["circleHero.changePhoto"]
+        XCTAssertTrue(change.exists)
+        XCTAssertEqual(change.label, "Change header photo")
+        change.tap()
+        var header = ""
+        let deadline = Date().addingTimeInterval(15)
+        while Date() < deadline {
+            header = ((serverProbe(app)["circleHeaders"] as? [String]) ?? []).first { $0.hasPrefix(morningPages + "|") } ?? ""
+            if header.hasSuffix("|stored") { break }
+            Thread.sleep(forTimeInterval: 0.5)
+        }
+        XCTAssertTrue(header.contains("/object/public/avatars/\(me)/circle_\(morningPages)_"), header)
+        XCTAssertTrue(header.hasSuffix("|stored"), "the photo is in Storage: \(header)")
+
+        // Add to story opens the camera tagged with my latest finished task.
+        app.buttons["circleHero.addToStory"].tap()
+        XCTAssertTrue(app.buttons["Close capture"].waitForExistence(timeout: 10), "the camera opens")
+        XCTAssertTrue(app.descendants(matching: .any)
+            .matching(NSPredicate(format: "label == %@", "Earned Read one chapter in Morning Pages")).firstMatch
+            .waitForExistence(timeout: 5), "tagged with the task I finished last")
+        app.buttons["Close capture"].tap()
+        app.buttons["Close capture"].waitToVanish()
+
+        // A circle I'm only a member of: its own tint, and no photo control.
+        app.buttons["Back to Circles"].firstMatch.tap()
+        openFromFriends(app, "Long Run")
+        XCTAssertEqual(app.descendants(matching: .any)["circleHero.sky"].waitToAppear().value as? String, "collective")
+        let green = skySample(app)
+        XCTAssertGreaterThan(green.g, green.r + 8, "collective sky leans green: \(green)")
+        XCTAssertFalse(app.buttons["circleHero.changePhoto"].exists, "members can't change the photo")
+        XCTAssertFalse(app.descendants(matching: .any)["circleHero.newStory"].exists, "no new clip here")
+        app.buttons["circleHero.addToStory"].tap()
+        XCTAssertTrue(app.descendants(matching: .any)
+            .matching(NSPredicate(format: "label == %@", "Adding to Long Run")).firstMatch
+            .waitForExistence(timeout: 10), "nothing finished here, so no task tag")
+    }
 }
