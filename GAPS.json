@@ -3669,6 +3669,68 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-243.log",
       "requirement": "REQ-183"
+    },
+    {
+      "id": "G-244",
+      "title": "Collective circle detail",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a collective circle WHEN a member logs a contribution THEN the bar and member totals update for everyone",
+        "GIVEN members of a collective circle WHEN one logs a contribution THEN every member can read it and non-members cannot"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-244 FrisFocusUITests/CircleDetailUITests/testCollective && bash scripts/verify/sql.sh backend/tests/sql/circle_contributions.sql",
+      "owner": "agent",
+      "priority": 244,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-244.log",
+      "requirement": "REQ-184"
+    },
+    {
+      "id": "G-245",
+      "title": "Witness circle detail",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a witness circle WHEN its detail opens THEN 'In the room' / 'N present' shows each member at their own tier"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-245 FrisFocusUITests/CircleDetailUITests/testWitness",
+      "owner": "agent",
+      "priority": 245,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-245.log",
+      "requirement": "REQ-185"
+    },
+    {
+      "id": "G-246",
+      "title": "Circle governance syncs",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN an owner changes 'Members can propose tasks', approves a task request, adds or sets aside a layer, or a chapter is recorded WHEN another member's device refreshes THEN it shows the same state",
+        "GIVEN circle governance state WHEN stored THEN it lives in synced tables writable by owner/admin only and readable by members"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-246 FrisFocusTests/CircleGovernanceSyncTests/testProposalsSetting FrisFocusTests/CircleGovernanceSyncTests/testTaskRequestQueue FrisFocusTests/CircleGovernanceSyncTests/testLayerChange FrisFocusTests/CircleGovernanceSyncTests/testChapters && bash scripts/verify/sql.sh backend/tests/sql/circle_governance.sql",
+      "owner": "agent",
+      "priority": 246,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-246.log",
+      "requirement": "REQ-187"
+    },
+    {
+      "id": "G-247",
+      "title": "Leave or delete a circle",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a member or owner WHEN Leave circle or Delete circle is confirmed THEN the member leaves or the circle is gone for everyone"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-247 FrisFocusUITests/CirclesUITests/testLeaveDelete",
+      "owner": "agent",
+      "priority": 247,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-247.log",
+      "requirement": "REQ-188"
     }
   ],
   "vision_sources": [
@@ -6262,9 +6324,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-184 FrisFocusUITests/CircleDetailUITests/testCollective && bash scripts/verify/sql.sh backend/tests/sql/circle_contributions.sql",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-184.log"
     },
     {
       "id": "REQ-185",
@@ -6276,9 +6338,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-185 FrisFocusUITests/CircleDetailUITests/testWitness",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-185.log"
     },
     {
       "id": "REQ-186",
@@ -6305,9 +6367,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-187 FrisFocusTests/CircleGovernanceSyncTests/testProposalsSetting FrisFocusTests/CircleGovernanceSyncTests/testTaskRequestQueue FrisFocusTests/CircleGovernanceSyncTests/testLayerChange FrisFocusTests/CircleGovernanceSyncTests/testChapters && bash scripts/verify/sql.sh backend/tests/sql/circle_governance.sql",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-187.log"
     },
     {
       "id": "REQ-188",
@@ -6319,9 +6381,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-188 FrisFocusUITests/CirclesUITests/testLeaveDelete",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-188.log"
     },
     {
       "id": "REQ-189",
