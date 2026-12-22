@@ -26,6 +26,19 @@ struct HomeView: View {
     @Environment(ProfileStore.self) private var profileStore
     @Environment(WalkthroughManager.self) private var walkthrough
     @State private var locationService = LocationService()
+    /// The location explainer was answered "Not now" (kept for good).
+    @State private var locationNotNow = UserDefaults.standard.bool(forKey: LocationExplainerCard.notNowKey)
+
+    /// The sun would like the real sunrise and has never asked: say why,
+    /// then let the person choose. Never during the tour or a past day.
+    private var showLocationExplainer: Bool {
+        locationService.authorizationStatus == .notDetermined
+            && !locationNotNow
+            && !walkthrough.tourActive
+            && store.viewingDay == nil
+            && store.appMode == .clean
+            && !keyboardVisible
+    }
     /// The contextual concept lesson currently presented on home
     /// (day-shape, full day). One at a time, each fires once.
     @State private var homeLesson: WalkthroughLesson?
@@ -364,6 +377,20 @@ struct HomeView: View {
                         }
                     )
                     .padding(.trailing, 4)
+                }
+
+                // Location is asked on first need, behind one line of why.
+                if showLocationExplainer {
+                    LocationExplainerCard(
+                        onAllow: { locationService.requestPermissionIfNeeded() },
+                        onNotNow: {
+                            UserDefaults.standard.set(true, forKey: LocationExplainerCard.notNowKey)
+                            withAnimation(.easeInOut(duration: 0.25)) { locationNotNow = true }
+                        }
+                    )
+                    .padding(.horizontal, Theme.pageHorizontalPadding)
+                    .padding(.bottom, 112)
+                    .transition(.opacity.combined(with: .move(edge: .bottom)))
                 }
 
                 if !keyboardVisible {

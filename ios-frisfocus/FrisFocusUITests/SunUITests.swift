@@ -87,4 +87,41 @@ final class SunUITests: XCTestCase {
         detail.waitToVanish()
         XCTAssertEqual(band.label, "Open season details")
     }
+
+    // MARK: REQ-056 — location on first need, behind an explainer
+
+    func testLocationExplainerBeforePrompt() {
+        let app = XCUIApplication.harness("home")
+        app.resetAuthorizationStatus(for: .location)
+        app.launch()
+        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+
+        // The sun is on screen and doesn't know where the person is: the
+        // one-line explainer shows, and no system prompt has appeared.
+        let explainer = app.otherElements["location.explainer"]
+        explainer.waitToAppear(25)
+        XCTAssertTrue(app.staticTexts["Your sun follows your real sunrise."].exists)
+        XCTAssertFalse(springboard.alerts.firstMatch.waitForExistence(timeout: 2), "the explainer comes before any OS prompt")
+
+        // Until answered, the sun runs on 6:30 / 20:30.
+        let times = app.staticTexts["location.explainer.times"].label
+        XCTAssertTrue(times.contains("6:30") && (times.contains("8:30") || times.contains("20:30")),
+                      "the fallback day: \(times)")
+
+        // Only "Use my location" shows the system prompt.
+        app.buttons["Use my location"].tap()
+        let alert = springboard.alerts.firstMatch
+        XCTAssertTrue(alert.waitForExistence(timeout: 10), "the OS location prompt follows the explainer")
+        XCTAssertTrue(alert.label.localizedCaseInsensitiveContains("location"), "it's the location prompt: \(alert.label)")
+        let dontAllow = alert.buttons.matching(NSPredicate(format: "label BEGINSWITH[c] 'Don'")).firstMatch
+        XCTAssertTrue(dontAllow.exists)
+        dontAllow.tap()
+
+        // Answered: the card goes, and it is never asked again.
+        explainer.waitToVanish()
+        app.relaunchKeepingState()
+        app.buttons["sun.scoreBand"].firstMatch.waitToAppear(25)
+        XCTAssertFalse(explainer.waitForExistence(timeout: 3), "asked once")
+        XCTAssertFalse(springboard.alerts.firstMatch.exists, "and never prompts again")
+    }
 }
