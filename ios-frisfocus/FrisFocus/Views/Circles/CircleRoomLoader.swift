@@ -88,6 +88,7 @@ struct CircleUnavailableView: View {
             .accessibilityIdentifier("circleRoom.backToCircles")
         }
         .padding(40)
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("circleRoom.unavailable")
     }
 }

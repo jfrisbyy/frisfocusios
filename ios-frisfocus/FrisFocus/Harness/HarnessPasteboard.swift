@@ -72,7 +72,8 @@ struct HarnessServerProbe: ViewModifier {
             let z = StubBackend.norm(StubBackend.str(row["user_b"])) ?? ""
             return a == me ? z : (z == me ? a : nil)
         }.sorted()
-        let obj: [String: Any] = [
+        var obj: [String: Any] = HarnessCircleHandlers.probeEntries(b)
+        let base: [String: Any] = [
             "reported": ids("reports", mine: "reporter_id", other: "reported_user_id"),
             "blocked": ids("blocks", mine: "blocker_id", other: "blocked_id"),
             "muted": ids("mutes", mine: "muter_id", other: "muted_id"),
@@ -82,6 +83,7 @@ struct HarnessServerProbe: ViewModifier {
                 .filter { (StubBackend.norm(StubBackend.str($0["owner_id"])) ?? "") == me }
                 .map { "\(StubBackend.str($0["friend_id"]) ?? ""):\(StubBackend.str($0["tier"]) ?? "")" }.sorted(),
         ]
+        obj.merge(base) { a, _ in a }
         let data = (try? JSONSerialization.data(withJSONObject: obj, options: [.sortedKeys])) ?? Data()
         return String(decoding: data, as: UTF8.self)
     }

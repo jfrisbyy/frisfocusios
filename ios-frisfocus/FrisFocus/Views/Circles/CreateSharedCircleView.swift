@@ -19,6 +19,9 @@ struct CreateSharedCircleView: View {
     let service: CircleGraphService
     let friends: [RemoteProfile]
     let myUserId: String
+    /// Called with the new circle's id once it exists (the presenter
+    /// opens its room).
+    var onCreated: ((UUID) -> Void)? = nil
 
     /// One editable shared-task row. A stable id keeps TextField
     /// identity steady across add/remove (never index-based).
@@ -104,9 +107,10 @@ struct CreateSharedCircleView: View {
                     nameSection
                     typeSection
                     withSection
-                    if kind == .parallel {
+                    if kind.hasSharedList {
                         tasksSection
-                    } else if kind == .collective {
+                    }
+                    if kind.hasSharedNumber {
                         targetSection
                     }
                     durationSection
@@ -174,6 +178,7 @@ struct CreateSharedCircleView: View {
         VStack(alignment: .leading, spacing: 10) {
             sectionEyebrow("NAME IT")
             TextField("e.g. Run a 5K", text: $name)
+                .accessibilityIdentifier("createCircle.name")
                 .font(.sans(15, weight: .medium))
                 .foregroundStyle(Theme.textPrimary)
                 .tint(Theme.textPrimary)
@@ -198,6 +203,11 @@ struct CreateSharedCircleView: View {
                     .collective,
                     title: "Everyone adds to one number",
                     blurb: "One shared target you build toward together — miles, plunges, pages."
+                )
+                typeRow(
+                    .hybrid,
+                    title: "Both — a list and a number",
+                    blurb: "A shared checklist and one shared target, side by side."
                 )
                 typeRow(
                     .witness,
@@ -252,6 +262,7 @@ struct CreateSharedCircleView: View {
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(isSelected ? .isSelected : [])
+        .accessibilityIdentifier("createCircle.kind.\(value.rawValue)")
     }
 
     // MARK: - Members
@@ -366,6 +377,7 @@ struct CreateSharedCircleView: View {
                 .fill(kind.tint.opacity(0.7))
                 .frame(width: 8, height: 8)
             TextField("e.g. Run a mile", text: task.text)
+                .accessibilityIdentifier("createCircle.task")
                 .font(.sans(14, weight: .medium))
                 .foregroundStyle(Theme.textPrimary)
                 .tint(Theme.textPrimary)
@@ -394,6 +406,7 @@ struct CreateSharedCircleView: View {
             sectionEyebrow("THE TARGET")
             HStack(spacing: 10) {
                 TextField("1000", text: $targetText)
+                    .accessibilityIdentifier("createCircle.target")
                     .font(.sans(15, weight: .semibold))
                     .foregroundStyle(Theme.textPrimary)
                     .tint(Theme.textPrimary)
@@ -404,6 +417,7 @@ struct CreateSharedCircleView: View {
                     .background(fieldBackground)
 
                 TextField("miles, plunges, pages…", text: $unitText)
+                    .accessibilityIdentifier("createCircle.unit")
                     .font(.sans(15, weight: .regular))
                     .foregroundStyle(Theme.textPrimary)
                     .tint(Theme.textPrimary)
@@ -600,6 +614,7 @@ struct CreateSharedCircleView: View {
             .buttonStyle(.plain)
             .disabled(!canCreate || isCreating)
             .accessibilityLabel("Create the circle")
+            .accessibilityIdentifier("createCircle.create")
 
             Text(isPublic
                  ? "You're the owner. The circle will appear in Discover — friends you pick still get a direct invite."
@@ -647,15 +662,19 @@ struct CreateSharedCircleView: View {
             kind: kind,
             isOngoing: timeframe.days == nil,
             endDate: endDate,
-            taskTitles: kind == .parallel ? cleanedTasks : [],
-            collectiveUnit: kind == .collective ? unitText : nil,
-            collectiveTarget: kind == .collective ? targetValue : nil,
+            taskTitles: kind.hasSharedList ? cleanedTasks : [],
+            collectiveUnit: kind.hasSharedNumber ? unitText : nil,
+            collectiveTarget: kind.hasSharedNumber ? targetValue : nil,
             memberIds: Array(selectedFriendIds),
             myUserId: myUserId,
             visibility: isPublic ? "public" : "private",
             joinRule: (isPublic && requiresApproval) ? "approval" : "open",
             description: isPublic ? descriptionText : nil
         )
-        if ok { dismiss() }
+        if ok {
+            let created = service.lastCreatedCircleId
+            dismiss()
+            if let created { onCreated?(created) }
+        }
     }
 }

@@ -12,7 +12,7 @@ declare
   want_tables text[] := array['ai_usage','blocks','cadence_outcome_events','cadence_routines','cheers','circle_contributions','circle_event_checkins','circle_event_rsvps','circle_events','circle_invitations','circle_join_requests','circle_members','circle_task_completions','circle_tasks','circles','contact_keys','device_tokens','diagnostics_events','direct_messages','esengo_entitlements','focus_blocks','focus_participants','focus_shared_tasks','friend_requests','friendships','golden_hour_picks','golden_hour_posts','golden_hour_settings','moderation_actions','mutes','note_folders','notes','notification_preferences','pact_completions','pact_tasks','pacts','profiles','proof_library','reports','season_cards','season_sync','share_tiers','story_comments','story_likes','story_posts','story_views','suspensions','test_engine_state','walkthrough_progress'];
   want_buckets text[] := array['avatars','golden-hour','note-media','proof-library','proofs','stories'];
   retired text[] := array['test_engine_state'];
-  pending_added text[] := array['scheduled_grove_invitees','scheduled_groves'];
+  pending_added text[] := array['scheduled_grove_invitees','scheduled_groves','circle_task_requests','circle_chapters'];
   got text[];
   norls text;
 begin

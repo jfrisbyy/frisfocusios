@@ -232,6 +232,60 @@ export type Database = {
           },
         ]
       }
+      circle_chapters: {
+        Row: {
+          actor_id: string | null
+          circle_id: string
+          created_at: string
+          detail: string | null
+          ended_at: string | null
+          id: string
+          layers: string[]
+          outcome: string
+          started_at: string
+          title: string
+        }
+        Insert: {
+          actor_id?: string | null
+          circle_id: string
+          created_at?: string
+          detail?: string | null
+          ended_at?: string | null
+          id?: string
+          layers?: string[]
+          outcome?: string
+          started_at?: string
+          title: string
+        }
+        Update: {
+          actor_id?: string | null
+          circle_id?: string
+          created_at?: string
+          detail?: string | null
+          ended_at?: string | null
+          id?: string
+          layers?: string[]
+          outcome?: string
+          started_at?: string
+          title?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "circle_chapters_actor_id_fkey"
+            columns: ["actor_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "circle_chapters_circle_id_fkey"
+            columns: ["circle_id"]
+            isOneToOne: false
+            referencedRelation: "circles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       circle_contributions: {
         Row: {
           amount: number
@@ -582,6 +636,51 @@ export type Database = {
           },
         ]
       }
+      circle_task_requests: {
+        Row: {
+          circle_id: string
+          created_at: string
+          id: string
+          requester_id: string
+          responded_at: string | null
+          status: string
+          title: string
+        }
+        Insert: {
+          circle_id: string
+          created_at?: string
+          id?: string
+          requester_id: string
+          responded_at?: string | null
+          status?: string
+          title: string
+        }
+        Update: {
+          circle_id?: string
+          created_at?: string
+          id?: string
+          requester_id?: string
+          responded_at?: string | null
+          status?: string
+          title?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "circle_task_requests_circle_id_fkey"
+            columns: ["circle_id"]
+            isOneToOne: false
+            referencedRelation: "circles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "circle_task_requests_requester_id_fkey"
+            columns: ["requester_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       circle_tasks: {
         Row: {
           circle_id: string
@@ -627,6 +726,7 @@ export type Database = {
           header_url: string | null
           id: string
           join_rule: string
+          members_can_propose: boolean
           name: string
           owner_id: string
           timeframe_kind: string
@@ -642,6 +742,7 @@ export type Database = {
           header_url?: string | null
           id?: string
           join_rule?: string
+          members_can_propose?: boolean
           name: string
           owner_id: string
           timeframe_kind?: string
@@ -657,6 +758,7 @@ export type Database = {
           header_url?: string | null
           id?: string
           join_rule?: string
+          members_can_propose?: boolean
           name?: string
           owner_id?: string
           timeframe_kind?: string
@@ -2048,6 +2150,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      approve_circle_join_request: {
+        Args: { p_request_id: string }
+        Returns: undefined
+      }
       are_friends: { Args: { other_id: string }; Returns: boolean }
       can_see_scheduled_grove: {
         Args: { p_grove_id: string }
@@ -2055,6 +2161,11 @@ export type Database = {
       }
       can_see_story: { Args: { p_post_id: string }; Returns: boolean }
       can_see_story_media: { Args: { p_name: string }; Returns: boolean }
+      circle_allows_proposals: {
+        Args: { p_circle_id: string }
+        Returns: boolean
+      }
+      circle_is_open: { Args: { p_circle_id: string }; Returns: boolean }
       circle_join_rule: { Args: { p_circle_id: string }; Returns: string }
       claim_device_token: { Args: { p_token: string }; Returns: undefined }
       discover_public_circles: {
