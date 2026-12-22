@@ -78,4 +78,34 @@ final class QuickPathUITests: XCTestCase {
         XCTAssertEqual(probe.todaysPlanCount, 0, "Today's Plan starts empty")
         XCTAssertTrue(app.anyElement(containing: "Spring Build").exists, "the home shows the new season")
     }
+
+    // MARK: REQ-028
+
+    @MainActor
+    func testQuickPathOffline() throws {
+        let app = launch(["-FFOffline"])
+        app.openQuickPath()
+        app.pickDirection("Mental Health & Calm")
+        app.continueFromPick()
+        app.place("Get outside", in: "normal")
+        assertNoErrorShown(app, "on the board")
+        app.nextBoardPage()
+        app.leaveCapstone()
+        app.acceptTarget()
+        app.nameSeason("Quiet Season")
+        app.beginSeason()
+        assertNoErrorShown(app, "after committing")
+        app.notNowToHome()
+        assertNoErrorShown(app, "on the home")
+
+        let probe = ProbeSnapshot(app.probe())
+        XCTAssertEqual(probe.seasonName, "Quiet Season", "the season committed with no network")
+        XCTAssertEqual(probe.taskTitles, ["Get outside"])
+        XCTAssertTrue(probe.isProvisional)
+
+        // Still there after a relaunch, still offline.
+        app.relaunchKeepingState()
+        XCTAssertEqual(ProbeSnapshot(app.probe()).seasonName, "Quiet Season")
+        assertNoErrorShown(app, "after a relaunch")
+    }
 }
