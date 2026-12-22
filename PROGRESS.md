@@ -282,3 +282,7 @@ Do not stop. Break it into gaps (`python3 .gaps/bin/gaps.py add --requirement RE
 - 2026-12-22T01:46:25+00:00 REQ-028 passed at 74b724e54a (Quick path works offline)
 - 2026-12-22T01:48:48+00:00 G-085 passed at 74b724e54a (Quick path board editing)
 - 2026-12-22T01:51:34+00:00 REQ-029 passed at 74b724e54a (Quick path board editing)
+- 2026-12-22T01:53:25+00:00 G-086 passed at e01eb8cd4f (Skipping the name gives Season One)
+- 2026-12-22T01:55:33+00:00 REQ-030 passed at e01eb8cd4f (Skipping the name gives Season One)
+- 2026-12-22T01:59:30+00:00 G-087 passed at e01eb8cd4f (Onboarding resumes after force-quit)
+- 2026-12-22T02:03:30+00:00 REQ-031 passed at e01eb8cd4f (Onboarding resumes after force-quit)

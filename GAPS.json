@@ -1291,6 +1291,36 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-085.log",
       "requirement": "REQ-029"
+    },
+    {
+      "id": "G-086",
+      "title": "Skipping the name gives Season One",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN the naming step WHEN Skip is tapped THEN the season is named 'Season One' and is open-ended"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-086 FrisFocusUITests/QuickPathUITests/testSkipNameGivesSeasonOne",
+      "owner": "agent",
+      "priority": 86,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-086.log",
+      "requirement": "REQ-030"
+    },
+    {
+      "id": "G-087",
+      "title": "Onboarding resumes after force-quit",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN the person is at any onboarding step (manifesto, age, account, claim name, fork, a quick-path page, people, invites) WHEN the app is terminated and relaunched THEN it resumes at that step with entered data intact"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-087 FrisFocusUITests/OnboardingUITests/testResumeAfterForceQuit",
+      "owner": "agent",
+      "priority": 87,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-087.log",
+      "requirement": "REQ-031"
     }
   ],
   "vision_sources": [
@@ -1717,9 +1747,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-030 FrisFocusUITests/QuickPathUITests/testSkipNameGivesSeasonOne",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-030.log"
     },
     {
       "id": "REQ-031",
@@ -1731,9 +1761,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-031 FrisFocusUITests/OnboardingUITests/testResumeAfterForceQuit",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-031.log"
     },
     {
       "id": "REQ-032",

@@ -1,0 +1,23 @@
+# finish-gaps evidence
+gap: G-086
+command: bash scripts/verify/ios.sh G-086 FrisFocusUITests/QuickPathUITests/testSkipNameGivesSeasonOne
+command_sha256: 2859daf3f56109532a9cc807a399b4a506001a1fefa5210a0e585bb2b1e4ea83
+commit: e01eb8cd4f3c194ed8a5f275c44ed5d2901b8614
+tree: 389fb6f64fd270db62bc68d0075f24e6e018a421
+started: 2026-12-22T01:51:45+00:00
+finished: 2026-12-22T01:53:25+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/G-086.xcresult
+
+Testing started
+passed: FrisFocusUITests/QuickPathUITests/testSkipNameGivesSeasonOne
+
+2026-12-21 20:52:32.109 xcodebuild[15580:1545250] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-21 20:52:32.109 xcodebuild[15580:1545250] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-21 20:53:21.381 xcodebuild[15580:1545250] [MT] IDETestOperationsObserverDebug: 89.400 elapsed -- Testing started completed.
+2026-12-21 20:53:21.381 xcodebuild[15580:1545250] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-21 20:53:21.381 xcodebuild[15580:1545250] [MT] IDETestOperationsObserverDebug: 89.400 sec, +89.400 sec -- end
+
