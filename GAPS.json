@@ -2975,6 +2975,21 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-197.log",
       "requirement": "REQ-339"
+    },
+    {
+      "id": "G-198",
+      "title": "Skip to a starter board from the conversation",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN the season conversation WHEN Skip is tapped THEN a starter board opens in review, and committing it creates a season"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-198 FrisFocusUITests/SeasonSetupUITests/testSkipToStarterBoard",
+      "owner": "agent",
+      "priority": 198,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-198.log",
+      "requirement": "REQ-340"
     }
   ],
   "vision_sources": [
@@ -7759,9 +7774,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-340 FrisFocusUITests/SeasonSetupUITests/testSkipToStarterBoard",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-340.log"
     },
     {
       "id": "REQ-341",
