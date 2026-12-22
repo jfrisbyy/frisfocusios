@@ -1611,18 +1611,23 @@ extension Todo {
     }()
 
     /// Editorial, lowercase phrasing for the metadata row:
-    /// `today`, `tomorrow`, `Thu`, `May 28`, `2d late`, `no rush`.
-    var dueText: String {
+    /// `today`, `tomorrow`, `Thu`, `May 28`, `no rush`. A day that has
+    /// passed reads as where the to-do came from (`from Tue`), never as
+    /// "late": the app witnesses, it doesn't grade.
+    var dueText: String { dueText(now: Date()) }
+
+    func dueText(now: Date) -> String {
         guard let due = dueDate else { return "no rush" }
         let cal = Calendar.current
-        let today = cal.startOfDay(for: Date())
+        let today = cal.startOfDay(for: now)
         let dueDay = cal.startOfDay(for: due)
         let days = cal.dateComponents([.day], from: today, to: dueDay).day ?? 0
 
         if days == 0 { return "today" }
         if days < 0 {
-            let late = -days
-            return late == 1 ? "1d late" : "\(late)d late"
+            return days >= -6
+                ? "from \(Self.weekdayFormatter.string(from: due))"
+                : "from \(Self.monthDayFormatter.string(from: due))"
         }
         if days == 1 { return "tomorrow" }
         if days <= 7 { return Self.weekdayFormatter.string(from: due) }

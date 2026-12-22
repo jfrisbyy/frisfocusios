@@ -3156,13 +3156,11 @@ extension Store {
         persistAll()
     }
 
-    /// True when this To-do already sits on today's plan — dated today
-    /// (or overdue) and pointed. Mirrors `dueTodosToday`'s membership
-    /// test so the quick-add sheet can mark items as already added.
+    /// True when this To-do already sits on today's plan. The same rule
+    /// as `dueTodosToday` (an overdue one is not on today), so the
+    /// quick-add sheet can mark items as already added.
     func isTodoOnToday(_ todo: Todo) -> Bool {
-        guard let due = todo.dueDate, todo.pointValue != nil else { return false }
-        let cal = Calendar.current
-        return cal.isDate(due, inSameDayAs: today) || due < today
+        todo.isOnPlan(on: today)
     }
 
     /// Remove today's pin. Clears the one-off pin and any `.today` /
@@ -3227,11 +3225,11 @@ extension Store {
             }
         }
 
-        for idx in todos.indices {
-            guard let due = todos[idx].dueDate, todos[idx].pointValue != nil else { continue }
-            if cal.isDate(due, inSameDayAs: today) || due < today {
-                todos[idx].dueDate = nil
-            }
+        // Only today's open to-dos leave. One whose day already passed
+        // isn't on today, so clearing today leaves it for carry-forward.
+        for idx in todos.indices
+            where todos[idx].pointValue != nil && todos[idx].standing(on: today, calendar: cal) == .dueToday {
+            todos[idx].dueDate = nil
         }
 
         // Flexible blocks sweep off today the same way tasks do — one-off
@@ -3554,13 +3552,9 @@ extension Store {
         // Don't stack on top of an already-open prompt.
         guard !showCarryForwardPrompt else { return }
 
-        guard let yesterday = cal.date(byAdding: .day, value: -1, to: today) else { return }
-        let leftovers = todos.filter { todo in
-            guard !todo.isCompleted, todo.pointValue != nil, let due = todo.dueDate else { return false }
-            // Only yesterday's leftovers — matching the prompt's copy.
-            // Anything older has already expired and won't reappear.
-            return cal.isDate(due, inSameDayAs: yesterday)
-        }
+        // Only yesterday's leftovers — matching the prompt's copy.
+        // Anything older has already expired and won't reappear.
+        let leftovers = todos.filter { $0.isCarryForwardCandidate(on: today, calendar: cal) }
         guard !leftovers.isEmpty else { return }
 
         carryForwardCandidates = leftovers
@@ -3570,7 +3564,7 @@ extension Store {
     /// Re-date the chosen leftovers to today so they drop straight into
     /// Today's Plan, then close the prompt for the rest of the day.
     func carryTodosForward(_ ids: Set<UUID>) {
-        let today = Calendar.current.startOfDay(for: Date())
+        let today = self.today
         for i in todos.indices where ids.contains(todos[i].id) {
             todos[i].dueDate = today
             todos[i].isCompleted = false

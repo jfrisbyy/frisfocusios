@@ -9,9 +9,9 @@
 //    - Point value rendered with a `+` prefix when present
 //    - No category dot, no category name, no tier pill
 //
-//  Overdue To-dos (dueDate < today, not completed) recolour the
-//  metadata row and checkbox stroke in `Theme.alertRed` so they
-//  read as the most urgent items in the plan.
+//  A to-do whose day has passed looks like any other open to-do: no
+//  red, no "late" (TodoDayRule.swift). It reaches today only through
+//  the morning carry-forward prompt.
 //
 //  Tapping the checkbox flips `todo.isCompleted` via the Store and
 //  (if pointed) records a LogEntry. Haptic on every toggle.
@@ -38,13 +38,9 @@ struct TodoCardView: View {
     @State private var glintScale: CGFloat = 0.4
     @State private var glintOpacity: Double = 0
 
-    private var isOverdue: Bool {
-        guard !todo.isCompleted, let due = todo.dueDate else { return false }
-        let cal = Calendar.current
-        return cal.startOfDay(for: due) < cal.startOfDay(for: Date())
-    }
+    private var ink: Color { Self.ink(onSky: onSky) }
 
-    private var ink: Color { onSky ? Theme.textCream : Theme.textPrimary }
+    private static func ink(onSky: Bool) -> Color { onSky ? Theme.textCream : Theme.textPrimary }
 
     /// Proofs pinned to this to-do for today — round mini previews under
     /// the title, matching the task card.
@@ -70,7 +66,7 @@ struct TodoCardView: View {
                         .font(.system(size: 10, weight: .regular))
                         .foregroundStyle(metadataColor)
 
-                    Text("To-do · \(todo.dueText)")
+                    Text("To-do · \(todo.dueText(now: store.today))")
                         .font(.sans(11, weight: .regular))
                         .foregroundStyle(metadataColor)
                 }
@@ -171,11 +167,18 @@ struct TodoCardView: View {
         }
     }
 
-    /// Calendar icon + date tint. Overdue items go full alert red;
-    /// everything else uses the standard 60 % textPrimary.
+    /// Calendar icon + date tint: the standard 60 % ink for every to-do,
+    /// whatever its day. Nothing turns red.
     private var metadataColor: Color {
-        if isOverdue { return onSky ? Color(hex: 0xFF9B8A) : Theme.alertRed }
-        return ink.opacity(0.6)
+        Self.metadataColor(for: todo, today: store.today, onSky: onSky)
+    }
+
+    static func metadataColor(for todo: Todo, today: Date, onSky: Bool) -> Color {
+        ink(onSky: onSky).opacity(0.6)
+    }
+
+    static func checkboxStroke(for todo: Todo, today: Date, onSky: Bool) -> Color {
+        ink(onSky: onSky).opacity(0.35)
     }
 
     @ViewBuilder
@@ -232,8 +235,7 @@ struct TodoCardView: View {
     }
 
     private var checkboxStroke: Color {
-        if isOverdue { return (onSky ? Color(hex: 0xFF9B8A) : Theme.alertRed).opacity(0.45) }
-        return ink.opacity(0.35)
+        Self.checkboxStroke(for: todo, today: store.today, onSky: onSky)
     }
 
     private func toggle() {

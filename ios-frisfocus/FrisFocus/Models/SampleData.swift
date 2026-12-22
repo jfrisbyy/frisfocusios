@@ -135,7 +135,7 @@ enum SampleData {
 
     static let todayOneShot = OneShotItem(
         title: "Call grandma",
-        due: "One-shot · 2d late",
+        due: "One-shot · from Tue",
         points: 4,
         isHero: true
     )
