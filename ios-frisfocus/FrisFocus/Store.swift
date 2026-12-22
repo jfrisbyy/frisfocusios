@@ -3559,6 +3559,9 @@ extension Store {
 
         carryForwardCandidates = leftovers
         showCarryForwardPrompt = true
+        // Offered is handled: a swipe-away, a kill or a foreground later
+        // that morning never brings the same sheet back.
+        userDefaults.set(today, forKey: Keys.lastCarryForwardDay)
     }
 
     /// Re-date the chosen leftovers to today so they drop straight into
@@ -3577,10 +3580,7 @@ extension Store {
     /// Close the carry-forward sheet and mark it handled for today so it
     /// won't reappear until the next day's leftovers.
     func dismissCarryForwardPrompt() {
-        userDefaults.set(
-            Calendar.current.startOfDay(for: Date()),
-            forKey: Keys.lastCarryForwardDay
-        )
+        userDefaults.set(today, forKey: Keys.lastCarryForwardDay)
         showCarryForwardPrompt = false
         carryForwardCandidates = []
     }
