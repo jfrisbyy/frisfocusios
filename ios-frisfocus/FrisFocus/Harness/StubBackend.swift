@@ -74,6 +74,8 @@ final class StubBackend: @unchecked Sendable {
     private var log: [StubRequestRecord] = []
     /// Tables/functions forced to fail, for error-state tests.
     private var failing: Set<String> = []
+    /// Seconds to hold a reply, keyed by table / rpc / function name (or "*").
+    private var delays: [String: TimeInterval] = [:]
     /// When true, every request fails as if the phone were offline.
     private var offline = false
     /// Where the state persists between launches of one UI test.
@@ -84,7 +86,7 @@ final class StubBackend: @unchecked Sendable {
     func reset() {
         lock.withLock {
             tables = [:]; blobs = [:]; log = []; failing = []; offline = false
-            rpcs = [:]; functions = [:]; routes = []
+            rpcs = [:]; functions = [:]; routes = []; delays = [:]
         }
         persist()
     }
@@ -125,6 +127,15 @@ final class StubBackend: @unchecked Sendable {
     func fail(_ name: String) { lock.withLock { _ = failing.insert(name) } }
     func unfail(_ name: String) { lock.withLock { _ = failing.remove(name) } }
     func setOffline(_ value: Bool) { lock.withLock { offline = value } }
+    /// Hold replies for `name` (table, rpc or function; "*" for all) so
+    /// in-between states like "Checking…" are observable.
+    func delay(_ name: String, seconds: TimeInterval) { lock.withLock { delays[name] = seconds } }
+
+    func delay(for request: URLRequest) -> TimeInterval {
+        guard let path = request.url?.path else { return 0 }
+        let name = path.split(separator: "/").last.map(String.init) ?? ""
+        return lock.withLock { delays[name] ?? delays["*"] ?? 0 }
+    }
     var isOffline: Bool { lock.withLock { offline } }
 
     var requests: [StubRequestRecord] { lock.withLock { log } }
@@ -576,6 +587,12 @@ final class StubURLProtocol: URLProtocol {
     override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
 
     override func startLoading() {
+        let wait = StubBackend.shared.delay(for: request)
+        guard wait > 0 else { return respond() }
+        DispatchQueue.global().asyncAfter(deadline: .now() + wait) { [weak self] in self?.respond() }
+    }
+
+    private func respond() {
         let response = StubBackend.shared.handle(request)
         guard response.status >= 0 else {
             client?.urlProtocol(self, didFailWithError: URLError(.notConnectedToInternet))

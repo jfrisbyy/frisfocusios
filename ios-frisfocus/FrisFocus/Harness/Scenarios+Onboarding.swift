@@ -39,7 +39,13 @@ extension HarnessExtraScenarios {
             seedBackend: { b in
                 b.insert("profiles", [HarnessFixtures.profile(HarnessFixtures.maya.id, HarnessFixtures.maya.name, HarnessFixtures.maya.handle)])
             },
-            seedLocal: { UserDefaults.standard.set(true, forKey: "ageGate.passed.v1") }
+            seedLocal: { UserDefaults.standard.set(true, forKey: "ageGate.passed.v1") },
+            installHandlers: { b in
+                HarnessFixtures.installDefaultHandlers(b)
+                // Availability answers take a moment, as they do on a phone,
+                // so the Checking badge is on screen long enough to see.
+                b.delay("profiles", seconds: 1.0)
+            }
         ),
         // Claim name, but whatever handle is saved is grabbed by someone
         // else between the availability check and the save.

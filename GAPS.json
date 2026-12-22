@@ -837,6 +837,83 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-055.log",
       "requirement": "REQ-021"
+    },
+    {
+      "id": "G-056",
+      "title": "Account age-check flag skips the gate",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN an account whose profile records a passed age check WHEN it signs in on a new device via Sign in THEN the age check is not shown",
+        "GIVEN the profiles table WHEN the person passes the age check THEN an age-check-passed flag is stored on their own profile, writable only by them and readable by no one else"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-056 FrisFocusTests/AgeGateTests/testPassedAccountSkipsGate && bash scripts/verify/sql.sh backend/tests/sql/age_gate_flag.sql",
+      "owner": "agent",
+      "priority": 56,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-056.log",
+      "requirement": "REQ-022"
+    },
+    {
+      "id": "G-057",
+      "title": "Sign-in resolves to Home, fork or Claim name",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN sign-in succeeds WHEN the cloud restore finishes (≤ 8 s) THEN an account with a season lands on Home, one with a handle but no season lands on the fork, and one without a handle lands on Claim name"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-057 FrisFocusUITests/OnboardingUITests/testSignInResolution",
+      "owner": "agent",
+      "priority": 57,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-057.log",
+      "requirement": "REQ-023"
+    },
+    {
+      "id": "G-058",
+      "title": "Claim handle validation and save race",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN Claim name WHEN a handle is typed THEN only 3–20 lowercase letters, digits and _ are valid and a live badge shows Checking / available / Taken / invalid",
+        "GIVEN a handle taken between check and save WHEN Save is tapped THEN an error explains it and the person stays on the step"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-058 FrisFocusUITests/OnboardingUITests/testClaimHandleValidation FrisFocusUITests/OnboardingUITests/testClaimHandleTakenOnSave",
+      "owner": "agent",
+      "priority": 58,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-058.log",
+      "requirement": "REQ-024"
+    },
+    {
+      "id": "G-059",
+      "title": "Fork offers both doors",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a signed-in account with no season WHEN the fork shows THEN it offers 'Build it in about a minute' and 'Talk it through', the latter reading 'Pick the conversation back up' when a saved conversation exists"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-059 FrisFocusUITests/OnboardingUITests/testForkDoors",
+      "owner": "agent",
+      "priority": 59,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-059.log",
+      "requirement": "REQ-025"
+    },
+    {
+      "id": "G-060",
+      "title": "Fork is the landing without a season",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a signed-in account with no season WHEN the app relaunches THEN the fork shows again"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-060 FrisFocusUITests/OnboardingUITests/testForkIsLandingWithoutSeason",
+      "owner": "agent",
+      "priority": 60,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-060.log",
+      "requirement": "REQ-026"
     }
   ],
   "vision_sources": [
@@ -1150,9 +1227,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-022 FrisFocusTests/AgeGateTests/testPassedAccountSkipsGate && bash scripts/verify/sql.sh backend/tests/sql/age_gate_flag.sql",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-022.log"
     },
     {
       "id": "REQ-023",
@@ -1164,9 +1241,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-023 FrisFocusUITests/OnboardingUITests/testSignInResolution",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-023.log"
     },
     {
       "id": "REQ-024",
@@ -1179,9 +1256,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-024 FrisFocusUITests/OnboardingUITests/testClaimHandleValidation FrisFocusUITests/OnboardingUITests/testClaimHandleTakenOnSave",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-024.log"
     },
     {
       "id": "REQ-025",
@@ -1193,9 +1270,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-025 FrisFocusUITests/OnboardingUITests/testForkDoors",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-025.log"
     },
     {
       "id": "REQ-026",
@@ -1207,9 +1284,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-026 FrisFocusUITests/OnboardingUITests/testForkIsLandingWithoutSeason",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-026.log"
     },
     {
       "id": "REQ-027",

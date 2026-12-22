@@ -21,7 +21,7 @@ The orchestrator merges your branch and runs `gaps.py verify` itself.
   with on_conflict, update, delete). No RLS: database rules are proven by SQL tests instead.
   - `backend.insert(table, rows)`, `setRows`, `rows(table)`, `onRPC(name){args,userId,b in .json(..)}`,
     `onFunction(name){body,userId,b in ...}`, `onRoute{req,b in ...}` (newest wins),
-    `fail(name)` (500s), `setOffline(true)`, `requests` (log: method/host/path/query/body/headers,
+    `fail(name)` (500s), `delay(name, seconds:)` (hold replies so in-between states are visible; never rely on catching a sub-second UI state without it), `setOffline(true)`, `requests` (log: method/host/path/query/body/headers,
     `bodyJSON`), `clearRequests()`. `StubBackend.userId(fromAuthorization:)` reads the caller.
   - **Unit tests**: subclass `StubTestCase` (FrisFocusTests/Support). It resets the backend, installs
     default handlers and clears tokens. `signIn()` gives the harness person a session
