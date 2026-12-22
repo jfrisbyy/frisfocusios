@@ -98,6 +98,7 @@ nonisolated enum TestHarness {
         if isUITest { UIView.setAnimationsEnabled(!arguments.contains("-FFNoAnimations")) }
         if isUITest { HarnessMotion.listen() }
         if isUITest { HarnessServerEvents.scheduleFromLaunchArguments() }
+        if isUITest { HarnessPendingCenter.install() }
     }
 
     /// A signed-in session: a far-future, unsigned JWT the stub trusts.

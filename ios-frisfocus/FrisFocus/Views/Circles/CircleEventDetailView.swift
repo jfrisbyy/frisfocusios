@@ -27,6 +27,7 @@ struct CircleEventDetailView: View {
     /// Drives a 1s ticking clock so "happening now" / presence refresh
     /// without manual reloads while the screen is open.
     @State private var now: Date = Date()
+    @State private var didSetClock = false
 
     private let ticker = Timer.publish(every: 30, on: .main, in: .common).autoconnect()
 
@@ -41,7 +42,11 @@ struct CircleEventDetailView: View {
                 missing
             }
         }
-        .onReceive(ticker) { now = $0 }
+        .onReceive(ticker) { _ in now = store.eventsNow }
+        .onAppear { if !didSetClock { didSetClock = true; now = store.eventsNow } }
+        #if DEBUG
+        .harnessEventsProbe()
+        #endif
     }
 
     private var missing: some View {
@@ -141,9 +146,9 @@ struct CircleEventDetailView: View {
                     .font(.sans(10, weight: .bold))
                     .tracking(2)
                     .foregroundStyle(tintDark)
-                if event.isHappeningNow(at: now) {
+                if event.badge(at: now) == .happeningNow {
                     happeningNowTag(tint: tint, tintDark: tintDark)
-                } else if event.isCheckInOpen(at: now) {
+                } else if event.badge(at: now) == .startingSoon {
                     startingSoonTag(tint: tint, tintDark: tintDark)
                 } else if event.repeatRule.repeats {
                     Text(event.repeatRule.summary.uppercased())
@@ -363,6 +368,9 @@ struct CircleEventDetailView: View {
                     .font(.sans(16, weight: .semibold))
                 Text(status.displayName)
                     .font(.sans(12, weight: .semibold))
+                Text("\(store.rsvpCount(eventId: event.id, status: status))")
+                    .font(.sans(11, weight: .medium).monospacedDigit())
+                    .opacity(0.75)
             }
             .foregroundStyle(selected ? Theme.textCream : Theme.textPrimary.opacity(0.7))
             .frame(maxWidth: .infinity)
@@ -379,6 +387,8 @@ struct CircleEventDetailView: View {
         }
         .buttonStyle(.plain)
         .accessibilityLabel(status.displayName)
+        .accessibilityValue("\(store.rsvpCount(eventId: event.id, status: status))")
+        .accessibilityIdentifier("rsvp.\(status.rawValue)")
         .accessibilityAddTraits(selected ? .isSelected : [])
     }
 

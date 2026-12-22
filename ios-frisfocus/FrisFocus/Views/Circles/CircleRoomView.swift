@@ -213,6 +213,7 @@ struct CircleRoomView: View {
                         sharedGoalsSection(circle)
                     }
                     goldenHourSection(circle)
+                    CircleRoomEventsBlock(circleId: circle.id)
                     if canManage {
                         visibilitySection(circle)
                     }

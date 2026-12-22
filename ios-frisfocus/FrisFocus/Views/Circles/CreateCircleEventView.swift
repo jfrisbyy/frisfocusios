@@ -27,6 +27,11 @@ struct CreateCircleEventView: View {
     @State private var frequency: EventRepeatFrequency = .none
     @State private var weekdays: Set<Int> = []
     @State private var reminderMinutes: Int = 30
+    @State private var repeatEnd: RepeatEnd = .never
+    @State private var repeatEndDate: Date = CreateCircleEventView.defaultStart().addingTimeInterval(28 * 86_400)
+    @State private var repeatCount: Int = 4
+
+    private enum RepeatEnd: Hashable { case never, onDate, afterCount }
 
     // Task linking
     @State private var linkedTaskId: UUID? = nil
@@ -104,6 +109,22 @@ struct CreateCircleEventView: View {
             if frequency == .weekly {
                 weekdayPicker
             }
+            if frequency != .none {
+                Picker("Ends", selection: $repeatEnd) {
+                    Text("Never").tag(RepeatEnd.never)
+                    Text("On a date").tag(RepeatEnd.onDate)
+                    Text("After a number of times").tag(RepeatEnd.afterCount)
+                }
+                .font(.sans(14, weight: .regular))
+                if repeatEnd == .onDate {
+                    DatePicker("Last day", selection: $repeatEndDate, in: startAt..., displayedComponents: .date)
+                        .font(.sans(14, weight: .regular))
+                }
+                if repeatEnd == .afterCount {
+                    Stepper("\(repeatCount) times", value: $repeatCount, in: 2...52)
+                        .font(.sans(14, weight: .regular))
+                }
+            }
         } header: {
             Text("Repeat")
         }
@@ -149,8 +170,11 @@ struct CreateCircleEventView: View {
                             .foregroundStyle(Theme.textPrimary)
                         Spacer()
                     }
+                    .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
+                .accessibilityIdentifier("eventTask.\(task.title)")
+                .accessibilityValue(linkedTaskId == task.id ? "linked" : "")
             }
 
             Button {
@@ -216,8 +240,8 @@ struct CreateCircleEventView: View {
         let rule = EventRepeat(
             frequency: frequency,
             weekdays: frequency == .weekly ? weekdays : [],
-            endDate: nil,
-            endAfterCount: nil
+            endDate: frequency != .none && repeatEnd == .onDate ? repeatEndDate : nil,
+            endAfterCount: frequency != .none && repeatEnd == .afterCount ? repeatCount : nil
         )
 
         UINotificationFeedbackGenerator().notificationOccurred(.success)

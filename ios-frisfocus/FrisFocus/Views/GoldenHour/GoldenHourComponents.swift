@@ -115,7 +115,7 @@ struct GoldenHourBanner: View {
     var body: some View {
         TimelineView(.periodic(from: .now, by: 1)) { context in
             let now = context.date
-            if let active = service.mostUrgentActive(now: now) {
+            if let active = service.mostUrgent(now: now) {
                 banner(for: active.moment, phase: active.phase, now: now)
                     .transition(.move(edge: .top).combined(with: .opacity))
             }
@@ -135,11 +135,15 @@ struct GoldenHourBanner: View {
         } label: {
             if phase == .live {
                 liveBanner(circleName: circleName, moment: moment, now: now)
-            } else {
+            } else if phase == .viewing {
                 viewingChip(circleName: circleName, moment: moment, now: now)
+            } else {
+                upcomingChip(circleName: circleName, moment: moment)
             }
         }
         .buttonStyle(.plain)
+        .accessibilityIdentifier("goldenOrb")
+        .accessibilityValue("\(moment.circleId.uuidString.lowercased()):\(phase == .live ? "live" : phase == .viewing ? "viewing" : "upcoming")")
         .onAppear { pulsing = true }
         // The rule, taught while the window is still open. Told after it
         // closes, "miss it and the wall stays blurred" is an epitaph;
@@ -157,8 +161,40 @@ struct GoldenHourBanner: View {
         .accessibilityLabel(
             phase == .live
                 ? "Golden Hour is live in \(circleName). Tap to capture."
-                : "Golden Hour wall for \(circleName) is open. Tap to view."
+                : phase == .viewing
+                    ? "Golden Hour wall for \(circleName) is open. Tap to view."
+                    : "Golden Hour in \(circleName) is still to come today."
         )
+    }
+
+    /// Today's moment hasn't fired: a small, still orb. Fixed mode says
+    /// when; surprise and turns don't give the time away.
+    private func upcomingChip(circleName: String, moment: GoldenHourMoment) -> some View {
+        let mode = service.settingsByCircle[moment.circleId]?.mode ?? .surprise
+        let when = mode == .fixed
+            ? "Today at \(moment.fireAt.formatted(date: .omitted, time: .shortened))"
+            : "Later today"
+        return HStack(spacing: 8) {
+            Image(systemName: "sun.horizon.fill")
+                .font(.system(size: 11, weight: .semibold))
+                .foregroundStyle(GoldenTheme.gold)
+                .frame(width: 24, height: 24)
+                .background(Circle().fill(GoldenTheme.gold.opacity(0.16)))
+            VStack(alignment: .leading, spacing: 0) {
+                Text("GOLDEN HOUR · \(circleName.uppercased())")
+                    .font(.sans(9, weight: .bold))
+                    .tracking(1.2)
+                    .foregroundStyle(GoldenTheme.gold)
+                    .lineLimit(1)
+                Text(when)
+                    .font(.sans(12, weight: .semibold))
+                    .foregroundStyle(GoldenTheme.cream)
+            }
+        }
+        .padding(.horizontal, 12)
+        .padding(.vertical, 7)
+        .background(Capsule(style: .continuous).fill(GoldenTheme.ink.opacity(0.92)))
+        .overlay(Capsule(style: .continuous).strokeBorder(GoldenTheme.gold.opacity(0.3), lineWidth: 1))
     }
 
     private func liveBanner(circleName: String, moment: GoldenHourMoment, now: Date) -> some View {

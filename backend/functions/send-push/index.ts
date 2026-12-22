@@ -61,6 +61,8 @@ interface PushRequest {
   // The direct-message row a proof/note push refers to, so the tapped
   // notification can land directly inside the full-screen player.
   messageId?: string;
+  // The circle event a circle_event push is about, so the tap opens it.
+  eventId?: string;
 }
 
 interface PushCopy {
@@ -105,6 +107,7 @@ function buildCopy(
   senderId: string,
   circleId: string | undefined,
   messageId: string | undefined,
+  eventId?: string,
 ): PushCopy {
   const p = clip(preview);
   const threadData = (): Record<string, string> =>
@@ -164,7 +167,9 @@ function buildCopy(
       return {
         title: circleName,
         body: p ? `${senderName} planned "${p}"` : `${senderName} planned something in ${circleName}`,
-        data: { route: "circle", circleId: circleId ?? "" },
+        data: eventId
+          ? { route: "event", circleId: circleId ?? "", eventId }
+          : { route: "circle", circleId: circleId ?? "" },
       };
     case "golden_post":
       // Golden Hour is its own ephemeral module — the push routes to the
@@ -384,7 +389,7 @@ export async function handle(req: Request, deps: SendPushDeps): Promise<Response
       if (name) circleName = name;
     }
 
-    const copy = buildCopy(payload.type, senderName, circleName, payload.preview, senderId, payload.circleId, payload.messageId);
+    const copy = buildCopy(payload.type, senderName, circleName, payload.preview, senderId, payload.circleId, payload.messageId, payload.eventId);
 
     // Truthful badge: the real number of things waiting for the recipient
     // (unread direct messages + pending friend requests), never a

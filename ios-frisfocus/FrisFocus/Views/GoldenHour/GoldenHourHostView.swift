@@ -55,16 +55,12 @@ struct GoldenHourHostView: View {
     @ViewBuilder
     private func content(now: Date) -> some View {
         if let moment = service.currentMoment(for: circleId, now: now) {
-            switch moment.phase(at: now) {
-            case .live:
-                if service.post(circleId: circleId, day: moment.day, userId: myUserId) != nil {
-                    GoldenHourWallView(moment: moment)
-                } else {
-                    GoldenHourCameraView(moment: moment)
-                }
-            case .viewing:
+            switch service.hostScreen(circleId: circleId, userId: myUserId, now: now) {
+            case .camera:
+                GoldenHourCameraView(moment: moment)
+            case .wall:
                 GoldenHourWallView(moment: moment)
-            case .upcoming, .over:
+            case .residue:
                 GoldenHourResidueView(circleId: circleId, moment: moment, now: now)
             }
         } else if service.isLoading {
@@ -117,6 +113,7 @@ struct GoldenHourResidueView: View {
                     Text("\(attendance.made) of \(attendance.total) made it")
                         .font(.serif(24, weight: .medium))
                         .foregroundStyle(GoldenTheme.cream)
+                        .accessibilityIdentifier("golden.attendance")
                     Text("Today's Golden Hour is gone — the wall and every capture have been deleted. What's left is the record.")
                         .font(.sans(13, weight: .regular))
                         .foregroundStyle(GoldenTheme.cream.opacity(0.6))
@@ -139,6 +136,8 @@ struct GoldenHourResidueView: View {
             Spacer()
             Spacer()
         }
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("golden.residue")
     }
 
     private var upcomingBlurb: String {
@@ -164,14 +163,16 @@ struct GoldenHourResidueView: View {
 
     @ViewBuilder
     private var streakChip: some View {
-        let streak = service.streak(circleId: circleId, userId: myUserId, now: now)
+        let streak = service.circleStreak(circleId: circleId, now: now)
         if streak > 0 {
             HStack(spacing: 6) {
                 Image(systemName: "flame.fill")
                     .font(.system(size: 12, weight: .semibold))
-                Text("Your streak: \(streak)")
+                Text(streak == 1 ? "Circle streak: 1 day" : "Circle streak: \(streak) days")
                     .font(.sans(13, weight: .semibold))
             }
+            .accessibilityElement(children: .combine)
+            .accessibilityIdentifier("golden.streak")
             .foregroundStyle(GoldenTheme.gold)
             .padding(.horizontal, 14)
             .padding(.vertical, 8)
