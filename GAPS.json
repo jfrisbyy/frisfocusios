@@ -2164,6 +2164,51 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-143.log",
       "requirement": "REQ-334"
+    },
+    {
+      "id": "G-144",
+      "title": "Empty plan invites pinning",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a season with no tasks pinned today WHEN Work shows THEN the dashed CTA 'Your tasks live in your season. Pin the ones you want…' appears and opens the library"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-144 FrisFocusUITests/PlanUITests/testEmptyPlanCTA",
+      "owner": "agent",
+      "priority": 144,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-144.log",
+      "requirement": "REQ-079"
+    },
+    {
+      "id": "G-145",
+      "title": "Agenda bands",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN the agenda view WHEN items are dragged between Morning, Afternoon, Evening and the Anytime tray THEN their placement persists; choosing agenda as default persists across relaunch"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-145 FrisFocusUITests/AgendaUITests/testDragBetweenBands FrisFocusUITests/AgendaUITests/testAgendaAsDefault",
+      "owner": "agent",
+      "priority": 145,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-145.log",
+      "requirement": "REQ-080"
+    },
+    {
+      "id": "G-146",
+      "title": "Week schedule view",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN tasks across the week WHEN the week schedule opens THEN seven days show their items, with arrange-by-time"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-146 FrisFocusUITests/AgendaUITests/testWeekSchedule",
+      "owner": "agent",
+      "priority": 146,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-146.log",
+      "requirement": "REQ-083"
     }
   ],
   "vision_sources": [
@@ -3281,9 +3326,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-079 FrisFocusUITests/PlanUITests/testEmptyPlanCTA",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-079.log"
     },
     {
       "id": "REQ-080",
@@ -3297,7 +3342,7 @@
       "owner": "agent",
       "status": "todo",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-080.log"
     },
     {
       "id": "REQ-081",
@@ -3339,7 +3384,7 @@
       "owner": "agent",
       "status": "todo",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-083.log"
     },
     {
       "id": "REQ-084",

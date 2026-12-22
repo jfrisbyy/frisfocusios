@@ -297,3 +297,7 @@ Do not stop. Break it into gaps (`python3 .gaps/bin/gaps.py add --requirement RE
 - 2026-12-22T08:11:52+00:00 REQ-334 passed at 758d18571a (Camera tap and hold limits)
 - 2026-12-22T08:21:30+00:00 G-141 passed at 448d648c0b (One capture draft)
 - 2026-12-22T08:22:16+00:00 REQ-122 passed at 448d648c0b (One capture draft)
+- 2026-12-22T08:28:31+00:00 G-144 passed at 30a00e6573 (Empty plan invites pinning)
+- 2026-12-22T08:29:45+00:00 REQ-079 passed at 30a00e6573 (Empty plan invites pinning)
+- 2026-12-22T08:35:03+00:00 G-145 passed at 30a00e6573 (Agenda bands)
+- 2026-12-22T09:13:30+00:00 G-146 passed at 30a00e6573 (Week schedule view)

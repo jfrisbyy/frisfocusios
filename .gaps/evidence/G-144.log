@@ -1,0 +1,23 @@
+# finish-gaps evidence
+gap: G-144
+command: bash scripts/verify/ios.sh G-144 FrisFocusUITests/PlanUITests/testEmptyPlanCTA
+command_sha256: cf3f9390db384c8b07890cbc612b4a22c85162bb2aa3a95a7b0b54628e64278c
+commit: 30a00e6573c6b21db4bc7440ddac8265fcb79f09
+tree: 60c7c65010c1037132d88ecfe344cf7abd03d770
+started: 2026-12-22T08:27:00+00:00
+finished: 2026-12-22T08:28:31+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/G-144.xcresult
+
+Testing started
+passed: FrisFocusUITests/PlanUITests/testEmptyPlanCTA
+
+2026-12-22 03:27:47.111 xcodebuild[57289:2716557] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-22 03:27:47.111 xcodebuild[57289:2716557] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-22 03:28:27.595 xcodebuild[57289:2716557] [MT] IDETestOperationsObserverDebug: 78.501 elapsed -- Testing started completed.
+2026-12-22 03:28:27.595 xcodebuild[57289:2716557] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 03:28:27.595 xcodebuild[57289:2716557] [MT] IDETestOperationsObserverDebug: 78.501 sec, +78.501 sec -- end
+

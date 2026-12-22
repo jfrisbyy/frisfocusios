@@ -1,0 +1,28 @@
+# finish-gaps evidence
+gap: REQ-083
+command: bash scripts/verify/ios.sh REQ-083 FrisFocusUITests/AgendaUITests/testWeekSchedule
+command_sha256: e2cd52b21bb68d0d167a5760e7f165469c1355621449505dbe86003f1679d0b3
+commit: 30a00e6573c6b21db4bc7440ddac8265fcb79f09
+tree: 60c7c65010c1037132d88ecfe344cf7abd03d770
+started: 2026-12-22T09:13:30+00:00
+finished: 2026-12-22T09:33:26+00:00
+exit_code: 1
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/REQ-083.xcresult
+
+Testing started
+FAILED: FrisFocusUITests/AgendaUITests/testWeekSchedule -> ['Failed']
+
+2026-12-22 04:13:57.441 xcodebuild[23779:2960359] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-22 04:13:57.441 xcodebuild[23779:2960359] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-22 04:33:18.947 xcodebuild[23779:2960359] [MT] IDETestOperationsObserverDebug: 1182.602 elapsed -- Testing started completed.
+2026-12-22 04:33:18.947 xcodebuild[23779:2960359] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 04:33:18.947 xcodebuild[23779:2960359] [MT] IDETestOperationsObserverDebug: 1182.602 sec, +1182.602 sec -- end
+Failing tests:
+	AgendaUITests.testWeekSchedule()
+
+** TEST FAILED **
+
+

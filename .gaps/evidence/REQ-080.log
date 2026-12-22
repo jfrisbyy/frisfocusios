@@ -1,0 +1,35 @@
+# finish-gaps evidence
+gap: REQ-080
+command: bash scripts/verify/ios.sh REQ-080 FrisFocusUITests/AgendaUITests/testDragBetweenBands FrisFocusUITests/AgendaUITests/testAgendaAsDefault
+command_sha256: 4b294f86d11ca49966c83f14f5f5652de96e3eea72d16e1e0a5a12241135e0b2
+commit: 30a00e6573c6b21db4bc7440ddac8265fcb79f09
+tree: 60c7c65010c1037132d88ecfe344cf7abd03d770
+started: 2026-12-22T08:35:03+00:00
+finished: 2026-12-22T08:40:01+00:00
+exit_code: 1
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/REQ-080.xcresult
+
+Testing started
+FAILED: FrisFocusUITests/AgendaUITests/testDragBetweenBands -> ['Failed']
+passed: FrisFocusUITests/AgendaUITests/testAgendaAsDefault
+
+2026-12-22 03:36:02.613 xcodebuild[71132:2772137] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-22 03:36:02.614 xcodebuild[71132:2772137] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-22 03:37:15.546 xcodebuild[71132:2772137] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-22 03:37:15.546 xcodebuild[71132:2772137] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-22 03:38:30.251 xcodebuild[71132:2772137] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-22 03:38:30.251 xcodebuild[71132:2772137] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-22 03:38:48.028 xcodebuild[71132:2772137] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-22 03:38:48.028 xcodebuild[71132:2772137] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-22 03:39:57.196 xcodebuild[71132:2772137] [MT] IDETestOperationsObserverDebug: 283.150 elapsed -- Testing started completed.
+2026-12-22 03:39:57.196 xcodebuild[71132:2772137] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 03:39:57.196 xcodebuild[71132:2772137] [MT] IDETestOperationsObserverDebug: 283.150 sec, +283.150 sec -- end
+Failing tests:
+	AgendaUITests.testDragBetweenBands()
+
+** TEST FAILED **
+
+
