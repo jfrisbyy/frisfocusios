@@ -1,0 +1,22 @@
+# finish-gaps evidence
+gap: REQ-194
+command: bash scripts/verify/ios.sh REQ-194 FrisFocusTests/CircleEventTests/testCheckInWindow FrisFocusTests/CircleEventTests/testBadges
+command_sha256: c4abf7089bd3a743c9372c2a2000a42bf55a1f7c07a918365a4d4645c7a2c301
+commit: 6cabb7b80d55274d8d7023a277de9ad35331df8f
+tree: ea4a6b012bf85544b6dbf813506b7805b272d0fc
+started: 2026-12-22T23:28:48+00:00
+finished: 2026-12-22T23:29:15+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/REQ-194.xcresult
+
+Testing started
+passed: FrisFocusTests/CircleEventTests/testCheckInWindow
+passed: FrisFocusTests/CircleEventTests/testBadges
+
+2026-12-22 18:29:12.619 xcodebuild[52249:8027425] [MT] IDETestOperationsObserverDebug: 19.940 elapsed -- Testing started completed.
+2026-12-22 18:29:12.619 xcodebuild[52249:8027425] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 18:29:12.619 xcodebuild[52249:8027425] [MT] IDETestOperationsObserverDebug: 19.940 sec, +19.940 sec -- end
+

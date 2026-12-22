@@ -1,0 +1,21 @@
+# finish-gaps evidence
+gap: G-258
+command: bash scripts/verify/ios.sh G-258 FrisFocusTests/CircleEventTests/testDeletePermissions
+command_sha256: afcb4c38e04e8cd926a9c1d14d29a88e4d960e573fac228fd284b4dc0710d175
+commit: 6cabb7b80d55274d8d7023a277de9ad35331df8f
+tree: ea4a6b012bf85544b6dbf813506b7805b272d0fc
+started: 2026-12-22T23:29:16+00:00
+finished: 2026-12-22T23:29:42+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/G-258.xcresult
+
+Testing started
+passed: FrisFocusTests/CircleEventTests/testDeletePermissions
+
+2026-12-22 18:29:39.187 xcodebuild[52703:8031295] [MT] IDETestOperationsObserverDebug: 18.815 elapsed -- Testing started completed.
+2026-12-22 18:29:39.187 xcodebuild[52703:8031295] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 18:29:39.187 xcodebuild[52703:8031295] [MT] IDETestOperationsObserverDebug: 18.815 sec, +18.815 sec -- end
+

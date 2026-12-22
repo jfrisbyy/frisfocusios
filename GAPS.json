@@ -3836,6 +3836,67 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-254.log",
       "requirement": "REQ-390"
+    },
+    {
+      "id": "G-255",
+      "title": "Create an event",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a circle WHEN a member creates an event with title, time, place, repeat, linked task and reminder THEN members see it and the reminder is pending"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-255 FrisFocusUITests/EventsUITests/testCreateEvent",
+      "owner": "agent",
+      "priority": 255,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-255.log",
+      "requirement": "REQ-192"
+    },
+    {
+      "id": "G-256",
+      "title": "RSVP",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN an event WHEN members choose Going / Maybe / Can't THEN tallies update for everyone",
+        "GIVEN members WHEN they RSVP THEN each can only write their own RSVP and every member can read the tallies"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-256 FrisFocusUITests/EventsUITests/testRSVP && bash scripts/verify/sql.sh backend/tests/sql/event_rsvps.sql",
+      "owner": "agent",
+      "priority": 256,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-256.log",
+      "requirement": "REQ-193"
+    },
+    {
+      "id": "G-257",
+      "title": "Check-in window",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN an event WHEN 'I'm here' is tried before 1 h prior, during, and after the end (2 h if no end) THEN it is allowed only in the window, with HAPPENING NOW / STARTING SOON badges"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-257 FrisFocusTests/CircleEventTests/testCheckInWindow FrisFocusTests/CircleEventTests/testBadges",
+      "owner": "agent",
+      "priority": 257,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-257.log",
+      "requirement": "REQ-194"
+    },
+    {
+      "id": "G-258",
+      "title": "Delete an event",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN the creator or an owner/admin WHEN an event is deleted THEN RSVPs and check-ins go and its proofs stay; others cannot delete it"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-258 FrisFocusTests/CircleEventTests/testDeletePermissions",
+      "owner": "agent",
+      "priority": 258,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-258.log",
+      "requirement": "REQ-195"
     }
   ],
   "vision_sources": [
@@ -6542,9 +6603,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-192 FrisFocusUITests/EventsUITests/testCreateEvent",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-192.log"
     },
     {
       "id": "REQ-193",
@@ -6557,9 +6618,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-193 FrisFocusUITests/EventsUITests/testRSVP && bash scripts/verify/sql.sh backend/tests/sql/event_rsvps.sql",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-193.log"
     },
     {
       "id": "REQ-194",
@@ -6571,9 +6632,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-194 FrisFocusTests/CircleEventTests/testCheckInWindow FrisFocusTests/CircleEventTests/testBadges",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-194.log"
     },
     {
       "id": "REQ-195",
@@ -6585,9 +6646,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-195 FrisFocusTests/CircleEventTests/testDeletePermissions",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-195.log"
     },
     {
       "id": "REQ-196",
