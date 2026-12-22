@@ -14,6 +14,8 @@
 //     makes with `launchOptions[.remoteNotification]`.
 //   • `frisfocus://harness/open?url=<https…>` → the inner URL goes to the
 //     app's own `onOpenURL` handling, as a universal link would.
+//   • `frisfocus://harness/server?event=<name>` → another person acts on
+//     the stub server (see `HarnessServerEvents`).
 //
 //  Only active under a UI test (`-FFHarness`).
 //
@@ -49,6 +51,20 @@ enum HarnessLinks {
               let inner = URLComponents(url: url, resolvingAgainstBaseURL: false)?
                 .queryItems?.first(where: { $0.name == "url" })?.value else { return nil }
         return URL(string: inner)
+    }
+
+    /// `frisfocus://harness/server?event=<name>`: something happens on
+    /// the stub server while the app runs (someone else acts), as a
+    /// scenario defines it in `HarnessServerEvents`. True when handled.
+    @discardableResult
+    static func runServerEvent(from url: URL) -> Bool {
+        guard isHarnessURL(url, path: "/server"),
+              let name = URLComponents(url: url, resolvingAgainstBaseURL: false)?
+                .queryItems?.first(where: { $0.name == "event" })?.value,
+              let event = HarnessServerEvents.all[name] else { return false }
+        event(StubBackend.shared)
+        StubBackend.shared.persist()
+        return true
     }
 
     /// The push the app was cold-launched from, if the test asked for one.

@@ -71,6 +71,9 @@ final class StubBackend: @unchecked Sendable {
     private var rpcs: [String: RPCHandler] = [:]
     private var functions: [String: FunctionHandler] = [:]
     private var routes: [RouteHandler] = []
+    /// Row-level read rules a scenario opts into (the stub has no RLS):
+    /// a GET on `table` only returns rows the rule allows for the caller.
+    private var readPolicies: [String: (JSONRow, String?) -> Bool] = [:]
     private var log: [StubRequestRecord] = []
     /// Tables/functions forced to fail, for error-state tests.
     private var failing: Set<String> = []
@@ -86,7 +89,7 @@ final class StubBackend: @unchecked Sendable {
     func reset() {
         lock.withLock {
             tables = [:]; blobs = [:]; log = []; failing = []; offline = false
-            rpcs = [:]; functions = [:]; routes = []; delays = [:]
+            rpcs = [:]; functions = [:]; routes = []; delays = [:]; readPolicies = [:]
         }
         persist()
     }
@@ -122,6 +125,8 @@ final class StubBackend: @unchecked Sendable {
     /// endpoints and odd cases). The most recently added route is asked
     /// first, so a test can override a scenario's default.
     func onRoute(_ handler: @escaping RouteHandler) { lock.withLock { routes.insert(handler, at: 0) } }
+    /// Mirror one table's SELECT policy: `allow(row, callerId)`.
+    func readPolicy(_ table: String, _ allow: @escaping (JSONRow, String?) -> Bool) { lock.withLock { readPolicies[table] = allow } }
 
     /// Make every request touching `name` (a table, rpc or function) fail with a 500.
     func fail(_ name: String) { lock.withLock { _ = failing.insert(name) } }
@@ -294,7 +299,11 @@ final class StubBackend: @unchecked Sendable {
 
         switch record.method {
         case "GET", "HEAD":
-            var result = lock.withLock { (tables[table] ?? []).filter(matches) }
+            let caller = Self.userId(fromAuthorization: record.headers["Authorization"] ?? record.headers["authorization"])
+            var result = lock.withLock { () -> [JSONRow] in
+                let policy = readPolicies[table]
+                return (tables[table] ?? []).filter { matches($0) && (policy?($0, caller) ?? true) }
+            }
             let total = result.count
             if let order = record.query["order"] { result = Self.sort(result, by: order) }
             let offset = Int(record.query["offset"] ?? "") ?? 0

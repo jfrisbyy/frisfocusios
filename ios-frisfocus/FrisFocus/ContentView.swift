@@ -244,6 +244,11 @@ struct ContentView: View {
                     handleIncomingURL(forwarded)
                     return
                 }
+                if HarnessLinks.runServerEvent(from: url) {
+                    // As a realtime change would: the friend graph catches up.
+                    if let myId = auth.user?.id { Task { await friendGraph.load(myUserId: myId) } }
+                    return
+                }
                 #endif
                 handleIncomingURL(url)
             }
