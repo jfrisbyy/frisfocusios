@@ -591,3 +591,5 @@ Do not stop. Break it into gaps (`python3 .gaps/bin/gaps.py add --requirement RE
 - 2026-12-22T22:11:21+00:00 G-064 REGRESSED on re-verify; flipped to todo
 - 2026-12-22T22:12:07+00:00 G-230 passed at 4b8d346928 (Season Tasks tab)
 - 2026-12-22T22:16:56+00:00 REQ-345 passed at 4b8d346928 (Season Tasks tab)
+- 2026-12-22T22:20:16+00:00 G-231 passed at c85a20b7fe (Week stats day breakdown and share)
+- 2026-12-22T22:23:25+00:00 REQ-346 passed at c85a20b7fe (Week stats day breakdown and share)

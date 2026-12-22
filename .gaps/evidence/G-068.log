@@ -2,10 +2,10 @@
 gap: G-068
 command: bash scripts/verify/ios.sh G-068 FrisFocusUITests/NavigationUITests/testQuickCard
 command_sha256: f84d498be830cc6439ca68f33f71d25a6c6f8b92d072d3b19f70cea4d30e28d7
-commit: 7ad495ea523ed7a48f58268385614bd42863cb93
-tree: 9d123fca58fdaf851d4a6a277e250f3e2d3aa911
-started: 2026-12-22T18:20:13+00:00
-finished: 2026-12-22T18:22:10+00:00
+commit: c85a20b7fe552db125aa5fac1e30fef84d94b025
+tree: ea4a6b012bf85544b6dbf813506b7805b272d0fc
+started: 2026-12-22T22:18:59+00:00
+finished: 2026-12-22T22:21:29+00:00
 exit_code: 0
 timed_out: false
 --- output ---
@@ -15,9 +15,9 @@ Writing result bundle at path:
 Testing started
 passed: FrisFocusUITests/NavigationUITests/testQuickCard
 
-2026-12-22 13:20:49.722 xcodebuild[3479:6556313] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-22 13:20:49.722 xcodebuild[3479:6556313] [MT] IDELaunchParametersSnapshot: no debugger version
-2026-12-22 13:22:06.917 xcodebuild[3479:6556313] [MT] IDETestOperationsObserverDebug: 105.374 elapsed -- Testing started completed.
-2026-12-22 13:22:06.917 xcodebuild[3479:6556313] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
-2026-12-22 13:22:06.917 xcodebuild[3479:6556313] [MT] IDETestOperationsObserverDebug: 105.374 sec, +105.374 sec -- end
+2026-12-22 17:20:27.627 xcodebuild[10847:7687531] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-22 17:20:27.627 xcodebuild[10847:7687531] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-22 17:21:25.681 xcodebuild[10847:7687531] [MT] IDETestOperationsObserverDebug: 129.048 elapsed -- Testing started completed.
+2026-12-22 17:21:25.681 xcodebuild[10847:7687531] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 17:21:25.681 xcodebuild[10847:7687531] [MT] IDETestOperationsObserverDebug: 129.048 sec, +129.048 sec -- end
 

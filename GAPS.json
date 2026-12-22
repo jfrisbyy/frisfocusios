@@ -3471,6 +3471,21 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-230.log",
       "requirement": "REQ-345"
+    },
+    {
+      "id": "G-231",
+      "title": "Week stats day breakdown and share",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN the Week stats WHEN a day is tapped THEN its breakdown shows entries with proof thumbnails; WHEN 'share week suns' is used THEN the share camera opens with the 7-sun week subject"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-231 FrisFocusUITests/SeasonUITests/testWeekDayBreakdownAndShare",
+      "owner": "agent",
+      "priority": 231,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-231.log",
+      "requirement": "REQ-346"
     }
   ],
   "vision_sources": [
@@ -8339,9 +8354,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-346 FrisFocusUITests/SeasonUITests/testWeekDayBreakdownAndShare",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-346.log"
     },
     {
       "id": "REQ-347",
