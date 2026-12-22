@@ -2,27 +2,22 @@
 gap: G-064
 command: bash scripts/verify/ios.sh G-064 FrisFocusUITests/NavigationUITests/testBottomPill
 command_sha256: 3d888f13b6adb26cd7d3eee30d0e1a3a765624481fb7d7532249c37d9fb687e6
-commit: 285c63d4330deddb6917e4a25ac8b11b8267b72d
+commit: d50c9a3ef84cd22b7efd57c38a7878c7ec91ae1e
 tree: b0dc86a589e82b28bb0098aa285ea07c530bf347
-started: 2026-12-22T16:22:31+00:00
-finished: 2026-12-22T16:25:30+00:00
-exit_code: 1
+started: 2026-12-22T16:31:55+00:00
+finished: 2026-12-22T16:36:44+00:00
+exit_code: 0
 timed_out: false
 --- output ---
 Writing result bundle at path:
 	/Users/jordanfrisby/frisfocusios/.gaps/evidence/G-064.xcresult
 
 Testing started
-FAILED: FrisFocusUITests/NavigationUITests/testBottomPill -> ['Failed']
+passed: FrisFocusUITests/NavigationUITests/testBottomPill
 
-2026-12-22 11:23:31.198 xcodebuild[3016:5617962] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-22 11:23:31.198 xcodebuild[3016:5617962] [MT] IDELaunchParametersSnapshot: no debugger version
-2026-12-22 11:25:26.738 xcodebuild[3016:5617962] [MT] IDETestOperationsObserverDebug: 155.303 elapsed -- Testing started completed.
-2026-12-22 11:25:26.738 xcodebuild[3016:5617962] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
-2026-12-22 11:25:26.738 xcodebuild[3016:5617962] [MT] IDETestOperationsObserverDebug: 155.303 sec, +155.303 sec -- end
-Failing tests:
-	NavigationUITests.testBottomPill()
-
-** TEST FAILED **
-
+2026-12-22 11:34:37.333 xcodebuild[19022:5705691] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-22 11:34:37.333 xcodebuild[19022:5705691] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-22 11:36:38.260 xcodebuild[19022:5705691] [MT] IDETestOperationsObserverDebug: 259.962 elapsed -- Testing started completed.
+2026-12-22 11:36:38.260 xcodebuild[19022:5705691] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 11:36:38.260 xcodebuild[19022:5705691] [MT] IDETestOperationsObserverDebug: 259.962 sec, +259.962 sec -- end
 

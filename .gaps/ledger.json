@@ -1969,5 +1969,15 @@
     "requirement": "REQ-144",
     "title": "Setup needs sign-in",
     "verify_command": "bash scripts/verify/ios.sh G-196 FrisFocusUITests/SeasonSetupUITests/testSignedOut"
+  },
+  "G-197": {
+    "acceptance_criteria": [
+      "GIVEN the fork, Scoring settings → New season, season detail 'Next season', the 'Every milestone landed' alert and the Home invitation card WHEN each is used THEN season setup opens at Begin"
+    ],
+    "id": "G-197",
+    "owner": "agent",
+    "requirement": "REQ-339",
+    "title": "Season setup opens from every entry point",
+    "verify_command": "bash scripts/verify/ios.sh G-197 FrisFocusUITests/SeasonSetupUITests/testEntryPoints"
   }
 }

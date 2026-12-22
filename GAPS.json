@@ -2960,6 +2960,21 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-196.log",
       "requirement": "REQ-144"
+    },
+    {
+      "id": "G-197",
+      "title": "Season setup opens from every entry point",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN the fork, Scoring settings → New season, season detail 'Next season', the 'Every milestone landed' alert and the Home invitation card WHEN each is used THEN season setup opens at Begin"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-197 FrisFocusUITests/SeasonSetupUITests/testEntryPoints",
+      "owner": "agent",
+      "priority": 197,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-197.log",
+      "requirement": "REQ-339"
     }
   ],
   "vision_sources": [
@@ -7730,9 +7745,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-339 FrisFocusUITests/SeasonSetupUITests/testEntryPoints",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-339.log"
     },
     {
       "id": "REQ-340",

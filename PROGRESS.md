@@ -462,3 +462,5 @@ Do not stop. Break it into gaps (`python3 .gaps/bin/gaps.py add --requirement RE
 - 2026-12-22T16:25:30+00:00 G-064 REGRESSED on re-verify; flipped to todo
 - 2026-12-22T16:28:52+00:00 G-196 passed at ca1b3990d4 (Setup needs sign-in)
 - 2026-12-22T16:31:04+00:00 REQ-144 passed at ca1b3990d4 (Setup needs sign-in)
+- 2026-12-22T16:39:06+00:00 G-197 passed at d50c9a3ef8 (Season setup opens from every entry point)
+- 2026-12-22T16:45:22+00:00 REQ-339 passed at d50c9a3ef8 (Season setup opens from every entry point)
