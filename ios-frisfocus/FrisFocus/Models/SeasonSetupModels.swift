@@ -577,8 +577,8 @@ nonisolated struct DraftMilestone: Identifiable, Equatable, Codable, Sendable {
 /// existed. The conversation was recoverable; the work done on top of
 /// it was not.
 nonisolated struct RubricDraft: Equatable, Codable, Sendable {
-    var dailyTarget: Int = 30
-    var weeklyTarget: Int = 180
+    var dailyTarget: Int = Season.defaultDailyGoal
+    var weeklyTarget: Int = Season.defaultWeeklyGoal
     var categories: [DraftCategory] = []
     var tasks: [DraftTask] = []
     var negatives: [DraftNegative] = []
@@ -602,8 +602,8 @@ nonisolated struct RubricDraft: Equatable, Codable, Sendable {
 
     init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
-        self.dailyTarget = try c.decodeIfPresent(Int.self, forKey: .dailyTarget) ?? 30
-        self.weeklyTarget = try c.decodeIfPresent(Int.self, forKey: .weeklyTarget) ?? 180
+        self.dailyTarget = try c.decodeIfPresent(Int.self, forKey: .dailyTarget) ?? Season.defaultDailyGoal
+        self.weeklyTarget = try c.decodeIfPresent(Int.self, forKey: .weeklyTarget) ?? Season.defaultWeeklyGoal
         self.categories = try c.decodeIfPresent([DraftCategory].self, forKey: .categories) ?? []
         self.tasks = try c.decodeIfPresent([DraftTask].self, forKey: .tasks) ?? []
         self.negatives = try c.decodeIfPresent([DraftNegative].self, forKey: .negatives) ?? []
