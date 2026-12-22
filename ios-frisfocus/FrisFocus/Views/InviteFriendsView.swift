@@ -67,7 +67,7 @@ struct InviteFriendsView: View {
                 .font(.serif(25, weight: .medium))
                 .foregroundStyle(Theme.textPrimary)
                 .multilineTextAlignment(.center)
-            Text("Share your link or let a friend scan your code. They'll open straight to your profile.")
+            Text(InviteCopy.inviteScreenSubtitle)
                 .font(.sans(13, weight: .regular))
                 .foregroundStyle(Theme.textSecondary)
                 .multilineTextAlignment(.center)

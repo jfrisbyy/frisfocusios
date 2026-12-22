@@ -7,7 +7,8 @@
 //  routes, stacked:
 //
 //    1. Share your link  — system share sheet with a warm prefilled note.
-//                          The deep link installs + auto-friends on signup.
+//                          Opened after sign-in, the link shows an
+//                          add-friend prompt; nothing is added for them.
 //    2. Find by username — inline search, one-tap add-request.
 //    3. Connect contacts — strictly opt-in, one tap, plainly explained;
 //                          never auto-prompted, never pre-toggled.
@@ -47,15 +48,22 @@ struct BringPeopleStep: View {
 
     private var shareMessage: String {
         let link = inviteURL?.absoluteString ?? ""
-        return "I'm keeping an honest record of my days on FrisFocus. Watch my sun rise — and let me watch yours: \(link)"
+        return InviteCopy.shareMessage(link: link)
     }
+
+    /// People added from this step. The graph drops someone from its
+    /// search results once a request goes out, so they're kept here and
+    /// stay on screen reading "Added" instead of vanishing into
+    /// "No one found".
+    @State private var addedProfiles: [RemoteProfile] = []
 
     private var visibleResults: [RemoteProfile] {
         guard let myId else { return [] }
-        return graph.searchResults.filter { profile in
+        let live = graph.searchResults.filter { profile in
             !moderation.isBlocked(profile.id) &&
             graph.relationship(to: profile.id, myUserId: myId) != .isMe
         }
+        return live + addedProfiles.filter { added in !live.contains { $0.id == added.id } }
     }
 
     var body: some View {
@@ -133,7 +141,7 @@ struct BringPeopleStep: View {
         routeCard(
             icon: "square.and.arrow.up",
             title: "Share your link",
-            subtitle: "They install and land as your friend — one tap for them."
+            subtitle: InviteCopy.shareRouteSubtitle
         ) {
             if let inviteURL {
                 ShareLink(
@@ -255,6 +263,7 @@ struct BringPeopleStep: View {
                 UIImpactFeedbackGenerator(style: .light).impactOccurred()
                 searchFocused = false
                 addedIds.insert(profile.id)
+                if !addedProfiles.contains(where: { $0.id == profile.id }) { addedProfiles.append(profile) }
                 Task {
                     await graph.sendRequest(to: profile, myUserId: myId)
                 }
