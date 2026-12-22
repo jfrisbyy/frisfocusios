@@ -501,5 +501,842 @@
     "requirement": "REQ-016",
     "title": "Welcome choices UI test",
     "verify_command": "bash scripts/verify/ios.sh G-050 FrisFocusUITests/OnboardingUITests/testWelcomeChoices"
+  },
+  "G-051": {
+    "acceptance_criteria": [
+      "GIVEN Get started WHEN the manifesto shows THEN four swipeable cards appear, each has Skip, the tap-to-try card responds, and the last CTA 'Make it yours' continues"
+    ],
+    "id": "G-051",
+    "owner": "agent",
+    "requirement": "REQ-017",
+    "title": "Manifesto cards UI test",
+    "verify_command": "bash scripts/verify/ios.sh G-051 FrisFocusUITests/OnboardingUITests/testManifestoCards"
+  },
+  "G-052": {
+    "acceptance_criteria": [
+      "GIVEN a signed-in person WHEN they open Account & settings → Why FrisFocus THEN the same four cards show with a Close CTA"
+    ],
+    "id": "G-052",
+    "owner": "agent",
+    "requirement": "REQ-018",
+    "title": "Manifesto replay from settings",
+    "verify_command": "bash scripts/verify/ios.sh G-052 FrisFocusUITests/OnboardingUITests/testManifestoReplay"
+  },
+  "G-053": {
+    "acceptance_criteria": [
+      "GIVEN the age check WHEN a birth date under 13 is chosen THEN 'Not just yet.' shows; AFTER relaunch the block remains and no route past it is available"
+    ],
+    "id": "G-053",
+    "owner": "agent",
+    "requirement": "REQ-019",
+    "title": "Under-13 block survives relaunch",
+    "verify_command": "bash scripts/verify/ios.sh G-053 FrisFocusUITests/OnboardingUITests/testUnder13BlockedAcrossRelaunch"
+  },
+  "G-054": {
+    "acceptance_criteria": [
+      "GIVEN any age-check outcome WHEN storage is inspected THEN only the pass/block flags exist and no date value is persisted locally or sent"
+    ],
+    "id": "G-054",
+    "owner": "agent",
+    "requirement": "REQ-020",
+    "title": "Age gate keeps only pass/block flags",
+    "verify_command": "bash scripts/verify/ios.sh G-054 FrisFocusTests/AgeGateTests/testBirthDateNotStored"
+  },
+  "G-055": {
+    "acceptance_criteria": [
+      "GIVEN a fresh install WHEN the person chooses Sign in or Explore a demo THEN the age check is shown first"
+    ],
+    "id": "G-055",
+    "owner": "agent",
+    "requirement": "REQ-021",
+    "title": "Every route passes the age check",
+    "verify_command": "bash scripts/verify/ios.sh G-055 FrisFocusUITests/OnboardingUITests/testSignInRouteAgeGated FrisFocusUITests/OnboardingUITests/testDemoRouteAgeGated"
+  },
+  "G-056": {
+    "acceptance_criteria": [
+      "GIVEN an account whose profile records a passed age check WHEN it signs in on a new device via Sign in THEN the age check is not shown",
+      "GIVEN the profiles table WHEN the person passes the age check THEN an age-check-passed flag is stored on their own profile, writable only by them and readable by no one else"
+    ],
+    "id": "G-056",
+    "owner": "agent",
+    "requirement": "REQ-022",
+    "title": "Account age-check flag skips the gate",
+    "verify_command": "bash scripts/verify/ios.sh G-056 FrisFocusTests/AgeGateTests/testPassedAccountSkipsGate && bash scripts/verify/sql.sh backend/tests/sql/age_gate_flag.sql"
+  },
+  "G-057": {
+    "acceptance_criteria": [
+      "GIVEN sign-in succeeds WHEN the cloud restore finishes (≤ 8 s) THEN an account with a season lands on Home, one with a handle but no season lands on the fork, and one without a handle lands on Claim name"
+    ],
+    "id": "G-057",
+    "owner": "agent",
+    "requirement": "REQ-023",
+    "title": "Sign-in resolves to Home, fork or Claim name",
+    "verify_command": "bash scripts/verify/ios.sh G-057 FrisFocusUITests/OnboardingUITests/testSignInResolution"
+  },
+  "G-058": {
+    "acceptance_criteria": [
+      "GIVEN Claim name WHEN a handle is typed THEN only 3–20 lowercase letters, digits and _ are valid and a live badge shows Checking / available / Taken / invalid",
+      "GIVEN a handle taken between check and save WHEN Save is tapped THEN an error explains it and the person stays on the step"
+    ],
+    "id": "G-058",
+    "owner": "agent",
+    "requirement": "REQ-024",
+    "title": "Claim handle validation and save race",
+    "verify_command": "bash scripts/verify/ios.sh G-058 FrisFocusUITests/OnboardingUITests/testClaimHandleValidation FrisFocusUITests/OnboardingUITests/testClaimHandleTakenOnSave"
+  },
+  "G-059": {
+    "acceptance_criteria": [
+      "GIVEN a signed-in account with no season WHEN the fork shows THEN it offers 'Build it in about a minute' and 'Talk it through', the latter reading 'Pick the conversation back up' when a saved conversation exists"
+    ],
+    "id": "G-059",
+    "owner": "agent",
+    "requirement": "REQ-025",
+    "title": "Fork offers both doors",
+    "verify_command": "bash scripts/verify/ios.sh G-059 FrisFocusUITests/OnboardingUITests/testForkDoors"
+  },
+  "G-060": {
+    "acceptance_criteria": [
+      "GIVEN a signed-in account with no season WHEN the app relaunches THEN the fork shows again"
+    ],
+    "id": "G-060",
+    "owner": "agent",
+    "requirement": "REQ-026",
+    "title": "Fork is the landing without a season",
+    "verify_command": "bash scripts/verify/ios.sh G-060 FrisFocusUITests/OnboardingUITests/testForkIsLandingWithoutSeason"
+  },
+  "G-061": {
+    "acceptance_criteria": [
+      "GIVEN the welcome screen WHEN Explore a demo first is chosen (after the age check) THEN a sample season and social graph appear and a 'Demo — a sample life · Exit' pill stays on Home"
+    ],
+    "id": "G-061",
+    "owner": "agent",
+    "requirement": "REQ-038",
+    "title": "Demo seeds a sample life",
+    "verify_command": "bash scripts/verify/ios.sh G-061 FrisFocusUITests/DemoUITests/testDemoSeeds"
+  },
+  "G-062": {
+    "acceptance_criteria": [
+      "GIVEN demo mode WHEN Exit is tapped and 'Leave the demo?' confirmed THEN all sample data is gone and onboarding resumes at the account step"
+    ],
+    "id": "G-062",
+    "owner": "agent",
+    "requirement": "REQ-039",
+    "title": "Leaving the demo wipes it",
+    "verify_command": "bash scripts/verify/ios.sh G-062 FrisFocusUITests/DemoUITests/testExitDemoWipes"
+  },
+  "G-063": {
+    "acceptance_criteria": [
+      "GIVEN demo mode WHEN data changes THEN no sync request is made, no plan reminder is scheduled, and the widget shows its placeholder"
+    ],
+    "id": "G-063",
+    "owner": "agent",
+    "requirement": "REQ-040",
+    "title": "Demo never syncs, reminds or feeds the widget",
+    "verify_command": "bash scripts/verify/ios.sh G-063 FrisFocusTests/DemoModeTests/testDemoIsLocalOnly"
+  },
+  "G-064": {
+    "acceptance_criteria": [
+      "GIVEN Home WHEN the pill is used THEN Home scrolls to top, Friends opens the Friends page with an unread-DM badge, and the avatar opens the profile quick card with a dot for unseen requests; the pill hides while typing"
+    ],
+    "id": "G-064",
+    "owner": "agent",
+    "requirement": "REQ-041",
+    "title": "Bottom pill navigates and badges",
+    "verify_command": "bash scripts/verify/ios.sh G-064 FrisFocusUITests/NavigationUITests/testBottomPill"
+  },
+  "G-065": {
+    "acceptance_criteria": [
+      "GIVEN Home WHEN the side rail is tapped or dragged THEN the page jumps or scrubs between Sun, Work, Note and Milestones and the rail shows the current zone"
+    ],
+    "id": "G-065",
+    "owner": "agent",
+    "requirement": "REQ-042",
+    "title": "Home zones and the side rail",
+    "verify_command": "bash scripts/verify/ios.sh G-065 FrisFocusUITests/NavigationUITests/testSideRail"
+  },
+  "G-066": {
+    "acceptance_criteria": [
+      "GIVEN Home or the Friends page WHEN the person swipes in from either edge THEN the proof camera opens; on a deep page the same swipe goes back"
+    ],
+    "id": "G-066",
+    "owner": "agent",
+    "requirement": "REQ-043",
+    "title": "Edge swipe opens the camera",
+    "verify_command": "bash scripts/verify/ios.sh G-066 FrisFocusUITests/NavigationUITests/testEdgeSwipeCamera"
+  },
+  "G-067": {
+    "acceptance_criteria": [
+      "GIVEN a plan action was just taken WHEN the device is shaken THEN it is undone and an 'Undone — …' pill shows"
+    ],
+    "id": "G-067",
+    "owner": "agent",
+    "requirement": "REQ-044",
+    "title": "Shake to undo through the real motion handler",
+    "verify_command": "bash scripts/verify/ios.sh G-067 FrisFocusUITests/NavigationUITests/testShakeToUndo"
+  },
+  "G-068": {
+    "acceptance_criteria": [
+      "GIVEN the avatar is tapped WHEN the quick card shows THEN its header opens My profile, tiles open My profile, Friends, Proofs and Help, the row opens Account & settings, and tapping the backdrop dismisses it"
+    ],
+    "id": "G-068",
+    "owner": "agent",
+    "requirement": "REQ-045",
+    "title": "Profile quick card",
+    "verify_command": "bash scripts/verify/ios.sh G-068 FrisFocusUITests/NavigationUITests/testQuickCard"
+  },
+  "G-069": {
+    "acceptance_criteria": [
+      "GIVEN Help WHEN it opens THEN 'How FrisFocus moves' lists every gesture and concept card, each with a looping demo"
+    ],
+    "id": "G-069",
+    "owner": "agent",
+    "requirement": "REQ-046",
+    "title": "Help explains every move",
+    "verify_command": "bash scripts/verify/ios.sh G-069 FrisFocusUITests/NavigationUITests/testHelpCards"
+  },
+  "G-070": {
+    "acceptance_criteria": [
+      "GIVEN a lesson's trigger WHEN it happens the first time THEN its sheet shows; the second time it does not",
+      "GIVEN lessons seen on two devices WHEN progress syncs THEN walkthrough_progress holds the union"
+    ],
+    "id": "G-070",
+    "owner": "agent",
+    "requirement": "REQ-047",
+    "title": "Concept lessons fire once and merge by union",
+    "verify_command": "bash scripts/verify/ios.sh G-070 FrisFocusTests/WalkthroughTests/testLessonFiresOnce FrisFocusTests/WalkthroughTests/testProgressMergesByUnion"
+  },
+  "G-071": {
+    "acceptance_criteria": [
+      "GIVEN completed, skipped, penalty, booster, train, milestone and step entries on a local day WHEN the score is read THEN it equals their point sum, and entries before the season's start time are excluded"
+    ],
+    "id": "G-071",
+    "owner": "agent",
+    "requirement": "REQ-057",
+    "title": "Day score sums the day's entries",
+    "verify_command": "bash scripts/verify/ios.sh G-071 FrisFocusTests/ScoringTests/testDayScoreSum FrisFocusTests/ScoringTests/testEntriesBeforeSeasonStartExcluded"
+  },
+  "G-072": {
+    "acceptance_criteria": [
+      "GIVEN a locale starting weeks on Monday and one on Sunday WHEN week scores are read THEN each sums its own calendar week"
+    ],
+    "id": "G-072",
+    "owner": "agent",
+    "requirement": "REQ-058",
+    "title": "Week score follows the locale's week",
+    "verify_command": "bash scripts/verify/ios.sh G-072 FrisFocusTests/ScoringTests/testWeekFollowsLocale"
+  },
+  "G-073": {
+    "acceptance_criteria": [
+      "GIVEN score 0, half goal, goal and past goal WHEN the sun is drawn THEN it is a small muted disc, growing, full size, and white-cored respectively"
+    ],
+    "id": "G-073",
+    "owner": "agent",
+    "requirement": "REQ-059",
+    "title": "Sun size tracks progress",
+    "verify_command": "bash scripts/verify/ios.sh G-073 FrisFocusTests/SunModelTests/testSunScaleByRatio"
+  },
+  "G-074": {
+    "acceptance_criteria": [
+      "GIVEN a known location and date WHEN sunrise/sunset are computed THEN they match NOAA reference times within 2 minutes",
+      "GIVEN location denied, unavailable or polar WHEN computed THEN 6:30 and 20:30 are used"
+    ],
+    "id": "G-074",
+    "owner": "agent",
+    "requirement": "REQ-060",
+    "title": "NOAA sunrise/sunset with fallback times",
+    "verify_command": "bash scripts/verify/ios.sh G-074 FrisFocusTests/SolarCalculatorTests/testKnownLocations FrisFocusTests/SolarCalculatorTests/testFallbackTimes"
+  },
+  "G-075": {
+    "acceptance_criteria": [
+      "GIVEN an active season WHEN Home shows THEN the headline shows season name, day N, today's score and goal, week score and weekly goal, and a 7-segment week stripe"
+    ],
+    "id": "G-075",
+    "owner": "agent",
+    "requirement": "REQ-061",
+    "title": "Sun zone headline",
+    "verify_command": "bash scripts/verify/ios.sh G-075 FrisFocusUITests/SunUITests/testHeadline"
+  },
+  "G-076": {
+    "acceptance_criteria": [
+      "GIVEN any score/goal/time combination WHEN the forward sentence is built THEN it is one of the calm templates and never contains words like late, behind, failed or missed"
+    ],
+    "id": "G-076",
+    "owner": "agent",
+    "requirement": "REQ-062",
+    "title": "Forward sentence never pressures",
+    "verify_command": "bash scripts/verify/ios.sh G-076 FrisFocusTests/ForwardSentenceTests/testAlwaysCalm"
+  },
+  "G-077": {
+    "acceptance_criteria": [
+      "GIVEN Home WHEN the score band is tapped THEN the season detail unfolds in place and can be minimized"
+    ],
+    "id": "G-077",
+    "owner": "agent",
+    "requirement": "REQ-063",
+    "title": "Score band unfolds the season inline",
+    "verify_command": "bash scripts/verify/ios.sh G-077 FrisFocusUITests/SunUITests/testSeasonUnfoldsInline"
+  },
+  "G-078": {
+    "acceptance_criteria": [
+      "GIVEN a past day with entries WHEN it is picked from the date line THEN Home becomes that day's snapshot with a banner back to today, showing score, entries with proofs, tasks, to-dos, notes and milestone movement"
+    ],
+    "id": "G-078",
+    "owner": "agent",
+    "requirement": "REQ-064",
+    "title": "Time machine shows a past day",
+    "verify_command": "bash scripts/verify/ios.sh G-078 FrisFocusUITests/TimeMachineUITests/testPastDaySnapshot"
+  },
+  "G-079": {
+    "acceptance_criteria": [
+      "GIVEN a past-day snapshot WHEN the person changes an entry THEN an 'editing a previous day' confirmation shows first, and the change rescores that day"
+    ],
+    "id": "G-079",
+    "owner": "agent",
+    "requirement": "REQ-065",
+    "title": "Editing a past day asks first",
+    "verify_command": "bash scripts/verify/ios.sh G-079 FrisFocusUITests/TimeMachineUITests/testEditPastDayConfirms"
+  },
+  "G-080": {
+    "acceptance_criteria": [
+      "GIVEN a future date WHEN picked THEN its scheduled to-dos are listed with quick-add, or 'Nothing planned yet.'"
+    ],
+    "id": "G-080",
+    "owner": "agent",
+    "requirement": "REQ-066",
+    "title": "Future day shows its plan",
+    "verify_command": "bash scripts/verify/ios.sh G-080 FrisFocusUITests/TimeMachineUITests/testFutureDay"
+  },
+  "G-081": {
+    "acceptance_criteria": [
+      "GIVEN a past day with no entries WHEN shown THEN 'No activity logged this day.' appears"
+    ],
+    "id": "G-081",
+    "owner": "agent",
+    "requirement": "REQ-067",
+    "title": "Empty past day",
+    "verify_command": "bash scripts/verify/ios.sh G-081 FrisFocusUITests/TimeMachineUITests/testEmptyPastDay"
+  },
+  "G-082": {
+    "acceptance_criteria": [
+      "GIVEN the date changes (real midnight, launch or foreground) WHEN rollover runs THEN yesterday's skip penalties, week floors (first rollover of a week), assigned templates, pact settlement, carry-forward, reminders, widget and milestone nudges each run exactly once for that day"
+    ],
+    "id": "G-082",
+    "owner": "agent",
+    "requirement": "REQ-068",
+    "title": "Day rollover does its work once",
+    "verify_command": "bash scripts/verify/ios.sh G-082 FrisFocusTests/RolloverTests/testRolloverRunsOncePerDay FrisFocusTests/RolloverTests/testMidnightTriggersRollover"
+  },
+  "G-083": {
+    "acceptance_criteria": [
+      "GIVEN the quick door WHEN the person picks directions, places cards in the three bands, adds a milestone, accepts the target and names the season THEN a provisional season exists with those tasks unpinned and Today's Plan empty"
+    ],
+    "id": "G-083",
+    "owner": "agent",
+    "requirement": "REQ-027",
+    "title": "Quick path builds a provisional season",
+    "verify_command": "bash scripts/verify/ios.sh G-083 FrisFocusUITests/QuickPathUITests/testQuickPathEndToEnd"
+  },
+  "G-084": {
+    "acceptance_criteria": [
+      "GIVEN no network WHEN the quick path is completed THEN it commits without any error"
+    ],
+    "id": "G-084",
+    "owner": "agent",
+    "requirement": "REQ-028",
+    "title": "Quick path works offline",
+    "verify_command": "bash scripts/verify/ios.sh G-084 FrisFocusUITests/QuickPathUITests/testQuickPathOffline"
+  },
+  "G-085": {
+    "acceptance_criteria": [
+      "GIVEN a board page WHEN the person adds their own task, edits a card's name and area, removes a card, and browses more THEN each change shows on the board and in the committed season"
+    ],
+    "id": "G-085",
+    "owner": "agent",
+    "requirement": "REQ-029",
+    "title": "Quick path board editing",
+    "verify_command": "bash scripts/verify/ios.sh G-085 FrisFocusUITests/QuickPathUITests/testBoardEditing"
+  },
+  "G-086": {
+    "acceptance_criteria": [
+      "GIVEN the naming step WHEN Skip is tapped THEN the season is named 'Season One' and is open-ended"
+    ],
+    "id": "G-086",
+    "owner": "agent",
+    "requirement": "REQ-030",
+    "title": "Skipping the name gives Season One",
+    "verify_command": "bash scripts/verify/ios.sh G-086 FrisFocusUITests/QuickPathUITests/testSkipNameGivesSeasonOne"
+  },
+  "G-087": {
+    "acceptance_criteria": [
+      "GIVEN the person is at any onboarding step (manifesto, age, account, claim name, fork, a quick-path page, people, invites) WHEN the app is terminated and relaunched THEN it resumes at that step with entered data intact"
+    ],
+    "id": "G-087",
+    "owner": "agent",
+    "requirement": "REQ-031",
+    "title": "Onboarding resumes after force-quit",
+    "verify_command": "bash scripts/verify/ios.sh G-087 FrisFocusUITests/OnboardingUITests/testResumeAfterForceQuit"
+  },
+  "G-088": {
+    "acceptance_criteria": [
+      "GIVEN a committed season WHEN the people card shows THEN 'Bring your people' opens invites (share link, find by username, connect contacts) and both 'Not now' and 'Start my season' land on Home"
+    ],
+    "id": "G-088",
+    "owner": "agent",
+    "requirement": "REQ-032",
+    "title": "People card and invites finish onboarding",
+    "verify_command": "bash scripts/verify/ios.sh G-088 FrisFocusUITests/OnboardingUITests/testPeopleCardAndInvites"
+  },
+  "G-089": {
+    "acceptance_criteria": [
+      "GIVEN onboarding and invite copy WHEN it describes a shared link THEN it says the link opens an add-friend prompt after sign-in, and never claims auto-friending on signup"
+    ],
+    "id": "G-089",
+    "owner": "agent",
+    "requirement": "REQ-033",
+    "title": "Invite copy matches what links do",
+    "verify_command": "bash scripts/verify/ios.sh G-089 FrisFocusTests/CopyTests/testInviteCopyHasNoAutoFriendClaim"
+  },
+  "G-090": {
+    "acceptance_criteria": [
+      "GIVEN cards ranked within a band on a board page WHEN the season commits THEN higher-ranked cards and higher bands carry higher point values, without the values being shown during the quick path"
+    ],
+    "id": "G-090",
+    "owner": "agent",
+    "requirement": "REQ-316",
+    "title": "Card rank sets its hidden value",
+    "verify_command": "bash scripts/verify/ios.sh G-090 FrisFocusTests/ColdStartTests/testRankSetsValue"
+  },
+  "G-091": {
+    "acceptance_criteria": [
+      "GIVEN the direction picker WHEN 'Something else' is chosen with free text THEN a board page for that direction appears and its tasks commit under a season area"
+    ],
+    "id": "G-091",
+    "owner": "agent",
+    "requirement": "REQ-317",
+    "title": "Something else becomes its own direction",
+    "verify_command": "bash scripts/verify/ios.sh G-091 FrisFocusUITests/QuickPathUITests/testSomethingElseDirection"
+  },
+  "G-092": {
+    "acceptance_criteria": [
+      "GIVEN the capstone, calibrate and naming steps WHEN the capstone is skipped, the suggested target is changed, and 'set date' or 'when milestones land' is chosen THEN the season commits with no milestones, the adjusted daily goal, and that ending"
+    ],
+    "id": "G-092",
+    "owner": "agent",
+    "requirement": "REQ-318",
+    "title": "Capstone, calibrate and season ending",
+    "verify_command": "bash scripts/verify/ios.sh G-092 FrisFocusUITests/QuickPathUITests/testCapstoneCalibrateEnding"
+  },
+  "G-093": {
+    "acceptance_criteria": [
+      "GIVEN the capture sheet WHEN a task is created with title, area, value 1–100, scoring shape, minutes, schedule and window THEN it appears in the season library with those values and edits persist across relaunch"
+    ],
+    "id": "G-093",
+    "owner": "agent",
+    "requirement": "REQ-069",
+    "title": "Create and edit a task",
+    "verify_command": "bash scripts/verify/ios.sh G-093 FrisFocusUITests/TaskUITests/testCreateEditTask"
+  },
+  "G-094": {
+    "acceptance_criteria": [
+      "GIVEN flat, tiered and quantity tasks WHEN amounts are logged THEN flat pays its value, tiered pays the matching level, quantity pays base at floor plus per unit, and 0 never pays; a past completion without amount pays baseline"
+    ],
+    "id": "G-094",
+    "owner": "agent",
+    "requirement": "REQ-070",
+    "title": "Scoring shapes price correctly",
+    "verify_command": "bash scripts/verify/ios.sh G-094 FrisFocusTests/ScoringShapeTests/testFlat FrisFocusTests/ScoringShapeTests/testTiered FrisFocusTests/ScoringShapeTests/testQuantity FrisFocusTests/ScoringShapeTests/testZeroNeverPays FrisFocusTests/ScoringShapeTests/testPastCompletionBaseline"
+  },
+  "G-095": {
+    "acceptance_criteria": [
+      "GIVEN unpinned, today-only, one-date, weekdays and daily schedules plus pin-today, skip-one-day and pause-until overrides WHEN a date's plan is built THEN exactly the right tasks appear"
+    ],
+    "id": "G-095",
+    "owner": "agent",
+    "requirement": "REQ-071",
+    "title": "Schedules and overrides",
+    "verify_command": "bash scripts/verify/ios.sh G-095 FrisFocusTests/ScheduleTests/testSchedules FrisFocusTests/ScheduleTests/testOverrides"
+  },
+  "G-096": {
+    "acceptance_criteria": [
+      "GIVEN to-dos with and without date and points WHEN today's plan is built THEN only pointed to-dos due today appear; quick-add makes a 2-point to-do for today"
+    ],
+    "id": "G-096",
+    "owner": "agent",
+    "requirement": "REQ-072",
+    "title": "To-dos and quick-add",
+    "verify_command": "bash scripts/verify/ios.sh G-096 FrisFocusTests/TodoTests/testOnlyPointedDueTodayOnPlan FrisFocusTests/TodoTests/testQuickAddIsTwoPoints"
+  },
+  "G-097": {
+    "acceptance_criteria": [
+      "GIVEN an overdue to-do WHEN any surface (plan, agenda, card, Needs You) evaluates it THEN it is not on today, is never styled red or 'late', and is offered only through the carry-forward prompt"
+    ],
+    "id": "G-097",
+    "owner": "agent",
+    "requirement": "REQ-073",
+    "title": "One rule for overdue to-dos",
+    "verify_command": "bash scripts/verify/ios.sh G-097 FrisFocusTests/TodoTests/testOverdueRuleConsistent"
+  },
+  "G-098": {
+    "acceptance_criteria": [
+      "GIVEN yesterday's open items WHEN the first open of a new day happens THEN the carry-forward sheet offers them once; reopening that day does not show it again"
+    ],
+    "id": "G-098",
+    "owner": "agent",
+    "requirement": "REQ-074",
+    "title": "Carry-forward once a morning",
+    "verify_command": "bash scripts/verify/ios.sh G-098 FrisFocusTests/CarryForwardTests/testOncePerMorning FrisFocusUITests/PlanUITests/testCarryForwardSheet"
+  },
+  "G-099": {
+    "acceptance_criteria": [
+      "GIVEN pinned tasks, buckets, linked Cadence routines and due to-dos WHEN the plan builds THEN all appear and completed items stay visible"
+    ],
+    "id": "G-099",
+    "owner": "agent",
+    "requirement": "REQ-075",
+    "title": "Today's Plan composition",
+    "verify_command": "bash scripts/verify/ios.sh G-099 FrisFocusTests/PlanTests/testPlanComposition"
+  },
+  "G-100": {
+    "acceptance_criteria": [
+      "GIVEN a plan row WHEN swiped right THEN it completes; on a done row swiping right opens the proof camera; swiping left removes it from today only"
+    ],
+    "id": "G-100",
+    "owner": "agent",
+    "requirement": "REQ-076",
+    "title": "Plan row gestures",
+    "verify_command": "bash scripts/verify/ios.sh G-100 FrisFocusUITests/PlanUITests/testRowGestures"
+  },
+  "G-101": {
+    "acceptance_criteria": [
+      "GIVEN a tiered or quantity task WHEN completed THEN a sheet shows points updating as the amount is dialled, and confirming logs that amount"
+    ],
+    "id": "G-101",
+    "owner": "agent",
+    "requirement": "REQ-077",
+    "title": "Amount sheet prices live",
+    "verify_command": "bash scripts/verify/ios.sh G-101 FrisFocusUITests/PlanUITests/testAmountSheet"
+  },
+  "G-102": {
+    "acceptance_criteria": [
+      "GIVEN onboarding just finished with cards on the board WHEN Home appears THEN the seven-step tour starts, never blocks touches, and Skip tour is always visible",
+      "GIVEN the tour was finished or skipped WHEN the app relaunches THEN it does not start again; Help → Replay the guided tour runs it again"
+    ],
+    "id": "G-102",
+    "owner": "agent",
+    "requirement": "REQ-034",
+    "title": "Mechanics tour runs once after onboarding",
+    "verify_command": "bash scripts/verify/ios.sh G-102 FrisFocusUITests/TourUITests/testTourRunsOnce FrisFocusUITests/TourUITests/testTourReplayFromHelp"
+  },
+  "G-103": {
+    "acceptance_criteria": [
+      "GIVEN a fresh install WHEN onboarding completes and Home first appears THEN no system permission alert has been shown"
+    ],
+    "id": "G-103",
+    "owner": "agent",
+    "requirement": "REQ-035",
+    "title": "No OS permission dialog at startup",
+    "verify_command": "bash scripts/verify/ios.sh G-103 FrisFocusUITests/OnboardingUITests/testNoSystemAlertAtStartup"
+  },
+  "G-104": {
+    "acceptance_criteria": [
+      "GIVEN restorable credentials WHEN the app cold-launches THEN 'Restoring your account…' shows instead of the welcome screen until the restore resolves"
+    ],
+    "id": "G-104",
+    "owner": "agent",
+    "requirement": "REQ-036",
+    "title": "Restoring-account cover on cold launch",
+    "verify_command": "bash scripts/verify/ios.sh G-104 FrisFocusUITests/OnboardingUITests/testRestoringCover"
+  },
+  "G-105": {
+    "acceptance_criteria": [
+      "GIVEN each funnel step (age check, signed in, each cold-start step, season-setup opened/committed, first task completed) WHEN it happens THEN a diagnostics_events row is queued with the random install id and no account id"
+    ],
+    "id": "G-105",
+    "owner": "agent",
+    "requirement": "REQ-037",
+    "title": "Funnel telemetry is anonymous",
+    "verify_command": "bash scripts/verify/ios.sh G-105 FrisFocusTests/DiagnosticsTests/testFunnelEventsAreAnonymous"
+  },
+  "G-106": {
+    "acceptance_criteria": [
+      "GIVEN the account step WHEN it shows THEN 'Nothing you build here is public' is visible and the Privacy Policy and Terms links each open their document"
+    ],
+    "id": "G-106",
+    "owner": "agent",
+    "requirement": "REQ-313",
+    "title": "Account step promise and legal links",
+    "verify_command": "bash scripts/verify/ios.sh G-106 FrisFocusUITests/OnboardingUITests/testAccountStepPromiseAndLegal"
+  },
+  "G-107": {
+    "acceptance_criteria": [
+      "GIVEN the cloud season restore takes longer than 8 s WHEN sign-in completes THEN onboarding continues by the handle rule, an app-wide 'restoring' banner shows until the restore resolves, and a season that arrives late replaces nothing the person built"
+    ],
+    "id": "G-107",
+    "owner": "agent",
+    "requirement": "REQ-314",
+    "title": "Slow cloud restore falls through",
+    "verify_command": "bash scripts/verify/ios.sh G-107 FrisFocusUITests/OnboardingUITests/testSlowRestoreFallsThrough FrisFocusTests/SeasonSyncTests/testLateRestoreDoesNotClobber"
+  },
+  "G-108": {
+    "acceptance_criteria": [
+      "GIVEN Claim name WHEN it opens THEN a suggested available handle is pre-filled, a photo can be added or skipped, and the saved profile carries the chosen handle and photo"
+    ],
+    "id": "G-108",
+    "owner": "agent",
+    "requirement": "REQ-315",
+    "title": "Claim name suggestion and optional photo",
+    "verify_command": "bash scripts/verify/ios.sh G-108 FrisFocusUITests/OnboardingUITests/testClaimNameSuggestionAndPhoto"
+  },
+  "G-109": {
+    "acceptance_criteria": [
+      "GIVEN onboarding just finished WHEN Home appears THEN the cold-start coaching banner shows; WHEN the first task is checked THEN it goes away and does not return after relaunch"
+    ],
+    "id": "G-109",
+    "owner": "agent",
+    "requirement": "REQ-319",
+    "title": "First-check coaching banner",
+    "verify_command": "bash scripts/verify/ios.sh G-109 FrisFocusUITests/OnboardingUITests/testFirstCheckCoachBanner"
+  },
+  "G-110": {
+    "acceptance_criteria": [
+      "GIVEN a MetricKit diagnostic payload WHEN it is delivered THEN a diagnostics_events row is queued with the install id and no account id"
+    ],
+    "id": "G-110",
+    "owner": "agent",
+    "requirement": "REQ-320",
+    "title": "MetricKit reports sent anonymously",
+    "verify_command": "bash scripts/verify/ios.sh G-110 FrisFocusTests/DiagnosticsTests/testMetricKitPayloadQueuedAnonymously"
+  },
+  "G-111": {
+    "acceptance_criteria": [
+      "GIVEN recurring items today WHEN 'Clear today's plan' is used THEN they are skipped today only and return tomorrow"
+    ],
+    "id": "G-111",
+    "owner": "agent",
+    "requirement": "REQ-078",
+    "title": "Clear today's plan",
+    "verify_command": "bash scripts/verify/ios.sh G-111 FrisFocusTests/PlanTests/testClearTodayOnly"
+  },
+  "G-112": {
+    "acceptance_criteria": [
+      "GIVEN a bucket block WHEN it is honored THEN it scores once, and naming specifics inside records them without scoring again"
+    ],
+    "id": "G-112",
+    "owner": "agent",
+    "requirement": "REQ-081",
+    "title": "Buckets score once",
+    "verify_command": "bash scripts/verify/ios.sh G-112 FrisFocusTests/BucketTests/testBucketScoresOnce"
+  },
+  "G-113": {
+    "acceptance_criteria": [
+      "GIVEN a saved template WHEN stamped onto a day, swapped (and swapped back), or assigned to a weekday THEN the day's plan changes accordingly and an assigned template materializes at rollover"
+    ],
+    "id": "G-113",
+    "owner": "agent",
+    "requirement": "REQ-082",
+    "title": "Day templates",
+    "verify_command": "bash scripts/verify/ios.sh G-113 FrisFocusTests/DayTemplateTests/testStampSwapAssign"
+  },
+  "G-114": {
+    "acceptance_criteria": [
+      "GIVEN the 8 area slots WHEN a season renames/recolors them THEN names map back to slots; quiet areas never raise drift; an area with live items cannot be removed"
+    ],
+    "id": "G-114",
+    "owner": "agent",
+    "requirement": "REQ-084",
+    "title": "Areas: slots, tiers and removal",
+    "verify_command": "bash scripts/verify/ios.sh G-114 FrisFocusTests/CategoryTests/testRenameRecolor FrisFocusTests/CategoryTests/testQuietNoDrift FrisFocusTests/CategoryTests/testCannotRemoveAreaWithItems"
+  },
+  "G-115": {
+    "acceptance_criteria": [
+      "GIVEN a pinned task with a skip penalty (−1…−20) left undone WHEN the next rollover runs THEN the penalty is charged once; never on the very first rollover after install"
+    ],
+    "id": "G-115",
+    "owner": "agent",
+    "requirement": "REQ-085",
+    "title": "Skip penalties",
+    "verify_command": "bash scripts/verify/ios.sh G-115 FrisFocusTests/PenaltyTests/testSkipPenalty FrisFocusTests/PenaltyTests/testNoPenaltyOnFirstRollover"
+  },
+  "G-116": {
+    "acceptance_criteria": [
+      "GIVEN more-than / less-than rules by days or sum WHEN the week closes THEN each broken rule charges once at the first rollover of the new week"
+    ],
+    "id": "G-116",
+    "owner": "agent",
+    "requirement": "REQ-086",
+    "title": "Weekly floors and limits",
+    "verify_command": "bash scripts/verify/ios.sh G-116 FrisFocusTests/PenaltyTests/testWeeklyFloors"
+  },
+  "G-117": {
+    "acceptance_criteria": [
+      "GIVEN every-time, in-excess (free up to N per week or month) and gets-worse items WHEN occurrences are logged THEN charges follow each shape, gets-worse totals replacing the previous charge"
+    ],
+    "id": "G-117",
+    "owner": "agent",
+    "requirement": "REQ-087",
+    "title": "Behaviors to reduce",
+    "verify_command": "bash scripts/verify/ios.sh G-117 FrisFocusTests/AvoidanceTests/testEveryTime FrisFocusTests/AvoidanceTests/testInExcess FrisFocusTests/AvoidanceTests/testGetsWorse"
+  },
+  "G-118": {
+    "acceptance_criteria": [
+      "GIVEN task, area and manual boosters with a days or sum threshold WHEN the threshold is met THEN the bonus pays once per period, and is revoked if the count drops below"
+    ],
+    "id": "G-118",
+    "owner": "agent",
+    "requirement": "REQ-088",
+    "title": "Boosters",
+    "verify_command": "bash scripts/verify/ios.sh G-118 FrisFocusTests/BoosterTests/testPaysOnce FrisFocusTests/BoosterTests/testRevokedBelowThreshold"
+  },
+  "G-119": {
+    "acceptance_criteria": [
+      "GIVEN a train of task and note steps WHEN every task step is done the same day THEN the bonus pays once that day"
+    ],
+    "id": "G-119",
+    "owner": "agent",
+    "requirement": "REQ-089",
+    "title": "Habit trains",
+    "verify_command": "bash scripts/verify/ios.sh G-119 FrisFocusTests/HabitTrainTests/testTrainBonus"
+  },
+  "G-120": {
+    "acceptance_criteria": [
+      "GIVEN a new season THEN goals default to 50/350; GIVEN a provisional season WHEN its board changes THEN the daily goal recalibrates to its strong day"
+    ],
+    "id": "G-120",
+    "owner": "agent",
+    "requirement": "REQ-090",
+    "title": "Goals and provisional recalibration",
+    "verify_command": "bash scripts/verify/ios.sh G-120 FrisFocusTests/GoalTests/testDefaults FrisFocusTests/GoalTests/testProvisionalRecalibrates"
+  },
+  "G-121": {
+    "acceptance_criteria": [
+      "GIVEN Scoring settings WHEN the threshold N is set THEN only items worth N+ (default 8) drive reminders and Needs You"
+    ],
+    "id": "G-121",
+    "owner": "agent",
+    "requirement": "REQ-091",
+    "title": "Reminder value threshold",
+    "verify_command": "bash scripts/verify/ios.sh G-121 FrisFocusTests/GoalTests/testReminderThreshold"
+  },
+  "G-122": {
+    "acceptance_criteria": [
+      "GIVEN frisfocus://add-friend?u=<id> or the hosted invite URL WHEN opened signed in THEN the Add friend sheet shows that person; a self-invite is ignored",
+      "GIVEN the link opens while signed out WHEN the person signs in THEN the sheet shows then"
+    ],
+    "id": "G-122",
+    "owner": "agent",
+    "requirement": "REQ-048",
+    "title": "Add-friend deep links",
+    "verify_command": "bash scripts/verify/ios.sh G-122 FrisFocusUITests/DeepLinkUITests/testAddFriendLink FrisFocusUITests/DeepLinkUITests/testAddFriendLinkHeldThroughSignIn"
+  },
+  "G-123": {
+    "acceptance_criteria": [
+      "GIVEN the app in any state WHEN frisfocus://today is opened THEN Home shows today"
+    ],
+    "id": "G-123",
+    "owner": "agent",
+    "requirement": "REQ-049",
+    "title": "frisfocus://today opens Home",
+    "verify_command": "bash scripts/verify/ios.sh G-123 FrisFocusUITests/DeepLinkUITests/testTodayLink"
+  },
+  "G-124": {
+    "acceptance_criteria": [
+      "GIVEN a push of each kind (thread, friends, circles, circle, golden, milestone, stories, pacts, home, grove) WHEN tapped from cold launch and from foreground THEN the matching screen opens"
+    ],
+    "id": "G-124",
+    "owner": "agent",
+    "requirement": "REQ-050",
+    "title": "Push taps route to the right screen",
+    "verify_command": "bash scripts/verify/ios.sh G-124 FrisFocusUITests/PushRoutingUITests/testEveryRouteFromColdLaunch FrisFocusUITests/PushRoutingUITests/testEveryRouteFromForeground"
+  },
+  "G-125": {
+    "acceptance_criteria": [
+      "GIVEN a screen opened from a push WHEN it shows THEN it has a visible way to close that returns to where the person was"
+    ],
+    "id": "G-125",
+    "owner": "agent",
+    "requirement": "REQ-051",
+    "title": "Every pushed screen can be closed",
+    "verify_command": "bash scripts/verify/ios.sh G-125 FrisFocusUITests/PushRoutingUITests/testPushedScreensClosable"
+  },
+  "G-126": {
+    "acceptance_criteria": [
+      "GIVEN a push for a deleted circle, thread or milestone WHEN tapped THEN a fallback such as 'This circle link is no longer valid.' shows with a way back"
+    ],
+    "id": "G-126",
+    "owner": "agent",
+    "requirement": "REQ-052",
+    "title": "Invalid push targets fall back calmly",
+    "verify_command": "bash scripts/verify/ios.sh G-126 FrisFocusUITests/PushRoutingUITests/testInvalidTargetFallback"
+  },
+  "G-127": {
+    "acceptance_criteria": [
+      "GIVEN several banner conditions at once WHEN Home renders THEN they appear in the order: session expired, past day, coach, friend request, activity, upcoming event, Golden Hour, award toasts, undo, season invitation"
+    ],
+    "id": "G-127",
+    "owner": "agent",
+    "requirement": "REQ-053",
+    "title": "Home banners stack in priority order",
+    "verify_command": "bash scripts/verify/ios.sh G-127 FrisFocusTests/BannerOrderTests/testBannerPriority"
+  },
+  "G-128": {
+    "acceptance_criteria": [
+      "GIVEN permission undetermined and nothing deliverable yet WHEN Home shows THEN no prime card; GIVEN a cheer, friend, like, comment or request exists THEN it shows",
+      "GIVEN 'No thanks' WHEN later conditions recur THEN it never shows again"
+    ],
+    "id": "G-128",
+    "owner": "agent",
+    "requirement": "REQ-054",
+    "title": "Notification prime card",
+    "verify_command": "bash scripts/verify/ios.sh G-128 FrisFocusTests/NotificationPrimeTests/testPrimeEligibility FrisFocusTests/NotificationPrimeTests/testNoThanksIsPermanent"
+  },
+  "G-129": {
+    "acceptance_criteria": [
+      "GIVEN Settings → Notifications WHEN the 'Allow notifications' toggle is used THEN it shows the OS prompt while undetermined, and opens iOS Settings once denied"
+    ],
+    "id": "G-129",
+    "owner": "agent",
+    "requirement": "REQ-055",
+    "title": "Settings can ask for notifications again",
+    "verify_command": "bash scripts/verify/ios.sh G-129 FrisFocusUITests/NotificationsUITests/testAllowToggle"
+  },
+  "G-130": {
+    "acceptance_criteria": [
+      "GIVEN location never asked WHEN the sun first needs it THEN a one-line explainer ('Your sun follows your real sunrise') precedes the OS prompt, and the sun uses 6:30/20:30 until answered"
+    ],
+    "id": "G-130",
+    "owner": "agent",
+    "requirement": "REQ-056",
+    "title": "Location explainer before the OS prompt",
+    "verify_command": "bash scripts/verify/ios.sh G-130 FrisFocusUITests/SunUITests/testLocationExplainerBeforePrompt"
+  },
+  "G-131": {
+    "acceptance_criteria": [
+      "GIVEN a tour step WHEN the person has not acted for the step's delay THEN Next and 'Do it for me' appear; 'Do it for me' performs the step on the real UI and advances"
+    ],
+    "id": "G-131",
+    "owner": "agent",
+    "requirement": "REQ-321",
+    "title": "Tour offers Next and Do it for me",
+    "verify_command": "bash scripts/verify/ios.sh G-131 FrisFocusUITests/TourUITests/testNextAndDoItForMe"
+  },
+  "G-132": {
+    "acceptance_criteria": [
+      "GIVEN new likes, comments or cheers WHEN Home shows THEN a 'N new for you' banner shows the right N and opens Recent activity; after viewing it is gone"
+    ],
+    "id": "G-132",
+    "owner": "agent",
+    "requirement": "REQ-322",
+    "title": "Activity glance opens Recent activity",
+    "verify_command": "bash scripts/verify/ios.sh G-132 FrisFocusUITests/ActivityUITests/testActivityGlance"
+  },
+  "G-133": {
+    "acceptance_criteria": [
+      "GIVEN each of the 16 lessons WHEN its trigger first happens (e.g. first proof, first circle, day 2 of a season) THEN that lesson and only that lesson shows"
+    ],
+    "id": "G-133",
+    "owner": "agent",
+    "requirement": "REQ-384",
+    "title": "Each concept lesson fires on its own trigger",
+    "verify_command": "bash scripts/verify/ios.sh G-133 FrisFocusTests/WalkthroughLessonTests/testDayShapeTrigger FrisFocusTests/WalkthroughLessonTests/testFullDayTrigger FrisFocusTests/WalkthroughLessonTests/testPointsPrivateTrigger FrisFocusTests/WalkthroughLessonTests/testPeoplePrivacyTrigger FrisFocusTests/WalkthroughLessonTests/testTheReadTrigger FrisFocusTests/WalkthroughLessonTests/testShareAttributionTrigger FrisFocusTests/WalkthroughLessonTests/testFirstProofTrigger FrisFocusTests/WalkthroughLessonTests/testGoldenHourWindowTrigger FrisFocusTests/WalkthroughLessonTests/testFirstCircleTrigger FrisFocusTests/WalkthroughLessonTests/testStoriesExpireTrigger FrisFocusTests/WalkthroughLessonTests/testWhoSeesThisTrigger FrisFocusTests/WalkthroughLessonTests/testCheersAreTheReplyTrigger FrisFocusTests/WalkthroughLessonTests/testPactShapeTrigger FrisFocusTests/WalkthroughLessonTests/testSafetyToolsTrigger FrisFocusTests/WalkthroughLessonTests/testTomorrowStartsNewTrigger FrisFocusTests/WalkthroughLessonTests/testWeekShapeTrigger"
   }
 }

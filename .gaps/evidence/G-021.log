@@ -2,15 +2,15 @@
 gap: G-021
 command: bash scripts/verify/deno.sh moderation 'cors'
 command_sha256: efd261286fd0fae511a8133eac9f0eb19edbb74857d24a3b84dff06f9135df17
-commit: 851b0b772fa33cafecefee038f8ca639db3a9db5
-tree: 28c977c2a6176dd9bf403fae970f38f53132e0d8
-started: 2026-12-21T22:19:51+00:00
-finished: 2026-12-21T22:19:52+00:00
+commit: ef91b0336c5e1496cd3d1ea85b5a22572cc02f31
+tree: 67cb5aea4f4ef38a64c3720e0de1dbcff8c29100
+started: 2026-12-22T04:01:34+00:00
+finished: 2026-12-22T04:01:34+00:00
 exit_code: 0
 timed_out: false
 --- output ---
 running 1 test from ./backend/functions/moderation/index_test.ts
-cors: OPTIONS preflight with no JWT answers 2xx with CORS headers ... ok (40ms)
+cors: OPTIONS preflight with no JWT answers 2xx with CORS headers ... ok (3ms)
 
-ok | 1 passed | 0 failed | 6 filtered out (92ms)
+ok | 1 passed | 0 failed | 6 filtered out (4ms)
 

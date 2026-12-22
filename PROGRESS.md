@@ -277,3 +277,13 @@ Do not stop. Break it into gaps (`python3 .gaps/bin/gaps.py add --requirement RE
 - Blocked on the human: REQ-001 (Rork native Apple endpoint; see GAPS.json blocker).
 - New migration for the human to apply to live Supabase: backend/migrations/20261221163700_age_check_passed_flag.sql (REQ-022).
 - Tests weaker than worded, for the auditor to judge: REQ-051 checks pushed screens close back to Home (not the exact scroll position); REQ-053 tests the one ordering function Home renders banners through.
+- 2026-12-22T04:39:05+00:00 G-134 passed at 432e0505d7 (Leaving drops a leaf, locking doesn't)
+- 2026-12-22T04:40:45+00:00 REQ-104 passed at 432e0505d7 (Leaving drops a leaf, locking doesn't)
+- 2026-12-22T04:42:10+00:00 G-135 passed at 432e0505d7 (Focus itself awards no points)
+- 2026-12-22T04:43:06+00:00 REQ-106 passed at 432e0505d7 (Focus itself awards no points)
+- 2026-12-22T04:44:51+00:00 G-136 passed at 432e0505d7 (Screen Time states explained)
+- 2026-12-22T04:45:25+00:00 REQ-107 passed at 432e0505d7 (Screen Time states explained)
+- 2026-12-22T04:46:27+00:00 G-137 passed at 432e0505d7 (Shield is always lifted)
+- 2026-12-22T04:47:17+00:00 REQ-108 passed at 432e0505d7 (Shield is always lifted)
+- 2026-12-22T04:48:16+00:00 G-138 passed at 432e0505d7 (Live Activity payload)
+- 2026-12-22T04:48:49+00:00 REQ-109 passed at 432e0505d7 (Live Activity payload)

@@ -2,57 +2,21 @@
 gap: G-004
 command: bash scripts/verify/deno.sh _shared 'quota'
 command_sha256: 128b3566f4a8125ed28e5b30b90c44e1c407e4ae8d44eabec26333c4a5f85385
-commit: 851b0b772fa33cafecefee038f8ca639db3a9db5
-tree: 28c977c2a6176dd9bf403fae970f38f53132e0d8
-started: 2026-12-21T22:19:15+00:00
-finished: 2026-12-21T22:19:26+00:00
+commit: ef91b0336c5e1496cd3d1ea85b5a22572cc02f31
+tree: 67cb5aea4f4ef38a64c3720e0de1dbcff8c29100
+started: 2026-12-22T04:01:30+00:00
+finished: 2026-12-22T04:01:30+00:00
 exit_code: 0
 timed_out: false
 --- output ---
-Download https://deno.land/std@0.224.0/assert/mod.ts
-Download https://deno.land/std@0.224.0/assert/assert_almost_equals.ts
-Download https://deno.land/std@0.224.0/assert/assert_array_includes.ts
-Download https://deno.land/std@0.224.0/assert/assert_equals.ts
-Download https://deno.land/std@0.224.0/assert/assert_exists.ts
-Download https://deno.land/std@0.224.0/assert/assert_false.ts
-Download https://deno.land/std@0.224.0/assert/assert_greater_or_equal.ts
-Download https://deno.land/std@0.224.0/assert/assert_greater.ts
-Download https://deno.land/std@0.224.0/assert/assert_instance_of.ts
-Download https://deno.land/std@0.224.0/assert/assert_is_error.ts
-Download https://deno.land/std@0.224.0/assert/assert_less_or_equal.ts
-Download https://deno.land/std@0.224.0/assert/assert_less.ts
-Download https://deno.land/std@0.224.0/assert/assert_match.ts
-Download https://deno.land/std@0.224.0/assert/assert_not_equals.ts
-Download https://deno.land/std@0.224.0/assert/assert_not_instance_of.ts
-Download https://deno.land/std@0.224.0/assert/assert_not_match.ts
-Download https://deno.land/std@0.224.0/assert/assert_not_strict_equals.ts
-Download https://deno.land/std@0.224.0/assert/assert_object_match.ts
-Download https://deno.land/std@0.224.0/assert/assert_rejects.ts
-Download https://deno.land/std@0.224.0/assert/assert_strict_equals.ts
-Download https://deno.land/std@0.224.0/assert/assert_string_includes.ts
-Download https://deno.land/std@0.224.0/assert/assert_throws.ts
-Download https://deno.land/std@0.224.0/assert/assert.ts
-Download https://deno.land/std@0.224.0/assert/assertion_error.ts
-Download https://deno.land/std@0.224.0/assert/equal.ts
-Download https://deno.land/std@0.224.0/assert/fail.ts
-Download https://deno.land/std@0.224.0/assert/unimplemented.ts
-Download https://deno.land/std@0.224.0/assert/unreachable.ts
-Download https://deno.land/std@0.224.0/internal/format.ts
-Download https://deno.land/std@0.224.0/internal/mod.ts
-Download https://deno.land/std@0.224.0/fmt/colors.ts
-Download https://deno.land/std@0.224.0/assert/_constants.ts
-Download https://deno.land/std@0.224.0/internal/diff.ts
-Check backend/functions/_shared/auth_test.ts
-Check backend/functions/_shared/rateLimit_test.ts
-Check backend/functions/_shared/types_test.ts
 running 11 tests from ./backend/functions/_shared/rateLimit_test.ts
-quota: under both limits is allowed and recorded ... ok (2ms)
-quota: at the hourly limit refuses with window hour and Retry-After, not recorded ... ok (282µs)
-quota: at the daily limit refuses with window day and Retry-After, not recorded ... ok (216µs)
-quota: calls older than the windows do not count ... ok (136µs)
-quota: windows are per user and per function ... ok (196µs)
-quota: repeated calls stop exactly at the hourly limit ... ok (341µs)
-quota: quotaResponse returns 429 with Retry-After and a friendly message ... ok (10ms)
+quota: under both limits is allowed and recorded ... ok (3ms)
+quota: at the hourly limit refuses with window hour and Retry-After, not recorded ... ok (62µs)
+quota: at the daily limit refuses with window day and Retry-After, not recorded ... ok (65µs)
+quota: calls older than the windows do not count ... ok (36µs)
+quota: windows are per user and per function ... ok (55µs)
+quota: repeated calls stop exactly at the hourly limit ... ok (247µs)
+quota: quotaResponse returns 429 with Retry-After and a friendly message ... ok (5ms)
 quota fails closed when the ledger read errors ...
 ------- post-test output -------
 [rateLimit] fn: metering unavailable, refusing Error: ledger read down
@@ -63,7 +27,7 @@ quota fails closed when the ledger read errors ...
     at exitSanitizer (ext:cli/40_test.js:201:33)
     at outerWrapped (ext:cli/40_test.js:239:28)
 ----- post-test output end -----
-quota fails closed when the ledger read errors ... ok (2ms)
+quota fails closed when the ledger read errors ... ok (1ms)
 quota fails closed when the ledger write errors ...
 ------- post-test output -------
 [rateLimit] fn: metering unavailable, refusing Error: ledger write down
@@ -74,7 +38,7 @@ quota fails closed when the ledger write errors ...
     at async exitSanitizer (ext:cli/40_test.js:201:27)
     at async outerWrapped (ext:cli/40_test.js:239:22)
 ----- post-test output end -----
-quota fails closed when the ledger write errors ... ok (313µs)
+quota fails closed when the ledger write errors ... ok (99µs)
 quota fails closed when the ledger cannot even be built ...
 ------- post-test output -------
 [rateLimit] fn: metering unavailable, refusing Error: supabaseUrl is required.
@@ -89,7 +53,7 @@ quota fails closed when the ledger cannot even be built ...
     at exitSanitizer (ext:cli/40_test.js:201:33)
     at outerWrapped (ext:cli/40_test.js:239:28)
 ----- post-test output end -----
-quota fails closed when the ledger cannot even be built ... ok (928µs)
+quota fails closed when the ledger cannot even be built ... ok (406µs)
 quota fails closed: quotaResponse gives a friendly 503, and the gated model call never runs ...
 ------- post-test output -------
 [rateLimit] fn: metering unavailable, refusing Error: ledger read down
@@ -100,7 +64,7 @@ quota fails closed: quotaResponse gives a friendly 503, and the gated model call
     at exitSanitizer (ext:cli/40_test.js:201:33)
     at outerWrapped (ext:cli/40_test.js:239:28)
 ----- post-test output end -----
-quota fails closed: quotaResponse gives a friendly 503, and the gated model call never runs ... ok (421µs)
+quota fails closed: quotaResponse gives a friendly 503, and the gated model call never runs ... ok (268µs)
 
-ok | 11 passed | 0 failed | 10 filtered out (220ms)
+ok | 11 passed | 0 failed | 10 filtered out (56ms)
 

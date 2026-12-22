@@ -2,29 +2,29 @@
 gap: G-029
 command: bash scripts/verify/deno.sh season-setup 'validateRubric'
 command_sha256: 2ad8faf3b4fc6512d6abc4f37094fff25b34bfbf5004b3329d159419a92ad21d
-commit: 851b0b772fa33cafecefee038f8ca639db3a9db5
-tree: 294006c1db992bb3296d1bee4cb9a863764f5546
-started: 2026-12-21T22:20:26+00:00
-finished: 2026-12-21T22:20:26+00:00
+commit: ef91b0336c5e1496cd3d1ea85b5a22572cc02f31
+tree: 67cb5aea4f4ef38a64c3720e0de1dbcff8c29100
+started: 2026-12-22T04:01:37+00:00
+finished: 2026-12-22T04:01:37+00:00
 exit_code: 0
 timed_out: false
 --- output ---
 running 7 tests from ./backend/functions/season-setup/index_test.ts
-validateRubric caps categories at 8 and tasks at 30 ... ok (2ms)
-validateRubric clamps task values, tiers, negatives and milestones ... ok (678µs)
-validateRubric drops rules that reference unknown tasks ... ok (485µs)
-validateRubric: handler clamps season length to 14-365 ... ok (10ms)
-validateRubric: handler runs the validator on a finished rubric ... ok (3ms)
+validateRubric caps categories at 8 and tasks at 30 ... ok (749µs)
+validateRubric clamps task values, tiers, negatives and milestones ... ok (285µs)
+validateRubric drops rules that reference unknown tasks ... ok (180µs)
+validateRubric: handler clamps season length to 14-365 ... ok (4ms)
+validateRubric: handler runs the validator on a finished rubric ... ok (666µs)
 validateRubric: malformed model JSON retries once then returns 502 ...
 ------- output -------
 season-setup: malformed model output, retrying once
 ----- output end -----
-validateRubric: malformed model JSON retries once then returns 502 ... ok (1ms)
+validateRubric: malformed model JSON retries once then returns 502 ... ok (284µs)
 validateRubric: malformed then valid JSON succeeds on the retry ...
 ------- output -------
 season-setup: malformed model output, retrying once
 ----- output end -----
-validateRubric: malformed then valid JSON succeeds on the retry ... ok (537µs)
+validateRubric: malformed then valid JSON succeeds on the retry ... ok (101µs)
 
-ok | 7 passed | 0 failed | 6 filtered out (97ms)
+ok | 7 passed | 0 failed | 6 filtered out (7ms)
 

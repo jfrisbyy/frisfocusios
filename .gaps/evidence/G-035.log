@@ -2,10 +2,10 @@
 gap: G-035
 command: bash scripts/verify/sql.sh backend/tests/sql/profiles_lockdown.sql
 command_sha256: 7fd527a88c027a6576086523793041e82b94709fa303db2c4622814513758088
-commit: 851b0b772fa33cafecefee038f8ca639db3a9db5
-tree: 294006c1db992bb3296d1bee4cb9a863764f5546
-started: 2026-12-21T22:20:38+00:00
-finished: 2026-12-21T22:20:43+00:00
+commit: ef91b0336c5e1496cd3d1ea85b5a22572cc02f31
+tree: 67cb5aea4f4ef38a64c3720e0de1dbcff8c29100
+started: 2026-12-22T04:01:42+00:00
+finished: 2026-12-22T04:01:44+00:00
 exit_code: 0
 timed_out: false
 --- output ---

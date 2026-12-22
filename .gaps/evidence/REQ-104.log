@@ -1,0 +1,21 @@
+# finish-gaps evidence
+gap: REQ-104
+command: bash scripts/verify/ios.sh REQ-104 FrisFocusTests/FocusTests/testLeaveDropsLeafLockDoesNot
+command_sha256: 2a9ce3dcd442cf5b022592611945150da4326a328d0ff49c2b7d5ef9bbfb4430
+commit: 432e0505d7011e3a66b3654f50066361a33d353b
+tree: 9e925201259e81513ae0184f6d55557a06866d14
+started: 2026-12-22T04:39:06+00:00
+finished: 2026-12-22T04:40:45+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/REQ-104.xcresult
+
+Testing started
+passed: FrisFocusTests/FocusTests/testLeaveDropsLeafLockDoesNot
+
+2026-12-21 23:40:41.307 xcodebuild[86149:2298192] [MT] IDETestOperationsObserverDebug: 75.682 elapsed -- Testing started completed.
+2026-12-21 23:40:41.307 xcodebuild[86149:2298192] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-21 23:40:41.307 xcodebuild[86149:2298192] [MT] IDETestOperationsObserverDebug: 75.682 sec, +75.682 sec -- end
+

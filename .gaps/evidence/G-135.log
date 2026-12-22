@@ -1,0 +1,21 @@
+# finish-gaps evidence
+gap: G-135
+command: bash scripts/verify/ios.sh G-135 FrisFocusTests/FocusTests/testNoPointsForSession
+command_sha256: fb0a3877b626a5097552fb8260372c2e186b16d02bfaea48b3b7cea89d423734
+commit: 432e0505d7011e3a66b3654f50066361a33d353b
+tree: 9e925201259e81513ae0184f6d55557a06866d14
+started: 2026-12-22T04:40:52+00:00
+finished: 2026-12-22T04:42:10+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/G-135.xcresult
+
+Testing started
+passed: FrisFocusTests/FocusTests/testNoPointsForSession
+
+2026-12-21 23:42:06.398 xcodebuild[87017:2307012] [MT] IDETestOperationsObserverDebug: 57.554 elapsed -- Testing started completed.
+2026-12-21 23:42:06.398 xcodebuild[87017:2307012] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-21 23:42:06.398 xcodebuild[87017:2307012] [MT] IDETestOperationsObserverDebug: 57.554 sec, +57.554 sec -- end
+

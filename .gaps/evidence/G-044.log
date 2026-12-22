@@ -2,10 +2,10 @@
 gap: G-044
 command: bash scripts/verify/ios.sh G-044 FrisFocusUITests/AccountUITests/testSecondAccountStartsClean
 command_sha256: 846ae704ec4ab8dd0ad095a720812793138c1910c9af62b2de76f6df95c3a659
-commit: 851b0b772fa33cafecefee038f8ca639db3a9db5
-tree: 28c977c2a6176dd9bf403fae970f38f53132e0d8
-started: 2026-12-21T22:10:02+00:00
-finished: 2026-12-21T22:10:53+00:00
+commit: ef91b0336c5e1496cd3d1ea85b5a22572cc02f31
+tree: 67cb5aea4f4ef38a64c3720e0de1dbcff8c29100
+started: 2026-12-22T04:08:15+00:00
+finished: 2026-12-22T04:09:10+00:00
 exit_code: 0
 timed_out: false
 --- output ---
@@ -15,11 +15,11 @@ Writing result bundle at path:
 Testing started
 passed: FrisFocusUITests/AccountUITests/testSecondAccountStartsClean
 
-2026-12-21 17:10:20.136 xcodebuild[20924:441729] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-21 17:10:20.136 xcodebuild[20924:441729] [MT] IDELaunchParametersSnapshot: no debugger version
-2026-12-21 17:10:42.684 xcodebuild[20924:441729] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-21 17:10:42.684 xcodebuild[20924:441729] [MT] IDELaunchParametersSnapshot: no debugger version
-2026-12-21 17:10:49.944 xcodebuild[20924:441729] [MT] IDETestOperationsObserverDebug: 43.551 elapsed -- Testing started completed.
-2026-12-21 17:10:49.944 xcodebuild[20924:441729] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
-2026-12-21 17:10:49.944 xcodebuild[20924:441729] [MT] IDETestOperationsObserverDebug: 43.551 sec, +43.551 sec -- end
+2026-12-21 23:08:34.472 xcodebuild[68937:2127282] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-21 23:08:34.472 xcodebuild[68937:2127282] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-21 23:08:58.694 xcodebuild[68937:2127282] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-21 23:08:58.694 xcodebuild[68937:2127282] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-21 23:09:07.473 xcodebuild[68937:2127282] [MT] IDETestOperationsObserverDebug: 48.821 elapsed -- Testing started completed.
+2026-12-21 23:09:07.473 xcodebuild[68937:2127282] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-21 23:09:07.473 xcodebuild[68937:2127282] [MT] IDETestOperationsObserverDebug: 48.821 sec, +48.821 sec -- end
 

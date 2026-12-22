@@ -1,0 +1,21 @@
+# finish-gaps evidence
+gap: G-136
+command: bash scripts/verify/ios.sh G-136 FrisFocusTests/FocusBlockingTests/testAuthorizationStates
+command_sha256: 9fa88bd3282a99660d66ee9f0965a5631ad0648d99de417a39e98ac7029d919f
+commit: 432e0505d7011e3a66b3654f50066361a33d353b
+tree: 9e925201259e81513ae0184f6d55557a06866d14
+started: 2026-12-22T04:43:07+00:00
+finished: 2026-12-22T04:44:51+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/G-136.xcresult
+
+Testing started
+passed: FrisFocusTests/FocusBlockingTests/testAuthorizationStates
+
+2026-12-21 23:44:47.360 xcodebuild[88418:2318898] [MT] IDETestOperationsObserverDebug: 60.214 elapsed -- Testing started completed.
+2026-12-21 23:44:47.360 xcodebuild[88418:2318898] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-21 23:44:47.360 xcodebuild[88418:2318898] [MT] IDETestOperationsObserverDebug: 60.214 sec, +60.214 sec -- end
+

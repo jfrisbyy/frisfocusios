@@ -1,0 +1,21 @@
+# finish-gaps evidence
+gap: REQ-106
+command: bash scripts/verify/ios.sh REQ-106 FrisFocusTests/FocusTests/testNoPointsForSession
+command_sha256: 167fe5d3d944b74997f601f3fd65025bc4da95eec443589db9841a3e0a9f69dd
+commit: 432e0505d7011e3a66b3654f50066361a33d353b
+tree: 9e925201259e81513ae0184f6d55557a06866d14
+started: 2026-12-22T04:42:10+00:00
+finished: 2026-12-22T04:43:06+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/REQ-106.xcresult
+
+Testing started
+passed: FrisFocusTests/FocusTests/testNoPointsForSession
+
+2026-12-21 23:43:03.187 xcodebuild[87744:2313636] [MT] IDETestOperationsObserverDebug: 36.182 elapsed -- Testing started completed.
+2026-12-21 23:43:03.187 xcodebuild[87744:2313636] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-21 23:43:03.187 xcodebuild[87744:2313636] [MT] IDETestOperationsObserverDebug: 36.182 sec, +36.182 sec -- end
+

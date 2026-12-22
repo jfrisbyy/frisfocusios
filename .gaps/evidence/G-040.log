@@ -2,10 +2,10 @@
 gap: G-040
 command: bash scripts/verify/ios.sh G-040 FrisFocusTests/AuthManagerTests/testRefreshWhenExpiringSoon
 command_sha256: ffcd57e06e846b0e0f818572fc0501112d208f80abfd2d6f68bbbe578b630efc
-commit: 851b0b772fa33cafecefee038f8ca639db3a9db5
-tree: 294006c1db992bb3296d1bee4cb9a863764f5546
-started: 2026-12-21T22:25:15+00:00
-finished: 2026-12-21T22:26:08+00:00
+commit: ef91b0336c5e1496cd3d1ea85b5a22572cc02f31
+tree: 67cb5aea4f4ef38a64c3720e0de1dbcff8c29100
+started: 2026-12-22T04:03:51+00:00
+finished: 2026-12-22T04:04:52+00:00
 exit_code: 0
 timed_out: false
 --- output ---
@@ -15,7 +15,7 @@ Writing result bundle at path:
 Testing started
 passed: FrisFocusTests/AuthManagerTests/testRefreshWhenExpiringSoon
 
-2026-12-21 17:26:05.295 xcodebuild[31922:535984] [MT] IDETestOperationsObserverDebug: 34.822 elapsed -- Testing started completed.
-2026-12-21 17:26:05.296 xcodebuild[31922:535984] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
-2026-12-21 17:26:05.296 xcodebuild[31922:535984] [MT] IDETestOperationsObserverDebug: 34.822 sec, +34.822 sec -- end
+2026-12-21 23:04:48.106 xcodebuild[66802:2104833] [MT] IDETestOperationsObserverDebug: 49.509 elapsed -- Testing started completed.
+2026-12-21 23:04:48.106 xcodebuild[66802:2104833] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-21 23:04:48.106 xcodebuild[66802:2104833] [MT] IDETestOperationsObserverDebug: 49.509 sec, +49.509 sec -- end
 

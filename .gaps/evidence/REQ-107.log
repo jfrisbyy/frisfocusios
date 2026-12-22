@@ -1,0 +1,21 @@
+# finish-gaps evidence
+gap: REQ-107
+command: bash scripts/verify/ios.sh REQ-107 FrisFocusTests/FocusBlockingTests/testAuthorizationStates
+command_sha256: aac9323ce9191c11196ffb5d38e1986c8bad96324214fb59dca37f6a5254437e
+commit: 432e0505d7011e3a66b3654f50066361a33d353b
+tree: 9e925201259e81513ae0184f6d55557a06866d14
+started: 2026-12-22T04:44:51+00:00
+finished: 2026-12-22T04:45:25+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/REQ-107.xcresult
+
+Testing started
+passed: FrisFocusTests/FocusBlockingTests/testAuthorizationStates
+
+2026-12-21 23:45:22.512 xcodebuild[89362:2328545] [MT] IDETestOperationsObserverDebug: 22.187 elapsed -- Testing started completed.
+2026-12-21 23:45:22.512 xcodebuild[89362:2328545] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-21 23:45:22.512 xcodebuild[89362:2328545] [MT] IDETestOperationsObserverDebug: 22.187 sec, +22.187 sec -- end
+

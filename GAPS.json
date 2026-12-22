@@ -2014,6 +2014,81 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-133.log",
       "requirement": "REQ-384"
+    },
+    {
+      "id": "G-134",
+      "title": "Leaving drops a leaf, locking doesn't",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a running session WHEN the app is backgrounded by switching apps THEN a leaf falls; WHEN the phone is locked THEN none does"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-134 FrisFocusTests/FocusTests/testLeaveDropsLeafLockDoesNot",
+      "owner": "agent",
+      "priority": 134,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-134.log",
+      "requirement": "REQ-104"
+    },
+    {
+      "id": "G-135",
+      "title": "Focus itself awards no points",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a session with attached tasks WHEN it ends THEN no points are logged unless the person checks off an attached task"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-135 FrisFocusTests/FocusTests/testNoPointsForSession",
+      "owner": "agent",
+      "priority": 135,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-135.log",
+      "requirement": "REQ-106"
+    },
+    {
+      "id": "G-136",
+      "title": "Screen Time states explained",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN authorization not determined, denied, or unavailable WHEN the block list opens THEN each shows plain-language help and the right next step"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-136 FrisFocusTests/FocusBlockingTests/testAuthorizationStates",
+      "owner": "agent",
+      "priority": 136,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-136.log",
+      "requirement": "REQ-107"
+    },
+    {
+      "id": "G-137",
+      "title": "Shield is always lifted",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a block ended, was cancelled, or the app was killed mid-block WHEN the session ends or the app next launches THEN no shield remains"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-137 FrisFocusTests/FocusBlockingTests/testShieldLifted",
+      "owner": "agent",
+      "priority": 137,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-137.log",
+      "requirement": "REQ-108"
+    },
+    {
+      "id": "G-138",
+      "title": "Live Activity payload",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a running session WHEN a leaf falls THEN the Live Activity content updates startedAt, plannedDuration, leavesFallen and canopyTotal"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-138 FrisFocusTests/FocusActivityTests/testPayloadUpdates",
+      "owner": "agent",
+      "priority": 138,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-138.log",
+      "requirement": "REQ-109"
     }
   ],
   "vision_sources": [
@@ -3481,9 +3556,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-104 FrisFocusTests/FocusTests/testLeaveDropsLeafLockDoesNot",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-104.log"
     },
     {
       "id": "REQ-105",
@@ -3509,9 +3584,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-106 FrisFocusTests/FocusTests/testNoPointsForSession",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-106.log"
     },
     {
       "id": "REQ-107",
@@ -3523,9 +3598,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-107 FrisFocusTests/FocusBlockingTests/testAuthorizationStates",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-107.log"
     },
     {
       "id": "REQ-108",
@@ -3537,9 +3612,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-108 FrisFocusTests/FocusBlockingTests/testShieldLifted",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-108.log"
     },
     {
       "id": "REQ-109",
@@ -3551,9 +3626,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-109 FrisFocusTests/FocusActivityTests/testPayloadUpdates",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-109.log"
     },
     {
       "id": "REQ-110",

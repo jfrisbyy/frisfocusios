@@ -1,0 +1,21 @@
+# finish-gaps evidence
+gap: REQ-108
+command: bash scripts/verify/ios.sh REQ-108 FrisFocusTests/FocusBlockingTests/testShieldLifted
+command_sha256: 50822f23fad1ef28c65f58a50f64f20bf3342311742f9e543fd79fc5be1fa06d
+commit: 432e0505d7011e3a66b3654f50066361a33d353b
+tree: 9e925201259e81513ae0184f6d55557a06866d14
+started: 2026-12-22T04:46:27+00:00
+finished: 2026-12-22T04:47:17+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/REQ-108.xcresult
+
+Testing started
+passed: FrisFocusTests/FocusBlockingTests/testShieldLifted
+
+2026-12-21 23:47:13.525 xcodebuild[90828:2342005] [MT] IDETestOperationsObserverDebug: 36.201 elapsed -- Testing started completed.
+2026-12-21 23:47:13.525 xcodebuild[90828:2342005] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-21 23:47:13.525 xcodebuild[90828:2342005] [MT] IDETestOperationsObserverDebug: 36.201 sec, +36.201 sec -- end
+
