@@ -2110,5 +2110,15 @@
     "requirement": "REQ-164",
     "title": "Friend hub",
     "verify_command": "bash scripts/verify/ios.sh G-210 FrisFocusUITests/FriendHubUITests/testHub"
+  },
+  "G-211": {
+    "acceptance_criteria": [
+      "GIVEN a friend WHEN What {name} sees, Mute, Report, Block or Remove friend (confirm) is chosen THEN each takes effect"
+    ],
+    "id": "G-211",
+    "owner": "agent",
+    "requirement": "REQ-165",
+    "title": "Friend menu actions",
+    "verify_command": "bash scripts/verify/ios.sh G-211 FrisFocusUITests/FriendHubUITests/testMenuActions"
   }
 }

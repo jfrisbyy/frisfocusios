@@ -3171,6 +3171,21 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-210.log",
       "requirement": "REQ-164"
+    },
+    {
+      "id": "G-211",
+      "title": "Friend menu actions",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a friend WHEN What {name} sees, Mute, Report, Block or Remove friend (confirm) is chosen THEN each takes effect"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-211 FrisFocusUITests/FriendHubUITests/testMenuActions",
+      "owner": "agent",
+      "priority": 211,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-211.log",
+      "requirement": "REQ-165"
     }
   ],
   "vision_sources": [
@@ -5494,9 +5509,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-165 FrisFocusUITests/FriendHubUITests/testMenuActions",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-165.log"
     },
     {
       "id": "REQ-166",

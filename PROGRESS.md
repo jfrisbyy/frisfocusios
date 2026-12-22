@@ -549,3 +549,6 @@ Do not stop. Break it into gaps (`python3 .gaps/bin/gaps.py add --requirement RE
 - 2026-12-22T18:31:56+00:00 G-064 REGRESSED on re-verify; flipped to todo
 - 2026-12-22T18:32:38+00:00 G-210 passed at ee3e5316a6 (Friend hub)
 - 2026-12-22T18:36:50+00:00 REQ-164 passed at ee3e5316a6 (Friend hub)
+- 2026-12-22T18:45:42+00:00 G-211 passed at b108e55d44 (Friend menu actions)
+- 2026-12-22T18:47:15+00:00 G-064 REGRESSED on re-verify; flipped to todo
+- 2026-12-22T18:48:29+00:00 REQ-165 passed at b108e55d44 (Friend menu actions)
