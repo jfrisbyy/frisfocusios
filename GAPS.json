@@ -3561,6 +3561,53 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-236.log",
       "requirement": "REQ-173"
+    },
+    {
+      "id": "G-237",
+      "title": "Invite-and-accept everywhere",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a circle created with friends WHEN it syncs THEN friends receive invitations, not memberships",
+        "GIVEN an authenticated user WHEN they insert a circle_members row for someone else THEN the database refuses it"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-237 FrisFocusTests/CircleCreateTests/testCreateInvitesNotEnrolls && bash scripts/verify/sql.sh backend/tests/sql/circle_membership.sql",
+      "owner": "agent",
+      "priority": 237,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-237.log",
+      "requirement": "REQ-175"
+    },
+    {
+      "id": "G-238",
+      "title": "Create a circle",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN Create circle WHEN name, shape (witness/parallel/collective/hybrid), friends, list or target, window, visibility and join rule are set THEN the circle exists with those and the creator is owner"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-238 FrisFocusUITests/CirclesUITests/testCreateCircle",
+      "owner": "agent",
+      "priority": 238,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-238.log",
+      "requirement": "REQ-176"
+    },
+    {
+      "id": "G-239",
+      "title": "Join by invitation",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN an invitation WHEN Join circle or Decline is tapped THEN membership or removal of the invitation follows on both sides",
+        "GIVEN an invitation WHEN the invitee (and only the invitee) accepts or declines THEN membership and invitation rows are correct"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-239 FrisFocusUITests/CirclesUITests/testInvitationJoinDecline && bash scripts/verify/sql.sh backend/tests/sql/circle_invitations.sql",
+      "owner": "agent",
+      "priority": 239,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-239.log",
+      "requirement": "REQ-177"
     }
   ],
   "vision_sources": [
@@ -6025,9 +6072,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-175 FrisFocusTests/CircleCreateTests/testCreateInvitesNotEnrolls && bash scripts/verify/sql.sh backend/tests/sql/circle_membership.sql",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-175.log"
     },
     {
       "id": "REQ-176",
@@ -6039,9 +6086,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-176 FrisFocusUITests/CirclesUITests/testCreateCircle",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-176.log"
     },
     {
       "id": "REQ-177",
@@ -6054,9 +6101,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-177 FrisFocusUITests/CirclesUITests/testInvitationJoinDecline && bash scripts/verify/sql.sh backend/tests/sql/circle_invitations.sql",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-177.log"
     },
     {
       "id": "REQ-178",
