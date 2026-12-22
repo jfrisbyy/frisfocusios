@@ -2224,6 +2224,21 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-147.log",
       "requirement": "REQ-328"
+    },
+    {
+      "id": "G-148",
+      "title": "Manage boosters, behaviors and trains",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN the season WHEN a booster, a behavior to reduce and a habit train are created, edited and deleted in their managers THEN each change persists across relaunch and scores per its rule"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-148 FrisFocusUITests/ScoringUITests/testManagers",
+      "owner": "agent",
+      "priority": 148,
+      "status": "todo",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-148.log",
+      "requirement": "REQ-329"
     }
   ],
   "vision_sources": [
@@ -6856,7 +6871,7 @@
       "owner": "agent",
       "status": "todo",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-329.log"
     },
     {
       "id": "REQ-330",
