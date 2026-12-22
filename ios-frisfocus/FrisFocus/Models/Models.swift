@@ -241,6 +241,9 @@ struct ScoringConfig: Codable, Equatable {
     func points(forQuantity quantity: Double?, flatValue: Int) -> Int {
         switch type {
         case .flat:
+            // A flat task is normally checked off with no amount; an
+            // explicit 0 logged against it is still "nothing done".
+            if let q = quantity, q <= 0 { return 0 }
             return flatValue
         case .tiered:
             // Logging zero of anything earns nothing — even when a tier
