@@ -141,6 +141,20 @@ final class DiagnosticsService: NSObject {
         Task { await send(pending) }
     }
 
+    #if DEBUG
+    /// This install's random id, for tests that prove rows carry it.
+    var installIdForTesting: String { installId }
+
+    /// Forget which steps this install already counted and anything
+    /// buffered, so a test can walk the funnel from the top.
+    func resetForTesting() {
+        recordedSteps = []
+        buffered = []
+        isSignedIn = false
+        UserDefaults.standard.removeObject(forKey: Self.recordedStepsKey)
+    }
+    #endif
+
     // MARK: - Recording
 
     /// Note that someone reached a step of onboarding. Idempotent per
