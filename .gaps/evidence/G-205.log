@@ -1,0 +1,21 @@
+# finish-gaps evidence
+gap: G-205
+command: bash scripts/verify/ios.sh G-205 FrisFocusTests/ContactsMatchTests/testEmailsAndPhonesHashed
+command_sha256: 4ad802057cdee8a2d42256dd6670c97c79df4f254da62bddb2963ff791bf8750
+commit: 384dad8f6fed1815d448343410b3a5c2ca7919ab
+tree: 9d123fca58fdaf851d4a6a277e250f3e2d3aa911
+started: 2026-12-22T17:57:53+00:00
+finished: 2026-12-22T17:58:56+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/G-205.xcresult
+
+Testing started
+passed: FrisFocusTests/ContactsMatchTests/testEmailsAndPhonesHashed
+
+2026-12-22 12:58:51.802 xcodebuild[63845:6364750] [MT] IDETestOperationsObserverDebug: 41.903 elapsed -- Testing started completed.
+2026-12-22 12:58:51.802 xcodebuild[63845:6364750] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 12:58:51.802 xcodebuild[63845:6364750] [MT] IDETestOperationsObserverDebug: 41.903 sec, +41.903 sec -- end
+

@@ -3065,6 +3065,36 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-203.log",
       "requirement": "REQ-156"
+    },
+    {
+      "id": "G-204",
+      "title": "Add-friend sheet states",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a link to a person WHEN opened THEN Add / Request sent (Cancel) / Accept / Already friends reflect the real state; an unknown id shows 'We couldn't find that person'"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-204 FrisFocusUITests/FriendsUITests/testAddFriendSheetStates",
+      "owner": "agent",
+      "priority": 204,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-204.log",
+      "requirement": "REQ-158"
+    },
+    {
+      "id": "G-205",
+      "title": "Contacts matching is hashed",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN contacts permission WHEN matching runs THEN both emails and phone numbers leave the device only as hashes"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-205 FrisFocusTests/ContactsMatchTests/testEmailsAndPhonesHashed",
+      "owner": "agent",
+      "priority": 205,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-205.log",
+      "requirement": "REQ-159"
     }
   ],
   "vision_sources": [
@@ -5289,9 +5319,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-158 FrisFocusUITests/FriendsUITests/testAddFriendSheetStates",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-158.log"
     },
     {
       "id": "REQ-159",
@@ -5303,9 +5333,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-159 FrisFocusTests/ContactsMatchTests/testEmailsAndPhonesHashed",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-159.log"
     },
     {
       "id": "REQ-160",

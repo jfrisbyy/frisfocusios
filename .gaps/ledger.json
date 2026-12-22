@@ -2029,5 +2029,35 @@
     "requirement": "REQ-155",
     "title": "Find and add by username",
     "verify_command": "bash scripts/verify/ios.sh G-202 FrisFocusUITests/FriendsUITests/testSearchAdd"
+  },
+  "G-203": {
+    "acceptance_criteria": [
+      "GIVEN Invite friends WHEN opened THEN share link, QR code and copy link work and carry the person's id"
+    ],
+    "id": "G-203",
+    "owner": "agent",
+    "requirement": "REQ-156",
+    "title": "Invite link and QR",
+    "verify_command": "bash scripts/verify/ios.sh G-203 FrisFocusUITests/FriendsUITests/testInviteLinkAndQR"
+  },
+  "G-204": {
+    "acceptance_criteria": [
+      "GIVEN a link to a person WHEN opened THEN Add / Request sent (Cancel) / Accept / Already friends reflect the real state; an unknown id shows 'We couldn't find that person'"
+    ],
+    "id": "G-204",
+    "owner": "agent",
+    "requirement": "REQ-158",
+    "title": "Add-friend sheet states",
+    "verify_command": "bash scripts/verify/ios.sh G-204 FrisFocusUITests/FriendsUITests/testAddFriendSheetStates"
+  },
+  "G-205": {
+    "acceptance_criteria": [
+      "GIVEN contacts permission WHEN matching runs THEN both emails and phone numbers leave the device only as hashes"
+    ],
+    "id": "G-205",
+    "owner": "agent",
+    "requirement": "REQ-159",
+    "title": "Contacts matching is hashed",
+    "verify_command": "bash scripts/verify/ios.sh G-205 FrisFocusTests/ContactsMatchTests/testEmailsAndPhonesHashed"
   }
 }

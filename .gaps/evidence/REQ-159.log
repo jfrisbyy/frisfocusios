@@ -1,0 +1,21 @@
+# finish-gaps evidence
+gap: REQ-159
+command: bash scripts/verify/ios.sh REQ-159 FrisFocusTests/ContactsMatchTests/testEmailsAndPhonesHashed
+command_sha256: 874edbe578221557354fc334d6bfbb2d34444ef9edd258471df9bb1b1a088373
+commit: 384dad8f6fed1815d448343410b3a5c2ca7919ab
+tree: 9d123fca58fdaf851d4a6a277e250f3e2d3aa911
+started: 2026-12-22T17:58:56+00:00
+finished: 2026-12-22T18:00:07+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/REQ-159.xcresult
+
+Testing started
+passed: FrisFocusTests/ContactsMatchTests/testEmailsAndPhonesHashed
+
+2026-12-22 13:00:03.524 xcodebuild[65887:6375238] [MT] IDETestOperationsObserverDebug: 52.061 elapsed -- Testing started completed.
+2026-12-22 13:00:03.524 xcodebuild[65887:6375238] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 13:00:03.524 xcodebuild[65887:6375238] [MT] IDETestOperationsObserverDebug: 52.061 sec, +52.061 sec -- end
+

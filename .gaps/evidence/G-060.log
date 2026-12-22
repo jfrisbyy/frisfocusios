@@ -2,30 +2,12 @@
 gap: G-060
 command: bash scripts/verify/ios.sh G-060 FrisFocusUITests/OnboardingUITests/testForkIsLandingWithoutSeason
 command_sha256: 7f3c7df4910b504c2fdf5baefcfa9f3a76d03ce71b1e62b40d7b0c1191a0517a
-commit: 6fd1d4f7b074fbe7cbf16ebd9e2ab9fc6a1f050e
-tree: b0dc86a589e82b28bb0098aa285ea07c530bf347
-started: 2026-12-22T16:11:04+00:00
-finished: 2026-12-22T16:12:56+00:00
-exit_code: 0
-timed_out: false
+commit: 384dad8f6fed1815d448343410b3a5c2ca7919ab
+tree: 9d123fca58fdaf851d4a6a277e250f3e2d3aa911
+started: 2026-12-22T17:58:17+00:00
+finished: 2026-12-22T17:58:32+00:00
+exit_code: 124
+timed_out: true
 --- output ---
-Writing result bundle at path:
-	/Users/jordanfrisby/frisfocusios/.gaps/evidence/G-060.xcresult
 
-Testing started
-passed: FrisFocusUITests/OnboardingUITests/testForkIsLandingWithoutSeason
-
-2026-12-22 11:12:03.845 xcodebuild[83785:5520893] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-22 11:12:03.845 xcodebuild[83785:5520893] [MT] IDELaunchParametersSnapshot: no debugger version
-2026-12-22 11:12:16.012 xcodebuild[83785:5520893] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-22 11:12:16.012 xcodebuild[83785:5520893] [MT] IDELaunchParametersSnapshot: no debugger version
-2026-12-22 11:12:23.203 xcodebuild[83785:5520893] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-22 11:12:23.203 xcodebuild[83785:5520893] [MT] IDELaunchParametersSnapshot: no debugger version
-2026-12-22 11:12:31.646 xcodebuild[83785:5520893] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-22 11:12:31.646 xcodebuild[83785:5520893] [MT] IDELaunchParametersSnapshot: no debugger version
-2026-12-22 11:12:46.326 xcodebuild[83785:5520893] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-22 11:12:46.326 xcodebuild[83785:5520893] [MT] IDELaunchParametersSnapshot: no debugger version
-2026-12-22 11:12:53.384 xcodebuild[83785:5520893] [MT] IDETestOperationsObserverDebug: 88.862 elapsed -- Testing started completed.
-2026-12-22 11:12:53.384 xcodebuild[83785:5520893] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
-2026-12-22 11:12:53.384 xcodebuild[83785:5520893] [MT] IDETestOperationsObserverDebug: 88.862 sec, +88.862 sec -- end
-
+[finish-gaps] command timed out after 13s

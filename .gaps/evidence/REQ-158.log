@@ -1,0 +1,33 @@
+# finish-gaps evidence
+gap: REQ-158
+command: bash scripts/verify/ios.sh REQ-158 FrisFocusUITests/FriendsUITests/testAddFriendSheetStates
+command_sha256: cf1c412dd92d4d14ad17ed1922a9a9f9f65fa4aadb137b40df59922ccbd1365c
+commit: 384dad8f6fed1815d448343410b3a5c2ca7919ab
+tree: 9d123fca58fdaf851d4a6a277e250f3e2d3aa911
+started: 2026-12-22T17:55:08+00:00
+finished: 2026-12-22T17:57:52+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/REQ-158.xcresult
+
+Testing started
+passed: FrisFocusUITests/FriendsUITests/testAddFriendSheetStates
+
+2026-12-22 12:56:09.823 xcodebuild[59298:6343029] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-22 12:56:09.823 xcodebuild[59298:6343029] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-22 12:56:21.372 xcodebuild[59298:6343029] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-22 12:56:21.372 xcodebuild[59298:6343029] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-22 12:56:41.046 xcodebuild[59298:6343029] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-22 12:56:41.046 xcodebuild[59298:6343029] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-22 12:56:56.750 xcodebuild[59298:6343029] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-22 12:56:56.750 xcodebuild[59298:6343029] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-22 12:57:14.357 xcodebuild[59298:6343029] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-22 12:57:14.357 xcodebuild[59298:6343029] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-22 12:57:29.454 xcodebuild[59298:6343029] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-22 12:57:29.454 xcodebuild[59298:6343029] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-22 12:57:48.735 xcodebuild[59298:6343029] [MT] IDETestOperationsObserverDebug: 141.417 elapsed -- Testing started completed.
+2026-12-22 12:57:48.735 xcodebuild[59298:6343029] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 12:57:48.735 xcodebuild[59298:6343029] [MT] IDETestOperationsObserverDebug: 141.417 sec, +141.417 sec -- end
+
