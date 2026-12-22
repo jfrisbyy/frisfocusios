@@ -130,11 +130,14 @@ extension Store {
 
         for dayOffset in 0...1 {
             guard let day = cal.date(byAdding: .day, value: dayOffset, to: cal.startOfDay(for: now)) else { continue }
-            let pinned = tasksPinned(on: day)
+            // Only items worth the person's threshold ("Remind me about
+            // items worth N+", Scoring settings) ever drive a reminder.
+            let threshold = reminderValueThreshold
+            let pinned = tasksPinned(on: day).filter { $0.nominalValue >= threshold }
             let doneIds = completedTaskIds(on: day)
             let unfinished = pinned.filter { !doneIds.contains($0.id) }
             let openTodos = todos.filter { todo in
-                guard todo.pointValue != nil, todo.completedAt == nil,
+                guard let points = todo.pointValue, points >= threshold, todo.completedAt == nil,
                       let due = todo.dueDate else { return false }
                 return cal.isDate(due, inSameDayAs: day)
             }
