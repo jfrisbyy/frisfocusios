@@ -1,0 +1,25 @@
+# finish-gaps evidence
+gap: REQ-349
+command: bash scripts/verify/ios.sh REQ-349 FrisFocusUITests/SeasonUITests/testInvitationCardCTA
+command_sha256: 42c0722bd927081de27320913c978f00550bbb767dd7cafe08d344e67800b0bd
+commit: e0767c0b00a6a5815bae62048bf653f7d75dc8c8
+tree: ea4a6b012bf85544b6dbf813506b7805b272d0fc
+started: 2026-12-22T22:31:16+00:00
+finished: 2026-12-22T22:32:01+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/REQ-349.xcresult
+
+Testing started
+passed: FrisFocusUITests/SeasonUITests/testInvitationCardCTA
+
+2026-12-22 17:31:36.236 xcodebuild[18321:7755922] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-22 17:31:36.236 xcodebuild[18321:7755922] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-22 17:31:48.454 xcodebuild[18321:7755922] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-22 17:31:48.454 xcodebuild[18321:7755922] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-22 17:31:58.388 xcodebuild[18321:7755922] [MT] IDETestOperationsObserverDebug: 37.217 elapsed -- Testing started completed.
+2026-12-22 17:31:58.388 xcodebuild[18321:7755922] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 17:31:58.388 xcodebuild[18321:7755922] [MT] IDETestOperationsObserverDebug: 37.217 sec, +37.217 sec -- end
+

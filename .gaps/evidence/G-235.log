@@ -1,0 +1,21 @@
+# finish-gaps evidence
+gap: G-235
+command: bash scripts/verify/ios.sh G-235 FrisFocusTests/SeasonSyncTests/testSnapshotFallback
+command_sha256: 5f1170da1ba390c51b1ea1e814a129b2fe14df5d8d268dad748cc7bd3eef7eb4
+commit: e0767c0b00a6a5815bae62048bf653f7d75dc8c8
+tree: ea4a6b012bf85544b6dbf813506b7805b272d0fc
+started: 2026-12-22T22:32:01+00:00
+finished: 2026-12-22T22:33:16+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/G-235.xcresult
+
+Testing started
+passed: FrisFocusTests/SeasonSyncTests/testSnapshotFallback
+
+2026-12-22 17:33:13.446 xcodebuild[18886:7761048] [MT] IDETestOperationsObserverDebug: 67.431 elapsed -- Testing started completed.
+2026-12-22 17:33:13.446 xcodebuild[18886:7761048] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 17:33:13.446 xcodebuild[18886:7761048] [MT] IDETestOperationsObserverDebug: 67.431 sec, +67.431 sec -- end
+

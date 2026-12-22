@@ -3516,6 +3516,51 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-233.log",
       "requirement": "REQ-348"
+    },
+    {
+      "id": "G-234",
+      "title": "Season invitation card actions",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN the invitation card WHEN its CTA is tapped THEN it opens season setup or a Task Tune scoped to the observed task or area"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-234 FrisFocusUITests/SeasonUITests/testInvitationCardCTA",
+      "owner": "agent",
+      "priority": 234,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-234.log",
+      "requirement": "REQ-349"
+    },
+    {
+      "id": "G-235",
+      "title": "On-device season snapshot is a fallback",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN the primary season store is unreadable and the cloud is unreachable WHEN the app launches THEN the latest on-device snapshot is loaded and nothing is uploaded over the cloud copy"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-235 FrisFocusTests/SeasonSyncTests/testSnapshotFallback",
+      "owner": "agent",
+      "priority": 235,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-235.log",
+      "requirement": "REQ-350"
+    },
+    {
+      "id": "G-236",
+      "title": "One circle surface",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a circle WHEN reached from the Friends page, Profile → Circles, or a push THEN the same detail screen opens with the same capabilities"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-236 FrisFocusUITests/CirclesUITests/testSingleSurfaceFromEveryEntry",
+      "owner": "agent",
+      "priority": 236,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-236.log",
+      "requirement": "REQ-173"
     }
   ],
   "vision_sources": [
@@ -5951,9 +5996,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-173 FrisFocusUITests/CirclesUITests/testSingleSurfaceFromEveryEntry",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-173.log"
     },
     {
       "id": "REQ-174",
@@ -8426,9 +8471,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-349 FrisFocusUITests/SeasonUITests/testInvitationCardCTA",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-349.log"
     },
     {
       "id": "REQ-350",
@@ -8440,9 +8485,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-350 FrisFocusTests/SeasonSyncTests/testSnapshotFallback",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-350.log"
     },
     {
       "id": "REQ-351",
