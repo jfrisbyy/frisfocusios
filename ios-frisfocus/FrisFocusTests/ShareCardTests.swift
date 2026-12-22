@@ -98,4 +98,53 @@ final class ShareCardTests: XCTestCase {
         XCTAssertNotNil(without)
         XCTAssertNotEqual(withLine?.pngData(), without?.pngData(), "the outside render must draw the attribution line")
     }
+
+    // MARK: REQ-338
+
+    func testMilestoneOverlayToggles() {
+        // The card's only toggles: journey strip, steps/LANDED, season name, timeline.
+        let toggles = Mirror(reflecting: MilestoneShareOptions()).children.compactMap(\.label).sorted()
+        XCTAssertEqual(toggles, ["showJourneyStrip", "showProgress", "showSeasonName", "showTimeline"])
+
+        for landed in [false, true] {
+            let ctx = context(landed: landed)
+            for options in allOptions {
+                let parts = ctx.cardParts(options: options, mode: ShareDestination.inApp.overlayMode, username: username)
+                var expected: [MilestoneCardPart.Kind] = []
+                if options.showJourneyStrip { expected.append(.journeyStrip) }
+                expected += [.flag, .eyebrow, .title]
+                if options.showProgress { expected.append(landed ? .landedStamp : .progress) }
+                if options.showSeasonName { expected.append(.seasonName) }
+                if options.showTimeline { expected.append(.timeline) }
+                XCTAssertEqual(parts.map(\.kind), expected, "landed \(landed), options \(options)")
+
+                XCTAssertEqual(parts.first { $0.kind == .title }?.text, "Finish the record")
+                if options.showJourneyStrip {
+                    XCTAssertEqual(parts.first { $0.kind == .journeyStrip }, .journeyStrip(count: 2))
+                }
+                if options.showProgress {
+                    XCTAssertEqual(parts.first { $0.kind == (landed ? .landedStamp : .progress) }?.text,
+                                   landed ? "LANDED" : "3 OF 5 STEPS")
+                }
+                if options.showSeasonName {
+                    XCTAssertEqual(parts.first { $0.kind == .seasonName }?.text, "Album Season")
+                }
+                if options.showTimeline {
+                    let line = parts.first { $0.kind == .timeline }?.text ?? ""
+                    XCTAssertTrue(landed ? line.contains("LANDED") : line == "AIMED AT OCT 12", line)
+                    XCTAssertFalse(line.contains("WEEK"), "milestones use a target date, not a target week")
+                }
+                for part in parts {
+                    XCTAssertFalse((part.text ?? "").contains("437"))
+                    XCTAssertFalse((part.text ?? "").uppercased().contains("PTS"))
+                }
+            }
+        }
+
+        // Without journey photos there is no strip, even when it's on.
+        var noThumbs = context(landed: false)
+        noThumbs.journeyThumbs = []
+        XCTAssertFalse(noThumbs.cardParts(options: MilestoneShareOptions(), mode: .composing, username: username)
+            .contains { $0.kind == .journeyStrip })
+    }
 }
