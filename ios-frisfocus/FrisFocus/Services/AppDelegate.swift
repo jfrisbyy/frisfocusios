@@ -34,6 +34,12 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
         if let userInfo = launchOptions?[.remoteNotification] as? [AnyHashable: Any] {
             notifications.handleTap(userInfo: userInfo)
         }
+        #if DEBUG
+        // UI tests: the same cold-launch tap, with the test's payload.
+        if let userInfo = HarnessLinks.launchPushPayload {
+            notifications.handleTap(userInfo: userInfo)
+        }
+        #endif
         return true
     }
 
