@@ -343,6 +343,8 @@ struct SeasonStatsView: View {
         .padding(10)
         .background(Color.white.opacity(0.06))
         .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("stats.season.\(label)")
     }
 
     private var averagePerDay: Int {
