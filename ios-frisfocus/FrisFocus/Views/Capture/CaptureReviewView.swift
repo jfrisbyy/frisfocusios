@@ -1926,14 +1926,8 @@ struct CaptureReviewView: View {
 
         var savedCount = 0
         if let media = pendingAttach {
-            for target in pinTargets {
-                switch target {
-                case .milestone(let id): if store.attachProof(media, toMilestone: id) { savedCount += 1 }
-                case .note(let id): if store.attachProof(media, toNote: id) { savedCount += 1 }
-                case .task(let id): if store.attachProof(media, toTaskId: id) { savedCount += 1 }
-                case .todo(let id): if store.attachProof(media, toTodoId: id) { savedCount += 1 }
-                case .cameraRoll: break
-                }
+            for target in pinTargets where store.attachProof(media, to: target) {
+                savedCount += 1
             }
         }
 

@@ -1394,15 +1394,7 @@ struct SharePreviewView: View {
         var pinLabels: [String] = []
         if let media = pendingAttach {
             for target in pinTargets {
-                let ok: Bool
-                switch target {
-                case .milestone(let id): ok = store.attachProof(media, toMilestone: id)
-                case .note(let id): ok = store.attachProof(media, toNote: id)
-                case .task(let id): ok = store.attachProof(media, toTaskId: id)
-                case .todo(let id): ok = store.attachProof(media, toTodoId: id)
-                case .cameraRoll: ok = false
-                }
-                if ok {
+                if store.attachProof(media, to: target) {
                     savedCount += 1
                     if let label = store.proofTargetLabel(target) { pinLabels.append(label) }
                     // The real id, not just the name. Linking by display

@@ -55,3 +55,28 @@ enum ProofAttachTarget: Equatable, Hashable {
     /// Save the composed card straight to the device photo library.
     case cameraRoll
 }
+
+/// The attach picker's ticks. Whatever the proof is already pinned to
+/// (a task or to-do whose sticker is on the card) starts ticked and
+/// locked: it can't be unticked, and saving only writes what's new.
+struct ProofAttachSelection: Equatable {
+    let alreadyAttached: Set<ProofAttachTarget>
+    private(set) var selected: Set<ProofAttachTarget>
+
+    init(alreadyAttached: Set<ProofAttachTarget> = []) {
+        self.alreadyAttached = alreadyAttached
+        self.selected = alreadyAttached
+    }
+
+    func isLocked(_ target: ProofAttachTarget) -> Bool { alreadyAttached.contains(target) }
+    func isSelected(_ target: ProofAttachTarget) -> Bool { selected.contains(target) }
+
+    /// Tick or untick a destination; a locked one never moves.
+    mutating func toggle(_ target: ProofAttachTarget) {
+        guard !isLocked(target) else { return }
+        if selected.contains(target) { selected.remove(target) } else { selected.insert(target) }
+    }
+
+    /// The destinations a save should write: ticked and not already pinned.
+    var newTargets: Set<ProofAttachTarget> { selected.subtracting(alreadyAttached) }
+}
