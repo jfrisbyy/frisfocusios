@@ -704,6 +704,14 @@ final class SeasonSyncService {
     /// retries naturally.
     func pushSeasonCard() async {
         guard let myUserId, let store else { return }
+        // Same startup gate as the slices: a card built from a phone
+        // whose cloud copy isn't confirmed yet (a damaged store running
+        // on its snapshot, a fresh install) never goes out. The flush
+        // after the restore publishes it.
+        guard restoreConfirmed else {
+            Log.seasonSync.debug("season card push skipped — cloud restore not yet confirmed")
+            return
+        }
         // Content-aware guard: never publish an empty card over a
         // friend-visible one that still has content. Only overwrite with
         // an empty card once we've confirmed the cloud card is also empty.
