@@ -207,4 +207,60 @@ final class MilestoneTests: StubTestCase {
         XCTAssertEqual(store.milestonePage(for: m.id), .gone)
         XCTAssertEqual(MilestonePage.goneTitle, "This milestone is gone")
     }
+
+    // MARK: REQ-337
+
+    func testStillSyncingPlaceholder() async throws {
+        signIn()
+
+        // The account's season, saved from another phone: a milestone with
+        // a journey photo that lives only in the bucket so far.
+        var season = Store.seedSeason()
+        season.name = "Album Season"
+        let filename = "milestone-photo-\(UUID().uuidString.lowercased()).jpg"
+        let photo = MilestoneAttachment(kind: .photo, filename: filename)
+        season.milestones[0].attachments = [photo]
+        let milestoneId = season.milestones[0].id
+        let docs = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
+        try? FileManager.default.removeItem(at: docs.appendingPathComponent(filename))
+
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 1
+        let jpeg = try XCTUnwrap(UIGraphicsImageRenderer(size: CGSize(width: 40, height: 40), format: format).image { ctx in
+            UIColor.systemTeal.setFill()
+            ctx.fill(CGRect(x: 0, y: 0, width: 40, height: 40))
+        }.jpegData(compressionQuality: 0.9))
+        backend.putBlob("note-media", "\(TestHarness.meId)/\(filename)", jpeg)
+        backend.insert("season_sync", [
+            ["user_id": TestHarness.meId, "slice_key": "season", "payload": try encode(season),
+             "updated_at": StubBackend.iso(Date().addingTimeInterval(-60))],
+        ])
+        // The download is slow, so the in-between state is visible.
+        backend.delay(filename, seconds: 2)
+
+        let store = Store()
+        store.wipeForAccountChange()
+        store.appMode = .clean
+        let sync = SeasonSyncService()
+        await sync.start(myUserId: TestHarness.meId, store: store)
+
+        // Detail opens before the photo has arrived: "Still syncing…" in its place.
+        let attachment = try XCTUnwrap(store.milestone(by: milestoneId)?.attachments.first)
+        XCTAssertEqual(attachment.filename, filename)
+        XCTAssertEqual(MilestoneMediaStore.presence(of: attachment), .stillSyncing)
+        XCTAssertEqual(MilestoneMediaStore.stillSyncingText, "Still syncing…")
+        XCTAssertNil(MilestoneMediaStore.image(for: attachment))
+        let arrivalsBefore = MilestoneMediaArrivals.shared.version
+
+        // Then the media once it arrives — and the page is told to redraw.
+        await waitUntil("the journey photo to arrive") {
+            MilestoneMediaStore.presence(of: attachment) == .onDevice
+                && MilestoneMediaArrivals.shared.version > arrivalsBefore
+        }
+        let shown = try XCTUnwrap(MilestoneMediaStore.image(for: attachment))
+        XCTAssertEqual(shown.size.width * shown.scale, 40, accuracy: 0.5)
+        XCTAssertEqual(try Data(contentsOf: docs.appendingPathComponent(filename)), jpeg)
+
+        try? FileManager.default.removeItem(at: docs.appendingPathComponent(filename))
+    }
 }

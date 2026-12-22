@@ -49,9 +49,10 @@ struct MilestoneDetailView: View {
         ZStack {
             Theme.paperCream.ignoresSafeArea()
 
-            if let milestone = store.milestone(by: milestoneId) {
+            switch store.milestonePage(for: milestoneId) {
+            case .present(let milestone):
                 content(for: milestone)
-            } else {
+            case .gone:
                 missingState
             }
 
@@ -456,10 +457,7 @@ struct MilestoneDetailView: View {
                 .accessibilityLabel("Capture a proof")
                 .accessibilityHint("Opens the proof camera — post it, or just save it to this journey")
 
-                PhotosPicker(selection: $photoItem, matching: .images) {
-                    journeyAddLabel("photo", systemImage: "photo")
-                }
-                .buttonStyle(.plain)
+                journeyPhotoPicker
 
                 Button {
                     UIImpactFeedbackGenerator(style: .light).impactOccurred()
@@ -468,6 +466,7 @@ struct MilestoneDetailView: View {
                     journeyAddLabel("voice memo", systemImage: "mic")
                 }
                 .buttonStyle(.plain)
+                .accessibilityLabel("Record a voice memo")
 
                 Spacer(minLength: 0)
             }
@@ -476,6 +475,35 @@ struct MilestoneDetailView: View {
         } header: {
             sectionHeader("Journey")
         }
+    }
+
+    @ViewBuilder
+    private var journeyPhotoPicker: some View {
+        #if DEBUG
+        if HarnessMedia.stubPhotos {
+            // The system picker runs out of process; under the UI
+            // harness a picked image comes straight into the same import.
+            Button {
+                store.addMilestonePhoto(HarnessMedia.still(size: CGSize(width: 600, height: 800)), to: milestoneId)
+            } label: {
+                journeyAddLabel("photo", systemImage: "photo")
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Add a photo")
+        } else {
+            libraryPhotoPicker
+        }
+        #else
+        libraryPhotoPicker
+        #endif
+    }
+
+    private var libraryPhotoPicker: some View {
+        PhotosPicker(selection: $photoItem, matching: .images) {
+            journeyAddLabel("photo", systemImage: "photo")
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("Add a photo")
     }
 
     @ViewBuilder
@@ -497,6 +525,35 @@ struct MilestoneDetailView: View {
 
     @ViewBuilder
     private func journeyRow(_ attachment: MilestoneAttachment) -> some View {
+        if MilestoneMediaStore.presence(of: attachment) == .stillSyncing {
+            // Referenced by the synced season, not on this phone yet —
+            // the row fills in by itself when the file lands.
+            HStack(spacing: 12) {
+                ProgressView()
+                    .frame(width: 52, height: 52)
+                    .background(
+                        RoundedRectangle(cornerRadius: 7, style: .continuous)
+                            .fill(Color(.secondarySystemBackground))
+                    )
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(MilestoneMediaStore.stillSyncingText)
+                        .font(.sans(13, weight: .medium))
+                        .foregroundStyle(Theme.textPrimary.opacity(0.7))
+                    Text(journeyDateText(attachment.createdAt))
+                        .font(.sans(11, weight: .regular))
+                        .foregroundStyle(Theme.textPrimary.opacity(0.5))
+                }
+                Spacer()
+            }
+            .accessibilityElement(children: .combine)
+            .accessibilityIdentifier("milestone.journey.syncing")
+        } else {
+            journeyMediaRow(attachment)
+        }
+    }
+
+    @ViewBuilder
+    private func journeyMediaRow(_ attachment: MilestoneAttachment) -> some View {
         switch attachment.kind {
         case .photo, .video:
             Button {
@@ -586,6 +643,7 @@ struct MilestoneDetailView: View {
                     journeyAddLabel("link a note", systemImage: "link")
                 }
                 .buttonStyle(.plain)
+                .accessibilityLabel("Link a note")
 
                 Button {
                     UIImpactFeedbackGenerator(style: .light).impactOccurred()
@@ -594,6 +652,7 @@ struct MilestoneDetailView: View {
                     journeyAddLabel("new note", systemImage: "square.and.pencil")
                 }
                 .buttonStyle(.plain)
+                .accessibilityLabel("Write a new note")
 
                 Spacer(minLength: 0)
             }
@@ -831,6 +890,7 @@ struct MilestoneDetailView: View {
                         .foregroundStyle(Theme.textPrimary.opacity(0.55))
                 }
                 .buttonStyle(.plain)
+                .accessibilityLabel(trailing)
             }
         }
         .textCase(nil)
@@ -843,10 +903,10 @@ struct MilestoneDetailView: View {
             Image(systemName: "flag.slash")
                 .font(.system(size: 30, weight: .light))
                 .foregroundStyle(Theme.textTertiary)
-            Text("This milestone is gone")
+            Text(MilestonePage.goneTitle)
                 .font(.serif(18, weight: .medium))
                 .foregroundStyle(Theme.textPrimary)
-            Text("It may have been removed on another device.")
+            Text(MilestonePage.goneDetail)
                 .font(.sans(13, weight: .regular))
                 .foregroundStyle(Theme.textSecondary)
         }
