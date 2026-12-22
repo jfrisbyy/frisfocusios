@@ -66,6 +66,7 @@ enum HarnessProbe {
                     "category": t.category.rawValue,
                     "value": t.pointValue,
                     "pinned": t.pinSchedule != .none,
+                    "partOfDay": t.partOfDay.rawValue,
                 ]
             },
             "todaysPlanCount": store.todaysPlan.count,
@@ -76,6 +77,17 @@ enum HarnessProbe {
                 ["username": p.username ?? NSNull(), "avatarUrl": p.avatarUrl ?? NSNull()]
             } ?? NSNull(),
             "serverProfile": serverProfile(auth?.user?.id) ?? NSNull(),
+            "todayScore": store.todayScore,
+            "agendaIsDefault": store.agendaIsDefaultDayView,
+            "boosters": store.boosters.map { b -> [String: Any] in
+                ["name": b.name, "threshold": b.threshold, "bonus": b.bonusPoints]
+            },
+            "avoidance": store.avoidanceItems.map { a -> [String: Any] in
+                ["name": a.name, "points": a.pointsPerOccurrence, "count": store.avoidanceCountInWindow(for: a)]
+            },
+            "trains": store.habitTrains.map { t -> [String: Any] in
+                ["name": t.name, "bonus": t.bonusPoints, "steps": t.steps.count]
+            },
         ]
         guard let data = try? JSONSerialization.data(withJSONObject: obj, options: [.sortedKeys]) else { return "{}" }
         return String(decoding: data, as: UTF8.self)

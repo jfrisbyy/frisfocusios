@@ -200,4 +200,34 @@ final class PlanUITests: XCTestCase {
         // 4 + 6 landed on today's score.
         XCTAssertTrue(score(app).hasPrefix("10 of"), "score: \(score(app))")
     }
+
+    // MARK: REQ-079
+
+    func testEmptyPlanCTA() {
+        let app = XCUIApplication.harness("emptyPlan")
+        app.launch()
+        app.buttons["sun.scoreBand"].firstMatch.waitToAppear(15)
+
+        // Nothing pinned today: the dashed invitation stands in for the plan.
+        let cta = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Today's Plan is empty.")).firstMatch
+        reveal(cta, in: app)
+        XCTAssertTrue(cta.label.contains("Your tasks live in your season"), cta.label)
+        XCTAssertTrue(app.staticTexts["Your tasks live in your season. Pin the ones you want to focus on today."].exists)
+        XCTAssertFalse(row(app, "Lift — push day").exists, "nothing on the plan yet")
+
+        // It opens the season's library, ready to pin from.
+        cta.tap()
+        app.navigationBars["Add to today"].waitToAppear()
+        let pin = app.buttons["Pin Lift — push day to today"].firstMatch
+        XCTAssertTrue(pin.waitForExistence(timeout: 5), "the season's tasks are offered")
+        XCTAssertTrue(app.buttons["Pin Ship v2 onboarding to TestFlight to today"].exists)
+        pin.tap()
+        XCTAssertTrue(app.buttons["Lift — push day already on today"].waitForExistence(timeout: 5))
+        app.buttons["Done"].firstMatch.tap()
+        app.navigationBars["Add to today"].waitToVanish()
+
+        // The pinned task is on today and the invitation steps aside.
+        reveal(row(app, "Lift — push day"), in: app)
+        XCTAssertFalse(cta.exists, "a plan with something on it needs no invitation")
+    }
 }
