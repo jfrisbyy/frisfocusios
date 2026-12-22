@@ -3776,6 +3776,66 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-250.log",
       "requirement": "REQ-191"
+    },
+    {
+      "id": "G-251",
+      "title": "Governance permissions are enforced and synced",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN owner, admin and member WHEN promote/demote, visibility, join rule, blurb and header photo are changed THEN only owner/admin succeed (only the owner deletes the circle), the database refuses others, and another member's device shows the change after refresh"
+      ],
+      "verify_command": "bash scripts/verify/sql.sh backend/tests/sql/circle_governance.sql && bash scripts/verify/ios.sh G-251 FrisFocusTests/CircleGovernanceSyncTests/testRolesAndSettingsSync",
+      "owner": "agent",
+      "priority": 251,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-251.log",
+      "requirement": "REQ-357"
+    },
+    {
+      "id": "G-252",
+      "title": "A time-boxed circle closes when its window ends",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a time-boxed circle WHEN its end date passes THEN new check-offs, contributions and clips are refused (app and database) and the circle stays readable in Our story"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-252 FrisFocusTests/CircleWindowTests/testClosedAfterWindow && bash scripts/verify/sql.sh backend/tests/sql/circle_window.sql",
+      "owner": "agent",
+      "priority": 252,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-252.log",
+      "requirement": "REQ-388"
+    },
+    {
+      "id": "G-253",
+      "title": "Closing card for a time-boxed circle",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a circle whose window just ended WHEN a member next opens the app THEN a closing card shows each member's days kept side by side with no ranking, once"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-253 FrisFocusUITests/CirclesUITests/testClosingCard",
+      "owner": "agent",
+      "priority": 253,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-253.log",
+      "requirement": "REQ-389"
+    },
+    {
+      "id": "G-254",
+      "title": "Owner extends or restarts a closed circle",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a closed time-boxed circle WHEN the owner extends the window or restarts it THEN it reopens for everyone with the new dates; members cannot do this"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-254 FrisFocusUITests/CirclesUITests/testExtendRestart",
+      "owner": "agent",
+      "priority": 254,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-254.log",
+      "requirement": "REQ-390"
     }
   ],
   "vision_sources": [
@@ -8798,9 +8858,9 @@
       ],
       "verify_command": "bash scripts/verify/sql.sh backend/tests/sql/circle_governance.sql && bash scripts/verify/ios.sh REQ-357 FrisFocusTests/CircleGovernanceSyncTests/testRolesAndSettingsSync",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-357.log"
     },
     {
       "id": "REQ-358",
@@ -9232,9 +9292,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-388 FrisFocusTests/CircleWindowTests/testClosedAfterWindow && bash scripts/verify/sql.sh backend/tests/sql/circle_window.sql",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-388.log"
     },
     {
       "id": "REQ-389",
@@ -9246,9 +9306,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-389 FrisFocusUITests/CirclesUITests/testClosingCard",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-389.log"
     },
     {
       "id": "REQ-390",
@@ -9260,9 +9320,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-390 FrisFocusUITests/CirclesUITests/testExtendRestart",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-390.log"
     },
     {
       "id": "REQ-391",
