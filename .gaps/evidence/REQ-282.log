@@ -2,22 +2,22 @@
 gap: REQ-282
 command: bash scripts/verify/deno.sh _shared 'auth' && for f in backend/functions/*/index.ts; do case $f in */invite/*|*/_shared/*) continue;; esac; grep -q 'requireAuth(' "$f" || { echo "no requireAuth in $f"; exit 1; }; done
 command_sha256: f63c83fc6c4d3d9ed2dc45e2402add6e27ee1482d662223f7bbd033c740429ec
-commit: f25aaf160068464d9e35fa8421c0581757b97866
-tree: 203ac7c270cb60229de798e937705a9fc072226f
-started: 2026-12-22T14:22:17+00:00
-finished: 2026-12-22T14:22:19+00:00
+commit: 8b21402fc50d9c15f74b71fd7e91699a33d4c237
+tree: 9d123fca58fdaf851d4a6a277e250f3e2d3aa911
+started: 2026-12-22T17:10:15+00:00
+finished: 2026-12-22T17:10:19+00:00
 exit_code: 0
 timed_out: false
 --- output ---
 running 8 tests from ./backend/functions/_shared/auth_test.ts
-auth: valid token returns the sub ... ok (26ms)
-auth: key resolver form is accepted ... ok (7ms)
-auth: missing header throws AuthError ... ok (1ms)
-auth: malformed token throws AuthError ... ok (571µs)
-auth: expired token throws AuthError ... ok (5ms)
-auth: token signed by another key throws AuthError ... ok (4ms)
-auth: token from another issuer throws AuthError ... ok (4ms)
-auth: token without sub throws AuthError ... ok (4ms)
+auth: valid token returns the sub ... ok (63ms)
+auth: key resolver form is accepted ... ok (10ms)
+auth: missing header throws AuthError ... ok (5ms)
+auth: malformed token throws AuthError ... ok (5ms)
+auth: expired token throws AuthError ... ok (19ms)
+auth: token signed by another key throws AuthError ... ok (6ms)
+auth: token from another issuer throws AuthError ... ok (10ms)
+auth: token without sub throws AuthError ... ok (6ms)
 
-ok | 8 passed | 0 failed | 13 filtered out (246ms)
+ok | 8 passed | 0 failed | 13 filtered out (608ms)
 

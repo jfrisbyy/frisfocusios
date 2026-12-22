@@ -1979,5 +1979,45 @@
     "requirement": "REQ-339",
     "title": "Season setup opens from every entry point",
     "verify_command": "bash scripts/verify/ios.sh G-197 FrisFocusUITests/SeasonSetupUITests/testEntryPoints"
+  },
+  "G-198": {
+    "acceptance_criteria": [
+      "GIVEN the season conversation WHEN Skip is tapped THEN a starter board opens in review, and committing it creates a season"
+    ],
+    "id": "G-198",
+    "owner": "agent",
+    "requirement": "REQ-340",
+    "title": "Skip to a starter board from the conversation",
+    "verify_command": "bash scripts/verify/ios.sh G-198 FrisFocusUITests/SeasonSetupUITests/testSkipToStarterBoard"
+  },
+  "G-199": {
+    "acceptance_criteria": [
+      "GIVEN spoken replies off (default) WHEN a question arrives THEN nothing is spoken; GIVEN it on THEN the question is read aloud and stops when the person starts answering"
+    ],
+    "id": "G-199",
+    "owner": "agent",
+    "requirement": "REQ-341",
+    "title": "Spoken replies are optional",
+    "verify_command": "bash scripts/verify/ios.sh G-199 FrisFocusTests/SeasonSetupVoiceTests/testSpokenRepliesToggle"
+  },
+  "G-200": {
+    "acceptance_criteria": [
+      "GIVEN the naming stage WHEN the service suggests a name THEN it is pre-filled, or 'New Season' if none; the ending read from the conversation is pre-selected and can be changed"
+    ],
+    "id": "G-200",
+    "owner": "agent",
+    "requirement": "REQ-342",
+    "title": "Naming suggests a name and pre-selects the ending",
+    "verify_command": "bash scripts/verify/ios.sh G-200 FrisFocusTests/SeasonSetupNamingTests/testSuggestedNameAndEnding"
+  },
+  "G-201": {
+    "acceptance_criteria": [
+      "GIVEN setup opened WHEN the person has neither spoken nor used the starter board THEN no snapshot is saved; after they have, every exchange saves one; lock-in, Start fresh and Discard each clear it"
+    ],
+    "id": "G-201",
+    "owner": "agent",
+    "requirement": "REQ-343",
+    "title": "Setup snapshot lifecycle",
+    "verify_command": "bash scripts/verify/ios.sh G-201 FrisFocusTests/SeasonSetupResumeTests/testSnapshotOnlyAfterEngagement FrisFocusTests/SeasonSetupResumeTests/testClearedAtLockIn"
   }
 }

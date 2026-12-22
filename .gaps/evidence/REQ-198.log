@@ -2,10 +2,10 @@
 gap: REQ-198
 command: bash scripts/verify/sql.sh backend/tests/sql/golden_hour_schema.sql
 command_sha256: bc67f86329b6d8eab75c02759a2e1c6b33655615755c29794f6d00da8d7fc1b7
-commit: f25aaf160068464d9e35fa8421c0581757b97866
-tree: 203ac7c270cb60229de798e937705a9fc072226f
-started: 2026-12-22T14:21:15+00:00
-finished: 2026-12-22T14:21:20+00:00
+commit: 8b21402fc50d9c15f74b71fd7e91699a33d4c237
+tree: 9d123fca58fdaf851d4a6a277e250f3e2d3aa911
+started: 2026-12-22T17:08:59+00:00
+finished: 2026-12-22T17:09:02+00:00
 exit_code: 0
 timed_out: false
 --- output ---

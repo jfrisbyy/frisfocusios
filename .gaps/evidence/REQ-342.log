@@ -1,0 +1,21 @@
+# finish-gaps evidence
+gap: REQ-342
+command: bash scripts/verify/ios.sh REQ-342 FrisFocusTests/SeasonSetupNamingTests/testSuggestedNameAndEnding
+command_sha256: ae21f092170163d4f17978002516718bc914cf34b90bbc8f9c3e79ae658a898f
+commit: eb0445eb26e9ca767a8951ebb92be4dade39e879
+tree: b0dc86a589e82b28bb0098aa285ea07c530bf347
+started: 2026-12-22T16:54:30+00:00
+finished: 2026-12-22T16:55:21+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/REQ-342.xcresult
+
+Testing started
+passed: FrisFocusTests/SeasonSetupNamingTests/testSuggestedNameAndEnding
+
+2026-12-22 11:55:16.090 xcodebuild[50739:5878676] [MT] IDETestOperationsObserverDebug: 33.005 elapsed -- Testing started completed.
+2026-12-22 11:55:16.090 xcodebuild[50739:5878676] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 11:55:16.090 xcodebuild[50739:5878676] [MT] IDETestOperationsObserverDebug: 33.005 sec, +33.005 sec -- end
+

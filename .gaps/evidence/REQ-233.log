@@ -2,10 +2,10 @@
 gap: REQ-233
 command: bash scripts/verify/sql.sh backend/tests/sql/story_comments.sql
 command_sha256: b08000ff8320b91966ca9481603f359a4f984ce8a3166cbc5360bd983a1efe44
-commit: f25aaf160068464d9e35fa8421c0581757b97866
-tree: 203ac7c270cb60229de798e937705a9fc072226f
-started: 2026-12-22T14:21:32+00:00
-finished: 2026-12-22T14:21:38+00:00
+commit: 8b21402fc50d9c15f74b71fd7e91699a33d4c237
+tree: 9d123fca58fdaf851d4a6a277e250f3e2d3aa911
+started: 2026-12-22T17:09:13+00:00
+finished: 2026-12-22T17:09:21+00:00
 exit_code: 0
 timed_out: false
 --- output ---

@@ -2,52 +2,52 @@
 gap: REQ-373
 command: for f in delete-account golden-hour-sweep stories-sweep invite moderation season-setup task-tune todays-read send-push; do bash scripts/verify/deno.sh $f 'cors' || exit 1; done
 command_sha256: ec448873ce40ccda602d793d02ce6af108247c2268dd05dcf5d64c074ee094a1
-commit: f25aaf160068464d9e35fa8421c0581757b97866
-tree: 203ac7c270cb60229de798e937705a9fc072226f
-started: 2026-12-22T14:23:50+00:00
-finished: 2026-12-22T14:23:53+00:00
+commit: 8b21402fc50d9c15f74b71fd7e91699a33d4c237
+tree: 9d123fca58fdaf851d4a6a277e250f3e2d3aa911
+started: 2026-12-22T17:11:55+00:00
+finished: 2026-12-22T17:11:58+00:00
 exit_code: 0
 timed_out: false
 --- output ---
 running 2 tests from ./backend/functions/delete-account/index_test.ts
-delete-account cors: OPTIONS without a JWT answers the preflight ... ok (52ms)
-delete-account cors: a POST without a JWT is 401 and still carries CORS headers ... ok (611µs)
+delete-account cors: OPTIONS without a JWT answers the preflight ... ok (36ms)
+delete-account cors: a POST without a JWT is 401 and still carries CORS headers ... ok (420µs)
 
-ok | 2 passed | 0 failed | 5 filtered out (180ms)
+ok | 2 passed | 0 failed | 5 filtered out (135ms)
 running 1 test from ./backend/functions/golden-hour-sweep/index_test.ts
-cors: OPTIONS preflight with no JWT answers 2xx with CORS headers ... ok (12ms)
+cors: OPTIONS preflight with no JWT answers 2xx with CORS headers ... ok (11ms)
 
-ok | 1 passed | 0 failed | 4 filtered out (17ms)
+ok | 1 passed | 0 failed | 4 filtered out (14ms)
 running 1 test from ./backend/functions/stories-sweep/index_test.ts
-cors: OPTIONS preflight with no JWT answers 2xx with CORS headers ... ok (17ms)
+cors: OPTIONS preflight with no JWT answers 2xx with CORS headers ... ok (7ms)
 
-ok | 1 passed | 0 failed (24ms)
+ok | 1 passed | 0 failed (10ms)
 running 1 test from ./backend/functions/invite/index_test.ts
-invite cors: OPTIONS preflight with no JWT returns 2xx with CORS headers ... ok (27ms)
+invite cors: OPTIONS preflight with no JWT returns 2xx with CORS headers ... ok (21ms)
 
-ok | 1 passed | 0 failed | 6 filtered out (37ms)
+ok | 1 passed | 0 failed | 6 filtered out (30ms)
 running 1 test from ./backend/functions/moderation/index_test.ts
-cors: OPTIONS preflight with no JWT answers 2xx with CORS headers ... ok (17ms)
+cors: OPTIONS preflight with no JWT answers 2xx with CORS headers ... ok (11ms)
 
-ok | 1 passed | 0 failed | 6 filtered out (26ms)
+ok | 1 passed | 0 failed | 6 filtered out (14ms)
 running 2 tests from ./backend/functions/season-setup/index_test.ts
-cors: OPTIONS with no JWT returns 2xx with the CORS headers ... ok (14ms)
+cors: OPTIONS with no JWT returns 2xx with the CORS headers ... ok (8ms)
 cors: a POST with no JWT is 401 and still carries CORS headers ... ok (1ms)
 
-ok | 2 passed | 0 failed | 11 filtered out (19ms)
+ok | 2 passed | 0 failed | 11 filtered out (13ms)
 running 2 tests from ./backend/functions/task-tune/cors_test.ts
-cors: OPTIONS preflight with no JWT returns 2xx with the CORS headers ... ok (24ms)
-cors: POST with no JWT is 401 Unauthorized and still carries CORS headers ... ok (2ms)
+cors: OPTIONS preflight with no JWT returns 2xx with the CORS headers ... ok (7ms)
+cors: POST with no JWT is 401 Unauthorized and still carries CORS headers ... ok (889µs)
 
-ok | 2 passed | 0 failed | 12 filtered out (254ms)
+ok | 2 passed | 0 failed | 12 filtered out (153ms)
 running 2 tests from ./backend/functions/todays-read/index_test.ts
 cors: OPTIONS with no JWT returns 2xx with allow-origin, -headers and -methods ... ok (12ms)
-cors: a POST without a valid JWT gets 401 with CORS headers ... ok (844µs)
+cors: a POST without a valid JWT gets 401 with CORS headers ... ok (759µs)
 
-ok | 2 passed | 0 failed | 9 filtered out (16ms)
+ok | 2 passed | 0 failed | 9 filtered out (17ms)
 running 2 tests from ./backend/functions/send-push/index_test.ts
-send-push cors: OPTIONS with no JWT answers 2xx with allow headers ... ok (14ms)
-send-push cors: a POST with no JWT is 401 and still carries CORS headers ... ok (2ms)
+send-push cors: OPTIONS with no JWT answers 2xx with allow headers ... ok (9ms)
+send-push cors: a POST with no JWT is 401 and still carries CORS headers ... ok (929µs)
 
-ok | 2 passed | 0 failed | 11 filtered out (79ms)
+ok | 2 passed | 0 failed | 11 filtered out (13ms)
 

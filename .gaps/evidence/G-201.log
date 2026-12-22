@@ -1,0 +1,22 @@
+# finish-gaps evidence
+gap: G-201
+command: bash scripts/verify/ios.sh G-201 FrisFocusTests/SeasonSetupResumeTests/testSnapshotOnlyAfterEngagement FrisFocusTests/SeasonSetupResumeTests/testClearedAtLockIn
+command_sha256: acfed07c6ceb924fca46f9b981f2700a3d6a9796408936c83c79e96cc2049755
+commit: eb0445eb26e9ca767a8951ebb92be4dade39e879
+tree: b0dc86a589e82b28bb0098aa285ea07c530bf347
+started: 2026-12-22T16:55:22+00:00
+finished: 2026-12-22T16:56:15+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/G-201.xcresult
+
+Testing started
+passed: FrisFocusTests/SeasonSetupResumeTests/testSnapshotOnlyAfterEngagement
+passed: FrisFocusTests/SeasonSetupResumeTests/testClearedAtLockIn
+
+2026-12-22 11:56:06.550 xcodebuild[52325:5887964] [MT] IDETestOperationsObserverDebug: 32.369 elapsed -- Testing started completed.
+2026-12-22 11:56:06.550 xcodebuild[52325:5887964] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 11:56:06.550 xcodebuild[52325:5887964] [MT] IDETestOperationsObserverDebug: 32.369 sec, +32.369 sec -- end
+

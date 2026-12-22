@@ -2,10 +2,10 @@
 gap: G-002
 command: bash scripts/verify/sql.sh backend/tests/sql/shim_smoke.sql
 command_sha256: 95734450f4631322a56a2b711e1a476657df5550a05ed39d5d5eeffcd9c46b7f
-commit: e5523e20a91d447e9a845529de08df5bdf5adc83
-tree: b0dc86a589e82b28bb0098aa285ea07c530bf347
-started: 2026-12-22T15:28:27+00:00
-finished: 2026-12-22T15:28:37+00:00
+commit: 8b21402fc50d9c15f74b71fd7e91699a33d4c237
+tree: 9d123fca58fdaf851d4a6a277e250f3e2d3aa911
+started: 2026-12-22T17:12:57+00:00
+finished: 2026-12-22T17:13:02+00:00
 exit_code: 0
 timed_out: false
 --- output ---

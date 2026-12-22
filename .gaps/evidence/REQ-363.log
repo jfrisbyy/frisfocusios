@@ -2,10 +2,10 @@
 gap: REQ-363
 command: bash scripts/verify/sql.sh backend/tests/sql/direct_messages.sql
 command_sha256: fcca01aff3d0706991a19b2bc414c2356d577e9fc12f48022f1e4bc9d49d7dad
-commit: f25aaf160068464d9e35fa8421c0581757b97866
-tree: 203ac7c270cb60229de798e937705a9fc072226f
-started: 2026-12-22T14:23:42+00:00
-finished: 2026-12-22T14:23:48+00:00
+commit: 8b21402fc50d9c15f74b71fd7e91699a33d4c237
+tree: 9d123fca58fdaf851d4a6a277e250f3e2d3aa911
+started: 2026-12-22T17:11:50+00:00
+finished: 2026-12-22T17:11:54+00:00
 exit_code: 0
 timed_out: false
 --- output ---

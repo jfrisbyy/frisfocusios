@@ -2990,6 +2990,51 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-198.log",
       "requirement": "REQ-340"
+    },
+    {
+      "id": "G-199",
+      "title": "Spoken replies are optional",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN spoken replies off (default) WHEN a question arrives THEN nothing is spoken; GIVEN it on THEN the question is read aloud and stops when the person starts answering"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-199 FrisFocusTests/SeasonSetupVoiceTests/testSpokenRepliesToggle",
+      "owner": "agent",
+      "priority": 199,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-199.log",
+      "requirement": "REQ-341"
+    },
+    {
+      "id": "G-200",
+      "title": "Naming suggests a name and pre-selects the ending",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN the naming stage WHEN the service suggests a name THEN it is pre-filled, or 'New Season' if none; the ending read from the conversation is pre-selected and can be changed"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-200 FrisFocusTests/SeasonSetupNamingTests/testSuggestedNameAndEnding",
+      "owner": "agent",
+      "priority": 200,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-200.log",
+      "requirement": "REQ-342"
+    },
+    {
+      "id": "G-201",
+      "title": "Setup snapshot lifecycle",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN setup opened WHEN the person has neither spoken nor used the starter board THEN no snapshot is saved; after they have, every exchange saves one; lock-in, Start fresh and Discard each clear it"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-201 FrisFocusTests/SeasonSetupResumeTests/testSnapshotOnlyAfterEngagement FrisFocusTests/SeasonSetupResumeTests/testClearedAtLockIn",
+      "owner": "agent",
+      "priority": 201,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-201.log",
+      "requirement": "REQ-343"
     }
   ],
   "vision_sources": [
@@ -7788,9 +7833,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-341 FrisFocusTests/SeasonSetupVoiceTests/testSpokenRepliesToggle",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-341.log"
     },
     {
       "id": "REQ-342",
@@ -7802,9 +7847,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-342 FrisFocusTests/SeasonSetupNamingTests/testSuggestedNameAndEnding",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-342.log"
     },
     {
       "id": "REQ-343",
@@ -7816,9 +7861,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-343 FrisFocusTests/SeasonSetupResumeTests/testSnapshotOnlyAfterEngagement FrisFocusTests/SeasonSetupResumeTests/testClearedAtLockIn",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-343.log"
     },
     {
       "id": "REQ-344",

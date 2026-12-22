@@ -2,23 +2,23 @@
 gap: G-015
 command: bash scripts/verify/deno.sh send-push 'delivery'
 command_sha256: 43e9b78ba4940e339eb9bc5bf574e9b81303c39b850e68a9534d3c730e7eff09
-commit: e5523e20a91d447e9a845529de08df5bdf5adc83
-tree: b0dc86a589e82b28bb0098aa285ea07c530bf347
-started: 2026-12-22T15:28:57+00:00
-finished: 2026-12-22T15:28:58+00:00
+commit: 8b21402fc50d9c15f74b71fd7e91699a33d4c237
+tree: 9d123fca58fdaf851d4a6a277e250f3e2d3aa911
+started: 2026-12-22T17:13:14+00:00
+finished: 2026-12-22T17:13:14+00:00
 exit_code: 0
 timed_out: false
 --- output ---
 running 5 tests from ./backend/functions/send-push/index_test.ts
-send-push delivery: badge is unread DMs plus pending friend requests ... ok (13ms)
-send-push delivery: badge is at least 1 when nothing is waiting ... ok (1ms)
-send-push delivery: payload carries the route for the tap ... ok (985µs)
+send-push delivery: badge is unread DMs plus pending friend requests ... ok (8ms)
+send-push delivery: badge is at least 1 when nothing is waiting ... ok (664µs)
+send-push delivery: payload carries the route for the tap ... ok (735µs)
 send-push delivery: tokens answered 410 or BadDeviceToken are deleted, live ones kept ...
 ------- output -------
 APNs send failed (500 InternalServerError) for token tok-flak…
 ----- output end -----
-send-push delivery: tokens answered 410 or BadDeviceToken are deleted, live ones kept ... ok (1ms)
-send-push delivery: a BadDeviceToken that the other environment accepts is kept ... ok (730µs)
+send-push delivery: tokens answered 410 or BadDeviceToken are deleted, live ones kept ... ok (477µs)
+send-push delivery: a BadDeviceToken that the other environment accepts is kept ... ok (218µs)
 
-ok | 5 passed | 0 failed | 8 filtered out (90ms)
+ok | 5 passed | 0 failed | 8 filtered out (13ms)
 

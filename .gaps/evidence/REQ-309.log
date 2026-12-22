@@ -2,10 +2,10 @@
 gap: REQ-309
 command: git ls-files --error-unmatch ios-frisfocus/FrisFocus.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved
 command_sha256: 739b8efe968de84b1213fcc9a9b56334611bc0c77a1b5b0aaa52b5bfa216db26
-commit: f25aaf160068464d9e35fa8421c0581757b97866
-tree: 203ac7c270cb60229de798e937705a9fc072226f
-started: 2026-12-22T14:23:09+00:00
-finished: 2026-12-22T14:23:10+00:00
+commit: 8b21402fc50d9c15f74b71fd7e91699a33d4c237
+tree: 9d123fca58fdaf851d4a6a277e250f3e2d3aa911
+started: 2026-12-22T17:11:26+00:00
+finished: 2026-12-22T17:11:27+00:00
 exit_code: 0
 timed_out: false
 --- output ---

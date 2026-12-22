@@ -1,0 +1,21 @@
+# finish-gaps evidence
+gap: G-199
+command: bash scripts/verify/ios.sh G-199 FrisFocusTests/SeasonSetupVoiceTests/testSpokenRepliesToggle
+command_sha256: 2b30d7a6517aac54fb2cd4dfa05dd0e645227c838e1bb6cd44a34b4acd7c157c
+commit: eb0445eb26e9ca767a8951ebb92be4dade39e879
+tree: b0dc86a589e82b28bb0098aa285ea07c530bf347
+started: 2026-12-22T16:51:55+00:00
+finished: 2026-12-22T16:52:44+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/G-199.xcresult
+
+Testing started
+passed: FrisFocusTests/SeasonSetupVoiceTests/testSpokenRepliesToggle
+
+2026-12-22 11:52:41.442 xcodebuild[46044:5850967] [MT] IDETestOperationsObserverDebug: 37.746 elapsed -- Testing started completed.
+2026-12-22 11:52:41.442 xcodebuild[46044:5850967] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 11:52:41.442 xcodebuild[46044:5850967] [MT] IDETestOperationsObserverDebug: 37.746 sec, +37.746 sec -- end
+

@@ -2,15 +2,15 @@
 gap: G-019
 command: bash scripts/verify/deno.sh stories-sweep 'cors'
 command_sha256: 86a65266010ff66dbf22f93780031fb02473cb2ab5217d1f3a2aaa1f33ebdc5d
-commit: e5523e20a91d447e9a845529de08df5bdf5adc83
-tree: b0dc86a589e82b28bb0098aa285ea07c530bf347
-started: 2026-12-22T15:29:02+00:00
-finished: 2026-12-22T15:29:03+00:00
+commit: 8b21402fc50d9c15f74b71fd7e91699a33d4c237
+tree: 9d123fca58fdaf851d4a6a277e250f3e2d3aa911
+started: 2026-12-22T17:13:16+00:00
+finished: 2026-12-22T17:13:16+00:00
 exit_code: 0
 timed_out: false
 --- output ---
 running 1 test from ./backend/functions/stories-sweep/index_test.ts
-cors: OPTIONS preflight with no JWT answers 2xx with CORS headers ... ok (12ms)
+cors: OPTIONS preflight with no JWT answers 2xx with CORS headers ... ok (8ms)
 
-ok | 1 passed | 0 failed (65ms)
+ok | 1 passed | 0 failed (11ms)
 

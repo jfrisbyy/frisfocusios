@@ -2,15 +2,15 @@
 gap: G-020
 command: bash scripts/verify/deno.sh invite 'cors'
 command_sha256: 2e2747e2e4be5b04ff8e50d426d7f8af8ef75a25c8ddc1245769fbef08fcef57
-commit: e5523e20a91d447e9a845529de08df5bdf5adc83
-tree: b0dc86a589e82b28bb0098aa285ea07c530bf347
-started: 2026-12-22T15:29:03+00:00
-finished: 2026-12-22T15:29:04+00:00
+commit: 8b21402fc50d9c15f74b71fd7e91699a33d4c237
+tree: 9d123fca58fdaf851d4a6a277e250f3e2d3aa911
+started: 2026-12-22T17:13:16+00:00
+finished: 2026-12-22T17:13:17+00:00
 exit_code: 0
 timed_out: false
 --- output ---
 running 1 test from ./backend/functions/invite/index_test.ts
-invite cors: OPTIONS preflight with no JWT returns 2xx with CORS headers ... ok (29ms)
+invite cors: OPTIONS preflight with no JWT returns 2xx with CORS headers ... ok (18ms)
 
-ok | 1 passed | 0 failed | 6 filtered out (46ms)
+ok | 1 passed | 0 failed | 6 filtered out (25ms)
 

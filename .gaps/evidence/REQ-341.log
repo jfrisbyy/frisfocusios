@@ -1,0 +1,21 @@
+# finish-gaps evidence
+gap: REQ-341
+command: bash scripts/verify/ios.sh REQ-341 FrisFocusTests/SeasonSetupVoiceTests/testSpokenRepliesToggle
+command_sha256: be1651833f25f7483b0acfc2f46def4b597afb081340981c04e1d932fbbd4b7d
+commit: eb0445eb26e9ca767a8951ebb92be4dade39e879
+tree: b0dc86a589e82b28bb0098aa285ea07c530bf347
+started: 2026-12-22T16:52:45+00:00
+finished: 2026-12-22T16:53:36+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/REQ-341.xcresult
+
+Testing started
+passed: FrisFocusTests/SeasonSetupVoiceTests/testSpokenRepliesToggle
+
+2026-12-22 11:53:33.217 xcodebuild[47601:5859980] [MT] IDETestOperationsObserverDebug: 37.437 elapsed -- Testing started completed.
+2026-12-22 11:53:33.217 xcodebuild[47601:5859980] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 11:53:33.217 xcodebuild[47601:5859980] [MT] IDETestOperationsObserverDebug: 37.437 sec, +37.437 sec -- end
+

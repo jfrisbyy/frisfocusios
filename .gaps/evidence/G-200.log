@@ -1,0 +1,21 @@
+# finish-gaps evidence
+gap: G-200
+command: bash scripts/verify/ios.sh G-200 FrisFocusTests/SeasonSetupNamingTests/testSuggestedNameAndEnding
+command_sha256: bce5f1c7ec9edcf8a44602437925c9151d706c9913d67f081952d3dd05a3f1ac
+commit: eb0445eb26e9ca767a8951ebb92be4dade39e879
+tree: b0dc86a589e82b28bb0098aa285ea07c530bf347
+started: 2026-12-22T16:53:38+00:00
+finished: 2026-12-22T16:54:30+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/G-200.xcresult
+
+Testing started
+passed: FrisFocusTests/SeasonSetupNamingTests/testSuggestedNameAndEnding
+
+2026-12-22 11:54:24.863 xcodebuild[49193:5869498] [MT] IDETestOperationsObserverDebug: 34.144 elapsed -- Testing started completed.
+2026-12-22 11:54:24.863 xcodebuild[49193:5869498] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 11:54:24.863 xcodebuild[49193:5869498] [MT] IDETestOperationsObserverDebug: 34.144 sec, +34.144 sec -- end
+

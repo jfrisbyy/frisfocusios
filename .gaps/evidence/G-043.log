@@ -2,25 +2,12 @@
 gap: G-043
 command: bash scripts/verify/ios.sh G-043 FrisFocusTests/AccountWipeTests/testSignOutFlushesThenWipes FrisFocusUITests/AccountUITests/testSignOutReturnsToWelcome
 command_sha256: ca1b0829cfcc2d78dd2b216ea056bd2088828216d60b22d5163fa00e0bf02ee6
-commit: e5523e20a91d447e9a845529de08df5bdf5adc83
-tree: b0dc86a589e82b28bb0098aa285ea07c530bf347
-started: 2026-12-22T15:38:20+00:00
-finished: 2026-12-22T15:40:09+00:00
-exit_code: 0
-timed_out: false
+commit: 8b21402fc50d9c15f74b71fd7e91699a33d4c237
+tree: 9d123fca58fdaf851d4a6a277e250f3e2d3aa911
+started: 2026-12-22T17:26:35+00:00
+finished: 2026-12-22T17:27:54+00:00
+exit_code: 124
+timed_out: true
 --- output ---
-Writing result bundle at path:
-	/Users/jordanfrisby/frisfocusios/.gaps/evidence/G-043.xcresult
 
-Testing started
-passed: FrisFocusTests/AccountWipeTests/testSignOutFlushesThenWipes
-passed: FrisFocusUITests/AccountUITests/testSignOutReturnsToWelcome
-
-2026-12-22 10:39:36.662 xcodebuild[29111:5240570] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-22 10:39:36.662 xcodebuild[29111:5240570] [MT] IDELaunchParametersSnapshot: no debugger version
-2026-12-22 10:39:53.718 xcodebuild[29111:5240570] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-22 10:39:53.718 xcodebuild[29111:5240570] [MT] IDELaunchParametersSnapshot: no debugger version
-2026-12-22 10:40:04.981 xcodebuild[29111:5240570] [MT] IDETestOperationsObserverDebug: 82.076 elapsed -- Testing started completed.
-2026-12-22 10:40:04.982 xcodebuild[29111:5240570] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
-2026-12-22 10:40:04.982 xcodebuild[29111:5240570] [MT] IDETestOperationsObserverDebug: 82.076 sec, +82.076 sec -- end
-
+[finish-gaps] command timed out after 78s

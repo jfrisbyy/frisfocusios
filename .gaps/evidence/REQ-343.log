@@ -1,0 +1,22 @@
+# finish-gaps evidence
+gap: REQ-343
+command: bash scripts/verify/ios.sh REQ-343 FrisFocusTests/SeasonSetupResumeTests/testSnapshotOnlyAfterEngagement FrisFocusTests/SeasonSetupResumeTests/testClearedAtLockIn
+command_sha256: 06ebd3332d4d691a0316f81907cbe4b63f047d4d8e212b167e11a087e3e4e8c4
+commit: eb0445eb26e9ca767a8951ebb92be4dade39e879
+tree: b0dc86a589e82b28bb0098aa285ea07c530bf347
+started: 2026-12-22T16:56:17+00:00
+finished: 2026-12-22T16:57:06+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/REQ-343.xcresult
+
+Testing started
+passed: FrisFocusTests/SeasonSetupResumeTests/testSnapshotOnlyAfterEngagement
+passed: FrisFocusTests/SeasonSetupResumeTests/testClearedAtLockIn
+
+2026-12-22 11:57:02.628 xcodebuild[53983:5897606] [MT] IDETestOperationsObserverDebug: 30.944 elapsed -- Testing started completed.
+2026-12-22 11:57:02.628 xcodebuild[53983:5897606] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 11:57:02.628 xcodebuild[53983:5897606] [MT] IDETestOperationsObserverDebug: 30.944 sec, +30.944 sec -- end
+

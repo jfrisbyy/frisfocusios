@@ -2,10 +2,10 @@
 gap: REQ-377
 command: ! grep -q 'PRODUCT_BUNDLE_IDENTIFIER = app.rork' ios-frisfocus/FrisFocus.xcodeproj/project.pbxproj && grep -q 'PRODUCT_BUNDLE_IDENTIFIER = com.frisfocus.app;' ios-frisfocus/FrisFocus.xcodeproj/project.pbxproj
 command_sha256: 3693ec898bf965c8593be60af8d0a1571defc5985f79069c0f35e757e3a030fb
-commit: f25aaf160068464d9e35fa8421c0581757b97866
-tree: 203ac7c270cb60229de798e937705a9fc072226f
-started: 2026-12-22T14:23:55+00:00
-finished: 2026-12-22T14:23:56+00:00
+commit: 8b21402fc50d9c15f74b71fd7e91699a33d4c237
+tree: 9d123fca58fdaf851d4a6a277e250f3e2d3aa911
+started: 2026-12-22T17:11:59+00:00
+finished: 2026-12-22T17:11:59+00:00
 exit_code: 0
 timed_out: false
 --- output ---

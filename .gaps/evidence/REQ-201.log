@@ -2,10 +2,10 @@
 gap: REQ-201
 command: bash scripts/verify/sql.sh backend/tests/sql/golden_hour_posting.sql
 command_sha256: 6197271a1521307da19267ba1a07a74d958c9e0fff4b9f6bf7ab55c82ebca61a
-commit: f25aaf160068464d9e35fa8421c0581757b97866
-tree: 203ac7c270cb60229de798e937705a9fc072226f
-started: 2026-12-22T14:21:20+00:00
-finished: 2026-12-22T14:21:26+00:00
+commit: 8b21402fc50d9c15f74b71fd7e91699a33d4c237
+tree: 9d123fca58fdaf851d4a6a277e250f3e2d3aa911
+started: 2026-12-22T17:09:02+00:00
+finished: 2026-12-22T17:09:09+00:00
 exit_code: 0
 timed_out: false
 --- output ---
