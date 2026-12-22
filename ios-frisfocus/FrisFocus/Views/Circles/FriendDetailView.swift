@@ -332,6 +332,9 @@ struct FriendDetailView: View {
             PactDetailView(pact: pact).environment(store)
         }
         .task { await loadProfileTexture() }
+        #if DEBUG
+        .harnessServerProbe()
+        #endif
     }
 
     // MARK: - Friend-control actions
@@ -429,6 +432,14 @@ struct FriendDetailView: View {
                         showBlockConfirm = true
                     } label: {
                         Label("Block \(friend.displayName)", systemImage: "hand.raised")
+                    }
+                    if relationship == .friends {
+                        Button(role: .destructive) {
+                            UIImpactFeedbackGenerator(style: .rigid).impactOccurred()
+                            showUnfriendConfirm = true
+                        } label: {
+                            Label("Remove friend", systemImage: "person.fill.xmark")
+                        }
                     }
                 }
             } label: {
