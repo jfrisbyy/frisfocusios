@@ -112,8 +112,10 @@ struct NeedsYouCard: View {
                 }
                 .accessibilityIdentifier("needsYou.open.\(item.title)")
             }
-            Spacer(minLength: 0)
+            // Kept beside the other actions, clear of the home's side
+            // rail, which owns touches along the right edge.
             overflowMenu
+            Spacer(minLength: 0)
         }
     }
 
@@ -145,7 +147,6 @@ struct NeedsYouCard: View {
     /// The two soft declines, revealed by "Later".
     private var laterRow: some View {
         HStack(spacing: 8) {
-            Spacer(minLength: 0)
             actionPill("Snooze til evening", system: "moon", tint: Theme.textPrimary.opacity(0.6)) {
                 UIImpactFeedbackGenerator(style: .soft).impactOccurred()
                 onAction(.snoozeTilEvening)
@@ -156,6 +157,7 @@ struct NeedsYouCard: View {
                 onAction(.notToday)
             }
             .accessibilityIdentifier("needsYou.notToday.\(item.title)")
+            Spacer(minLength: 0)
         }
     }
 

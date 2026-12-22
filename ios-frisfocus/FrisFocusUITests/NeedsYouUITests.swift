@@ -36,7 +36,9 @@ final class NeedsYouUITests: XCTestCase {
     private func reveal(_ element: XCUIElement, in app: XCUIApplication) {
         for _ in 0..<15 where !(element.waitForExistence(timeout: 1) && element.isHittable
                                 && element.frame.maxY < app.frame.height * 0.72) {
-            app.swipeUp(velocity: .slow)
+            // From the left page margin: the plan rows own their drags.
+            let from = app.coordinate(withNormalizedOffset: CGVector(dx: 0.02, dy: 0.62))
+            from.press(forDuration: 0.05, thenDragTo: from.withOffset(CGVector(dx: 0, dy: -260)))
             // Let the scroll settle so the frame read next is where it stays.
             Thread.sleep(forTimeInterval: 0.8)
         }
@@ -124,6 +126,7 @@ final class NeedsYouUITests: XCTestCase {
         expand(app, lead)
         action(app, "startFocus", on: lead).tap()
         app.staticTexts["FOCUS \u{00B7} \(lead.uppercased())"].waitToAppear()
+        XCTAssertTrue(app.staticTexts["of 60 minutes"].exists, "the block runs the task's own 60 minutes")
     }
 
     // MARK: REQ-095
