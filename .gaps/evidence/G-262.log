@@ -1,0 +1,21 @@
+# finish-gaps evidence
+gap: G-262
+command: bash scripts/verify/ios.sh G-262 FrisFocusTests/CircleEventTests/testMonthlyAndEndDate
+command_sha256: 7f9e23bc67f66ca37b83b5be473e0a935dcd172a668c5f66ddf8463670213fe1
+commit: 3dca93154e92bfbe907a40469d2230ab1c48a774
+tree: ea4a6b012bf85544b6dbf813506b7805b272d0fc
+started: 2026-12-22T23:33:39+00:00
+finished: 2026-12-22T23:34:03+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/G-262.xcresult
+
+Testing started
+passed: FrisFocusTests/CircleEventTests/testMonthlyAndEndDate
+
+2026-12-22 18:34:00.140 xcodebuild[56613:8065283] [MT] IDETestOperationsObserverDebug: 16.863 elapsed -- Testing started completed.
+2026-12-22 18:34:00.140 xcodebuild[56613:8065283] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 18:34:00.140 xcodebuild[56613:8065283] [MT] IDETestOperationsObserverDebug: 16.863 sec, +16.863 sec -- end
+

@@ -1,0 +1,24 @@
+# finish-gaps evidence
+gap: G-263
+command: bash scripts/verify/ios.sh G-263 FrisFocusTests/GoldenHourTimeTests/testFixed FrisFocusTests/GoldenHourTimeTests/testTurns FrisFocusTests/GoldenHourTimeTests/testSurprise FrisFocusTests/GoldenHourTimeTests/testCrossTimezone
+command_sha256: 4f00e293d49b35097da6dcf8a48325a4f75878b52d56ae0426235ef88fcbd952
+commit: 3dca93154e92bfbe907a40469d2230ab1c48a774
+tree: ea4a6b012bf85544b6dbf813506b7805b272d0fc
+started: 2026-12-22T23:34:27+00:00
+finished: 2026-12-22T23:34:53+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/G-263.xcresult
+
+Testing started
+passed: FrisFocusTests/GoldenHourTimeTests/testFixed
+passed: FrisFocusTests/GoldenHourTimeTests/testTurns
+passed: FrisFocusTests/GoldenHourTimeTests/testSurprise
+passed: FrisFocusTests/GoldenHourTimeTests/testCrossTimezone
+
+2026-12-22 18:34:49.705 xcodebuild[57515:8072722] [MT] IDETestOperationsObserverDebug: 17.531 elapsed -- Testing started completed.
+2026-12-22 18:34:49.705 xcodebuild[57515:8072722] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 18:34:49.705 xcodebuild[57515:8072722] [MT] IDETestOperationsObserverDebug: 17.531 sec, +17.531 sec -- end
+

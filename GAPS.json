@@ -3897,6 +3897,96 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-258.log",
       "requirement": "REQ-195"
+    },
+    {
+      "id": "G-259",
+      "title": "Repeating events",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a weekly event with an end count WHEN an occurrence passes THEN the next is created, until the count is reached"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-259 FrisFocusTests/CircleEventTests/testRepeats",
+      "owner": "agent",
+      "priority": 259,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-259.log",
+      "requirement": "REQ-196"
+    },
+    {
+      "id": "G-260",
+      "title": "Upcoming events glance",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN an event soon WHEN Home shows THEN the glance names it and opens its detail; with none, 'No events yet' in the circle"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-260 FrisFocusUITests/EventsUITests/testGlanceAndEmpty",
+      "owner": "agent",
+      "priority": 260,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-260.log",
+      "requirement": "REQ-197"
+    },
+    {
+      "id": "G-261",
+      "title": "New events notify members",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a member creates an event WHEN it saves THEN every other member who hasn't disabled circle activity is sent a push that opens the event"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-261 FrisFocusTests/CircleEventTests/testCreateSendsPush",
+      "owner": "agent",
+      "priority": 261,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-261.log",
+      "requirement": "REQ-358"
+    },
+    {
+      "id": "G-262",
+      "title": "Monthly and end-by-date repeats",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a monthly event and a daily event ending on a date WHEN occurrences pass THEN the next is created on the right day, and none after the end date"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-262 FrisFocusTests/CircleEventTests/testMonthlyAndEndDate",
+      "owner": "agent",
+      "priority": 262,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-262.log",
+      "requirement": "REQ-359"
+    },
+    {
+      "id": "G-263",
+      "title": "Moment time is the same on every device",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN fixed, turns and surprise modes WHEN two devices in different timezones compute today's moment THEN they get the same instant; surprise falls 9 AM–6 PM in the configurer's zone; turns falls back to surprise if nobody picks"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-263 FrisFocusTests/GoldenHourTimeTests/testFixed FrisFocusTests/GoldenHourTimeTests/testTurns FrisFocusTests/GoldenHourTimeTests/testSurprise FrisFocusTests/GoldenHourTimeTests/testCrossTimezone",
+      "owner": "agent",
+      "priority": 263,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-263.log",
+      "requirement": "REQ-199"
+    },
+    {
+      "id": "G-264",
+      "title": "Only owners and admins change Golden Hour",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a member WHEN they try to change settings THEN the UI shows a read-only summary and the database refuses the write"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-264 FrisFocusUITests/GoldenHourUITests/testMemberReadOnly && bash scripts/verify/sql.sh backend/tests/sql/golden_hour_permissions.sql",
+      "owner": "agent",
+      "priority": 264,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-264.log",
+      "requirement": "REQ-200"
     }
   ],
   "vision_sources": [
@@ -6660,9 +6750,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-196 FrisFocusTests/CircleEventTests/testRepeats",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-196.log"
     },
     {
       "id": "REQ-197",
@@ -6674,9 +6764,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-197 FrisFocusUITests/EventsUITests/testGlanceAndEmpty",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-197.log"
     },
     {
       "id": "REQ-198",
@@ -6702,9 +6792,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-199 FrisFocusTests/GoldenHourTimeTests/testFixed FrisFocusTests/GoldenHourTimeTests/testTurns FrisFocusTests/GoldenHourTimeTests/testSurprise FrisFocusTests/GoldenHourTimeTests/testCrossTimezone",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-199.log"
     },
     {
       "id": "REQ-200",
@@ -6716,9 +6806,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-200 FrisFocusUITests/GoldenHourUITests/testMemberReadOnly && bash scripts/verify/sql.sh backend/tests/sql/golden_hour_permissions.sql",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-200.log"
     },
     {
       "id": "REQ-201",
@@ -8933,9 +9023,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-358 FrisFocusTests/CircleEventTests/testCreateSendsPush",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-358.log"
     },
     {
       "id": "REQ-359",
@@ -8947,9 +9037,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-359 FrisFocusTests/CircleEventTests/testMonthlyAndEndDate",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-359.log"
     },
     {
       "id": "REQ-360",

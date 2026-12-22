@@ -1,0 +1,21 @@
+# finish-gaps evidence
+gap: REQ-358
+command: bash scripts/verify/ios.sh REQ-358 FrisFocusTests/CircleEventTests/testCreateSendsPush
+command_sha256: f7f31d7a7a9bc6ee5cef97a732c1049de2e6ad6fa2e3ae26d7f0a0f016341003
+commit: 3dca93154e92bfbe907a40469d2230ab1c48a774
+tree: ea4a6b012bf85544b6dbf813506b7805b272d0fc
+started: 2026-12-22T23:33:14+00:00
+finished: 2026-12-22T23:33:38+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/REQ-358.xcresult
+
+Testing started
+passed: FrisFocusTests/CircleEventTests/testCreateSendsPush
+
+2026-12-22 18:33:35.573 xcodebuild[56159:8061620] [MT] IDETestOperationsObserverDebug: 16.974 elapsed -- Testing started completed.
+2026-12-22 18:33:35.573 xcodebuild[56159:8061620] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 18:33:35.573 xcodebuild[56159:8061620] [MT] IDETestOperationsObserverDebug: 16.974 sec, +16.974 sec -- end
+
