@@ -1,0 +1,21 @@
+# finish-gaps evidence
+gap: REQ-086
+command: bash scripts/verify/ios.sh REQ-086 FrisFocusTests/PenaltyTests/testWeeklyFloors
+command_sha256: efe2a98bc321b4bc3444736a5cc84916185e04949e9e82d90e33b793fcb403c0
+commit: e9ce6986af7241788dfff31d6b4f54afd928808e
+tree: 67cb5aea4f4ef38a64c3720e0de1dbcff8c29100
+started: 2026-12-22T03:01:48+00:00
+finished: 2026-12-22T03:02:44+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/REQ-086.xcresult
+
+Testing started
+passed: FrisFocusTests/PenaltyTests/testWeeklyFloors
+
+2026-12-21 22:02:40.819 xcodebuild[46625:1900616] [MT] IDETestOperationsObserverDebug: 48.610 elapsed -- Testing started completed.
+2026-12-21 22:02:40.819 xcodebuild[46625:1900616] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-21 22:02:40.819 xcodebuild[46625:1900616] [MT] IDETestOperationsObserverDebug: 48.610 sec, +48.610 sec -- end
+

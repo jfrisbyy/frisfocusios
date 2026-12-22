@@ -1,0 +1,23 @@
+# finish-gaps evidence
+gap: REQ-087
+command: bash scripts/verify/ios.sh REQ-087 FrisFocusTests/AvoidanceTests/testEveryTime FrisFocusTests/AvoidanceTests/testInExcess FrisFocusTests/AvoidanceTests/testGetsWorse
+command_sha256: b8652a04e7d3172436091d938e114d2f2dd25e5dd8d86976b9081a6325778851
+commit: e9ce6986af7241788dfff31d6b4f54afd928808e
+tree: 67cb5aea4f4ef38a64c3720e0de1dbcff8c29100
+started: 2026-12-22T03:06:28+00:00
+finished: 2026-12-22T03:09:16+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/REQ-087.xcresult
+
+Testing started
+passed: FrisFocusTests/AvoidanceTests/testEveryTime
+passed: FrisFocusTests/AvoidanceTests/testInExcess
+passed: FrisFocusTests/AvoidanceTests/testGetsWorse
+
+2026-12-21 22:09:13.370 xcodebuild[47344:1908934] [MT] IDETestOperationsObserverDebug: 159.457 elapsed -- Testing started completed.
+2026-12-21 22:09:13.370 xcodebuild[47344:1908934] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-21 22:09:13.370 xcodebuild[47344:1908934] [MT] IDETestOperationsObserverDebug: 159.457 sec, +159.457 sec -- end
+

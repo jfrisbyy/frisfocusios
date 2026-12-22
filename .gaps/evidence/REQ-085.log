@@ -1,0 +1,22 @@
+# finish-gaps evidence
+gap: REQ-085
+command: bash scripts/verify/ios.sh REQ-085 FrisFocusTests/PenaltyTests/testSkipPenalty FrisFocusTests/PenaltyTests/testNoPenaltyOnFirstRollover
+command_sha256: 6de9589a6bff0edc30ab4651d060f4a1761f457e3326a4385ba14d23e5c3434d
+commit: e9ce6986af7241788dfff31d6b4f54afd928808e
+tree: 67cb5aea4f4ef38a64c3720e0de1dbcff8c29100
+started: 2026-12-22T03:00:03+00:00
+finished: 2026-12-22T03:00:26+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/REQ-085.xcresult
+
+Testing started
+passed: FrisFocusTests/PenaltyTests/testSkipPenalty
+passed: FrisFocusTests/PenaltyTests/testNoPenaltyOnFirstRollover
+
+2026-12-21 22:00:22.858 xcodebuild[45937:1893270] [MT] IDETestOperationsObserverDebug: 14.923 elapsed -- Testing started completed.
+2026-12-21 22:00:22.858 xcodebuild[45937:1893270] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-21 22:00:22.858 xcodebuild[45937:1893270] [MT] IDETestOperationsObserverDebug: 14.923 sec, +14.923 sec -- end
+

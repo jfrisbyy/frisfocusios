@@ -1682,6 +1682,96 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-111.log",
       "requirement": "REQ-078"
+    },
+    {
+      "id": "G-112",
+      "title": "Buckets score once",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a bucket block WHEN it is honored THEN it scores once, and naming specifics inside records them without scoring again"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-112 FrisFocusTests/BucketTests/testBucketScoresOnce",
+      "owner": "agent",
+      "priority": 112,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-112.log",
+      "requirement": "REQ-081"
+    },
+    {
+      "id": "G-113",
+      "title": "Day templates",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a saved template WHEN stamped onto a day, swapped (and swapped back), or assigned to a weekday THEN the day's plan changes accordingly and an assigned template materializes at rollover"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-113 FrisFocusTests/DayTemplateTests/testStampSwapAssign",
+      "owner": "agent",
+      "priority": 113,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-113.log",
+      "requirement": "REQ-082"
+    },
+    {
+      "id": "G-114",
+      "title": "Areas: slots, tiers and removal",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN the 8 area slots WHEN a season renames/recolors them THEN names map back to slots; quiet areas never raise drift; an area with live items cannot be removed"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-114 FrisFocusTests/CategoryTests/testRenameRecolor FrisFocusTests/CategoryTests/testQuietNoDrift FrisFocusTests/CategoryTests/testCannotRemoveAreaWithItems",
+      "owner": "agent",
+      "priority": 114,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-114.log",
+      "requirement": "REQ-084"
+    },
+    {
+      "id": "G-115",
+      "title": "Skip penalties",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a pinned task with a skip penalty (−1…−20) left undone WHEN the next rollover runs THEN the penalty is charged once; never on the very first rollover after install"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-115 FrisFocusTests/PenaltyTests/testSkipPenalty FrisFocusTests/PenaltyTests/testNoPenaltyOnFirstRollover",
+      "owner": "agent",
+      "priority": 115,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-115.log",
+      "requirement": "REQ-085"
+    },
+    {
+      "id": "G-116",
+      "title": "Weekly floors and limits",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN more-than / less-than rules by days or sum WHEN the week closes THEN each broken rule charges once at the first rollover of the new week"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-116 FrisFocusTests/PenaltyTests/testWeeklyFloors",
+      "owner": "agent",
+      "priority": 116,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-116.log",
+      "requirement": "REQ-086"
+    },
+    {
+      "id": "G-117",
+      "title": "Behaviors to reduce",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN every-time, in-excess (free up to N per week or month) and gets-worse items WHEN occurrences are logged THEN charges follow each shape, gets-worse totals replacing the previous charge"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-117 FrisFocusTests/AvoidanceTests/testEveryTime FrisFocusTests/AvoidanceTests/testInExcess FrisFocusTests/AvoidanceTests/testGetsWorse",
+      "owner": "agent",
+      "priority": 117,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-117.log",
+      "requirement": "REQ-087"
     }
   ],
   "vision_sources": [
@@ -2827,9 +2917,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-081 FrisFocusTests/BucketTests/testBucketScoresOnce",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-081.log"
     },
     {
       "id": "REQ-082",
@@ -2841,9 +2931,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-082 FrisFocusTests/DayTemplateTests/testStampSwapAssign",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-082.log"
     },
     {
       "id": "REQ-083",
@@ -2869,9 +2959,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-084 FrisFocusTests/CategoryTests/testRenameRecolor FrisFocusTests/CategoryTests/testQuietNoDrift FrisFocusTests/CategoryTests/testCannotRemoveAreaWithItems",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-084.log"
     },
     {
       "id": "REQ-085",
@@ -2883,9 +2973,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-085 FrisFocusTests/PenaltyTests/testSkipPenalty FrisFocusTests/PenaltyTests/testNoPenaltyOnFirstRollover",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-085.log"
     },
     {
       "id": "REQ-086",
@@ -2897,9 +2987,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-086 FrisFocusTests/PenaltyTests/testWeeklyFloors",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-086.log"
     },
     {
       "id": "REQ-087",
@@ -2911,9 +3001,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-087 FrisFocusTests/AvoidanceTests/testEveryTime FrisFocusTests/AvoidanceTests/testInExcess FrisFocusTests/AvoidanceTests/testGetsWorse",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-087.log"
     },
     {
       "id": "REQ-088",

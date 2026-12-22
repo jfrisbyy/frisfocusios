@@ -1,0 +1,21 @@
+# finish-gaps evidence
+gap: G-113
+command: bash scripts/verify/ios.sh G-113 FrisFocusTests/DayTemplateTests/testStampSwapAssign
+command_sha256: 9f5d0e8e48e09ac638c96c7b3002a581dfd73b00a45d423ad8e60664a86d2b62
+commit: e9ce6986af7241788dfff31d6b4f54afd928808e
+tree: 67cb5aea4f4ef38a64c3720e0de1dbcff8c29100
+started: 2026-12-22T02:58:12+00:00
+finished: 2026-12-22T02:58:35+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/G-113.xcresult
+
+Testing started
+passed: FrisFocusTests/DayTemplateTests/testStampSwapAssign
+
+2026-12-21 21:58:32.061 xcodebuild[44237:1876399] [MT] IDETestOperationsObserverDebug: 15.052 elapsed -- Testing started completed.
+2026-12-21 21:58:32.061 xcodebuild[44237:1876399] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-21 21:58:32.061 xcodebuild[44237:1876399] [MT] IDETestOperationsObserverDebug: 15.052 sec, +15.052 sec -- end
+
