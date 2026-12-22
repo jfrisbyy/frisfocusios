@@ -281,7 +281,7 @@ struct ManageFoldersSheetView: View {
     private func deleteActions(_ folder: NoteFolder) -> some View {
         let count = store.notesCount(in: folder)
         if count > 0 {
-            Button("Move \(count) note\(count == 1 ? "" : "s") to no folder", role: .destructive) {
+            Button("Move \(count) note\(count == 1 ? "" : "s") to no folder") {
                 store.deleteFolder(folder, deleteNotes: false)
                 editingFolderId = nil
             }
@@ -351,6 +351,7 @@ private struct FolderEditDrawer: View {
                     .foregroundStyle(Theme.alertRed)
                 }
                 .buttonStyle(.plain)
+                .accessibilityIdentifier("folder.delete")
 
                 Spacer()
 
