@@ -285,6 +285,8 @@ private struct SeasonImportItemList: View {
                                     .foregroundStyle(Theme.textTertiary)
                             }
                         }
+                        // The whole row toggles, spacer included.
+                        .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
                     .accessibilityAddTraits(selection.contains(item.id) ? [.isSelected] : [])
