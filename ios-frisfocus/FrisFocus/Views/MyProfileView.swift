@@ -326,9 +326,19 @@ struct MyProfileView: View {
             },
             avatar: { avatarButton },
             meta: {
-                HStack(spacing: 7) {
-                    MirrorSeasonPill(seasonName: seasonName, dayNumber: store.currentSeasonDay, accent: accent)
-                    Spacer(minLength: 0)
+                VStack(alignment: .leading, spacing: 6) {
+                    HStack(spacing: 7) {
+                        MirrorSeasonPill(seasonName: seasonName, dayNumber: store.currentSeasonDay, accent: accent)
+                        Spacer(minLength: 0)
+                    }
+                    // The season's intention, in the person's own words.
+                    if let intention = store.currentSeason.intention, !intention.isEmpty {
+                        Text("\u{201C}\(intention)\u{201D}")
+                            .font(.serifItalic(13, weight: .regular))
+                            .foregroundStyle(Theme.textPrimary.opacity(0.62))
+                            .fixedSize(horizontal: false, vertical: true)
+                            .accessibilityIdentifier("profile.intention")
+                    }
                 }
             },
             actions: {

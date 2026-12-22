@@ -39,7 +39,8 @@ extension Store {
         from draft: RubricDraft,
         name: String,
         endMode: SeasonEndMode,
-        endDate: Date?
+        endDate: Date?,
+        intention: String? = nil
     ) -> Season {
         let seasonId = UUID()
         // Every slot the model may be given. This list used to hold six
@@ -310,6 +311,11 @@ extension Store {
             min(season.weeklyGoal, season.dailyGoal * 7 + boosterHeadroom)
         )
 
+        // The line typed on the naming screen. It used to be collected
+        // there and dropped here, so the profile and the season card
+        // never carried it.
+        season.intention = Self.cleanIntention(intention)
+
         archiveCurrentSeasonAsChapter()
         currentSeason = season
         tasks = newTasks
@@ -344,7 +350,8 @@ extension Store {
         from draft: RubricDraft,
         name: String,
         endMode: SeasonEndMode,
-        endDate: Date?
+        endDate: Date?,
+        intention: String? = nil
     ) -> Season {
         let seasonId = currentSeason.id
         // Every slot the model may be given. This list used to hold six
@@ -584,6 +591,10 @@ extension Store {
         season.endMode = endMode
         season.endDate = resolvedEndDate
         season.isProvisional = false
+        // Only a line actually typed replaces the one already there.
+        if let typed = Self.cleanIntention(intention) {
+            season.intention = typed
+        }
 
         currentSeason = season
         tasks = newTasks
@@ -594,5 +605,11 @@ extension Store {
         MilestoneNudgeService.refresh(for: season)
         republishSeasonCardNow()
         return season
+    }
+
+    /// A typed intention, trimmed; nil when nothing was typed.
+    static func cleanIntention(_ raw: String?) -> String? {
+        let trimmed = raw?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        return trimmed.isEmpty ? nil : trimmed
     }
 }
