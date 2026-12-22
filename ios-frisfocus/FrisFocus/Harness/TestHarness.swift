@@ -92,8 +92,12 @@ nonisolated enum TestHarness {
         for (i, arg) in arguments.enumerated() where arg == "-FFFail" && i + 1 < arguments.count {
             backend.fail(arguments[i + 1])
         }
+        // A reset launch starts with nothing on the pasteboard, so a test
+        // can tell what the app itself copied.
+        if isUITest, shouldReset { UIPasteboard.general.items = [] }
         if isUITest { UIView.setAnimationsEnabled(!arguments.contains("-FFNoAnimations")) }
         if isUITest { HarnessMotion.listen() }
+        if isUITest { HarnessServerEvents.scheduleFromLaunchArguments() }
     }
 
     /// A signed-in session: a far-future, unsigned JWT the stub trusts.

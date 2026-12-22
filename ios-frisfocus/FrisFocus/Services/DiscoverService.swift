@@ -4,11 +4,11 @@
 //
 //  People discovery: surfaces real accounts the signed-in user isn't
 //  connected to yet, ranked friends-of-friends first (by mutual count)
-//  and then newest members — which naturally lifts the live test
-//  accounts for a brand-new user. Pure backend reads against the
-//  world-readable `profiles` table plus the `friendships` graph; the
-//  caller supplies who's already connected so nothing here depends on
-//  the rest of the friend service's state.
+//  and then newest members. Reads only the public profile columns the
+//  lockdown grants (test accounts are hidden by the server's read
+//  policy, never by a client filter), plus the `friends_of_friends`
+//  RPC; the caller supplies who's already connected so nothing here
+//  depends on the rest of the friend service's state.
 //
 
 import Foundation
@@ -22,14 +22,44 @@ nonisolated struct DiscoverSuggestion: Identifiable, Sendable, Hashable {
     var id: String { profile.id }
 }
 
-/// A friendship edge used only to count mutuals — both endpoints, no id.
-private nonisolated struct FriendshipPairRow: Codable, Sendable {
-    let userA: String
-    let userB: String
+/// One `friends_of_friends` row: a public profile plus its mutual count.
+private nonisolated struct FriendOfFriendRow: Decodable, Sendable {
+    let profile: RemoteProfile
+    let mutualCount: Int
+
+    enum CodingKeys: String, CodingKey { case mutualCount = "mutual_count" }
+
+    init(from decoder: Decoder) throws {
+        profile = try RemoteProfile(from: decoder)
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        mutualCount = (try? c.decode(Int.self, forKey: .mutualCount)) ?? 0
+    }
+}
+
+/// A stranger's current season, as Discover's preview shows it.
+nonisolated struct SeasonGlimpse: Decodable, Sendable, Hashable {
+    let userId: String
+    let seasonName: String?
+    let seasonStartDate: String?
+    let seasonLengthDays: Int?
 
     enum CodingKeys: String, CodingKey {
-        case userA = "user_a"
-        case userB = "user_b"
+        case userId = "user_id"
+        case seasonName = "season_name"
+        case seasonStartDate = "season_start_date"
+        case seasonLengthDays = "season_length_days"
+    }
+
+    /// 1-based day of the season, clamped to its length.
+    var currentDay: Int? {
+        guard let raw = seasonStartDate else { return nil }
+        let start = SyncDates.parse(raw)
+        guard start != .distantPast else { return nil }
+        let cal = Calendar.current
+        let days = cal.dateComponents([.day], from: cal.startOfDay(for: start), to: cal.startOfDay(for: Date())).day ?? 0
+        let day = max(1, days + 1)
+        if let length = seasonLengthDays, length > 0 { return min(day, length) }
+        return day
     }
 }
 
@@ -77,34 +107,19 @@ final class DiscoverService {
 
         do {
             // Tier 1 — friends of friends, counted by how many of my
-            // friends each candidate shares.
+            // friends each candidate shares. The friendships policy only
+            // shows me my own edges, so the server counts them
+            // (`friends_of_friends`) and returns public columns only.
             var mutualCounts: [String: Int] = [:]
+            var profilesById: [String: RemoteProfile] = [:]
             if !friendIds.isEmpty {
-                async let sideA: [FriendshipPairRow] = supabase
-                    .from("friendships")
-                    .select("user_a, user_b")
-                    .in("user_a", values: friendIds)
+                let rows: [FriendOfFriendRow] = try await supabase
+                    .rpc("friends_of_friends")
                     .execute()
                     .value
-                async let sideB: [FriendshipPairRow] = supabase
-                    .from("friendships")
-                    .select("user_a, user_b")
-                    .in("user_b", values: friendIds)
-                    .execute()
-                    .value
-
-                var rows = try await sideA
-                rows += try await sideB
-
-                let friendSet = Set(friendIds)
-                var countedEdges = Set<String>()
-                for row in rows {
-                    for (mine, peer) in [(row.userA, row.userB), (row.userB, row.userA)]
-                    where friendSet.contains(mine) && !hidden.contains(peer) {
-                        let edge = "\(mine)|\(peer)"
-                        guard countedEdges.insert(edge).inserted else { continue }
-                        mutualCounts[peer, default: 0] += 1
-                    }
+                for row in rows where !hidden.contains(row.profile.id) {
+                    mutualCounts[row.profile.id] = row.mutualCount
+                    profilesById[row.profile.id] = row.profile
                 }
             }
 
@@ -117,21 +132,8 @@ final class DiscoverService {
                 .execute()
                 .value
 
-            var profilesById = Dictionary(
-                newest.map { ($0.id, $0) },
-                uniquingKeysWith: { first, _ in first }
-            )
-
-            // Resolve any mutual-tier candidates the newest pull missed.
-            let missingIds = mutualCounts.keys.filter { profilesById[$0] == nil }
-            if !missingIds.isEmpty {
-                let extra: [RemoteProfile] = try await supabase
-                    .from("profiles")
-                    .select(Self.profileColumns)
-                    .in("id", values: Array(missingIds))
-                    .execute()
-                    .value
-                for profile in extra { profilesById[profile.id] = profile }
+            for profile in newest where profilesById[profile.id] == nil {
+                profilesById[profile.id] = profile
             }
 
             // Assemble: mutuals first (most shared friends, then name),
@@ -191,6 +193,24 @@ final class DiscoverService {
             friendIds: graph.friends.map(\.id),
             excludedIds: excluded
         )
+    }
+
+    // MARK: - Profile preview
+
+    /// The current season of someone you haven't added: name and day
+    /// only, through `discover_season_glimpses` (season cards themselves
+    /// stay friends-only).
+    func seasonGlimpse(of profileId: String) async -> SeasonGlimpse? {
+        do {
+            let rows: [SeasonGlimpse] = try await supabase
+                .rpc("discover_season_glimpses", params: ["target_ids": [profileId]])
+                .execute()
+                .value
+            return rows.first
+        } catch {
+            Log.discover.error("season glimpse failed: \(error)")
+            return nil
+        }
     }
 
     // MARK: - Live search

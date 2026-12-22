@@ -39,6 +39,9 @@ struct DiscoverProfileSheet: View {
     @State private var bio: String?
     @State private var joinedDate: Date?
     @State private var isSending = false
+    /// A stranger's season card isn't readable; their current season
+    /// comes from `discover_season_glimpses` (name and day only).
+    @State private var glimpse: SeasonGlimpse?
 
     private var profile: RemoteProfile { suggestion.profile }
     private var myId: String? { auth.user?.id }
@@ -55,7 +58,7 @@ struct DiscoverProfileSheet: View {
     }
 
     private var shortSeasonName: String? {
-        guard let full = card?.seasonName else { return nil }
+        guard let full = card?.seasonName ?? glimpse?.seasonName else { return nil }
         let trimmed = full.replacingOccurrences(of: " Season", with: "")
         return trimmed.isEmpty ? full : trimmed
     }
@@ -139,8 +142,8 @@ struct DiscoverProfileSheet: View {
                         .lineLimit(1)
                         .minimumScaleFactor(0.7)
                         .shadow(color: .black.opacity(0.3), radius: 5, x: 0, y: 2)
-                    if let dayNumber = card?.currentDay {
-                        Text(card?.seasonLengthDays.map { "DAY \(dayNumber) OF \($0)" } ?? "DAY \(dayNumber)")
+                    if let dayNumber = card?.currentDay ?? glimpse?.currentDay {
+                        Text((card?.seasonLengthDays ?? glimpse?.seasonLengthDays).map { "DAY \(dayNumber) OF \($0)" } ?? "DAY \(dayNumber)")
                             .font(.sans(9, weight: .semibold))
                             .tracking(1.8)
                             .foregroundStyle(Theme.textCream.opacity(0.85))
@@ -245,6 +248,9 @@ struct DiscoverProfileSheet: View {
     // MARK: - Data
 
     private func loadDetail() async {
+        if card == nil {
+            glimpse = await DiscoverService().seasonGlimpse(of: profile.id)
+        }
         do {
             let rows: [ProfileDetailRow] = try await supabase
                 .from("profiles")

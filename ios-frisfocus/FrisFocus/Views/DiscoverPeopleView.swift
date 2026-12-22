@@ -28,7 +28,9 @@ struct DiscoverPeopleView: View {
     @State private var preview: DiscoverSuggestion?
     @State private var query: String = ""
     @State private var searchTask: Task<Void, Never>?
-    @State private var location = LocationService()
+    /// Created only when the person turns Near you on: with it off,
+    /// Discover never touches location at all.
+    @State private var location: LocationService?
     @State private var nearYouBusy: Bool = false
     @State private var nearYouHint: String?
     @FocusState private var searchFocused: Bool
@@ -165,6 +167,7 @@ struct DiscoverPeopleView: View {
                 .autocorrectionDisabled()
                 .focused($searchFocused)
                 .submitLabel(.search)
+                .accessibilityIdentifier("discover.search")
                 .font(.sans(15, weight: .regular))
                 .foregroundStyle(Theme.textPrimary)
 
@@ -362,6 +365,8 @@ struct DiscoverPeopleView: View {
         guard let myId else { return }
         nearYouHint = nil
         nearYouBusy = true
+        let location = self.location ?? LocationService()
+        self.location = location
         location.requestPermissionIfNeeded()
         Task {
             // Wait up to ~6 seconds for a coarse fix.

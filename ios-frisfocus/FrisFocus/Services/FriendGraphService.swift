@@ -483,22 +483,19 @@ final class FriendGraphService {
 
     // MARK: - Profile texture (mutuals + join date)
 
-    /// The friends this user shares with `otherId` — the other person's
-    /// friendship edges intersected with the already-loaded friend
-    /// list. Returns profiles straight from `friends` so avatars are
-    /// already resolved.
+    /// The friends this user shares with `otherId`. Someone else's edges
+    /// aren't readable (RLS shows me only my own), so the server
+    /// intersects them (`mutual_friends`). Profiles already in `friends`
+    /// are reused so avatars are already resolved.
     func mutualFriends(with otherId: String, myUserId: String) async -> [RemoteProfile] {
         guard otherId != myUserId else { return [] }
         do {
-            let rows: [FriendshipRow] = try await supabase
-                .from("friendships")
-                .select("id, user_a, user_b")
-                .or("user_a.eq.\(otherId),user_b.eq.\(otherId)")
+            let rows: [RemoteProfile] = try await supabase
+                .rpc("mutual_friends", params: ["other_id": otherId])
                 .execute()
                 .value
-            let theirFriendIds = Set(rows.map { $0.userA == otherId ? $0.userB : $0.userA })
-                .subtracting([myUserId])
-            return friends.filter { theirFriendIds.contains($0.id) }
+            let known = Dictionary(friends.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
+            return rows.map { known[$0.id] ?? $0 }
         } catch {
             Log.friendGraph.error("mutuals fetch failed: \(error)")
             return []

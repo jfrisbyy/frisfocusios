@@ -110,7 +110,7 @@ struct StrongDayValueTests {
 // the server and rendered the friend's real task rows.
 
 @Suite("Visibility tiers")
-struct VisibilityTierTests {
+struct VisibilityTierWireTests {
 
     @Test("Raw values are the strings the server stores")
     func rawValuesMatchTheWireFormat() {

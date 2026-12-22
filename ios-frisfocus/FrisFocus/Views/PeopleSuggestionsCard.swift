@@ -43,6 +43,20 @@ struct PeopleSuggestionsCard: View {
     @State private var preview: DiscoverSuggestion?
     @State private var showAllPeople = false
     @State private var appeared = false
+    /// People the person waved off — never suggested here again.
+    @State private var dismissedIds: Set<String> = PeopleSuggestionsCard.loadDismissed()
+
+    private static let dismissedKey = "peopleSuggestions.dismissed.v1"
+
+    private static func loadDismissed() -> Set<String> {
+        Set(UserDefaults.standard.stringArray(forKey: dismissedKey) ?? [])
+    }
+
+    private func dismiss(_ suggestion: DiscoverSuggestion) {
+        UIImpactFeedbackGenerator(style: .light).impactOccurred()
+        _ = withAnimation(.easeOut(duration: 0.2)) { dismissedIds.insert(suggestion.id) }
+        UserDefaults.standard.set(Array(dismissedIds), forKey: Self.dismissedKey)
+    }
 
     private var myId: String? { auth.user?.id }
 
@@ -52,7 +66,8 @@ struct PeopleSuggestionsCard: View {
     private var visibleSuggestions: [DiscoverSuggestion] {
         guard let myId else { return [] }
         return discover.suggestions.filter { suggestion in
-            guard !moderation.isBlocked(suggestion.profile.id) else { return false }
+            guard !moderation.isBlocked(suggestion.profile.id),
+                  !dismissedIds.contains(suggestion.id) else { return false }
             switch graph.relationship(to: suggestion.profile.id, myUserId: myId) {
             case .none, .requestSent: return true
             case .friends, .requestReceived, .isMe: return false
@@ -89,7 +104,10 @@ struct PeopleSuggestionsCard: View {
     // MARK: - Body
 
     var body: some View {
-        Group {
+        // A zero-height anchor so `.task` runs even while the card is
+        // empty (an empty Group never appears, so it never loaded).
+        VStack(spacing: 0) {
+            Color.clear.frame(height: 0)
             if myId != nil, !visibleSuggestions.isEmpty {
                 card
             }
@@ -205,6 +223,18 @@ struct PeopleSuggestionsCard: View {
 
             trailing(for: suggestion, relationship: relationship)
                 .animation(.spring(response: 0.3, dampingFraction: 0.8), value: relationship)
+
+            Button {
+                dismiss(suggestion)
+            } label: {
+                Image(systemName: "xmark")
+                    .font(.system(size: 11, weight: .semibold))
+                    .foregroundStyle(secondaryText)
+                    .frame(width: 26, height: 30)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Dismiss \(profile.displayName)")
         }
         .padding(10)
         .background(rowFill)
