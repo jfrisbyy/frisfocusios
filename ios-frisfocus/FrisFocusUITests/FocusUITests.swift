@@ -186,6 +186,49 @@ final class FocusUITests: XCTestCase {
         app.buttons["Done"].tap()
         app.buttons["nav.home"].waitToAppear()
     }
+
+    // MARK: REQ-370 — Screen Time explainer before the picker, once
+
+    @MainActor
+    func testScreenTimeExplainerOnce() throws {
+        let app = launch("focus", screenTime: "notDetermined")
+        openStartSheet(app)
+        scrollTap(app, app.buttons["focusSilenceRow"])
+        app.staticTexts["Screen Time needs a yes first"].waitToAppear()
+        XCTAssertEqual(screenTime(app)["explainerSeen"] as? Bool, false)
+
+        // First time: the explainer, before Apple is asked.
+        app.buttons["Allow app blocking"].tap()
+        app.element("screenTimeExplainer").waitToAppear()
+        XCTAssertEqual(screenTime(app)["authRequests"] as? Int, 0, "Apple isn't asked before the explainer")
+        XCTAssertFalse(app.element("harnessAppPicker").exists, "no picker before the explainer")
+
+        // Continue: Apple's prompt, then the picker.
+        app.buttons["Continue"].tap()
+        app.element("harnessAppPicker").waitToAppear()
+        let afterExplainer = screenTime(app)
+        XCTAssertEqual(afterExplainer["authRequests"] as? Int, 1, "Apple asked once, after the explainer")
+        XCTAssertEqual(afterExplainer["status"] as? String, "approved")
+        XCTAssertEqual(afterExplainer["explainerSeen"] as? Bool, true)
+        app.buttons["Pick three apps"].tap()
+        app.staticTexts["3 things silenced"].waitToAppear()
+
+        // Choosing again goes straight to the picker.
+        app.buttons["Edit silenced apps"].tap()
+        app.element("harnessAppPicker").waitToAppear()
+        XCTAssertFalse(app.element("screenTimeExplainer").exists, "the explainer shows only once")
+        app.buttons["Pick three apps"].tap()
+
+        // Still once after a relaunch, even before Apple has said yes.
+        app.relaunchKeepingState()
+        app.buttons["nav.home"].waitToAppear(25)
+        openStartSheet(app)
+        scrollTap(app, app.buttons["focusSilenceRow"])
+        app.buttons["Allow app blocking"].waitToAppear().tap()
+        app.element("harnessAppPicker").waitToAppear()
+        XCTAssertFalse(app.element("screenTimeExplainer").exists, "not shown again after a relaunch")
+        XCTAssertEqual(screenTime(app)["authRequests"] as? Int, 1, "Apple asked straight away")
+    }
 }
 
 /// Fixture names shared with the app's harness (Scenarios+Focus.swift).
