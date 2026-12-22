@@ -101,6 +101,7 @@ enum HarnessProbe {
         obj.merge(HarnessMilestonesProbe.extras(store)) { current, _ in current }
         obj.merge(HarnessSeasonSetupProbe.extras(store)) { current, _ in current }
         obj.merge(HarnessSeasonProbe.extras(store)) { current, _ in current }
+        obj.merge(HarnessProfileProbe.extras()) { current, _ in current }
         guard let data = try? JSONSerialization.data(withJSONObject: obj, options: [.sortedKeys]) else { return "{}" }
         return String(decoding: data, as: UTF8.self)
     }

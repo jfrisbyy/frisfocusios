@@ -169,4 +169,133 @@ final class ProfileUITests: XCTestCase {
         XCTAssertEqual(card?["accentHex"] as? String, accentHex, "the published card's accent")
         XCTAssertEqual(card?["moodLine"] as? String, "resting this week", "the published card's mood line")
     }
+
+    // MARK: Shared steps (REQ-378 – REQ-382)
+
+    /// Home → avatar → quick card → its header opens My profile.
+    private func openMyProfile(_ app: XCUIApplication) {
+        app.buttons["Profile"].firstMatch.waitToAppear(25).tap()
+        app.buttons["quickcard.header"].waitToAppear().tap()
+        app.buttons["Close your profile"].waitToAppear(10)
+    }
+
+    /// My profile → its "Edit profile" pill.
+    private func openEditProfile(_ app: XCUIApplication) {
+        app.buttons["Edit profile"].firstMatch.waitToAppear(10).tap()
+        app.navigationBars["Edit profile"].waitToAppear(10)
+    }
+
+    private func page(_ app: XCUIApplication) -> XCUIElement { app.descendants(matching: .any)["myProfile.page"] }
+
+    /// The status line's own text (a curly-quoted sentence), not the controls.
+    private func statusLine(_ app: XCUIApplication) -> String? {
+        let quoted = page(app).staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@", "\u{201C}"))
+        // The intention is quoted too; the status is the one without its identifier.
+        for text in quoted.allElementsBoundByIndex where text.identifier != "profile.intention" { return text.label }
+        return nil
+    }
+
+    private func profileServer(_ app: XCUIApplication) -> [String: Any] {
+        (app.probe()["profileServer"] as? [String: Any]) ?? [:]
+    }
+
+    /// Polls the stub server's copy of my profile until `check` holds.
+    private func waitForServer(_ app: XCUIApplication, _ check: ([String: Any]) -> Bool) -> [String: Any] {
+        let end = Date().addingTimeInterval(15)
+        var last = profileServer(app)
+        while Date() < end, !check(last) {
+            Thread.sleep(forTimeInterval: 0.5)
+            last = profileServer(app)
+        }
+        return last
+    }
+
+    /// Polls the probe's season view until `check` holds.
+    private func waitForSeason(_ app: XCUIApplication, _ check: ([String: Any]) -> Bool) -> [String: Any] {
+        let end = Date().addingTimeInterval(10)
+        var last = seasonView(app)
+        while Date() < end, !check(last) {
+            Thread.sleep(forTimeInterval: 0.4)
+            last = seasonView(app)
+        }
+        return last
+    }
+
+    private func clearText(_ field: XCUIElement) {
+        field.tap()
+        let current = (field.value as? String) ?? ""
+        guard !current.isEmpty else { return }
+        field.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: current.count))
+    }
+
+    private func scrollTo(_ element: XCUIElement, _ app: XCUIApplication) {
+        for _ in 0..<6 where !element.isHittable { app.swipeUp() }
+    }
+
+    // MARK: REQ-378
+
+    @MainActor
+    func testMyProfileContents() throws {
+        let app = XCUIApplication.harness("profilePreview", extra: ["-FFNoAnimations"])
+        app.launch()
+        openMyProfile(app)
+
+        // Top bar: close, "See your page as friends do", Account & settings.
+        XCTAssertTrue(app.buttons["Close your profile"].exists)
+        XCTAssertTrue(app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Preview how friends see you'")).firstMatch.exists)
+        XCTAssertTrue(app.buttons["Account and settings"].exists)
+
+        // The identity card: name, handle, days shown up, season pill with its day.
+        XCTAssertTrue(page(app).staticTexts["Robin Harness"].waitForExistence(timeout: 5), "the name")
+        XCTAssertTrue(shows(app, "@robin"), "the handle")
+        let daysLine = page(app).staticTexts.matching(NSPredicate(format: "label MATCHES %@", "@robin · [1-9][0-9]* days shown up")).firstMatch
+        XCTAssertTrue(daysLine.exists, "'N days shown up' with N above zero")
+        XCTAssertTrue(shows(app, "Album · day "), "the season pill carries the day number")
+        XCTAssertTrue(app.staticTexts["profile.intention"].exists)
+        XCTAssertEqual(statusLine(app), "\u{201C}steady and slow\u{201D}", "the status line")
+
+        // The seven-sun horizon: today and six days back.
+        XCTAssertTrue(app.buttons["Today's sun"].exists)
+        for back in 1...6 { XCTAssertTrue(app.buttons["\(back) days ago"].exists, "\(back) days ago") }
+        app.buttons["2 days ago"].tap()
+        let wanted = Calendar.current.date(byAdding: .day, value: -2, to: Date())!
+            .formatted(.dateTime.weekday(.wide).month().day())
+        app.navigationBars[wanted].waitToAppear(8)
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label ==[c] %@", "What happened")).firstMatch.waitForExistence(timeout: 5), "the past day's sheet")
+        app.buttons["Done"].tap()
+        app.navigationBars[wanted].waitToVanish()
+
+        // Today's board by area, the destinations timeline, Cheers and Activity.
+        XCTAssertTrue(shows(app, "SPIRITUAL") && shows(app, done), "today's board, by area")
+        XCTAssertTrue(shows(app, "THE SEASON\u{2019}S DESTINATIONS"), "the destinations timeline")
+        XCTAssertTrue(shows(app, "Points are private"))
+        XCTAssertTrue(app.buttons.matching(NSPredicate(format: "label CONTAINS 'Cheers'")).firstMatch.exists, "Cheers tile")
+        XCTAssertTrue(app.buttons.matching(NSPredicate(format: "label CONTAINS 'Activity'")).firstMatch.exists, "Activity tile")
+        assertNoPointValues(app, "my page")
+
+        // With no story up, the sun-ring avatar opens Edit profile.
+        app.buttons["Your profile photo — tap to change"].firstMatch.tap()
+        app.navigationBars["Edit profile"].waitToAppear(8)
+    }
+
+    @MainActor
+    func testMyProfileAvatarOpensStories() throws {
+        let app = XCUIApplication.harness("profileStories", extra: ["-FFNoAnimations"])
+        app.launch()
+        openMyProfile(app)
+        app.buttons["Your story — tap to view"].firstMatch.waitToAppear(10).tap()
+        XCTAssertTrue(app.anyElement(containing: "First light on the hill").waitForExistence(timeout: 10),
+                      "the avatar opens my story")
+        XCTAssertFalse(app.navigationBars["Edit profile"].exists)
+    }
+
+    @MainActor
+    func testMyProfileHidesZeroDays() throws {
+        let app = XCUIApplication.harness("profileNewDay", extra: ["-FFNoAnimations"])
+        app.launch()
+        openMyProfile(app)
+        XCTAssertTrue(page(app).staticTexts["@robin"].waitForExistence(timeout: 5), "the handle alone")
+        XCTAssertFalse(shows(app, "days shown up"), "'0 days shown up' is not shown")
+    }
+
 }
