@@ -193,6 +193,26 @@ struct HomeView: View {
             invitationDismissed = SeasonInvitationStore.dismissedKinds(for: store.currentSeason.id)
             maybeFireRolloverLesson()
         }
+        // `frisfocus://today`: close what Home has open and show today.
+        .onReceive(NotificationCenter.default.publisher(for: .frisFocusReturnToToday)) { _ in
+            returnToToday()
+        }
+    }
+
+    /// Everything Home itself presents closes, and the page goes back to
+    /// the sun. (The app shell clears the past day and its own layers.)
+    private func returnToToday() {
+        showActivity = false
+        activityStory = nil
+        pendingActivityStory = nil
+        goldenTarget = nil
+        homeEventTarget = nil
+        talkSubject = nil
+        showCircles = false
+        showFriendsFromBanner = false
+        withAnimation(.easeInOut(duration: 0.4)) {
+            scrollPosition.scrollTo(edge: .top)
+        }
     }
 
     /// Unread direct messages — live from the app-wide messaging
