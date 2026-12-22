@@ -1,0 +1,21 @@
+# finish-gaps evidence
+gap: G-188
+command: bash scripts/verify/ios.sh G-188 FrisFocusTests/SeasonSetupResumeTests/testReviewEditsSaved
+command_sha256: 2c088050f2ed1da658dacb2370c75047a3043332fcf1dc9c6e157ad086d960cf
+commit: 08cc9d800dc0f086ca9e9706ee88b7b31094f0c4
+tree: b0dc86a589e82b28bb0098aa285ea07c530bf347
+started: 2026-12-22T15:47:05+00:00
+finished: 2026-12-22T15:48:09+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/G-188.xcresult
+
+Testing started
+passed: FrisFocusTests/SeasonSetupResumeTests/testReviewEditsSaved
+
+2026-12-22 10:48:04.967 xcodebuild[43162:5318294] [MT] IDETestOperationsObserverDebug: 38.628 elapsed -- Testing started completed.
+2026-12-22 10:48:04.967 xcodebuild[43162:5318294] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 10:48:04.967 xcodebuild[43162:5318294] [MT] IDETestOperationsObserverDebug: 38.628 sec, +38.628 sec -- end
+

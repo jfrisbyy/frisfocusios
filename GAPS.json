@@ -2825,6 +2825,36 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-187.log",
       "requirement": "REQ-135"
+    },
+    {
+      "id": "G-188",
+      "title": "Review edits are saved",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN the review stage WHEN any area, task, behavior, booster, floor or milestone is edited THEN the resume snapshot reflects it immediately"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-188 FrisFocusTests/SeasonSetupResumeTests/testReviewEditsSaved",
+      "owner": "agent",
+      "priority": 188,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-188.log",
+      "requirement": "REQ-136"
+    },
+    {
+      "id": "G-189",
+      "title": "Shape your week",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN the shape stage WHEN a fixed block and per-task part of day are set THEN they commit as buckets and placements; skipping it commits defaults"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-189 FrisFocusUITests/SeasonSetupUITests/testShapeYourWeek",
+      "owner": "agent",
+      "priority": 189,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-189.log",
+      "requirement": "REQ-137"
     }
   ],
   "vision_sources": [
@@ -4741,9 +4771,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-136 FrisFocusTests/SeasonSetupResumeTests/testReviewEditsSaved",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-136.log"
     },
     {
       "id": "REQ-137",
@@ -4755,9 +4785,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-137 FrisFocusUITests/SeasonSetupUITests/testShapeYourWeek",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-137.log"
     },
     {
       "id": "REQ-138",

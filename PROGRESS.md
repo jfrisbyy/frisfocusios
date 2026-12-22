@@ -439,3 +439,8 @@ Do not stop. Break it into gaps (`python3 .gaps/bin/gaps.py add --requirement RE
 - 2026-12-22T15:43:27+00:00 REQ-134 passed at 435d9d6474 (Voice answers in the chosen language)
 - 2026-12-22T15:45:14+00:00 G-187 passed at 435d9d6474 (Close keeps or discards)
 - 2026-12-22T15:47:01+00:00 REQ-135 passed at 435d9d6474 (Close keeps or discards)
+- 2026-12-22T15:48:09+00:00 G-188 passed at 08cc9d800d (Review edits are saved)
+- 2026-12-22T15:49:13+00:00 REQ-136 passed at 08cc9d800d (Review edits are saved)
+- 2026-12-22T15:49:16+00:00 G-048 REGRESSED on re-verify; flipped to todo
+- 2026-12-22T15:51:47+00:00 G-189 passed at 08cc9d800d (Shape your week)
+- 2026-12-22T15:54:11+00:00 REQ-137 passed at 08cc9d800d (Shape your week)
