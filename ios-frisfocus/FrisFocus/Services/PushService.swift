@@ -57,6 +57,9 @@ nonisolated struct PushPayload: Encodable, Sendable {
     /// The circle event a `circle_event` push is about, so the tap opens
     /// that event rather than only its circle.
     var eventId: String? = nil
+    /// The pact a `pact_invite` / `pact_accept` push is about, so the tap
+    /// opens that pact rather than only the list.
+    var pactId: String? = nil
 }
 
 /// Lenient decode of the function's response — we only fire-and-forget, so
@@ -75,7 +78,8 @@ enum PushService {
         circleId: String? = nil,
         preview: String? = nil,
         messageId: String? = nil,
-        eventId: String? = nil
+        eventId: String? = nil,
+        pactId: String? = nil
     ) {
         guard !recipientId.isEmpty else { return }
         let payload = PushPayload(
@@ -84,7 +88,8 @@ enum PushService {
             circleId: circleId,
             preview: preview,
             messageId: messageId,
-            eventId: eventId
+            eventId: eventId,
+            pactId: pactId
         )
         Task {
             do {
