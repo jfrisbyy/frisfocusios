@@ -1,0 +1,23 @@
+# finish-gaps evidence
+gap: REQ-153
+command: bash scripts/verify/ios.sh REQ-153 FrisFocusTests/SeasonSyncTests/testPendingSlices FrisFocusTests/SeasonSyncTests/testTombstones FrisFocusTests/SeasonSyncTests/testFlushWaitsForRestore
+command_sha256: f25468cd8700695b1a24b6158e057aeae2334fdcd8d4ddb37f4f1d85dabe7013
+commit: 5555988f4b83db1ad888335c051e457b3acd6080
+tree: ea4a6b012bf85544b6dbf813506b7805b272d0fc
+started: 2026-12-22T21:48:29+00:00
+finished: 2026-12-22T21:49:46+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/REQ-153.xcresult
+
+Testing started
+passed: FrisFocusTests/SeasonSyncTests/testPendingSlices
+passed: FrisFocusTests/SeasonSyncTests/testTombstones
+passed: FrisFocusTests/SeasonSyncTests/testFlushWaitsForRestore
+
+2026-12-22 16:49:42.648 xcodebuild[89505:7514450] [MT] IDETestOperationsObserverDebug: 51.210 elapsed -- Testing started completed.
+2026-12-22 16:49:42.648 xcodebuild[89505:7514450] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 16:49:42.648 xcodebuild[89505:7514450] [MT] IDETestOperationsObserverDebug: 51.210 sec, +51.210 sec -- end
+

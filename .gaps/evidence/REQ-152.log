@@ -1,0 +1,21 @@
+# finish-gaps evidence
+gap: REQ-152
+command: bash scripts/verify/ios.sh REQ-152 FrisFocusTests/SeasonCardTests/testPublishedOnChange
+command_sha256: cee3867009900b8a48b1267cdb3ca6c8394dbb686e05251d6be709999c68688a
+commit: 5555988f4b83db1ad888335c051e457b3acd6080
+tree: ea4a6b012bf85544b6dbf813506b7805b272d0fc
+started: 2026-12-22T21:44:58+00:00
+finished: 2026-12-22T21:46:38+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/REQ-152.xcresult
+
+Testing started
+passed: FrisFocusTests/SeasonCardTests/testPublishedOnChange
+
+2026-12-22 16:46:33.630 xcodebuild[86474:7487883] [MT] IDETestOperationsObserverDebug: 71.923 elapsed -- Testing started completed.
+2026-12-22 16:46:33.630 xcodebuild[86474:7487883] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 16:46:33.630 xcodebuild[86474:7487883] [MT] IDETestOperationsObserverDebug: 71.923 sec, +71.923 sec -- end
+

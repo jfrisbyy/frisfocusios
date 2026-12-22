@@ -3396,6 +3396,36 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-225.log",
       "requirement": "REQ-151"
+    },
+    {
+      "id": "G-226",
+      "title": "Season card is published on change",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a season change (commit, rename, cover, intention, milestone) WHEN saved THEN the season card is republished to season_cards"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-226 FrisFocusTests/SeasonCardTests/testPublishedOnChange",
+      "owner": "agent",
+      "priority": 226,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-226.log",
+      "requirement": "REQ-152"
+    },
+    {
+      "id": "G-227",
+      "title": "Season sync",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN season slices edited offline WHEN back online THEN pending slices upload, deleted entries leave tombstones, and nothing flushes before the cloud restore is confirmed"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-227 FrisFocusTests/SeasonSyncTests/testPendingSlices FrisFocusTests/SeasonSyncTests/testTombstones FrisFocusTests/SeasonSyncTests/testFlushWaitsForRestore",
+      "owner": "agent",
+      "priority": 227,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-227.log",
+      "requirement": "REQ-153"
     }
   ],
   "vision_sources": [
@@ -5536,9 +5566,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-152 FrisFocusTests/SeasonCardTests/testPublishedOnChange",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-152.log"
     },
     {
       "id": "REQ-153",
@@ -5550,9 +5580,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-153 FrisFocusTests/SeasonSyncTests/testPendingSlices FrisFocusTests/SeasonSyncTests/testTombstones FrisFocusTests/SeasonSyncTests/testFlushWaitsForRestore",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-153.log"
     },
     {
       "id": "REQ-154",

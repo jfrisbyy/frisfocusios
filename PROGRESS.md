@@ -579,3 +579,7 @@ Do not stop. Break it into gaps (`python3 .gaps/bin/gaps.py add --requirement RE
 - 2026-12-22T21:40:53+00:00 REQ-150 passed at d6f4dc723f (Past seasons)
 - 2026-12-22T21:42:22+00:00 G-225 passed at d6f4dc723f (Season invitation card)
 - 2026-12-22T21:43:44+00:00 REQ-151 passed at d6f4dc723f (Season invitation card)
+- 2026-12-22T21:44:58+00:00 G-226 passed at 5555988f4b (Season card is published on change)
+- 2026-12-22T21:46:38+00:00 REQ-152 passed at 5555988f4b (Season card is published on change)
+- 2026-12-22T21:48:27+00:00 G-227 passed at 5555988f4b (Season sync)
+- 2026-12-22T21:49:46+00:00 REQ-153 passed at 5555988f4b (Season sync)
