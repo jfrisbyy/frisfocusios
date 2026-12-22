@@ -320,26 +320,7 @@ struct NewVoiceMemoFormView: View {
 
     @ViewBuilder
     private var permissionHint: some View {
-        VStack(spacing: 6) {
-            HStack(spacing: 5) {
-                Image(systemName: "exclamationmark.triangle")
-                    .font(.system(size: 11))
-                Text("Microphone access needed")
-                    .font(.sans(13, weight: .medium))
-            }
-            .foregroundStyle(Theme.alertAmber)
-            Button(action: openSettings) {
-                Text("Open Settings")
-                    .font(.sans(12, weight: .semibold))
-                    .foregroundStyle(Theme.alertAmber)
-                    .padding(.horizontal, 12)
-                    .padding(.vertical, 6)
-                    .overlay(
-                        Capsule().strokeBorder(Theme.alertAmber.opacity(0.4), lineWidth: 0.5)
-                    )
-            }
-            .buttonStyle(.plain)
-        }
+        PermissionDeniedNote(denial: .microphone)
     }
 
     // MARK: - Derived
@@ -409,11 +390,6 @@ struct NewVoiceMemoFormView: View {
         onSave()
     }
 
-    private func openSettings() {
-        if let url = URL(string: UIApplication.openSettingsURLString) {
-            UIApplication.shared.open(url)
-        }
-    }
 }
 
 #Preview {

@@ -57,6 +57,10 @@ private nonisolated struct DraftSticker: Codable {
     let y: Double
     let scale: Double
     let rotationDegrees: Double
+    /// The task / to-do the sticker came from. Optional so drafts saved
+    /// before these were kept still decode.
+    var sourceTaskId: UUID? = nil
+    var sourceTodoId: UUID? = nil
 }
 
 private nonisolated struct DraftManifest: Codable {
@@ -234,7 +238,9 @@ enum CaptureDraftStore {
             x: block.position.x,
             y: block.position.y,
             scale: block.scale,
-            rotationDegrees: block.rotation.degrees
+            rotationDegrees: block.rotation.degrees,
+            sourceTaskId: block.sourceTaskId,
+            sourceTodoId: block.sourceTodoId
         )
     }
 
@@ -244,6 +250,8 @@ enum CaptureDraftStore {
             isChecked: draft.isChecked,
             isTask: draft.isTask,
             isMust: draft.isMust,
+            sourceTaskId: draft.sourceTaskId,
+            sourceTodoId: draft.sourceTodoId,
             position: CGPoint(x: draft.x, y: draft.y),
             scale: draft.scale,
             rotation: .degrees(draft.rotationDegrees)

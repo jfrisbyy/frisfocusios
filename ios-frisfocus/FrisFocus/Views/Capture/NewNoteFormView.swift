@@ -43,6 +43,8 @@ struct NewNoteFormView: View {
     @State private var showProofCamera: Bool = false
 
     @State private var recorder = AudioRecorderService()
+    /// The microphone is off for the app: explain, with Open Settings.
+    @State private var micDenied: Bool = false
 
     /// Snapshots of title + body for the Undo control, coalescing rapid
     /// typing into ~1.2s chunks — mirrors the edit screen exactly.
@@ -141,6 +143,12 @@ struct NewNoteFormView: View {
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.45) {
                 titleFocused = true
             }
+        }
+        .alert(PermissionDenial.microphone.title, isPresented: $micDenied) {
+            Button(PermissionDenial.microphone.actionTitle) { PermissionDenial.microphone.openSettings() }
+            Button("Not now", role: .cancel) {}
+        } message: {
+            Text(PermissionDenial.microphone.message)
         }
         .interactiveDismissDisabled(hasContent)
     }
@@ -441,9 +449,10 @@ struct NewNoteFormView: View {
             Task {
                 do {
                     try await recorder.start()
+                } catch AudioRecorderService.RecorderError.permissionDenied {
+                    micDenied = true
                 } catch {
-                    // Permission denied or session failed — the dedicated
-                    // voice-memo form carries the settings hint.
+                    // The session failed to start; the mic stays idle.
                 }
             }
         }
