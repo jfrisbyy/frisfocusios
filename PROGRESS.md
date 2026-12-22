@@ -352,3 +352,4 @@ Do not stop. Break it into gaps (`python3 .gaps/bin/gaps.py add --requirement RE
 - 2026-12-22T13:41:22+00:00 REQ-095 passed at 0d957ce942 (Needs You empty state)
 - 2026-12-22T13:47:14+00:00 G-172 passed at 0d957ce942 (Task Tune proposals apply only on tap)
 - 2026-12-22T13:48:33+00:00 REQ-099 passed at 0d957ce942 (Task Tune proposals apply only on tap)
+- 2026-12-22T13:59:30+00:00 REQ-094 passed at fc37e43378 (Needs You card actions)
