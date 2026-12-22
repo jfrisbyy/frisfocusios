@@ -141,4 +141,70 @@ final class MilestoneTests: StubTestCase {
         XCTAssertFalse(relaunched.milestone(by: m.id)!.isCompleted)
         XCTAssertEqual(relaunched.logEntries.filter { $0.milestoneId == m.id }.map(\.pointsEarned).sorted(), [10, 30])
     }
+
+    // MARK: REQ-127
+
+    func testDeleteKeepsNotes() async throws {
+        signIn()
+        let store = makeStore()
+        let sync = SeasonSyncService()
+        await sync.start(myUserId: TestHarness.meId, store: store)
+
+        let m = pointsPerStepMilestone(store)
+        store.toggleMilestoneStep(m.sortedSteps[0], in: m.id)
+        store.completeMilestone(store.milestone(by: m.id)!)
+
+        // Journey media: a photo and a voice memo, both on disk and in the bucket.
+        let image = UIGraphicsImageRenderer(size: CGSize(width: 32, height: 32)).image { ctx in
+            UIColor.orange.setFill()
+            ctx.fill(CGRect(x: 0, y: 0, width: 32, height: 32))
+        }
+        let photo = try XCTUnwrap(store.addMilestonePhoto(image, to: m.id))
+        let memoName = "milestone-memo-\(UUID().uuidString.lowercased()).m4a"
+        let docs = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
+        try Data("memo".utf8).write(to: docs.appendingPathComponent(memoName))
+        let memo = try XCTUnwrap(store.addMilestoneVoiceMemo(filename: memoName, duration: 4, to: m.id))
+        for a in [photo, memo] {
+            backend.putBlob("note-media", "\(TestHarness.meId)/\(a.filename)", Data("bytes".utf8))
+        }
+
+        // A linked journal note.
+        let note = Note(body: "The bridge finally landed.")
+        store.addNote(note)
+        store.linkNote(note.id, to: m.id)
+        XCTAssertEqual(store.linkedNotes(for: store.milestone(by: m.id)!).map(\.id), [note.id])
+        XCTAssertFalse(store.logEntries.filter { $0.milestoneId == m.id }.isEmpty)
+        XCTAssertEqual(store.milestonePage(for: m.id).milestone?.id, m.id)
+
+        // Delete (the detail page asks first; this is the confirmed action).
+        store.deleteMilestone(store.milestone(by: m.id)!)
+
+        XCTAssertNil(store.milestone(by: m.id))
+        XCTAssertFalse(store.currentSeason.milestones.contains { $0.id == m.id })
+        XCTAssertTrue(store.logEntries.filter { $0.milestoneId == m.id }.isEmpty, "its credits are removed")
+        XCTAssertTrue(store.logEntries.filter { m.steps.map(\.id).contains($0.milestoneStepId ?? UUID()) }.isEmpty)
+        XCTAssertEqual(store.score(on: Date()), 0)
+        for a in [photo, memo] {
+            XCTAssertFalse(FileManager.default.fileExists(atPath: docs.appendingPathComponent(a.filename).path),
+                           "\(a.filename) should be removed from this phone")
+        }
+        await waitUntil("the journey media to leave the bucket") {
+            backend.blob("note-media", "\(TestHarness.meId)/\(photo.filename)") == nil
+                && backend.blob("note-media", "\(TestHarness.meId)/\(memo.filename)") == nil
+        }
+
+        // The note stays in the journal, unchanged.
+        XCTAssertEqual(store.notes.first { $0.id == note.id }?.body, "The bridge finally landed.")
+
+        // Survives relaunch.
+        store.flushPendingSaves()
+        let relaunched = Store()
+        XCTAssertNil(relaunched.milestone(by: m.id))
+        XCTAssertTrue(relaunched.notes.contains { $0.id == note.id })
+        XCTAssertTrue(relaunched.logEntries.filter { $0.milestoneId == m.id }.isEmpty)
+
+        // Opened anywhere else (a stale link, another screen), the page says it's gone.
+        XCTAssertEqual(store.milestonePage(for: m.id), .gone)
+        XCTAssertEqual(MilestonePage.goneTitle, "This milestone is gone")
+    }
 }

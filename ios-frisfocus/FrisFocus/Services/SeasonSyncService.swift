@@ -941,6 +941,22 @@ final class SeasonSyncService {
         return true
     }
 
+    /// A deleted milestone's journey files leave the bucket too, so
+    /// nothing of it lingers in the account.
+    func milestoneMediaRemoved(_ filenames: [String]) {
+        guard let myUserId, !filenames.isEmpty else { return }
+        for filename in filenames { uploadedMedia.remove(filename) }
+        persistState()
+        let paths = filenames.map { "\(myUserId)/\($0)" }
+        Task {
+            do {
+                _ = try await supabase.storage.from("note-media").remove(paths: paths)
+            } catch {
+                Log.seasonSync.error("media removal failed: \(error)")
+            }
+        }
+    }
+
     /// Fetch any journey files this device doesn't have yet (fresh
     /// installs, second devices). Fire-and-forget per file.
     private func downloadMissingMedia() {
@@ -959,6 +975,7 @@ final class SeasonSyncService {
                     let (data, response) = try await URLSession.shared.data(from: signed)
                     guard let http = response as? HTTPURLResponse, (200...299).contains(http.statusCode) else { return }
                     try data.write(to: local, options: .atomic)
+                    await MainActor.run { MilestoneMediaArrivals.shared.arrived(filename) }
                 } catch {
                     Log.seasonSync.error("media download failed for \(filename): \(error)")
                 }
