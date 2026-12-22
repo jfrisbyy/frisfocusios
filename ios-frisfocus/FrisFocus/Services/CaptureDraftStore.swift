@@ -157,8 +157,14 @@ enum CaptureDraftStore {
             let data = try JSONEncoder().encode(manifest)
             try data.write(to: manifestURL, options: .atomic)
 
-            let drawingData = drawing.dataRepresentation()
-            try drawingData.write(to: directory.appendingPathComponent("drawing.data"), options: .atomic)
+            // No strokes, no file: a newer draft never inherits an older
+            // drawing, and an empty canvas skips PencilKit serialization.
+            let drawingURL = directory.appendingPathComponent("drawing.data")
+            if drawing.strokes.isEmpty {
+                try? FileManager.default.removeItem(at: drawingURL)
+            } else {
+                try drawing.dataRepresentation().write(to: drawingURL, options: .atomic)
+            }
             return true
         } catch {
             Log.captureDraft.error("Save failed: \(error)")
