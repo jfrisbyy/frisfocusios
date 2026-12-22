@@ -1,0 +1,22 @@
+# finish-gaps evidence
+gap: G-151
+command: bash scripts/verify/ios.sh G-151 FrisFocusTests/TodaysReadTests/testCachedPerDay FrisFocusTests/TodaysReadTests/testThinkAgainRules
+command_sha256: 5f3a8e88c95cc3cee42945c6a786b82b8c461c92a4cff8d877a154c1ca1316b0
+commit: 894c67d1024d7bd2e148a0c28ba6d8a20f5c9d0b
+tree: 9bd61f9d1c5034e64968c1126a9aabbac87e61b1
+started: 2026-12-22T10:55:18+00:00
+finished: 2026-12-22T10:56:24+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/G-151.xcresult
+
+Testing started
+passed: FrisFocusTests/TodaysReadTests/testCachedPerDay
+passed: FrisFocusTests/TodaysReadTests/testThinkAgainRules
+
+2026-12-22 05:56:21.262 xcodebuild[22214:3412519] [MT] IDETestOperationsObserverDebug: 40.036 elapsed -- Testing started completed.
+2026-12-22 05:56:21.262 xcodebuild[22214:3412519] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 05:56:21.262 xcodebuild[22214:3412519] [MT] IDETestOperationsObserverDebug: 40.036 sec, +40.036 sec -- end
+

@@ -306,3 +306,7 @@ Do not stop. Break it into gaps (`python3 .gaps/bin/gaps.py add --requirement RE
 - 2026-12-22T10:36:00+00:00 G-149 passed at df0c8b5afb (Needs You ranks the right items)
 - 2026-12-22T10:36:37+00:00 REQ-092 passed at df0c8b5afb (Needs You ranks the right items)
 - 2026-12-22T10:41:56+00:00 G-150 passed at df0c8b5afb (Needs You card actions)
+- 2026-12-22T10:56:24+00:00 G-151 passed at 894c67d102 (Today's Read once a day)
+- 2026-12-22T10:57:35+00:00 REQ-096 passed at 894c67d102 (Today's Read: once a day, think again sparingly)
+- 2026-12-22T11:01:17+00:00 G-152 passed at 894c67d102 (Today's Read states)
+- 2026-12-22T11:09:27+00:00 REQ-097 passed at 894c67d102 (Today's Read states)

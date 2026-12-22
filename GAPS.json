@@ -2269,6 +2269,36 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-150.log",
       "requirement": "REQ-094"
+    },
+    {
+      "id": "G-151",
+      "title": "Today's Read once a day",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a read was fetched today WHEN reopened THEN the cached read shows; 'Think again' is offered only if the day changed and at most twice a day"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-151 FrisFocusTests/TodaysReadTests/testCachedPerDay FrisFocusTests/TodaysReadTests/testThinkAgainRules",
+      "owner": "agent",
+      "priority": 151,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-151.log",
+      "requirement": "REQ-096"
+    },
+    {
+      "id": "G-152",
+      "title": "Today's Read states",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a stubbed service WHEN the panel runs THEN it shows the resting prompt, the thinking state, the read with its CTA, or a calm failure note; signed out, it asks to sign in"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-152 FrisFocusUITests/TodaysReadUITests/testStates",
+      "owner": "agent",
+      "priority": 152,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-152.log",
+      "requirement": "REQ-097"
     }
   ],
   "vision_sources": [
@@ -3624,9 +3654,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-096 FrisFocusTests/TodaysReadTests/testCachedPerDay FrisFocusTests/TodaysReadTests/testThinkAgainRules",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-096.log"
     },
     {
       "id": "REQ-097",
@@ -3638,9 +3668,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-097 FrisFocusUITests/TodaysReadUITests/testStates",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-097.log"
     },
     {
       "id": "REQ-098",
