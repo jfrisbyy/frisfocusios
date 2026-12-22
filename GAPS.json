@@ -2600,6 +2600,21 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-172.log",
       "requirement": "REQ-099"
+    },
+    {
+      "id": "G-173",
+      "title": "Milestone credits",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a milestone with points-per-step WHEN steps are checked and it completes THEN each step credits and the remainder lands on completion day; un-completing removes the completion credit and keeps step credits"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-173 FrisFocusTests/MilestoneTests/testStepCredits FrisFocusTests/MilestoneTests/testUncomplete",
+      "owner": "agent",
+      "priority": 173,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-173.log",
+      "requirement": "REQ-124"
     }
   ],
   "vision_sources": [
@@ -4348,9 +4363,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-124 FrisFocusTests/MilestoneTests/testStepCredits FrisFocusTests/MilestoneTests/testUncomplete",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-124.log"
     },
     {
       "id": "REQ-125",

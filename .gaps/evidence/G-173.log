@@ -1,0 +1,22 @@
+# finish-gaps evidence
+gap: G-173
+command: bash scripts/verify/ios.sh G-173 FrisFocusTests/MilestoneTests/testStepCredits FrisFocusTests/MilestoneTests/testUncomplete
+command_sha256: 2588d14685ae518039bee6b248336880b7b64b9d5f9ff1ff873113e0501e93e0
+commit: f27027b8b0702226a12c7ab46b5ed756dcc3f9b4
+tree: a4d2f7a801f4923ffcdcc18c1bed45b35ebaa224
+started: 2026-12-22T14:16:29+00:00
+finished: 2026-12-22T14:17:33+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/G-173.xcresult
+
+Testing started
+passed: FrisFocusTests/MilestoneTests/testStepCredits
+passed: FrisFocusTests/MilestoneTests/testUncomplete
+
+2026-12-22 09:17:29.881 xcodebuild[94104:4669331] [MT] IDETestOperationsObserverDebug: 51.484 elapsed -- Testing started completed.
+2026-12-22 09:17:29.882 xcodebuild[94104:4669331] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 09:17:29.882 xcodebuild[94104:4669331] [MT] IDETestOperationsObserverDebug: 51.484 sec, +51.484 sec -- end
+
