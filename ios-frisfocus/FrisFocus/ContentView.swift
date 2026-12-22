@@ -76,14 +76,20 @@ struct ContentView: View {
     /// live home, OS dialog never shown, offer never declined, and
     /// something push-worthy has actually arrived.
     private var shouldOfferNotificationPrime: Bool {
+        notifications.shouldOfferPrime(
+            onLiveHome: onLiveHome,
+            hasDeliverable: NotificationManager.hasDeliverable(store: store, incomingRequests: friendGraph.incoming.count)
+        )
+    }
+
+    /// Signed in, past onboarding, on a real season's home.
+    private var onLiveHome: Bool {
         auth.user != nil
             && store.appMode == .clean
             && !store.needsFirstRunIntro
             && !store.accountSeamActive
             && !forkLandingActive
             && !store.needsSeasonSetup
-            && notifications.primeEligible
-            && (store.hasDeliverableSocialEvent || !friendGraph.incoming.isEmpty)
     }
 
     var body: some View {
@@ -115,6 +121,10 @@ struct ContentView: View {
                             onAccept: { Task { await notifications.acceptPrime() } },
                             onDecline: { notifications.declinePrime() }
                         )
+                        // Below Home's activity-glance row, which sits at
+                        // this same height on the right and would
+                        // otherwise be covered (and untappable).
+                        .padding(.top, 112)
                         .transition(.move(edge: .top).combined(with: .opacity))
                     }
                 }
