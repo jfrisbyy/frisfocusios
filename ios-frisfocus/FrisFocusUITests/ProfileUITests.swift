@@ -452,4 +452,57 @@ final class ProfileUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["robin_f"].exists || app.staticTexts["@robin_f"].exists, "the new handle in the hub")
     }
 
+    // MARK: REQ-382
+
+    @MainActor
+    func testHeaderStudio() throws {
+        let app = XCUIApplication.harness("profileEdit", extra: ["-FFNoAnimations", "-FFStubPhotos"])
+        app.launch()
+        openMyProfile(app)
+        app.buttons["Design your header"].waitToAppear(10).tap()
+        app.staticTexts["Your header"].waitToAppear(10)
+
+        // It previews as the real thing: the season carved in, the real name on the card.
+        XCTAssertTrue(app.staticTexts["CURRENTLY IN"].exists)
+        XCTAssertTrue(app.staticTexts["Robin Harness"].exists)
+        XCTAssertTrue(app.staticTexts["YOUR COLOR"].exists, "no photo yet: the colour")
+
+        // Strong day / quiet day.
+        let strong = app.buttons["Preview on a strong day"], quiet = app.buttons["Preview on a quiet day"]
+        XCTAssertTrue(strong.isSelected && !quiet.isSelected)
+        quiet.tap()
+        XCTAssertTrue(quiet.isSelected && !strong.isSelected, "the quiet day previews")
+        strong.tap()
+        XCTAssertTrue(strong.isSelected)
+
+        // Your photo, framed, previews before anything is saved.
+        app.buttons["studio.photo"].tap()
+        app.staticTexts["Frame your header"].waitToAppear(8)
+        app.buttons["Use this framing"].tap()
+        XCTAssertTrue(app.staticTexts["YOUR PHOTO"].waitForExistence(timeout: 5), "the framed photo is the page")
+        XCTAssertTrue(profileServer(app)["headerUrl"] is NSNull, "nothing is saved while previewing")
+        XCTAssertTrue(((app.probe()["seasonView"] as? [String: Any])?["coverId"]) is NSNull)
+
+        // Swipe through the crafted skies, in order.
+        let skies = ["FIRST LIGHT", "GOLDEN HOUR", "HARVEST", "DEEP WINTER", "NIGHT SKY", "COASTLINE", "FOREST"]
+        for sky in skies {
+            app.swipeLeft()
+            XCTAssertTrue(app.staticTexts[sky].waitForExistence(timeout: 5), "the \(sky) page")
+        }
+        // Back to Golden hour, and use it.
+        for _ in 0..<5 { app.swipeRight() }
+        app.staticTexts["GOLDEN HOUR"].waitToAppear(5)
+        app.buttons["Use this header"].tap()
+        app.staticTexts["Your header"].waitToVanish()
+
+        // The header saved: the cover on the season, the photo on the profile.
+        let season = waitForSeason(app) { $0["coverId"] as? String == "goldenHour" }
+        XCTAssertEqual(season["coverId"] as? String, "goldenHour")
+        let server = waitForServer(app) { $0["headerUrl"] is String }
+        XCTAssertTrue(server["headerUrl"] is String, "the framed photo was uploaded and saved")
+
+        // Opening the studio again starts on what was saved.
+        app.buttons["Design your header"].tap()
+        app.staticTexts["GOLDEN HOUR"].waitToAppear(8)
+    }
 }
