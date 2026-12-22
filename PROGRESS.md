@@ -292,3 +292,6 @@ Do not stop. Break it into gaps (`python3 .gaps/bin/gaps.py add --requirement RE
 - 2026-12-22T04:55:39+00:00 G-140 passed at db8a62796f (Notes sync offline-first)
 - 2026-12-22T04:57:21+00:00 REQ-120 passed at db8a62796f (Notes sync offline-first)
 - 2026-12-22T07:37:18+00:00 REQ-123 passed at 550fe02b60 (Permission denials explain themselves)
+- 2026-12-22T08:06:54+00:00 G-142 passed at 758d18571a (Permission denials explain themselves)
+- 2026-12-22T08:11:14+00:00 G-143 passed at 758d18571a (Camera tap and hold limits)
+- 2026-12-22T08:11:52+00:00 REQ-334 passed at 758d18571a (Camera tap and hold limits)

@@ -1,0 +1,21 @@
+# finish-gaps evidence
+gap: REQ-334
+command: bash scripts/verify/ios.sh REQ-334 FrisFocusTests/CaptureTests/testHoldCapsAt30Seconds
+command_sha256: e7076baf4e12b9302280a3e85cdac9400209052d46be0f69fbea0eb5a3cf1793
+commit: 758d18571a3a42aa8f460fc9688ed9d4b365b22c
+tree: 604cde3a7411429b83d9376e110f61397ee14be0
+started: 2026-12-22T08:11:14+00:00
+finished: 2026-12-22T08:11:52+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/REQ-334.xcresult
+
+Testing started
+passed: FrisFocusTests/CaptureTests/testHoldCapsAt30Seconds
+
+2026-12-22 03:11:48.656 xcodebuild[29994:2596224] [MT] IDETestOperationsObserverDebug: 22.083 elapsed -- Testing started completed.
+2026-12-22 03:11:48.656 xcodebuild[29994:2596224] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 03:11:48.656 xcodebuild[29994:2596224] [MT] IDETestOperationsObserverDebug: 22.083 sec, +22.083 sec -- end
+

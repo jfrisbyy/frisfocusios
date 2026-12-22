@@ -1,0 +1,21 @@
+# finish-gaps evidence
+gap: G-143
+command: bash scripts/verify/ios.sh G-143 FrisFocusTests/CaptureTests/testHoldCapsAt30Seconds
+command_sha256: c8141c8ac2abb3c21418e01aa5c51995aebb4723d29cb1f8ccc1d6269d2943d2
+commit: 758d18571a3a42aa8f460fc9688ed9d4b365b22c
+tree: 604cde3a7411429b83d9376e110f61397ee14be0
+started: 2026-12-22T08:10:37+00:00
+finished: 2026-12-22T08:11:14+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/G-143.xcresult
+
+Testing started
+passed: FrisFocusTests/CaptureTests/testHoldCapsAt30Seconds
+
+2026-12-22 03:11:11.359 xcodebuild[28665:2588426] [MT] IDETestOperationsObserverDebug: 23.062 elapsed -- Testing started completed.
+2026-12-22 03:11:11.359 xcodebuild[28665:2588426] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 03:11:11.359 xcodebuild[28665:2588426] [MT] IDETestOperationsObserverDebug: 23.062 sec, +23.062 sec -- end
+

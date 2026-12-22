@@ -2145,10 +2145,25 @@
       "verify_command": "bash scripts/verify/ios.sh G-142 FrisFocusTests/PermissionCopyTests/testDeniedStates",
       "owner": "agent",
       "priority": 142,
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
       "evidence": ".gaps/evidence/G-142.log",
       "requirement": "REQ-123"
+    },
+    {
+      "id": "G-143",
+      "title": "Camera tap and hold limits",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN the proof, story or clip camera WHEN tapped THEN a photo is taken; WHEN held THEN video records and stops automatically at 30 s"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-143 FrisFocusTests/CaptureTests/testHoldCapsAt30Seconds",
+      "owner": "agent",
+      "priority": 143,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-143.log",
+      "requirement": "REQ-334"
     }
   ],
   "vision_sources": [
@@ -6849,9 +6864,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-334 FrisFocusTests/CaptureTests/testHoldCapsAt30Seconds",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-334.log"
     },
     {
       "id": "REQ-335",
