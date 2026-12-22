@@ -131,6 +131,12 @@ struct ColdStartCalibrateView: View {
                     EyebrowText(text: "A STRONG DAY", opacity: 0.6, color: Theme.textCream)
                 }
                 .frame(minWidth: 96)
+                // The steppers stay their own buttons beside this.
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel("A strong day is worth \(target) points")
+                .accessibilityValue("\(target)")
+                .accessibilityHint("Adjust if this feels too high or too low")
+                .accessibilityIdentifier("calibrateTarget")
 
                 stepButton("plus", enabled: true) {
                     viewModel.chosenDailyTarget = target + 1
@@ -168,9 +174,6 @@ struct ColdStartCalibrateView: View {
             RoundedRectangle(cornerRadius: 20, style: .continuous)
                 .strokeBorder(Theme.textCream.opacity(0.16), lineWidth: 1)
         )
-        .accessibilityElement(children: .combine)
-        .accessibilityLabel("A strong day is worth \(target) points")
-        .accessibilityHint("Adjust if this feels too high or too low")
         .opacity(shown ? 1 : 0)
         .offset(y: shown ? 0 : 12)
     }
@@ -213,9 +216,8 @@ struct ColdStartCalibrateView: View {
                                 .foregroundStyle(Theme.textCream.opacity(0.88))
                                 .lineLimit(1)
                             Spacer(minLength: 8)
-                            Text("\(card.value)")
-                                .font(.serif(14, weight: .medium))
-                                .foregroundStyle(Theme.textCream.opacity(0.5))
+                            // No per-card number: a card's value comes
+                            // from where it sits and stays with the sun.
                         }
                     }
                 }

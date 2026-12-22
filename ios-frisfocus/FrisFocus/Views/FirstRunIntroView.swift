@@ -251,8 +251,14 @@ struct FirstRunIntroView: View {
 
         // Authenticated-no-season landing (ContentView only raises the
         // cover in `.clean` when signed in with no season): the fork.
+        // A door already opened from it resumes where the person was
+        // (each path restores its own inner state on top).
         if store.appMode == .clean {
-            phase = .fork
+            switch OnboardingProgress.restore() {
+            case .quickPath: phase = .quickPath
+            case .deepPath: phase = .deepPath
+            default: phase = .fork
+            }
             return
         }
 

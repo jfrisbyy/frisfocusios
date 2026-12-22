@@ -17,6 +17,7 @@ struct StarterTaskEditSheet: View {
     @State private var label: String = ""
     @State private var blurb: String = ""
     @State private var lifeArea: LibraryLifeArea = .work
+    @State private var band: ColdStartBand?
 
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
@@ -28,6 +29,7 @@ struct StarterTaskEditSheet: View {
             VStack(alignment: .leading, spacing: 8) {
                 fieldLabel("Name")
                 TextField("Task name", text: $label, axis: .vertical)
+                    .accessibilityIdentifier("editTaskName")
                     .font(.sans(16, weight: .medium))
                     .foregroundStyle(Theme.textPrimary)
                     .lineLimit(1...2)
@@ -43,6 +45,20 @@ struct StarterTaskEditSheet: View {
                     .lineLimit(1...3)
                     .padding(13)
                     .background(field)
+            }
+
+            if item.band != nil {
+                // The tap-and-choose way to move a card between bands —
+                // the same thing a drag does, for anyone who'd rather
+                // not drag (or can't, with VoiceOver).
+                VStack(alignment: .leading, spacing: 8) {
+                    fieldLabel("When you'd do it")
+                    HStack(spacing: 8) {
+                        ForEach(ColdStartBand.allCases, id: \.self) { option in
+                            bandChip(option)
+                        }
+                    }
+                }
             }
 
             VStack(alignment: .leading, spacing: 8) {
@@ -83,6 +99,9 @@ struct StarterTaskEditSheet: View {
                 Button {
                     UIImpactFeedbackGenerator(style: .light).impactOccurred()
                     viewModel.update(itemId: item.id, label: label, blurb: blurb, lifeArea: lifeArea)
+                    if let band, band != item.band {
+                        viewModel.place(item.id, into: band)
+                    }
                     dismiss()
                 } label: {
                     Text("Save")
@@ -105,7 +124,31 @@ struct StarterTaskEditSheet: View {
             label = item.label
             blurb = item.blurb
             lifeArea = item.lifeArea
+            band = item.band
         }
+    }
+
+    private func bandChip(_ option: ColdStartBand) -> some View {
+        let selected = band == option
+        return Button {
+            UIImpactFeedbackGenerator(style: .light).impactOccurred()
+            withAnimation(.spring(response: 0.3, dampingFraction: 0.75)) { band = option }
+        } label: {
+            Text(option.title)
+                .font(.sans(12.5, weight: .semibold))
+                .multilineTextAlignment(.center)
+                .foregroundStyle(selected ? Theme.textCream : Theme.textPrimary)
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 9)
+                .padding(.horizontal, 6)
+                .background(
+                    RoundedRectangle(cornerRadius: 12, style: .continuous)
+                        .fill(selected ? Theme.textPrimary : Theme.warmWheat)
+                )
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("editBand.\(option.rawValue)")
+        .accessibilityAddTraits(selected ? .isSelected : [])
     }
 
     private func fieldLabel(_ text: String) -> some View {

@@ -370,4 +370,173 @@ final class OnboardingUITests: XCTestCase {
         returning.relaunchKeepingState()
         XCTAssertTrue(fork(returning).waitForExistence(timeout: 20), "the fork should be the landing after a relaunch")
     }
+
+    // MARK: REQ-031
+
+    /// Give the debounced drafts time to land before the force-quit.
+    private func forceQuitAndRelaunch(_ app: XCUIApplication) {
+        sleep(2)
+        app.relaunchKeepingState()
+    }
+
+    @MainActor
+    func testResumeAfterForceQuit() throws {
+        let app = XCUIApplication.harness("fresh", extra: ["-FFNoAnimations"])
+        app.launch()
+
+        // Manifesto.
+        welcome(app).waitToAppear(20)
+        button(app, "Get started").tap()
+        app.anyElement(containing: "FrisFocus. For you.").waitToAppear()
+        forceQuitAndRelaunch(app)
+        XCTAssertTrue(app.anyElement(containing: "FrisFocus. For you.").waitForExistence(timeout: 20), "manifesto did not resume")
+        XCTAssertFalse(welcome(app).exists)
+
+        // Age.
+        app.buttons["Skip"].tap()
+        ageQuestion(app).waitToAppear()
+        forceQuitAndRelaunch(app)
+        XCTAssertTrue(ageQuestion(app).waitForExistence(timeout: 20), "age check did not resume")
+
+        // Account.
+        answerAge(app, year: "1990")
+        let account = app.anyElement(containing: "every season kept.")
+        account.waitToAppear()
+        forceQuitAndRelaunch(app)
+        XCTAssertTrue(account.waitForExistence(timeout: 20), "the account step did not resume")
+        XCTAssertFalse(ageQuestion(app).exists, "a passed age check was asked again")
+
+        // Claim name, with the typed handle kept.
+        app.anyElement(containing: "Continue with Google").waitToAppear().tap()
+        claimName(app).waitToAppear(15)
+        XCTAssertTrue(waitForStatus(app, containing: "available"), "the suggestion settles first")
+        retype(app, "robin_resume")
+        XCTAssertTrue(waitForStatus(app, containing: "@robin_resume is available"))
+        forceQuitAndRelaunch(app)
+        XCTAssertTrue(claimName(app).waitForExistence(timeout: 20), "claim name did not resume")
+        XCTAssertTrue(handleField(app).waitForExistence(timeout: 5))
+        XCTAssertEqual(handleField(app).value as? String, "robin_resume", "the typed handle was lost")
+
+        // Fork.
+        XCTAssertTrue(waitForStatus(app, containing: "@robin_resume is available"))
+        app.buttons["Continue"].tap()
+        fork(app).waitToAppear(15)
+        forceQuitAndRelaunch(app)
+        XCTAssertTrue(fork(app).waitForExistence(timeout: 20), "the fork did not resume")
+
+        // Quick path: the direction picker, with the pick kept.
+        app.openQuickPath()
+        app.pickDirection("Health & Fitness")
+        forceQuitAndRelaunch(app)
+        XCTAssertTrue(app.pickTitle.waitForExistence(timeout: 20), "the direction picker did not resume")
+        XCTAssertEqual(app.button(containing: "Health & Fitness").value as? String, "Selected", "the picked direction was lost")
+
+        // A board page, with a placed card kept.
+        app.continueFromPick()
+        app.place("Water", in: "floor")
+        app.place("Hit your steps", in: "normal")
+        forceQuitAndRelaunch(app)
+        XCTAssertTrue(app.boardCard("Water", in: "floor").waitForExistence(timeout: 20), "the board page did not resume with its cards")
+        XCTAssertTrue(app.boardCard("Hit your steps", in: "normal").exists)
+
+        // Capstone, with the milestone kept.
+        app.nextBoardPage()
+        app.addMilestone("Run the 10K")
+        forceQuitAndRelaunch(app)
+        XCTAssertTrue(app.capstoneTitle.waitForExistence(timeout: 20), "the capstone did not resume")
+        XCTAssertEqual(app.element("capstoneMilestone.0").value as? String, "Run the 10K")
+
+        // Calibrate, with the adjusted target kept.
+        app.leaveCapstone()
+        let suggested = app.calibratedTarget
+        app.buttons["Raise the target"].tap()
+        forceQuitAndRelaunch(app)
+        XCTAssertTrue(app.element("calibrateTarget").waitForExistence(timeout: 20), "calibrate did not resume")
+        XCTAssertEqual(app.calibratedTarget, suggested + 1, "the adjusted target was lost")
+
+        // Naming, with the typed name kept.
+        app.acceptTarget()
+        app.nameSeason("Resume Season")
+        forceQuitAndRelaunch(app)
+        XCTAssertTrue(app.seasonNameTitle.waitForExistence(timeout: 20), "the naming step did not resume")
+        XCTAssertEqual(app.element("seasonNameField").value as? String, "Resume Season")
+
+        // People card.
+        app.beginSeason()
+        forceQuitAndRelaunch(app)
+        XCTAssertTrue(app.anyElement(containing: "or don't.").waitForExistence(timeout: 20), "the people card did not resume")
+
+        // Invites.
+        app.buttons["Bring your people"].firstMatch.tap()
+        app.anyElement(containing: "Find by username").waitToAppear()
+        forceQuitAndRelaunch(app)
+        XCTAssertTrue(app.anyElement(containing: "Find by username").waitForExistence(timeout: 20), "invites did not resume")
+
+        // Done: everything entered on the way made it into the season.
+        app.button(containing: "Start my season").tap()
+        let probe = ProbeSnapshot(app.probe())
+        XCTAssertEqual(probe.seasonName, "Resume Season")
+        XCTAssertEqual(probe.milestones, ["Run the 10K"])
+        XCTAssertEqual(probe.dailyGoal, suggested + 1)
+        XCTAssertEqual(Set(probe.taskTitles), ["Water", "Hit your steps"])
+    }
+
+    // MARK: REQ-032
+
+    @MainActor
+    func testPeopleCardAndInvites() throws {
+        let app = XCUIApplication.harness("peopleCard", extra: ["-FFNoAnimations"])
+        app.launch()
+
+        // The people card, over a committed season.
+        app.anyElement(containing: "or don't.").waitToAppear(20)
+        XCTAssertTrue(app.buttons["Bring your people"].firstMatch.exists)
+        XCTAssertTrue(app.buttons["Not now"].firstMatch.exists)
+
+        // Bring your people → the three invite routes.
+        app.buttons["Bring your people"].firstMatch.tap()
+        app.anyElement(containing: "Share your link").waitToAppear()
+        XCTAssertTrue(app.anyElement(containing: "Find by username").exists)
+        XCTAssertTrue(app.anyElement(containing: "Connect contacts").exists)
+        XCTAssertTrue(app.anyElement(containing: "it asks if they want to add you").exists,
+                      "the link copy says it opens an add prompt after sign-in")
+        XCTAssertTrue(app.buttons["Connect"].firstMatch.exists, "connect contacts is one tap")
+
+        // Share your link opens the share sheet with the link.
+        app.buttons["Share"].firstMatch.tap()
+        let shareSheet = app.otherElements["ActivityListView"]
+        XCTAssertTrue(shareSheet.waitForExistence(timeout: 10), "the share sheet did not open")
+        let close = shareSheet.buttons["Close"]
+        if close.exists { close.tap() } else { app.swipeDown(velocity: .fast) }
+        shareSheet.waitToVanish()
+
+        // Find by username → add.
+        let search = app.textFields["@username or name"].waitToAppear()
+        search.tap()
+        search.typeText("maya")
+        app.anyElement(containing: "Maya Reyes").waitToAppear(10)
+        app.button(containing: "Add").tap()
+        XCTAssertTrue(app.button(containing: "Added").waitForExistence(timeout: 5), "the add request did not register")
+
+        // Start my season → Home.
+        app.button(containing: "Start my season").tap()
+        XCTAssertTrue(app.element("harnessProbe").waitForExistence(timeout: 15), "Start my season should land on Home")
+        XCTAssertEqual(ProbeSnapshot(app.probe()).seasonName, "Album Season")
+        XCTAssertFalse(app.anyElement(containing: "or don't.").exists)
+        app.relaunchKeepingState()
+        XCTAssertTrue(app.element("harnessProbe").waitForExistence(timeout: 20), "onboarding came back after finishing")
+        XCTAssertFalse(app.anyElement(containing: "Find by username").exists)
+        app.terminate()
+
+        // Not now → Home.
+        let skip = XCUIApplication.harness("peopleCard", extra: ["-FFNoAnimations"])
+        skip.launch()
+        skip.anyElement(containing: "or don't.").waitToAppear(20)
+        skip.buttons["Not now"].firstMatch.tap()
+        XCTAssertTrue(skip.element("harnessProbe").waitForExistence(timeout: 15), "Not now should land on Home")
+        XCTAssertFalse(skip.anyElement(containing: "Find by username").exists, "Not now skips the invites")
+        skip.relaunchKeepingState()
+        XCTAssertTrue(skip.element("harnessProbe").waitForExistence(timeout: 20))
+        XCTAssertFalse(skip.anyElement(containing: "or don't.").exists)
+    }
 }

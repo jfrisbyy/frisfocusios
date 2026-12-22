@@ -41,13 +41,15 @@ struct DirectionBoardContainer: View {
                 .padding(.horizontal, 20)
         }
         .safeAreaInset(edge: .top) { topBar.padding(.horizontal, 16).padding(.top, 6) }
-        .confirmationDialog(
+        // An alert, not a confirmation dialog: on iOS 26 an anchored
+        // dialog becomes a popover that hides its cancel button, which
+        // left "Not this time" unreachable.
+        .alert(
             "Anything here you'd still do on a rough day?",
-            isPresented: $showFloorAsk,
-            titleVisibility: .visible
+            isPresented: $showFloorAsk
         ) {
-            Button("Let me add one") { /* stays on the page */ }
-            Button("Not this time", role: .cancel) { proceed() }
+            Button("Let me add one", role: .cancel) { /* stays on the page */ }
+            Button("Not this time") { proceed() }
         } message: {
             Text("The \u{201C}\(ColdStartBand.floor.title)\u{201D} band keeps your sun above the horizon when everything else falls apart. Totally optional.")
         }
@@ -119,6 +121,7 @@ struct DirectionBoardContainer: View {
                     advance()
                 } label: {
                     Text("Skip")
+                        .accessibilityIdentifier("boardSkip")
                         .font(.sans(15, weight: .medium))
                         .foregroundStyle(Theme.textCream.opacity(0.85))
                         .frame(width: 84)
@@ -233,7 +236,7 @@ struct DirectionBoardPage: View {
         .scrollDismissesKeyboard(.interactively)
         .sheet(item: $editingItem) { item in
             StarterTaskEditSheet(viewModel: viewModel, item: item)
-                .presentationDetents([.height(440)])
+                .presentationDetents([.height(item.band == nil ? 440 : 530)])
                 .presentationDragIndicator(.visible)
         }
         .sheet(isPresented: $showBrowseMore) {
@@ -248,9 +251,14 @@ struct DirectionBoardPage: View {
     @ViewBuilder
     private var subDirectionChips: some View {
         let subs = viewModel.availableSubDirections
-        if !subs.isEmpty || viewModel.current?.area != nil {
+        // Every page can take the person's own task, including a
+        // direction they named themselves (no library sub-directions).
+        let isOwnDirection = viewModel.current?.area == nil
+        if viewModel.current != nil {
             VStack(alignment: .leading, spacing: 8) {
-                Text("What's your thing? Pick any — we'll swap in the real drills.")
+                Text(isOwnDirection
+                     ? "Something missing? Add it in your own words."
+                     : "What's your thing? Pick any — we'll swap in the real drills.")
                     .font(.sans(12.5, weight: .medium))
                     .foregroundStyle(Theme.textCream.opacity(0.78))
 
@@ -267,10 +275,11 @@ struct DirectionBoardPage: View {
                             }
                         }
                     }
-                    chip(label: "Something else", selected: false, icon: "plus") {
+                    chip(label: isOwnDirection ? "Add your own task" : "Something else", selected: false, icon: "plus") {
                         withAnimation(.spring(response: 0.35, dampingFraction: 0.8)) { showAddField = true }
                         addFocused = true
                     }
+                    .accessibilityIdentifier("coldStartAddOwnChip")
                 }
 
                 if showAddField { addField }
@@ -289,7 +298,9 @@ struct DirectionBoardPage: View {
                 .focused($addFocused)
                 .submitLabel(.done)
                 .onSubmit(commitAdd)
+                .accessibilityIdentifier("coldStartAddOwnField")
             Button("Add", action: commitAdd)
+                .accessibilityIdentifier("coldStartAddOwnButton")
                 .font(.sans(14, weight: .semibold))
                 .foregroundStyle(Theme.textPrimary)
                 .padding(.horizontal, 12)
@@ -373,6 +384,8 @@ struct DirectionBoardPage: View {
             }
             return true
         }
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("coldStartTray")
     }
 
     // MARK: Prompt
@@ -539,6 +552,7 @@ private struct BandView: View {
         }
         .accessibilityElement(children: .contain)
         .accessibilityLabel("\(band.title). \(items.isEmpty ? "Empty" : "\(items.count) placed")")
+        .accessibilityIdentifier("coldStartBand.\(band.rawValue)")
     }
 }
 

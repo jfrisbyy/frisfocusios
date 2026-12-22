@@ -81,6 +81,7 @@ struct ColdStartSeasonCreateView: View {
                 skipWithDefaults()
             } label: {
                 Text("Skip")
+                    .accessibilityIdentifier("seasonSkip")
                     .font(.sans(15, weight: .medium))
                     .foregroundStyle(Theme.textCream.opacity(0.8))
                     .padding(.horizontal, 14)
@@ -119,6 +120,7 @@ struct ColdStartSeasonCreateView: View {
             .foregroundStyle(Theme.textCream)
             .focused($nameFocused)
             .submitLabel(.done)
+            .accessibilityIdentifier("seasonNameField")
 
             Rectangle()
                 .fill(Theme.textCream.opacity(nameFocused ? 0.4 : 0.22))
@@ -217,6 +219,8 @@ struct ColdStartSeasonCreateView: View {
             )
         }
         .buttonStyle(.plain)
+        .accessibilityIdentifier("seasonEnd.\(mode.rawValue)")
+        .accessibilityAddTraits(selected ? .isSelected : [])
     }
 
     // MARK: Footer

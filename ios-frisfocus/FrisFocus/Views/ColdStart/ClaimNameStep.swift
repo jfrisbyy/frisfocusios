@@ -86,6 +86,10 @@ struct ClaimNameStep: View {
         .task { await seedSuggestionIfNeeded() }
         // Live availability — debounced on each keystroke.
         .task(id: handle) { await checkAvailability() }
+        .onChange(of: handle) { _, value in
+            guard didSeed else { return }
+            UserDefaults.standard.set(value, forKey: Self.draftKey)
+        }
         .onChange(of: photoItem) { _, newItem in
             guard let newItem else { return }
             Task { await loadPicked(newItem) }
@@ -272,9 +276,17 @@ struct ClaimNameStep: View {
     /// The local seed lands INSTANTLY (no empty field on a slow network);
     /// the availability-refined suggestion swaps in only if the user
     /// hasn't started typing.
+    /// What the person had typed, kept so a force-quit on this step
+    /// comes back with their handle rather than a fresh suggestion.
+    static let draftKey = "onboarding.claimHandleDraft.v1"
+
     private func seedSuggestionIfNeeded() async {
         guard !didSeed, let myId else { return }
         didSeed = true
+        if let draft = UserDefaults.standard.string(forKey: Self.draftKey), !draft.isEmpty {
+            handle = draft
+            return
+        }
         let base = baseHandle(from: auth.user?.name ?? auth.user?.email)
         let root = base.isEmpty ? "friend" : base
         handle = root
@@ -356,6 +368,7 @@ struct ClaimNameStep: View {
         )
         if ok {
             UINotificationFeedbackGenerator().notificationOccurred(.success)
+            UserDefaults.standard.removeObject(forKey: Self.draftKey)
             onContinue()
         } else {
             // A rare race (handle taken just now) — re-check so the user

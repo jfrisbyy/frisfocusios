@@ -83,6 +83,7 @@ struct ColdStartCapstoneView: View {
                 onContinue()
             } label: {
                 Text("Skip")
+                    .accessibilityIdentifier("capstoneSkip")
                     .font(.sans(15, weight: .medium))
                     .foregroundStyle(Theme.textCream.opacity(0.8))
                     .padding(.horizontal, 14)
@@ -137,6 +138,7 @@ struct ColdStartCapstoneView: View {
             .foregroundStyle(Theme.textCream)
             .focused($focusedIndex, equals: i)
             .submitLabel(.done)
+            .accessibilityIdentifier("capstoneMilestone.\(i)")
 
             if viewModel.milestones.count > 1 {
                 Button {
