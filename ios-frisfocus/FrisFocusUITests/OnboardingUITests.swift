@@ -480,4 +480,63 @@ final class OnboardingUITests: XCTestCase {
         XCTAssertEqual(probe.dailyGoal, suggested + 1)
         XCTAssertEqual(Set(probe.taskTitles), ["Water", "Hit your steps"])
     }
+
+    // MARK: REQ-032
+
+    @MainActor
+    func testPeopleCardAndInvites() throws {
+        let app = XCUIApplication.harness("peopleCard", extra: ["-FFNoAnimations"])
+        app.launch()
+
+        // The people card, over a committed season.
+        app.anyElement(containing: "or don't.").waitToAppear(20)
+        XCTAssertTrue(app.buttons["Bring your people"].firstMatch.exists)
+        XCTAssertTrue(app.buttons["Not now"].firstMatch.exists)
+
+        // Bring your people → the three invite routes.
+        app.buttons["Bring your people"].firstMatch.tap()
+        app.anyElement(containing: "Share your link").waitToAppear()
+        XCTAssertTrue(app.anyElement(containing: "Find by username").exists)
+        XCTAssertTrue(app.anyElement(containing: "Connect contacts").exists)
+        XCTAssertTrue(app.anyElement(containing: "it asks if they want to add you").exists,
+                      "the link copy says it opens an add prompt after sign-in")
+        XCTAssertTrue(app.buttons["Connect"].firstMatch.exists, "connect contacts is one tap")
+
+        // Share your link opens the share sheet with the link.
+        app.buttons["Share"].firstMatch.tap()
+        let shareSheet = app.otherElements["ActivityListView"]
+        XCTAssertTrue(shareSheet.waitForExistence(timeout: 10), "the share sheet did not open")
+        let close = shareSheet.buttons["Close"]
+        if close.exists { close.tap() } else { app.swipeDown(velocity: .fast) }
+        shareSheet.waitToVanish()
+
+        // Find by username → add.
+        let search = app.textFields["@username or name"].waitToAppear()
+        search.tap()
+        search.typeText("maya")
+        app.anyElement(containing: "Maya Reyes").waitToAppear(10)
+        app.button(containing: "Add").tap()
+        XCTAssertTrue(app.button(containing: "Added").waitForExistence(timeout: 5), "the add request did not register")
+
+        // Start my season → Home.
+        app.button(containing: "Start my season").tap()
+        XCTAssertTrue(app.element("harnessProbe").waitForExistence(timeout: 15), "Start my season should land on Home")
+        XCTAssertEqual(ProbeSnapshot(app.probe()).seasonName, "Album Season")
+        XCTAssertFalse(app.anyElement(containing: "or don't.").exists)
+        app.relaunchKeepingState()
+        XCTAssertTrue(app.element("harnessProbe").waitForExistence(timeout: 20), "onboarding came back after finishing")
+        XCTAssertFalse(app.anyElement(containing: "Find by username").exists)
+        app.terminate()
+
+        // Not now → Home.
+        let skip = XCUIApplication.harness("peopleCard", extra: ["-FFNoAnimations"])
+        skip.launch()
+        skip.anyElement(containing: "or don't.").waitToAppear(20)
+        skip.buttons["Not now"].firstMatch.tap()
+        XCTAssertTrue(skip.element("harnessProbe").waitForExistence(timeout: 15), "Not now should land on Home")
+        XCTAssertFalse(skip.anyElement(containing: "Find by username").exists, "Not now skips the invites")
+        skip.relaunchKeepingState()
+        XCTAssertTrue(skip.element("harnessProbe").waitForExistence(timeout: 20))
+        XCTAssertFalse(skip.anyElement(containing: "or don't.").exists)
+    }
 }
