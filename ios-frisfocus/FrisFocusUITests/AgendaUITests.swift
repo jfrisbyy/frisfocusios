@@ -60,15 +60,37 @@ final class AgendaUITests: XCTestCase {
         app.navigationBars["Agenda"].waitToAppear()
     }
 
-    /// Hold the item until it lifts, then carry it onto the target. A
-    /// longer hold opens the row's context menu instead of a drag.
-    private func drag(_ source: XCUIElement, onto target: XCUIElement) {
-        // Let the screen settle first: a drag that starts mid-animation
-        // never lifts.
-        Thread.sleep(forTimeInterval: 1)
-        let from = source.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
-        let to = target.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
-        from.press(forDuration: 0.55, thenDragTo: to, withVelocity: XCUIGestureVelocity(1000), thenHoldForDuration: 0.3)
+    /// Carry `title` from one band onto another with a real drag: a short
+    /// hold so it lifts (a long one opens the row's context menu instead),
+    /// a quick carry, a hold over the target. Under load the lift can miss,
+    /// so a gesture that didn't register is tried again, like a person
+    /// would; the move is then confirmed on screen.
+    private func move(_ title: String, from source: String, to target: String, in app: XCUIApplication) {
+        let dst = band(app, target)
+        for attempt in 0..<3 {
+            let src = item(title, in: band(app, source))
+            guard src.waitForExistence(timeout: 5) else { break }
+            XCTAssertTrue(waitFor("hittable == true", dst, timeout: 10), "the \(target) band can take a drop")
+            XCTAssertTrue(waitFor("hittable == true", src, timeout: 10), "\(title) can be picked up")
+            // Let any animation settle; a drag that starts mid-animation never lifts.
+            Thread.sleep(forTimeInterval: 1.0 + Double(attempt))
+            let from = src.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+            let to = dst.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+            from.press(forDuration: 0.55, thenDragTo: to, withVelocity: XCUIGestureVelocity(1000),
+                       thenHoldForDuration: 0.5)
+            if item(title, in: band(app, target)).waitForExistence(timeout: 4) { return }
+            // A missed lift can leave the context menu open; put it away first.
+            if app.buttons["Complete \(title)"].exists || app.buttons["Mark \(title) incomplete"].exists {
+                app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.06)).tap()
+                Thread.sleep(forTimeInterval: 0.8)
+            }
+        }
+        XCTFail("\(title) did not move from \(source) to \(target)")
+    }
+
+    private func waitFor(_ predicate: String, _ object: Any, timeout: TimeInterval) -> Bool {
+        let e = XCTNSPredicateExpectation(predicate: NSPredicate(format: predicate), object: object)
+        return XCTWaiter().wait(for: [e], timeout: timeout) == .completed
     }
 
     private func probe(_ app: XCUIApplication) -> [String: Any] {
@@ -101,18 +123,18 @@ final class AgendaUITests: XCTestCase {
         XCTAssertTrue(item("Water plants", in: tray).exists)
 
         // Morning → Evening.
-        drag(item("Morning pages", in: morning), onto: evening)
-        XCTAssertTrue(item("Morning pages", in: evening).waitForExistence(timeout: 5), "moved into the evening")
+        move("Morning pages", from: "morning", to: "evening", in: app)
+        XCTAssertTrue(item("Morning pages", in: evening).exists, "moved into the evening")
         XCTAssertFalse(item("Morning pages", in: morning).exists)
 
         // Tray → Afternoon.
-        drag(item("Water plants", in: tray), onto: afternoon)
-        XCTAssertTrue(item("Water plants", in: afternoon).waitForExistence(timeout: 5), "out of the tray, into a band")
+        move("Water plants", from: "anytime", to: "afternoon", in: app)
+        XCTAssertTrue(item("Water plants", in: afternoon).exists, "out of the tray, into a band")
         XCTAssertFalse(item("Water plants", in: tray).exists)
 
         // Evening → the Anytime tray, off the clock.
-        drag(item("Call Mum", in: evening), onto: tray)
-        XCTAssertTrue(item("Call Mum", in: tray).waitForExistence(timeout: 5), "into the tray")
+        move("Call Mum", from: "evening", to: "anytime", in: app)
+        XCTAssertTrue(item("Call Mum", in: tray).exists, "into the tray")
         XCTAssertFalse(item("Call Mum", in: evening).exists)
 
         // The Store holds the new placement…

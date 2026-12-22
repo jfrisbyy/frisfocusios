@@ -65,7 +65,7 @@ extension Store {
 
         // A floor whose rule is gone leaves its charge behind otherwise.
         let liveIds = Set(rules.map(\.id))
-        logEntries.removeAll { entry in
+        removeLogEntries { entry in
             entry.taskId == task.id
                 && entry.entryType == .penalty
                 && interval.contains(entry.date)
@@ -122,7 +122,7 @@ extension Store {
                     )
                 )
             } else if !breached && hasEntry {
-                logEntries.removeAll(where: matches)
+                removeLogEntries(where: matches)
             }
         }
     }
@@ -195,7 +195,7 @@ extension Store {
     /// restricted to a specific interval. Used when the rule is
     /// disabled or the condition is no longer breached.
     private func removeTaskPenaltyEntries(taskId: UUID, restrictTo interval: DateInterval? = nil) {
-        logEntries.removeAll { entry in
+        removeLogEntries { entry in
             guard entry.taskId == taskId, entry.entryType == .penalty else { return false }
             if let interval, !interval.contains(entry.date) { return false }
             return isWeeklyLimitPenaltyEntry(entry, taskId: taskId, interval: interval ?? currentWeekInterval())
@@ -296,10 +296,12 @@ extension Store {
     /// cleaner when it's truly gone.)
     func deleteAvoidanceItem(_ item: AvoidanceItem) {
         let logIds = Set(avoidanceOccurrences.filter { $0.itemId == item.id }.map(\.logEntryId))
-        logEntries.removeAll { logIds.contains($0.id) }
+        removeLogEntries { logIds.contains($0.id) }
         avoidanceOccurrences.removeAll { $0.itemId == item.id }
         avoidanceItems.removeAll { $0.id == item.id }
         persistAll()
+        if avoidanceItems.isEmpty { seasonSync?.recordDeliberateClear(.avoidanceItems) }
+        if avoidanceOccurrences.isEmpty { seasonSync?.recordDeliberateClear(.avoidanceOccurrences) }
     }
 
     /// Log a single occurrence of an avoidance item. The deduction
@@ -338,7 +340,7 @@ extension Store {
             .filter({ $0.itemId == item.id })
             .max(by: { $0.date < $1.date })
         else { return }
-        logEntries.removeAll { $0.id == latest.logEntryId }
+        removeLogEntries { $0.id == latest.logEntryId }
         avoidanceOccurrences.removeAll { $0.id == latest.id }
         persistAll()
     }

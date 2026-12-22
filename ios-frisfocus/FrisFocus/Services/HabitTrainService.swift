@@ -122,7 +122,7 @@ extension Store {
                 )
             } else if !status.complete && status.awarded {
                 // Step undone — pull today's award back.
-                logEntries.removeAll { entry in
+                removeLogEntries { entry in
                     entry.entryType == .trainBonus
                         && entry.trainId == train.id
                         && cal.isDate(entry.date, inSameDayAs: today)
@@ -171,7 +171,7 @@ extension Store {
         let today = Date()
         let status = trainStatus(updated)
         if !status.complete && status.awarded {
-            logEntries.removeAll { entry in
+            removeLogEntries { entry in
                 entry.entryType == .trainBonus
                     && entry.trainId == updated.id
                     && cal.isDate(entry.date, inSameDayAs: today)
@@ -186,8 +186,9 @@ extension Store {
     /// after the routine is gone.
     func deleteHabitTrain(_ train: HabitTrain) {
         habitTrains.removeAll { $0.id == train.id }
-        logEntries.removeAll { $0.entryType == .trainBonus && $0.trainId == train.id }
+        removeLogEntries { $0.entryType == .trainBonus && $0.trainId == train.id }
         persistAll()
+        if habitTrains.isEmpty { seasonSync?.recordDeliberateClear(.habitTrains) }
     }
 
     /// Rewrite step `orderIndex`s to a clean `0..<count` sequence in

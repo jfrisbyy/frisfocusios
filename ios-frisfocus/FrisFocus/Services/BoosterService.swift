@@ -239,7 +239,7 @@ extension Store {
         guard case .manual = booster.reference else { return false }
         let interval = boosterPeriodInterval(booster.period)
         if hasBoosterAward(boosterId: booster.id, within: interval) {
-            logEntries.removeAll {
+            removeLogEntries {
                 $0.boosterId == booster.id
                     && $0.entryType == .boosterBonus
                     && interval.contains($0.date)
@@ -285,7 +285,7 @@ extension Store {
             let interval = boosterPeriodInterval(booster.period)
             let count = completionCount(for: booster, within: interval)
             guard count < booster.threshold else { continue }
-            logEntries.removeAll { entry in
+            removeLogEntries { entry in
                 entry.boosterId == booster.id
                     && entry.entryType == .boosterBonus
                     && interval.contains(entry.date)
@@ -321,7 +321,8 @@ extension Store {
     /// score no longer reflects a reward that no longer exists.
     func deleteBooster(_ booster: WeeklyBooster) {
         boosters.removeAll { $0.id == booster.id }
-        logEntries.removeAll { $0.boosterId == booster.id && $0.entryType == .boosterBonus }
+        removeLogEntries { $0.boosterId == booster.id && $0.entryType == .boosterBonus }
         persistAll()
+        if boosters.isEmpty { seasonSync?.recordDeliberateClear(.boosters) }
     }
 }
