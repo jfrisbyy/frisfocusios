@@ -54,6 +54,8 @@ struct GoldenHourWallView: View {
                 missedOverlay
             }
         }
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("golden.wall")
         .onAppear {
             service.cancelClosingReminder(circleId: moment.circleId, day: moment.day)
         }
@@ -346,6 +348,7 @@ private struct GoldenPostTile: View {
             signedURL = await service.signedURL(forMediaPath: path)
         }
         .accessibilityLabel("\(profile?.displayName ?? "A member")'s Golden Hour capture")
+        .accessibilityValue(isBlurred ? "blurred" : "clear")
         .accessibilityHint(isMine ? "" : "Touch and hold for report, hide, and block options")
     }
 
@@ -460,7 +463,7 @@ private struct GoldenEmptySlot: View {
             .accessibilityElement(children: .combine)
             .accessibilityLabel(
                 stillHasTime
-                    ? "\(profile.displayName) still has time to post"
+                    ? "\(profile.displayName) still has \(GoldenHourSchedule.countdownString(until: captureClosesAt, from: now))"
                     : "\(profile.displayName) was quiet today"
             )
     }

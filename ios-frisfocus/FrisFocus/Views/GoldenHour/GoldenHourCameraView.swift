@@ -46,7 +46,16 @@ struct GoldenHourCameraView: View {
     /// replaced the clip with a still.
     @State private var suppressPhotoOnRelease: Bool = false
 
-    private let maxRecordSeconds: Double = 10
+    private let maxRecordSeconds: Double = GoldenCapture.maxClipSeconds
+
+    /// The camera is ready — or, on the simulator under the UI harness
+    /// (`-FFStubCamera`), the stand-in still source is.
+    private var cameraReady: Bool {
+        #if DEBUG
+        if HarnessMedia.stubCamera { return true }
+        #endif
+        return camera.isReady
+    }
     private let recordTimer = Timer.publish(every: 0.05, on: .main, in: .common).autoconnect()
 
     private var myUserId: String { auth.user?.id ?? "" }
@@ -75,6 +84,8 @@ struct GoldenHourCameraView: View {
                 previewOverlay(captured)
             }
         }
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("golden.camera")
         .preferredColorScheme(.dark)
         .statusBarHidden(true)
         .task {
@@ -197,7 +208,18 @@ struct GoldenHourCameraView: View {
                     .padding(.bottom, 12)
             }
 
+            if case .closed(let copy) = GoldenCapture.shutter(for: moment, now: now) {
+                Text(copy)
+                    .font(.sans(13, weight: .medium))
+                    .foregroundStyle(Color.white.opacity(0.8))
+                    .multilineTextAlignment(.center)
+                    .padding(.horizontal, 32)
+                    .padding(.bottom, 12)
+                    .accessibilityIdentifier("golden.shutterClosed")
+            }
+
             shutterButton(remaining: remaining)
+                .disabled(!Self.isOpen(GoldenCapture.shutter(for: moment, now: now)))
                 .padding(.bottom, 44)
         }
     }
@@ -225,14 +247,16 @@ struct GoldenHourCameraView: View {
         }
         .contentShape(Circle())
         .gesture(shutterGesture)
-        .opacity(camera.isReady && remaining > 0 ? 1.0 : 0.45)
+        .opacity(cameraReady && remaining > 0 ? 1.0 : 0.45)
         .accessibilityLabel(isRecording ? "Recording. Release to stop." : "Tap to photograph, hold to record")
+        .accessibilityAddTraits(.isButton)
+        .accessibilityIdentifier("golden.shutter")
     }
 
     private var shutterGesture: some Gesture {
         DragGesture(minimumDistance: 0)
             .onChanged { _ in
-                guard pressTimerTask == nil, !isRecording, camera.isReady, captured == nil else { return }
+                guard pressTimerTask == nil, !isRecording, cameraReady, captured == nil else { return }
                 pressTimerTask = Task { @MainActor in
                     try? await Task.sleep(for: .milliseconds(220))
                     guard !Task.isCancelled else { return }
@@ -256,9 +280,21 @@ struct GoldenHourCameraView: View {
             }
     }
 
+    private static func isOpen(_ shutter: GoldenCapture.Shutter) -> Bool {
+        if case .open = shutter { return true }
+        return false
+    }
+
     private func takePhoto() {
-        guard camera.isReady, captured == nil else { return }
+        guard cameraReady, captured == nil,
+              Self.isOpen(GoldenCapture.shutter(for: moment, now: Date())) else { return }
         UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+        #if DEBUG
+        if HarnessMedia.stubCamera {
+            captured = .photo(HarnessMedia.still(size: CGSize(width: 540, height: 960)))
+            return
+        }
+        #endif
         Task { @MainActor in
             if let image = await camera.capturePhoto() {
                 captured = .photo(image)

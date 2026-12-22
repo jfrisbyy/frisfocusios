@@ -221,7 +221,14 @@ struct GoldenHourSettingsSheet: View {
                  : "Only the circle's owner or an admin can turn it on.")
                 .font(.sans(12, weight: .regular))
                 .foregroundStyle(GoldenTheme.cream.opacity(0.55))
+            if settings.enabled {
+                Text("\(settings.mode.title) · only the owner or an admin can change this.")
+                    .font(.sans(12, weight: .medium))
+                    .foregroundStyle(GoldenTheme.gold.opacity(0.8))
+            }
         }
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("golden.readOnly")
         .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(GoldenTheme.inkRaised))
@@ -291,8 +298,7 @@ struct GoldenHourSettingsSheet: View {
     private func pickerFlow(now: Date, settings: GoldenHourSettings) -> some View {
         if settings.enabled,
            settings.mode == .turns,
-           service.todaysPicker(for: circleId, now: now)?.id == myUserId,
-           !service.hasPickToday(for: circleId, now: now),
+           service.isAskedToPick(circleId: circleId, userId: myUserId, now: now),
            let moment = service.currentMoment(for: circleId, now: now),
            moment.phase(at: now) == .upcoming {
             VStack(alignment: .leading, spacing: 10) {
