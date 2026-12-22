@@ -130,11 +130,18 @@ struct MilestoneZoneView: View {
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel(milestone.title)
+                    .accessibilityValue(journeyStateText(milestone, isNext: milestone.id == nextId))
                     .accessibilityHint("Opens the milestone's page")
                     .padding(.bottom, index == milestones.count - 1 ? 0 : 16)
                 }
             }
         }
+    }
+
+    /// Spoken state of a journey card — the glowing one is "up next".
+    private func journeyStateText(_ milestone: Milestone, isNext: Bool) -> String {
+        if milestone.isCompleted { return "Landed" }
+        return isNext ? "In motion, up next" : "Ahead"
     }
 
     /// The journey thread beside each card — a dot for the milestone
@@ -189,6 +196,8 @@ struct MilestoneZoneView: View {
                 .foregroundStyle(Theme.textPrimary.opacity(0.45))
                 .fixedSize(horizontal: false, vertical: true)
         }
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("milestones.empty")
     }
 
     // MARK: - New milestone prompt
