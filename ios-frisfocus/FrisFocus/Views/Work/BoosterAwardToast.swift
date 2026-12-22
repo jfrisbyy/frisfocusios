@@ -69,5 +69,7 @@ struct BoosterAwardToast: View {
         .padding(.horizontal, 24)
         .contentShape(Capsule(style: .continuous))
         .onTapGesture { onDismiss() }
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("award.booster")
     }
 }
