@@ -127,6 +127,14 @@ final class SeasonSyncService {
     /// anything the late reply can carry, whatever its stamp says: the
     /// late season never replaces it.
     @ObservationIgnored private var builtDuringRestore: Set<String> = []
+    /// Slices the person emptied on purpose (deleted their last booster,
+    /// train, behavior to reduce), slice → when. "Emptiness never
+    /// travels" protects a wiped phone from blanking the backup, but it
+    /// also brought a deliberately deleted last item back from the cloud
+    /// on the next launch. A slice marked here may upload empty, and an
+    /// older cloud copy is never restored over it. Cleared again as soon
+    /// as the slice holds content.
+    @ObservationIgnored private var clearedSlices: [String: Date] = [:]
 
     /// True while the startup restore is out and the person has already
     /// built something of their own — the restore is still worth saying
@@ -141,6 +149,7 @@ final class SeasonSyncService {
         static func uploadedMedia(_ userId: String) -> String { "seasonSync.uploadedMedia.\(userId)" }
         static func snapshots(_ userId: String) -> String { "seasonSync.snapshots.\(userId)" }
         static func logTombstones(_ userId: String) -> String { "seasonSync.logTombstones.\(userId)" }
+        static func clearedSlices(_ userId: String) -> String { "seasonSync.clearedSlices.\(userId)" }
         // Pre-namespacing keys — adopted once by the first account that
         // loads them (the device owner), then removed.
         static let legacyPendingSlices = "seasonSync.pendingSlices"
@@ -256,6 +265,21 @@ final class SeasonSyncService {
         if changed { persistState() }
     }
 
+    // MARK: Deliberate clears (called by Store deletion paths)
+
+    /// The person just deleted the last item of a slice. Only explicit
+    /// deletions call this, never a wipe or a fresh load, so an empty
+    /// slice reaching the cloud is always something they chose.
+    func recordDeliberateClear(_ key: Store.DataKey) {
+        guard let slice = Self.slice(for: key), sliceIsEmpty(slice) else { return }
+        let now = Date()
+        clearedSlices[slice] = now
+        localStamps[slice] = now
+        pendingSlices.insert(slice)
+        persistState()
+        scheduleFlush()
+    }
+
     // MARK: Up-sync hook (called by Store.flushPendingSaves)
 
     /// A season-scoped slice was just written locally. Stamp it, queue
@@ -265,6 +289,7 @@ final class SeasonSyncService {
         guard let slice = Self.slice(for: key) else { return }
         guard !suppressedSlices.contains(slice) else { return }
         if isRestoring { builtDuringRestore.insert(slice) }
+        if !sliceIsEmpty(slice) { clearedSlices.removeValue(forKey: slice) }
         localStamps[slice] = Date()
         pendingSlices.insert(slice)
         persistState()
@@ -376,8 +401,12 @@ final class SeasonSyncService {
                 // reply never replaces it (the log still merges by union).
                 let builtMeanwhile = isRestoring && builtDuringRestore.contains(row.sliceKey)
                     && row.sliceKey != "logEntries"
+                // Emptied on purpose: only a cloud copy written after the
+                // person cleared it may fill it again.
+                let restoresEmpty = localEmpty
+                    && (clearedSlices[row.sliceKey].map { remoteStamp > $0 } ?? true)
                 let shouldApply = remoteState == .content && !builtMeanwhile
-                    && ((remoteStamp > localStamp) || localEmpty || row.sliceKey == "logEntries")
+                    && ((remoteStamp > localStamp) || restoresEmpty || row.sliceKey == "logEntries")
                 guard shouldApply else { continue }
 
                 suppressedSlices.insert(row.sliceKey)
@@ -607,7 +636,8 @@ final class SeasonSyncService {
             // cloud slice that still holds real content. This covers both
             // the phantom-empty reinstall case (no local mutation) and a
             // stale-stamp case where an empty slice looks "changed".
-            if sliceIsEmpty(slice), localStamps[slice] == nil || cloudNonEmptySlices.contains(slice) {
+            if sliceIsEmpty(slice), clearedSlices[slice] == nil,
+               localStamps[slice] == nil || cloudNonEmptySlices.contains(slice) {
                 Log.seasonSync.debug("flush skip empty slice=\(slice) (cloud has content or never edited)")
                 pendingSlices.remove(slice)
                 continue
@@ -742,7 +772,7 @@ final class SeasonSyncService {
     private func recoverEmptySlicesFromSnapshots() {
         guard let store else { return }
         var recoveredAny = false
-        for slice in Self.allSlices where sliceIsEmpty(slice) {
+        for slice in Self.allSlices where sliceIsEmpty(slice) && clearedSlices[slice] == nil {
             guard let newest = snapshots[slice]?.max(by: { $0.stamp < $1.stamp }) else { continue }
             suppressedSlices.insert(slice)
             let applied = apply(slice: slice, payload: newest.payload)
@@ -947,6 +977,7 @@ final class SeasonSyncService {
         snapshots = [:]
         cloudNonEmptySlices = []
         logTombstones = [:]
+        clearedSlices = [:]
         logEntriesNeedUpsync = false
         restoreConfirmed = false
 
@@ -987,6 +1018,10 @@ final class SeasonSyncService {
            let stones = try? decoder.decode([String: Date].self, from: data) {
             logTombstones = stones
         }
+        if let data = defaults.data(forKey: Keys.clearedSlices(userId)),
+           let cleared = try? decoder.decode([String: Date].self, from: data) {
+            clearedSlices = cleared
+        }
     }
 
     private func persistState() {
@@ -998,5 +1033,6 @@ final class SeasonSyncService {
         defaults.set(try? encoder.encode(Array(uploadedMedia)), forKey: Keys.uploadedMedia(myUserId))
         defaults.set(try? encoder.encode(snapshots), forKey: Keys.snapshots(myUserId))
         defaults.set(try? encoder.encode(logTombstones), forKey: Keys.logTombstones(myUserId))
+        defaults.set(try? encoder.encode(clearedSlices), forKey: Keys.clearedSlices(myUserId))
     }
 }
