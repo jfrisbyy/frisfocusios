@@ -30,7 +30,7 @@ import UIKit
 /// my circle is moving, someone reacted to what I made, the hour is
 /// happening, someone asked me to do something together. Every kind sits
 /// in exactly one of them, so nothing is left unswitchable.
-private struct PushKindGroup: Identifiable {
+struct PushKindGroup: Identifiable {
     let id: String
     let icon: String
     let title: String
@@ -118,28 +118,32 @@ struct ReminderSettingsView: View {
                             icon: "sunrise.fill",
                             title: "Morning preview",
                             subtitle: "One note with the day's plan, around 8:15",
-                            isOn: binding(\.morningDigest)
+                            isOn: binding(\.morningDigest),
+                            identifier: "notifications.plan.morningDigest"
                         )
                         divider
                         toggleRow(
                             icon: "clock.fill",
                             title: "Timed windows",
                             subtitle: "When a task's scheduled window opens",
-                            isOn: binding(\.timedWindows)
+                            isOn: binding(\.timedWindows),
+                            identifier: "notifications.plan.timedWindows"
                         )
                         divider
                         toggleRow(
                             icon: "sun.max.fill",
                             title: "Part-of-day nudges",
                             subtitle: "As morning, afternoon, and evening begin",
-                            isOn: binding(\.partOfDayNudge)
+                            isOn: binding(\.partOfDayNudge),
+                            identifier: "notifications.plan.partOfDayNudge"
                         )
                         divider
                         toggleRow(
                             icon: "sunset.fill",
                             title: "Evening check-in",
                             subtitle: "Only if something's still open, around 7:30",
-                            isOn: binding(\.eveningCheckIn)
+                            isOn: binding(\.eveningCheckIn),
+                            identifier: "notifications.plan.eveningCheckIn"
                         )
                     }
                 }
@@ -161,7 +165,8 @@ struct ReminderSettingsView: View {
                                 icon: group.icon,
                                 title: group.title,
                                 subtitle: group.subtitle,
-                                isOn: groupBinding(group)
+                                isOn: groupBinding(group),
+                                identifier: "notifications.friends.\(group.id)"
                             )
                         }
                     }
@@ -328,6 +333,7 @@ struct ReminderSettingsView: View {
             )
         }
         .buttonStyle(.plain)
+        .accessibilityIdentifier("notifications.deniedBanner")
     }
 
     private func refreshPermissionState() async {

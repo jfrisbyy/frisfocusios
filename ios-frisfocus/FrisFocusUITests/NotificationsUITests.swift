@@ -75,4 +75,48 @@ final class NotificationsUITests: XCTestCase {
         XCTAssertTrue(settings.wait(for: .runningForeground, timeout: 10), "once denied, the toggle opens iOS Settings")
         settings.terminate()
     }
+
+    /// REQ-265: with permission denied, "Notifications are off" links to
+    /// iOS Settings and every switch below it dims and stops answering.
+    @MainActor
+    func testDeniedBanner() throws {
+        XCUIApplication(bundleIdentifier: "com.apple.Preferences").terminate()
+
+        // Control: while permission is not denied there is no banner and the switches work.
+        let open = XCUIApplication.harness("home", extra: ["-FFNotificationStatus", "authorized"])
+        open.launch()
+        _ = openNotificationSettings(open)
+        XCTAssertTrue(open.switches["notifications.plan.morningDigest"].waitToAppear().isEnabled)
+        XCTAssertTrue(open.switches["notifications.friends.messages"].isEnabled)
+        XCTAssertFalse(open.anyElement(containing: "Notifications are off").exists)
+        open.terminate()
+
+        let app = XCUIApplication.harness("home", extra: ["-FFNotificationStatus", "denied"])
+        app.launch()
+        _ = openNotificationSettings(app)
+        let banner = app.buttons["notifications.deniedBanner"].waitToAppear(5)
+        XCTAssertTrue(banner.label.contains("Notifications are off"))
+
+        // Every switch below the banner is dimmed and frozen: plan and friends.
+        for id in ["notifications.plan.morningDigest", "notifications.plan.timedWindows",
+                   "notifications.plan.partOfDayNudge", "notifications.plan.eveningCheckIn"] {
+            let toggle = app.switches[id]
+            for _ in 0..<6 where !toggle.exists { app.swipeUp() }
+            XCTAssertTrue(toggle.exists, id)
+            XCTAssertFalse(toggle.isEnabled, "\(id) dims while notifications are off")
+        }
+        for id in ["messages", "friends", "circles", "reactions", "golden", "together"] {
+            let toggle = app.switches["notifications.friends.\(id)"]
+            for _ in 0..<8 where !toggle.exists { app.swipeUp() }
+            XCTAssertTrue(toggle.exists, id)
+            XCTAssertFalse(toggle.isEnabled, "\(id) dims while notifications are off")
+        }
+
+        // The banner is the way out: it opens iOS Settings.
+        for _ in 0..<8 where !banner.isHittable { app.swipeDown() }
+        banner.tap()
+        let settings = XCUIApplication(bundleIdentifier: "com.apple.Preferences")
+        XCTAssertTrue(settings.wait(for: .runningForeground, timeout: 10), "the banner opens iOS Settings")
+        settings.terminate()
+    }
 }
