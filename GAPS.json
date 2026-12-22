@@ -4062,6 +4062,66 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-269.log",
       "requirement": "REQ-206"
+    },
+    {
+      "id": "G-270",
+      "title": "Residue card never shows media",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN the hour is over WHEN the residue card shows THEN it has attendance ('X of Y made it') and streak and no media"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-270 FrisFocusUITests/GoldenHourUITests/testResidue",
+      "owner": "agent",
+      "priority": 270,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-270.log",
+      "requirement": "REQ-207"
+    },
+    {
+      "id": "G-271",
+      "title": "Gold orb shows the most urgent moment",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN Golden Hour moments in several circles WHEN Home and Circles render THEN one gold orb reflects the most urgent (live before upcoming, soonest first) and opens that circle's Golden Hour; with none, no orb"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-271 FrisFocusTests/GoldenHourTests/testOrbPicksMostUrgent FrisFocusUITests/GoldenHourUITests/testOrbOpensMoment",
+      "owner": "agent",
+      "priority": 271,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-271.log",
+      "requirement": "REQ-323"
+    },
+    {
+      "id": "G-272",
+      "title": "Golden Hour capture is a strict 5-minute camera",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a live moment WHEN the camera opens THEN tap takes a photo, hold records at most 10 s, there is no editor, and after 5 minutes from fire the shutter is disabled with calm copy"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-272 FrisFocusTests/GoldenHourTests/testCaptureLimits FrisFocusUITests/GoldenHourUITests/testCameraNoEditor",
+      "owner": "agent",
+      "priority": 272,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-272.log",
+      "requirement": "REQ-324"
+    },
+    {
+      "id": "G-273",
+      "title": "Members take turns picking the time",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN turns mode WHEN today's picker is chosen THEN only that member is asked to pick a time, other members cannot see it before it fires, and the rotation advances the next day"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-273 FrisFocusTests/GoldenHourTimeTests/testTurnsRotationAndSecrecy",
+      "owner": "agent",
+      "priority": 273,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-273.log",
+      "requirement": "REQ-325"
     }
   ],
   "vision_sources": [
@@ -6979,9 +7039,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-207 FrisFocusUITests/GoldenHourUITests/testResidue",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-207.log"
     },
     {
       "id": "REQ-208",
@@ -8608,9 +8668,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-323 FrisFocusTests/GoldenHourTests/testOrbPicksMostUrgent FrisFocusUITests/GoldenHourUITests/testOrbOpensMoment",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-323.log"
     },
     {
       "id": "REQ-324",
@@ -8622,9 +8682,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-324 FrisFocusTests/GoldenHourTests/testCaptureLimits FrisFocusUITests/GoldenHourUITests/testCameraNoEditor",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-324.log"
     },
     {
       "id": "REQ-325",
@@ -8636,9 +8696,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-325 FrisFocusTests/GoldenHourTimeTests/testTurnsRotationAndSecrecy",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-325.log"
     },
     {
       "id": "REQ-326",

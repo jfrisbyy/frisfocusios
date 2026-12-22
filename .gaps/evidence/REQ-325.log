@@ -1,0 +1,21 @@
+# finish-gaps evidence
+gap: REQ-325
+command: bash scripts/verify/ios.sh REQ-325 FrisFocusTests/GoldenHourTimeTests/testTurnsRotationAndSecrecy
+command_sha256: 3abfb2a2e762904e8cac018afb500cf6f688a8db1026d4cc6bef9ff1fe7318eb
+commit: 0df9b321885fca993ba62425fd2d3cea88aaacc0
+tree: ea4a6b012bf85544b6dbf813506b7805b272d0fc
+started: 2026-12-22T23:49:42+00:00
+finished: 2026-12-22T23:50:08+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/REQ-325.xcresult
+
+Testing started
+passed: FrisFocusTests/GoldenHourTimeTests/testTurnsRotationAndSecrecy
+
+2026-12-22 18:50:05.238 xcodebuild[69621:8174398] [MT] IDETestOperationsObserverDebug: 18.325 elapsed -- Testing started completed.
+2026-12-22 18:50:05.238 xcodebuild[69621:8174398] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 18:50:05.238 xcodebuild[69621:8174398] [MT] IDETestOperationsObserverDebug: 18.325 sec, +18.325 sec -- end
+
