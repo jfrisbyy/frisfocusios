@@ -2,174 +2,20 @@
 gap: REQ-122
 command: bash scripts/verify/ios.sh REQ-122 FrisFocusTests/CaptureDraftTests/testSingleDraft
 command_sha256: 98253e297e49e7b1408db008c217abaefc31cd1dde16090627c8c7894d255497
-commit: db8a62796f2ae6b3257544b33e94cca353bc1b2d
-tree: 604cde3a7411429b83d9376e110f61397ee14be0
-started: 2026-12-22T05:54:24+00:00
-finished: 2026-12-22T06:45:13+00:00
-exit_code: 64
+commit: 448d648c0bcce1feac674b867d46b73ce6ed7088
+tree: 60c7c65010c1037132d88ecfe344cf7abd03d770
+started: 2026-12-22T08:21:30+00:00
+finished: 2026-12-22T08:22:16+00:00
+exit_code: 0
 timed_out: false
 --- output ---
 Writing result bundle at path:
 	/Users/jordanfrisby/frisfocusios/.gaps/evidence/REQ-122.xcresult
 
+Testing started
+passed: FrisFocusTests/CaptureDraftTests/testSingleDraft
 
-2026-12-22 01:45:07.400 xcodebuild[4196:2450818] [MT] IDELaunchReport: c8540b48f7d15640:c8540b48f7d15240:Launching FrisFocusTests Finished with error: The operation couldn’t be completed. (Mach error -308 - (ipc/mig) server died)
-Domain: NSMachErrorDomain
-Code: -308
-User Info: {
-    DVTErrorCreationDateKey = "2026-12-22 06:45:07 +0000";
-    IDERunOperationFailingWorker = IDELaunchiPhoneSimulatorLauncher;
-}
---
-
-2026-12-22 01:45:07.400 xcodebuild[4196:2450818] [MT] IDELaunchReport: c8540b48f7d15640:c8540b48f7d15240:Launching FrisFocusTests com.apple.dt.IDERunOperationWorkerFinished {
-    "device_identifier" = "AE2EE50D-F8E4-40EB-BD33-C55F5443975F";
-    "device_model" = "iPhone19,2";
-    "device_osBuild" = "27.3 (24C64)";
-    "device_osBuild_monotonic" = 24002064000000000;
-    "device_os_variant" = 1;
-    "device_platform" = "com.apple.platform.iphonesimulator";
-    "device_platform_family" = 2;
-    "device_reality" = 2;
-    "device_thinningType" = "iPhone19,2";
-    "device_transport" = 4;
-    "launchSession_initiator" = 1;
-    "launchSession_schemeCommand" = Test;
-    "launchSession_schemeCommand_enum" = 2;
-    "launchSession_targetArch" = arm64;
-    "launchSession_targetArch_enum" = 6;
-    "operation_duration_ms" = 12595;
-    "operation_errorCode" = "-308";
-    "operation_errorDomain" = NSMachErrorDomain;
-    "operation_errorWorker" = IDELaunchiPhoneSimulatorLauncher;
-    "operation_error_reportable" = 1;
-    "operation_name" = IDELaunchiPhoneSimulatorLauncher;
-    "param_consoleMode" = 0;
-    "param_debugger_attachToExtensions" = 0;
-    "param_debugger_attachToXPC" = 0;
-    "param_debugger_type" = 1;
-    "param_destination_isProxy" = 0;
-    "param_destination_platform" = "com.apple.platform.iphonesimulator";
-    "param_diag_MTE_enable" = 0;
-    "param_diag_MainThreadChecker_stopOnIssue" = 0;
-    "param_diag_MallocStackLogging_enableDuringAttach" = 0;
-    "param_diag_MallocStackLogging_enableForXPC" = 0;
-    "param_diag_allowLocationSimulation" = 1;
-    "param_diag_checker_mtc_enable" = 0;
-    "param_diag_checker_tpc_enable" = 1;
-    "param_diag_gpu_frameCapture_enable" = 3;
-    "param_diag_gpu_shaderValidation_enable" = 0;
-    "param_diag_gpu_validation_enable" = 1;
-    "param_diag_guardMalloc_enable" = 0;
-    "param_diag_memoryGraphOnResourceException" = 0;
-    "param_diag_queueDebugging_enable" = 0;
-    "param_diag_runtimeProfile_generate" = 0;
-    "param_diag_sanitizer_asan_enable" = 0;
-    "param_diag_sanitizer_mtasan_enable" = 0;
-    "param_diag_sanitizer_tsan_enable" = 0;
-    "param_diag_sanitizer_tsan_stopOnIssue" = 0;
-    "param_diag_sanitizer_ubsan_enable" = 0;
-    "param_diag_sanitizer_ubsan_stopOnIssue" = 0;
-    "param_diag_showNonLocalizedStrings" = 0;
-    "param_diag_viewDebugging_enabled" = 0;
-    "param_diag_viewDebugging_insertDylibOnLaunch" = 0;
-    "param_install_style" = 2;
-    "param_launcher_UID" = 2;
-    "param_launcher_allowDeviceSensorReplayData" = 0;
-    "param_launcher_kind" = 0;
-    "param_launcher_style" = 0;
-    "param_launcher_substyle" = 0;
-    "param_runnable_appExtensionHostRunMode" = 0;
-    "param_runnable_productType" = "com.apple.product-type.application";
-    "param_testing_launchedForTesting" = 1;
-    "param_testing_suppressSimulatorApp" = 1;
-    "param_testing_usingCLI" = 0;
-    "sdk_canonicalName" = "iphonesimulator27.3";
-    "sdk_osVersion" = "27.3";
-    "sdk_platformID" = 7;
-    "sdk_variant" = iphonesimulator;
-    "sdk_version_monotonic" = 24002060000000000;
-}
-2026-12-22 01:45:07.406 xcodebuild[4196:2450818] [MT] IDELaunchReport: c8540b48f7d15640:c8540b48f7d15640: Finished with error: The operation couldn’t be completed. (Mach error -308 - (ipc/mig) server died)
-Domain: NSMachErrorDomain
-Code: -308
-User Info: {
-    DVTErrorCreationDateKey = "2026-12-22 06:45:07 +0000";
-    IDERunOperationFailingWorker = IDELaunchiPhoneSimulatorLauncher;
-}
---
-
-2026-12-22 01:45:07.407 xcodebuild[4196:2450818] [MT] IDELaunchReport: c8540b48f7d15640:c8540b48f7d15640: com.apple.dt.IDERunOperationWorkerFinished {
-    "device_identifier" = "AE2EE50D-F8E4-40EB-BD33-C55F5443975F";
-    "device_model" = "iPhone19,2";
-    "device_osBuild" = "27.3 (24C64)";
-    "device_osBuild_monotonic" = 24002064000000000;
-    "device_os_variant" = 1;
-    "device_platform" = "com.apple.platform.iphonesimulator";
-    "device_platform_family" = 2;
-    "device_reality" = 2;
-    "device_thinningType" = "iPhone19,2";
-    "device_transport" = 4;
-    "launchSession_initiator" = 1;
-    "launchSession_schemeCommand" = Test;
-    "launchSession_schemeCommand_enum" = 2;
-    "launchSession_targetArch" = arm64;
-    "launchSession_targetArch_enum" = 6;
-    "operation_duration_ms" = 12622;
-    "operation_errorCode" = "-308";
-    "operation_errorDomain" = NSMachErrorDomain;
-    "operation_errorWorker" = IDELaunchiPhoneSimulatorLauncher;
-    "operation_error_reportable" = 1;
-    "operation_name" = IDERunOperationWorkerGroup;
-    "param_consoleMode" = 0;
-    "param_debugger_attachToExtensions" = 0;
-    "param_debugger_attachToXPC" = 0;
-    "param_debugger_type" = 1;
-    "param_destination_isProxy" = 0;
-    "param_destination_platform" = "com.apple.platform.iphonesimulator";
-    "param_diag_MTE_enable" = 0;
-    "param_diag_MainThreadChecker_stopOnIssue" = 0;
-    "param_diag_MallocStackLogging_enableDuringAttach" = 0;
-    "param_diag_MallocStackLogging_enableForXPC" = 0;
-    "param_diag_allowLocationSimulation" = 1;
-    "param_diag_checker_mtc_enable" = 0;
-    "param_diag_checker_tpc_enable" = 1;
-    "param_diag_gpu_frameCapture_enable" = 3;
-    "param_diag_gpu_shaderValidation_enable" = 0;
-    "param_diag_gpu_validation_enable" = 1;
-    "param_diag_guardMalloc_enable" = 0;
-    "param_diag_memoryGraphOnResourceException" = 0;
-    "param_diag_queueDebugging_enable" = 0;
-    "param_diag_runtimeProfile_generate" = 0;
-    "param_diag_sanitizer_asan_enable" = 0;
-    "param_diag_sanitizer_mtasan_enable" = 0;
-    "param_diag_sanitizer_tsan_enable" = 0;
-    "param_diag_sanitizer_tsan_stopOnIssue" = 0;
-    "param_diag_sanitizer_ubsan_enable" = 0;
-    "param_diag_sanitizer_ubsan_stopOnIssue" = 0;
-    "param_diag_showNonLocalizedStrings" = 0;
-    "param_diag_viewDebugging_enabled" = 0;
-    "param_diag_viewDebugging_insertDylibOnLaunch" = 0;
-    "param_install_style" = 2;
-    "param_launcher_UID" = 2;
-    "param_launcher_allowDeviceSensorReplayData" = 0;
-    "param_launcher_kind" = 0;
-    "param_launcher_style" = 0;
-    "param_launcher_substyle" = 0;
-    "param_runnable_appExtensionHostRunMode" = 0;
-    "param_runnable_productType" = "com.apple.product-type.application";
-    "param_testing_launchedForTesting" = 1;
-    "param_testing_suppressSimulatorApp" = 1;
-    "param_testing_usingCLI" = 0;
-    "sdk_canonicalName" = "iphonesimulator27.3";
-    "sdk_osVersion" = "27.3";
-    "sdk_platformID" = 7;
-    "sdk_variant" = iphonesimulator;
-    "sdk_version_monotonic" = 24002060000000000;
-}
-** BUILD INTERRUPTED **
-scripts/verify/ios.sh: line 26:  4196 Terminated: 15          xcodebuild test -project ios-frisfocus/FrisFocus.xcodeproj -scheme "$SCHEME" -destination "platform=iOS Simulator,id=$SIM_UDID" "${only[@]}" -resultBundlePath "$bundle" -skipPackagePluginValidation CODE_SIGNING_ALLOWED=NO -quiet
-Error: Failed to create a new result bundle reader, underlying error: Info.plist at /Users/jordanfrisby/frisfocusios/.gaps/evidence/REQ-122.xcresult/Info.plist does not exist, the result bundle might be corrupted or the provided path is not a result bundle
-Usage: xcresulttool <subcommand>
-  See 'xcresulttool --help' for more information.
+2026-12-22 03:22:13.223 xcodebuild[47700:2673669] [MT] IDETestOperationsObserverDebug: 28.772 elapsed -- Testing started completed.
+2026-12-22 03:22:13.223 xcodebuild[47700:2673669] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 03:22:13.223 xcodebuild[47700:2673669] [MT] IDETestOperationsObserverDebug: 28.772 sec, +28.772 sec -- end
 

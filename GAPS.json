@@ -2130,7 +2130,7 @@
       "verify_command": "bash scripts/verify/ios.sh G-141 FrisFocusTests/CaptureDraftTests/testSingleDraft",
       "owner": "agent",
       "priority": 141,
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
       "evidence": ".gaps/evidence/G-141.log",
       "requirement": "REQ-122"
@@ -3884,7 +3884,7 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-122 FrisFocusTests/CaptureDraftTests/testSingleDraft",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
       "evidence": ".gaps/evidence/REQ-122.log"
     },
