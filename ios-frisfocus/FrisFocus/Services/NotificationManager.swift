@@ -54,6 +54,8 @@ enum DeepLinkRoute: Identifiable, Equatable {
     case stories
     /// A pact was proposed or accepted — opens the pacts list.
     case pacts
+    /// A pact push that names its pact — opens that pact (over the list).
+    case pact(pactId: String)
     /// A friend invited the user to focus together — lands on home,
     /// where the live grove surfaces.
     case grove
@@ -70,6 +72,7 @@ enum DeepLinkRoute: Identifiable, Equatable {
         case .home: return "home"
         case .stories: return "stories"
         case .pacts: return "pacts"
+        case .pact(let pactId): return "pact:\(pactId)"
         case .grove: return "grove"
         }
     }
@@ -103,7 +106,11 @@ enum DeepLinkRoute: Identifiable, Equatable {
         case "stories":
             self = .stories
         case "pacts":
-            self = .pacts
+            if let pactId = userInfo["pactId"] as? String, UUID(uuidString: pactId) != nil {
+                self = .pact(pactId: pactId)
+            } else {
+                self = .pacts
+            }
         case "grove":
             self = .grove
         default:

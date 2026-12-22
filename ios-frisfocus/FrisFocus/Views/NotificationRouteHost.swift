@@ -113,6 +113,14 @@ struct NotificationRouteHost: View {
             }
             .environment(store)
 
+        case .pact(let pactId):
+            // The push named its pact: land inside it, with the list one
+            // step back, and Done on the list closing the whole thing.
+            NavigationStack {
+                PactsListView(closeTitle: "Done", openPactId: UUID(uuidString: pactId))
+            }
+            .environment(store)
+
         case .home, .grove:
             // These land on the home itself; the tap is consumed before
             // presentation. Defensive: if one ever reaches here, close.

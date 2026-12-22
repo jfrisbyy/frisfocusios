@@ -561,7 +561,7 @@ extension SocialSyncService {
                 if !tasks.isEmpty {
                     try await supabase.from("pact_tasks").insert(tasks).execute()
                 }
-                PushService.send(to: partner, kind: .pactInvite, preview: pact.title)
+                PushService.send(to: partner, kind: .pactInvite, preview: pact.title, pactId: pact.id.uuidString)
             } catch {
                 Log.socialSync.error("pact propose failed: \(error)")
             }
@@ -584,7 +584,7 @@ extension SocialSyncService {
                 if pact.status == .active, let store = self.store {
                     let otherLocal = pact.proposerId == store.currentUserId ? pact.partnerId : pact.proposerId
                     if let remote = self.remoteId(forLocal: otherLocal) {
-                        PushService.send(to: remote, kind: .pactAccept, preview: pact.title)
+                        PushService.send(to: remote, kind: .pactAccept, preview: pact.title, pactId: pact.id.uuidString)
                     }
                 }
             } catch {

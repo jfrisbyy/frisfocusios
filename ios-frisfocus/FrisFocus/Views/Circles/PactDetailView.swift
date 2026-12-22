@@ -348,6 +348,9 @@ struct PactDetailView: View {
             RoundedRectangle(cornerRadius: Theme.cardCornerRadius, style: .continuous)
                 .strokeBorder(Theme.textPrimary.opacity(0.08), lineWidth: 0.5)
         )
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("\(title), \(kept) of \(window) days")
+        .accessibilityIdentifier("pact.progress")
     }
 
     /// Cooperative status copy. Never "you're losing"; always frames
@@ -501,6 +504,7 @@ struct PactDetailView: View {
                             .contentShape(Capsule(style: .continuous))
                     }
                     .buttonStyle(.plain)
+                    .accessibilityIdentifier("pact.decline")
 
                     Button {
                         UIImpactFeedbackGenerator(style: .medium).impactOccurred()
@@ -518,6 +522,7 @@ struct PactDetailView: View {
                             .contentShape(Capsule(style: .continuous))
                     }
                     .buttonStyle(.plain)
+                    .accessibilityIdentifier("pact.accept")
                 }
             } else {
                 Button {

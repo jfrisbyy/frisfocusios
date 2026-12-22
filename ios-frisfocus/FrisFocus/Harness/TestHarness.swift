@@ -14,6 +14,7 @@
 //      -FFOffline                 every request fails as if offline
 //      -FFFail <name>             that table / rpc / function returns 500 (repeatable)
 //      -FFNow <ISO8601>           (read by scenarios that need a fixed clock)
+//      -FFActAs <userId>          sign in as that person (keeps the stub server)
 //
 //  Launching without -FFReset keeps the previous launch's local data and
 //  stub-server state, so a test can relaunch to prove something persisted.
@@ -86,6 +87,13 @@ nonisolated enum TestHarness {
         } else {
             backend.restore()
             scenario.installHandlers(backend)
+        }
+        // `-FFActAs <userId>`: this launch is that person's phone, on the
+        // same stub server (the other side of a two-person flow).
+        if let who = argument(after: "-FFActAs") {
+            let row = backend.rows("profiles").first { StubBackend.norm(StubBackend.str($0["id"])) == StubBackend.norm(who) }
+            signIn(userId: who, email: StubBackend.str(row?["email"]) ?? "\(who)@harness.test",
+                   name: StubBackend.str(row?["name"]) ?? "Someone")
         }
         if arguments.contains("-FFOffline") { backend.setOffline(true) }
         // `-FFFail <table|rpc|function>` (repeatable): that call returns a 500.

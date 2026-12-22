@@ -2281,6 +2281,7 @@ export type Database = {
       my_age_check_passed: { Args: never; Returns: boolean }
       my_circle_role: { Args: { p_circle_id: string }; Returns: string }
       owns_circle: { Args: { p_circle_id: string }; Returns: boolean }
+      pact_lifecycle_guard: { Args: never; Returns: unknown }
       prune_ai_usage: { Args: never; Returns: undefined }
       record_age_check_passed: { Args: never; Returns: undefined }
       run_media_sweep: { Args: { p_function: string }; Returns: undefined }

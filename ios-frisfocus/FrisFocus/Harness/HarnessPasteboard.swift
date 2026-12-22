@@ -73,6 +73,7 @@ struct HarnessServerProbe: ViewModifier {
             return a == me ? z : (z == me ? a : nil)
         }.sorted()
         var obj: [String: Any] = HarnessCircleHandlers.probeEntries(b)
+        obj.merge(HarnessPactsProbe.entries(b)) { a, _ in a }
         let base: [String: Any] = [
             "reported": ids("reports", mine: "reporter_id", other: "reported_user_id"),
             "blocked": ids("blocks", mine: "blocker_id", other: "blocked_id"),

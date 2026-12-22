@@ -63,6 +63,8 @@ interface PushRequest {
   messageId?: string;
   // The circle event a circle_event push is about, so the tap opens it.
   eventId?: string;
+  // The pact a pact_invite / pact_accept push is about, so the tap opens it.
+  pactId?: string;
 }
 
 interface PushCopy {
@@ -108,8 +110,10 @@ function buildCopy(
   circleId: string | undefined,
   messageId: string | undefined,
   eventId?: string,
+  pactId?: string,
 ): PushCopy {
   const p = clip(preview);
+  const pactData = (): Record<string, string> => (pactId ? { route: "pacts", pactId } : { route: "pacts" });
   const threadData = (): Record<string, string> =>
     messageId ? { route: "thread", peerId: senderId, messageId } : { route: "thread", peerId: senderId };
   switch (type) {
@@ -210,13 +214,13 @@ function buildCopy(
       return {
         title: "FrisFocus",
         body: p ? `${senderName} proposed a pact: ${p}` : `${senderName} proposed a pact`,
-        data: { route: "pacts" },
+        data: pactData(),
       };
     case "pact_accept":
       return {
         title: "FrisFocus",
         body: p ? `${senderName} accepted your pact: ${p}` : `${senderName} accepted your pact`,
-        data: { route: "pacts" },
+        data: pactData(),
       };
     case "focus_invite":
       return {
@@ -389,7 +393,7 @@ export async function handle(req: Request, deps: SendPushDeps): Promise<Response
       if (name) circleName = name;
     }
 
-    const copy = buildCopy(payload.type, senderName, circleName, payload.preview, senderId, payload.circleId, payload.messageId, payload.eventId);
+    const copy = buildCopy(payload.type, senderName, circleName, payload.preview, senderId, payload.circleId, payload.messageId, payload.eventId, payload.pactId);
 
     // Truthful badge: the real number of things waiting for the recipient
     // (unread direct messages + pending friend requests), never a

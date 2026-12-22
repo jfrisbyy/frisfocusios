@@ -20,6 +20,7 @@
 //  checks here only shape the UI.
 //
 
+import PhotosUI
 import SwiftUI
 import UIKit
 
@@ -60,6 +61,18 @@ struct CircleRoomView: View {
     @Environment(GoldenHourService.self) private var goldenHour
     @State private var showGoldenSettings = false
     @State private var showGoldenHour = false
+
+    /// Hero: "Add to story" (tagged with my latest finished task) and
+    /// the owner/admin's header photo picker.
+    @State private var heroCapture: HeroCapture?
+    @State private var headerPick: PhotosPickerItem?
+    @State private var isChangingHeader = false
+
+    struct HeroCapture: Identifiable {
+        let id = UUID()
+        let circle: FFCircle
+        let task: CircleTask?
+    }
 
     private var circle: SharedCircle? { service.circles.first { $0.id == circleId } }
     private var isOwner: Bool { circle?.ownerId == myUserId }
@@ -152,6 +165,19 @@ struct CircleRoomView: View {
         }
         .fullScreenCover(isPresented: $showGoldenHour) {
             GoldenHourHostView(circleId: circleId)
+        }
+        .fullScreenCover(item: $heroCapture) { capture in
+            CaptureView(mode: .circleClip(circle: capture.circle, task: capture.task))
+                .environment(store)
+        }
+        .onChange(of: headerPick) { _, item in
+            guard let item else { return }
+            Task {
+                defer { headerPick = nil }
+                guard let data = try? await item.loadTransferable(type: Data.self),
+                      let image = UIImage(data: data) else { return }
+                await changeHeader(to: image)
+            }
         }
         .sheet(isPresented: $showInvite) {
             if let circle {
@@ -310,16 +336,27 @@ struct CircleRoomView: View {
                     .lineLimit(2)
 
                 HStack(spacing: 10) {
-                    RemoteCircleAvatarStack(
-                        members: circle.members,
-                        myUserId: myUserId,
-                        maxVisible: 4,
-                        diameter: 26,
-                        onDark: true
-                    )
-                    Text(membershipCaption(circle))
-                        .font(.sans(12, weight: .regular))
-                        .foregroundStyle(Theme.textCream.opacity(0.72))
+                    HStack(spacing: 10) {
+                        RemoteCircleAvatarStack(
+                            members: circle.members,
+                            myUserId: myUserId,
+                            maxVisible: 4,
+                            diameter: 26,
+                            onDark: true
+                        )
+                        Text(membershipCaption(circle))
+                            .font(.sans(12, weight: .regular))
+                            .foregroundStyle(Theme.textCream.opacity(0.72))
+                    }
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel(memberStackLabel(circle))
+                    .accessibilityIdentifier("circleHero.members")
+
+                    Spacer(minLength: 6)
+
+                    if let mirrored = store.circle(by: circle.id), !circle.isClosed() {
+                        addToStoryButton(mirrored)
+                    }
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -328,6 +365,92 @@ struct CircleRoomView: View {
         }
         .frame(height: 220)
         .clipped()
+        .overlay(alignment: .topLeading) {
+            // The sky's tint is the circle's shape; tests read it here.
+            Color.clear
+                .frame(width: 1, height: 1)
+                .accessibilityElement()
+                .accessibilityLabel("Circle sky")
+                .accessibilityValue(circle.kind.rawValue)
+                .accessibilityIdentifier("circleHero.sky")
+        }
+    }
+
+    /// "4 members: you, Maya Reyes, Jun Park, Ola Bello, +2 more".
+    private func memberStackLabel(_ circle: SharedCircle) -> String {
+        let visible = circle.members.prefix(4).map { $0.id == myUserId ? "you" : $0.displayName }
+        let more = max(0, circle.members.count - visible.count)
+        let people = circle.members.count == 1 ? "1 member" : "\(circle.members.count) members"
+        return "\(people): \(visible.joined(separator: ", "))" + (more > 0 ? ", +\(more) more" : "")
+    }
+
+    private func addToStoryButton(_ mirrored: FFCircle) -> some View {
+        Button {
+            UIImpactFeedbackGenerator(style: .light).impactOccurred()
+            heroCapture = HeroCapture(circle: mirrored, task: store.latestFinishedCircleTask(circleId: mirrored.id))
+        } label: {
+            HStack(spacing: 5) {
+                Image(systemName: "plus").font(.sans(10, weight: .bold))
+                Text("Add to story").font(.sans(12, weight: .semibold))
+            }
+            .foregroundStyle(Theme.textPrimary)
+            .padding(.horizontal, 11)
+            .padding(.vertical, 6)
+            .background(Capsule(style: .continuous).fill(Theme.textCream))
+            .contentShape(Capsule(style: .continuous))
+        }
+        .buttonStyle(.plain)
+        // Distinct from a task's own "Add to story" (hold menu): this one
+        // tags whatever I finished last.
+        .accessibilityLabel("Add to the circle's story")
+        .accessibilityIdentifier("circleHero.addToStory")
+    }
+
+    /// Owner / admin: change the circle's shared header photo.
+    @ViewBuilder
+    private var changeHeaderButton: some View {
+        let label = HStack(spacing: 4) {
+            if isChangingHeader {
+                ProgressView().controlSize(.mini).tint(Theme.textCream)
+            } else {
+                Image(systemName: "camera.fill").font(.sans(10, weight: .semibold))
+            }
+        }
+        .foregroundStyle(Theme.textCream)
+        .frame(width: 28, height: 26)
+        .background(Capsule(style: .continuous).fill(Theme.textCream.opacity(0.16)))
+        .overlay(Capsule(style: .continuous).strokeBorder(Theme.textCream.opacity(0.28), lineWidth: 0.5))
+        .contentShape(Capsule(style: .continuous))
+
+        Group {
+            #if DEBUG
+            if HarnessMedia.stubPhotos {
+                // The system picker runs out of process; under the UI
+                // harness a picked image comes straight into the same upload.
+                Button {
+                    Task { await changeHeader(to: HarnessMedia.still(size: CGSize(width: 1200, height: 800))) }
+                } label: { label }
+                .buttonStyle(.plain)
+            } else {
+                PhotosPicker(selection: $headerPick, matching: .images) { label }
+                    .buttonStyle(.plain)
+            }
+            #else
+            PhotosPicker(selection: $headerPick, matching: .images) { label }
+                .buttonStyle(.plain)
+            #endif
+        }
+        .disabled(isChangingHeader)
+        .accessibilityLabel("Change header photo")
+        .accessibilityIdentifier("circleHero.changePhoto")
+    }
+
+    private func changeHeader(to image: UIImage) async {
+        isChangingHeader = true
+        defer { isChangingHeader = false }
+        if await service.changeHeaderPhoto(image, circleId: circleId, myUserId: myUserId) {
+            UINotificationFeedbackGenerator().notificationOccurred(.success)
+        }
     }
 
     private var heroTopBar: some View {
@@ -351,6 +474,15 @@ struct CircleRoomView: View {
             .accessibilityLabel("Back to Circles")
 
             Spacer()
+
+            if store.circleHasUnwatchedStory(circleId: circleId) {
+                NewStoryBadge(compact: true)
+                    .accessibilityIdentifier("circleHero.newStory")
+            }
+
+            if canManage {
+                changeHeaderButton
+            }
 
             Button {
                 UIImpactFeedbackGenerator(style: .light).impactOccurred()
