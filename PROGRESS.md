@@ -535,3 +535,6 @@ Do not stop. Break it into gaps (`python3 .gaps/bin/gaps.py add --requirement RE
 - 2026-12-22T17:57:52+00:00 REQ-158 passed at 384dad8f6f (Add-friend sheet states)
 - 2026-12-22T17:58:56+00:00 G-205 passed at 384dad8f6f (Contacts matching is hashed)
 - 2026-12-22T18:00:07+00:00 REQ-159 passed at 384dad8f6f (Contacts matching is hashed)
+- 2026-12-22T18:01:40+00:00 G-060 REGRESSED on re-verify; flipped to todo
+- 2026-12-22T18:05:50+00:00 G-206 passed at da10213337 (Contacts states)
+- 2026-12-22T18:09:12+00:00 REQ-160 passed at da10213337 (Contacts states)

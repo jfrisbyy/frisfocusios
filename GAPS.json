@@ -3095,6 +3095,21 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-205.log",
       "requirement": "REQ-159"
+    },
+    {
+      "id": "G-206",
+      "title": "Contacts states",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN contacts denied / no matches / matches WHEN the contacts screen opens THEN 'Contacts access is off' with Open Settings, 'No matches yet', or On FrisFocus and Invite sections show"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-206 FrisFocusUITests/FriendsUITests/testContactsStates",
+      "owner": "agent",
+      "priority": 206,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-206.log",
+      "requirement": "REQ-160"
     }
   ],
   "vision_sources": [
@@ -5347,9 +5362,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-160 FrisFocusUITests/FriendsUITests/testContactsStates",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-160.log"
     },
     {
       "id": "REQ-161",
