@@ -106,10 +106,9 @@ struct FriendsView: View {
     private func maybeFirePrivacyLesson() {
         guard auth.user != nil,
               lesson == nil,
-              !service.friends.isEmpty,
-              walkthrough.claim(.peoplePrivacy)
+              let fired = walkthrough.respond(to: .friendsListed(count: service.friends.count))
         else { return }
-        lesson = .peoplePrivacy
+        lesson = fired
     }
 
     @ViewBuilder

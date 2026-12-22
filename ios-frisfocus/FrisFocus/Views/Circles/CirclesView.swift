@@ -308,8 +308,8 @@ struct CirclesView: View {
               !showStoryCapture, !showMyStory,
               someoneElsesStoryIsWatchable,
               storyLesson == nil,
-              walkthrough.claim(.storiesExpire) else { return }
-        storyLesson = .storiesExpire
+              let fired = walkthrough.respond(to: .friendStoryWatchable) else { return }
+        storyLesson = fired
     }
 
     // MARK: - Header

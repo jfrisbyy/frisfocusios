@@ -125,19 +125,44 @@ final class NotificationManager {
 
     // MARK: Permission
 
+    /// The OS permission door: read the status, show the one system
+    /// dialog, open this app's page in iOS Settings.
+    @ObservationIgnored let permissions: NotificationPermissionClient
+    @ObservationIgnored private let defaults: UserDefaults
+
+    init(permissions: NotificationPermissionClient? = nil, defaults: UserDefaults = .standard) {
+        self.permissions = permissions ?? .forThisApp
+        self.defaults = defaults
+    }
+
+    /// The OS permission as last read (`refreshPrimeEligibility`).
+    private(set) var authorizationStatus: UNAuthorizationStatus = .notDetermined
+
     /// Ask for notification permission once per launch and, if granted,
     /// register for remote notifications. Safe to call repeatedly.
     func requestAuthorizationIfNeeded() async {
         guard !didRequestAuthorization else { return }
         didRequestAuthorization = true
-        do {
-            let granted = try await UNUserNotificationCenter.current()
-                .requestAuthorization(options: [.alert, .badge, .sound])
-            if granted {
-                UIApplication.shared.registerForRemoteNotifications()
-            }
-        } catch {
-            Log.notifications.error("Authorization request failed: \(error)")
+        await requestAuthorization()
+    }
+
+    private func requestAuthorization() async {
+        if await permissions.request() {
+            UIApplication.shared.registerForRemoteNotifications()
+        }
+    }
+
+    /// Settings → Notifications → "Allow notifications". While the OS has
+    /// never asked, this is the one system dialog; once decided, only iOS
+    /// Settings can change it, so that is where it goes.
+    func allowNotificationsTapped() async {
+        await refreshPrimeEligibility()
+        if authorizationStatus == .notDetermined {
+            didRequestAuthorization = true
+            await requestAuthorization()
+            await refreshPrimeEligibility()
+        } else {
+            permissions.openSettings()
         }
     }
 
@@ -153,12 +178,25 @@ final class NotificationManager {
 
     /// Re-evaluate whether the soft prime card may be offered.
     func refreshPrimeEligibility() async {
-        if UserDefaults.standard.bool(forKey: primeDeclinedKey) {
+        authorizationStatus = await permissions.status()
+        if defaults.bool(forKey: primeDeclinedKey) {
             primeEligible = false
             return
         }
-        let settings = await UNUserNotificationCenter.current().notificationSettings()
-        primeEligible = settings.authorizationStatus == .notDetermined
+        primeEligible = authorizationStatus == .notDetermined
+    }
+
+    /// Something a notification would actually have told the person
+    /// about: a cheer to them, a friend, a like, a comment, or a request.
+    static func hasDeliverable(store: Store, incomingRequests: Int) -> Bool {
+        store.hasDeliverableSocialEvent || incomingRequests > 0
+    }
+
+    /// Whether the prime card shows: on the live home, only once there is
+    /// something deliverable, only while the OS has never asked, and
+    /// never after "No thanks".
+    func shouldOfferPrime(onLiveHome: Bool, hasDeliverable: Bool) -> Bool {
+        onLiveHome && primeEligible && hasDeliverable
     }
 
     /// The person said yes on the prime card — NOW show the one OS dialog.
@@ -170,7 +208,7 @@ final class NotificationManager {
     /// "No thanks" — respected for good. The settings toggle remains the
     /// only other door; the card never returns.
     func declinePrime() {
-        UserDefaults.standard.set(true, forKey: primeDeclinedKey)
+        defaults.set(true, forKey: primeDeclinedKey)
         primeEligible = false
     }
 
@@ -363,6 +401,40 @@ final class NotificationManager {
     /// foreground (the user is looking at the app; the icon shouldn't nag).
     static func clearBadge() {
         syncBadge(0)
+    }
+}
+
+// MARK: - Permission client
+
+/// How the app reaches the OS notification permission. Live everywhere
+/// except under a UI test that pins the status (see HarnessNotifications).
+struct NotificationPermissionClient {
+    var status: @MainActor () async -> UNAuthorizationStatus
+    var request: @MainActor () async -> Bool
+    var openSettings: @MainActor () -> Void
+
+    static let live = NotificationPermissionClient(
+        status: { await UNUserNotificationCenter.current().notificationSettings().authorizationStatus },
+        request: {
+            do {
+                return try await UNUserNotificationCenter.current()
+                    .requestAuthorization(options: [.alert, .badge, .sound])
+            } catch {
+                Log.notifications.error("Authorization request failed: \(error)")
+                return false
+            }
+        },
+        openSettings: {
+            guard let url = URL(string: UIApplication.openNotificationSettingsURLString) else { return }
+            UIApplication.shared.open(url)
+        }
+    )
+
+    static var forThisApp: NotificationPermissionClient {
+        #if DEBUG
+        if let pinned = HarnessNotifications.client { return pinned }
+        #endif
+        return live
     }
 }
 

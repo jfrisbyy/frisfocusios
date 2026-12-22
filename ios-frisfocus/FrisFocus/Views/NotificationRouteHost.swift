@@ -60,7 +60,7 @@ struct NotificationRouteHost: View {
                 CircleRoomLoader(circleId: uuid) { dismiss() }
                     .environment(auth)
             } else {
-                RouteFallback(message: "This circle link is no longer valid.") { dismiss() }
+                RouteFallbackView(message: "This circle link is no longer valid.") { dismiss() }
             }
 
         case .golden(let circleId):
@@ -71,7 +71,7 @@ struct NotificationRouteHost: View {
                 GoldenHourHostView(circleId: uuid)
                     .environment(auth)
             } else {
-                RouteFallback(message: "This Golden Hour link is no longer valid.") { dismiss() }
+                RouteFallbackView(message: "This Golden Hour link is no longer valid.") { dismiss() }
             }
 
         case .milestone(let milestoneId):
@@ -84,20 +84,23 @@ struct NotificationRouteHost: View {
                 }
                 .environment(store)
             } else {
-                RouteFallback(message: "This milestone was completed or removed.") { dismiss() }
+                RouteFallbackView(message: "This milestone was completed or removed.") { dismiss() }
             }
 
         case .stories:
             // A like or comment on the user's story — open their own
             // tape, where the engagement lives.
-            StoryPlayerView(mode: .mine)
+            // On a cold open the tape may still be syncing down; wait
+            // for it briefly rather than opening an empty player.
+            MyStoriesRouteLoader { dismiss() }
                 .environment(store)
 
         case .pacts:
             // A pact was proposed or accepted — the pacts list carries
-            // both, with the detail one tap away.
+            // both, with the detail one tap away. Opened on its own, its
+            // way out reads Done and closes back to where the person was.
             NavigationStack {
-                PactsListView()
+                PactsListView(closeTitle: "Done")
             }
             .environment(store)
 
@@ -118,11 +121,37 @@ struct NotificationRouteHost: View {
     }
 }
 
+// MARK: - My stories
+
+/// The `stories` route: my own tape, once it has arrived.
+private struct MyStoriesRouteLoader: View {
+    let onClose: () -> Void
+    @Environment(Store.self) private var store
+    @State private var gaveUp = false
+
+    var body: some View {
+        if !store.activeMyStories.isEmpty {
+            StoryPlayerView(mode: .mine)
+        } else if gaveUp {
+            RouteFallbackView(message: "Your story has ended. Likes and comments stay in Recent activity.", onClose: onClose)
+        } else {
+            ZStack {
+                Color.black.ignoresSafeArea()
+                ProgressView().tint(.white)
+            }
+            .task {
+                try? await Task.sleep(for: .seconds(8))
+                gaveUp = true
+            }
+        }
+    }
+}
+
 // MARK: - Fallback
 
 /// A calm "nothing to show" state with a Done button, for malformed or
 /// vanished deep-link targets.
-private struct RouteFallback: View {
+struct RouteFallbackView: View {
     let message: String
     let onClose: () -> Void
 

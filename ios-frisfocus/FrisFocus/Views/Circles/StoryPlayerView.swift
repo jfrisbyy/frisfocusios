@@ -726,9 +726,9 @@ struct StoryPlayerView: View {
     /// possible moment to teach. Once they have hidden something, naming
     /// the other three is genuinely useful and costs them nothing.
     private func fireSafetyLesson() {
-        guard safetyLesson == nil, walkthrough.claim(.safetyTools) else { return }
+        guard safetyLesson == nil, let fired = walkthrough.respond(to: .safetyMenuUsed) else { return }
         isPaused = true
-        safetyLesson = .safetyTools
+        safetyLesson = fired
     }
 
     /// The user's own avatar disc used in `.mine` mode — their real

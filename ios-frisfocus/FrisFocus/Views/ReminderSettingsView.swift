@@ -100,6 +100,7 @@ struct ReminderSettingsView: View {
 
     @State private var prefs: PlanReminderPrefs = PlanReminderPrefs.load()
     @State private var permissionDenied: Bool = false
+    @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
         ScrollView(.vertical, showsIndicators: false) {
@@ -107,6 +108,8 @@ struct ReminderSettingsView: View {
                 if permissionDenied {
                     deniedBanner
                 }
+
+                allowCard
 
                 VStack(alignment: .leading, spacing: 9) {
                     sectionLabel("FROM YOUR PLAN")
@@ -179,6 +182,10 @@ struct ReminderSettingsView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbarBackground(Theme.warmWheat, for: .navigationBar)
         .toolbarBackground(.visible, for: .navigationBar)
+        // Back from iOS Settings: the answer may have changed there.
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active { Task { await refreshPermissionState() } }
+        }
         .task {
             #if DEBUG
             assert(
@@ -248,7 +255,8 @@ struct ReminderSettingsView: View {
         icon: String,
         title: String,
         subtitle: String,
-        isOn: Binding<Bool>
+        isOn: Binding<Bool>,
+        identifier: String? = nil
     ) -> some View {
         HStack(spacing: 13) {
             ZStack {
@@ -271,9 +279,10 @@ struct ReminderSettingsView: View {
 
             Spacer(minLength: 8)
 
-            Toggle("", isOn: isOn)
+            Toggle(title, isOn: isOn)
                 .labelsHidden()
                 .tint(Theme.textPrimary)
+                .accessibilityIdentifier(identifier ?? "")
         }
         .padding(.horizontal, 14)
         .padding(.vertical, 12)
@@ -322,8 +331,51 @@ struct ReminderSettingsView: View {
     }
 
     private func refreshPermissionState() async {
-        let settings = await UNUserNotificationCenter.current().notificationSettings()
-        permissionDenied = settings.authorizationStatus == .denied
+        await notifications.refreshPrimeEligibility()
+        permissionDenied = notifications.authorizationStatus == .denied
+    }
+
+    /// Whether iOS currently lets this app notify at all.
+    private var osAllows: Bool {
+        switch notifications.authorizationStatus {
+        case .authorized, .provisional, .ephemeral: return true
+        default: return false
+        }
+    }
+
+    /// "Allow notifications": the second door to the one system dialog
+    /// (the first is the prime card on Home). While iOS has never asked,
+    /// turning it on shows the system dialog; once decided, it opens this
+    /// app's page in iOS Settings, the only place the answer can change.
+    private var allowCard: some View {
+        VStack(spacing: 0) {
+            toggleRow(
+                icon: "bell.fill",
+                title: "Allow notifications",
+                subtitle: osAllows
+                    ? "On. Turn it off in iOS Settings."
+                    : (notifications.authorizationStatus == .notDetermined
+                        ? "iOS asks once. Nothing is sent until you choose below."
+                        : "Off in iOS Settings. Tap to open them."),
+                isOn: Binding(
+                    get: { osAllows },
+                    set: { _ in
+                        UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                        Task {
+                            await notifications.allowNotificationsTapped()
+                            await refreshPermissionState()
+                        }
+                    }
+                ),
+                identifier: "notifications.allow"
+            )
+        }
+        .background(Theme.paperCream)
+        .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .overlay(
+            RoundedRectangle(cornerRadius: 18, style: .continuous)
+                .strokeBorder(Theme.textPrimary.opacity(0.06), lineWidth: 0.5)
+        )
     }
 }
 

@@ -135,8 +135,10 @@ struct MechanicsTourOverlay: View {
                 title: "Your tasks live in your season — today starts empty.",
                 message: "Nothing is scheduled for you. Tap \u{201C}Pin a Task or add a To-do\u{201D} below and pull what matters onto today. Choosing the day's few is the whole ritual.",
                 onSkip: { walkthrough.skipTour() },
-                continueTitle: showFallback ? "Do it for me" : nil,
-                onContinue: showFallback ? { pinTopTaskForMe() } : nil
+                continueTitle: showFallback ? "Next" : nil,
+                onContinue: showFallback ? { walkthrough.advanceTour() } : nil,
+                doItTitle: showFallback ? "Do it for me" : nil,
+                onDoIt: showFallback ? { doIt(.pinFirst) } : nil
             ) { TapPulseHint() }
 
         case .checkOff:
@@ -145,7 +147,9 @@ struct MechanicsTourOverlay: View {
                 message: "Your sun rises a little with every task you complete — that’s your day, at a glance.",
                 onSkip: { walkthrough.skipTour() },
                 continueTitle: showFallback ? "Next" : nil,
-                onContinue: showFallback ? { walkthrough.advanceTour() } : nil
+                onContinue: showFallback ? { walkthrough.advanceTour() } : nil,
+                doItTitle: showFallback ? "Do it for me" : nil,
+                onDoIt: showFallback ? { doIt(.checkOff) } : nil
             ) { TapPulseHint() }
 
         case .swipeCapture:
@@ -154,7 +158,9 @@ struct MechanicsTourOverlay: View {
                 message: "It opens the camera to snap proof — the lift, the meal, the moment. Then you choose who sees it; proofs go only to the friends you pick. Swipe left instead and the row steps off today, back to your season.",
                 onSkip: { walkthrough.skipTour() },
                 continueTitle: showFallback ? "Next" : nil,
-                onContinue: showFallback ? { walkthrough.advanceTour() } : nil
+                onContinue: showFallback ? { walkthrough.advanceTour() } : nil,
+                doItTitle: showFallback ? "Do it for me" : nil,
+                onDoIt: showFallback ? { doIt(.swipeCapture) } : nil
             ) { SwipeArrowHint() }
 
         case .quantity:
@@ -163,7 +169,9 @@ struct MechanicsTourOverlay: View {
                 message: "Enter how much, not just done — the sun knows the difference between a step and a mile.",
                 onSkip: { walkthrough.skipTour() },
                 continueTitle: showFallback ? "Next" : nil,
-                onContinue: showFallback ? { walkthrough.advanceTour() } : nil
+                onContinue: showFallback ? { walkthrough.advanceTour() } : nil,
+                doItTitle: showFallback ? "Do it for me" : nil,
+                onDoIt: showFallback ? { doIt(.quantity) } : nil
             ) { TapPulseHint() }
 
         case .rhythm:
@@ -173,6 +181,8 @@ struct MechanicsTourOverlay: View {
                 onSkip: { walkthrough.skipTour() },
                 continueTitle: showFallback ? "Next" : nil,
                 onContinue: showFallback ? { walkthrough.advanceTour() } : nil,
+                doItTitle: showFallback ? "Do it for me" : nil,
+                onDoIt: showFallback ? { doIt(.rhythm) } : nil,
                 actionTitle: "Set a rhythm",
                 onAction: { presentScheduleEditor() }
             ) { RhythmHint() }
@@ -183,7 +193,9 @@ struct MechanicsTourOverlay: View {
                 message: "Tap AGENDA above your plan: morning, afternoon and evening bands, flexible blocks like \u{201C}Movement\u{201D} with options inside, and day templates you can stamp onto weekdays.",
                 onSkip: { walkthrough.skipTour() },
                 continueTitle: showFallback ? "Next" : nil,
-                onContinue: showFallback ? { walkthrough.advanceTour() } : nil
+                onContinue: showFallback ? { walkthrough.advanceTour() } : nil,
+                doItTitle: showFallback ? "Do it for me" : nil,
+                onDoIt: showFallback ? { doIt(.agenda) } : nil
             ) { TapPulseHint() }
 
         case .sunset:
@@ -227,6 +239,50 @@ struct MechanicsTourOverlay: View {
     }
 
     // MARK: - Step actions
+
+    /// "Do it for me": perform the step on the real UI, through the same
+    /// calls the person's own action makes, so the tour advances the way
+    /// it would have (the watchers above, or the surface that owns it).
+    private func doIt(_ step: WalkthroughManager.MechanicsStep) {
+        UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+        let planTasks: [FFTask] = store.todaysPlan.compactMap { item in
+            if case .task(let task) = item { return task }
+            return nil
+        }
+        switch step {
+        case .pinFirst:
+            pinTopTaskForMe()
+        case .checkOff:
+            // The real check: the sun rises, and Home advances the tour.
+            guard let task = planTasks.first(where: { !$0.requiresQuantityLogging && !store.hasLogEntryToday(forTaskId: $0.id) })
+                ?? planTasks.first(where: { !store.hasLogEntryToday(forTaskId: $0.id) }) else {
+                walkthrough.advanceTour()
+                return
+            }
+            store.completeTask(task)
+        case .quantity:
+            guard let task = planTasks.first(where: { $0.requiresQuantityLogging && !store.hasLogEntryToday(forTaskId: $0.id) }) else {
+                walkthrough.advanceTour()
+                return
+            }
+            store.completeTask(task, quantity: 1)
+        case .rhythm:
+            // Every day, on the best candidate — the save the editor makes.
+            let target = planTasks.first(where: { !$0.hasRecurringSchedule })
+                ?? store.tasks.first(where: { !$0.hasRecurringSchedule })
+            guard let target else {
+                walkthrough.advanceTour()
+                return
+            }
+            store.setSchedule(.daily, timeWindow: target.timeWindow, forTaskId: target.id)
+        case .swipeCapture, .agenda:
+            // These live on the plan itself (the proof camera, the agenda
+            // cover); the work zone performs them.
+            walkthrough.requestDoIt(step)
+        case .sunset:
+            walkthrough.advanceTour()
+        }
+    }
 
     /// "Do it for me" on the pin lesson: place the most valuable
     /// unpinned board task onto today — the plan-count watcher advances

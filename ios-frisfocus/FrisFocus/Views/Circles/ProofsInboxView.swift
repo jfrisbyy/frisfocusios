@@ -114,6 +114,11 @@ struct ProofsInboxView: View {
     @State private var didTryInitialPeer: Bool = false
     /// The message id handed to the auto-opened thread, consumed once.
     @State private var pendingInitialMessageId: String?
+    /// The thread was opened straight from a push: closing it closes the
+    /// whole inbox, back to wherever the person was.
+    @State private var openedFromPush: Bool = false
+    /// The push named someone this account can no longer reach.
+    @State private var initialPeerMissing: Bool = false
 
     private var myId: String? { auth.user?.id }
 
@@ -192,8 +197,17 @@ struct ProofsInboxView: View {
         // first proof can land while this page is already open.
         .onChange(of: hasIncomingProof) { _, _ in maybeFireProofLesson() }
         .onAppear { maybeFireProofLesson() }
+        .overlay {
+            if initialPeerMissing {
+                RouteFallbackView(message: "This conversation is no longer available.") { dismiss() }
+            }
+        }
         .fullScreenCover(item: $openFriend, onDismiss: {
             pendingInitialMessageId = nil
+            if openedFromPush {
+                openedFromPush = false
+                dismiss()
+            }
         }) { friend in
             ProofThreadView(
                 friend: friend,
@@ -291,12 +305,19 @@ struct ProofsInboxView: View {
               !peerId.isEmpty,
               peerId != myId else { return }
         didTryInitialPeer = true
-        guard !moderation.isBlocked(peerId) else { return }
+        guard !moderation.isBlocked(peerId) else {
+            initialPeerMissing = true
+            return
+        }
         pendingInitialMessageId = initialMessageId
         if let profile = message.profile(for: peerId) ?? friendGraph.friends.first(where: { $0.id == peerId }) {
+            openedFromPush = true
             openFriend = profile
         } else if let fetched = await friendGraph.fetchProfile(id: peerId) {
+            openedFromPush = true
             openFriend = fetched
+        } else {
+            initialPeerMissing = true
         }
     }
 
@@ -320,8 +341,9 @@ struct ProofsInboxView: View {
     /// from a real person and is sitting here to be opened. Before that
     /// the distinction is a rule about nothing.
     private func maybeFireProofLesson() {
-        guard lesson == nil, hasIncomingProof, walkthrough.claim(.firstProof) else { return }
-        lesson = .firstProof
+        guard lesson == nil, hasIncomingProof,
+              let fired = walkthrough.respond(to: .incomingProofWaiting) else { return }
+        lesson = fired
     }
 
     /// Press-and-hold on a conversation card — jump straight to the

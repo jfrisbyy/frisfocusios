@@ -100,6 +100,7 @@ struct AddFriendLinkView: View {
                         .font(.serif(24, weight: .medium))
                         .foregroundStyle(Theme.textPrimary)
                         .multilineTextAlignment(.center)
+                        .accessibilityIdentifier("addFriend.name")
                     if let handle = profile.handle {
                         Text(handle)
                             .font(.sans(15, weight: .semibold))

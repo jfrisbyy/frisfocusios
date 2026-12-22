@@ -16,6 +16,9 @@ import UIKit
 struct PactsListView: View {
     @Environment(Store.self) private var store
     @Environment(\.dismiss) private var dismiss
+    /// Set when the list is opened on its own (a tapped push) rather than
+    /// pushed from Friends: the way out is then a plain close.
+    var closeTitle: String? = nil
 
     @State private var showPropose: Bool = false
     @State private var selectedPactId: UUID?
@@ -139,10 +142,12 @@ struct PactsListView: View {
                 dismiss()
             } label: {
                 HStack(spacing: 4) {
-                    Image(systemName: "chevron.left")
-                        .font(.sans(15, weight: .medium))
-                    Text("Friends")
-                        .font(.sans(14, weight: .regular))
+                    if closeTitle == nil {
+                        Image(systemName: "chevron.left")
+                            .font(.sans(15, weight: .medium))
+                    }
+                    Text(closeTitle ?? "Friends")
+                        .font(.sans(14, weight: closeTitle == nil ? .regular : .semibold))
                 }
                 .foregroundStyle(Theme.textCream)
                 .padding(.vertical, 6)
@@ -150,7 +155,8 @@ struct PactsListView: View {
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .accessibilityLabel("Back to Friends")
+            .accessibilityLabel(closeTitle ?? "Back to Friends")
+            .accessibilityIdentifier("pacts.close")
 
             Spacer()
         }

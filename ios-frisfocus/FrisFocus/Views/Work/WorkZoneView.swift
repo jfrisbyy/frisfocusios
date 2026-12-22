@@ -130,6 +130,23 @@ struct WorkZoneView: View {
             }
             maybeFirePointsLesson()
         }
+        // Tour: "Do it for me" on the steps this page owns.
+        .onChange(of: walkthrough.doItRequest) { _, request in
+            guard let request, walkthrough.tourActive else { return }
+            walkthrough.doItRequest = nil
+            switch request {
+            case .swipeCapture:
+                let finished = store.todaysPlan.compactMap { item -> FFTask? in
+                    if case .task(let task) = item, store.hasLogEntryToday(forTaskId: task.id) { return task }
+                    return nil
+                }.first
+                if let finished { captureProof(for: finished) } else { walkthrough.advanceTour() }
+            case .agenda:
+                showAgenda = true
+            default:
+                break
+            }
+        }
         // Tour: the agenda lesson advances once the user has actually
         // been inside the agenda and come back to the plan.
         .onChange(of: showAgenda) { _, showing in
@@ -591,9 +608,9 @@ struct WorkZoneView: View {
     private func maybeFirePointsLesson() {
         guard pointsLesson == nil,
               planShowsPointValue,
-              walkthrough.claim(.pointsPrivate)
+              let fired = walkthrough.respond(to: .pointsOnScreen)
         else { return }
-        pointsLesson = .pointsPrivate
+        pointsLesson = fired
     }
 
     // MARK: - One-time swipe hint

@@ -151,8 +151,8 @@ struct GoldenHourBanner: View {
         // banner to ask is simply refused.
         .onChange(of: phase, initial: true) { _, current in
             guard current == .live, lesson == nil,
-                  walkthrough.claim(.goldenHourWindow) else { return }
-            lesson = .goldenHourWindow
+                  let fired = walkthrough.respond(to: .goldenHourLive) else { return }
+            lesson = fired
         }
         .accessibilityLabel(
             phase == .live

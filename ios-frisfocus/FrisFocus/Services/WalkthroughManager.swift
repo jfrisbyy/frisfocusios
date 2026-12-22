@@ -256,6 +256,13 @@ final class WalkthroughManager {
     /// The step currently being taught, or nil when idle.
     var tourStep: MechanicsStep? = nil
 
+    /// A "Do it for me" the surface that owns the step should perform
+    /// (the work zone opens the proof camera or the agenda). Cleared by
+    /// whoever performs it.
+    var doItRequest: MechanicsStep? = nil
+
+    func requestDoIt(_ step: MechanicsStep) { doItRequest = step }
+
     /// Whether the quantity lesson applies — refreshed live as the plan
     /// changes (the user builds the plan mid-tour, so this can't be
     /// frozen at start).

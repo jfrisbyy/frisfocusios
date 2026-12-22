@@ -71,8 +71,8 @@ struct SeasonCheerCard: View {
     /// under one, so without a word said an inbound cheer reads as a
     /// message you have somehow failed to answer.
     private func maybeFireCheerLesson() {
-        guard lesson == nil, walkthrough.claim(.cheersAreTheReply) else { return }
-        lesson = .cheersAreTheReply
+        guard lesson == nil, let fired = walkthrough.respond(to: .cheerReceived) else { return }
+        lesson = fired
     }
 
     // MARK: - Card

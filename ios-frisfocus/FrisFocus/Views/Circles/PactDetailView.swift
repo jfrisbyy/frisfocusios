@@ -89,7 +89,7 @@ struct PactDetailView: View {
         // it — proposed by them or by you. That is the first moment
         // the symmetry is a thing they can check rather than a promise.
         .onAppear {
-            if walkthrough.claim(.pactShape) { lesson = .pactShape }
+            if let fired = walkthrough.respond(to: .pactOpened) { lesson = fired }
         }
         .sheet(isPresented: $showCheerComposer) {
             if let partner {
