@@ -110,26 +110,13 @@ struct CaptureView: View {
     @State private var draftThumb: UIImage?
     @State private var restoredDraft: CaptureEditorDraft?
 
-    // Shutter / gesture state
-    @State private var isRecording: Bool = false
+    // Shutter / gesture state. The tap / hold / 30 s logic lives in
+    // `ShutterController`, which the camera feeds through `CaptureSource`.
+    @State private var shutter = ShutterController(source: CaptureView.captureSource)
     /// A recording problem worth saying out loud, shown briefly over the
     /// viewfinder. Nil = nothing to report.
     @State private var recordingFailureNote: String?
     @State private var recordingFailureTask: Task<Void, Never>?
-    @State private var recordStart: Date?
-    @State private var recordElapsed: Double = 0
-    @State private var pressTimerTask: Task<Void, Never>?
-    /// A recording that continues with no finger on the shutter. Set by
-    /// dragging up past the lock threshold; cleared when the recording
-    /// ends.
-    @State private var isLocked: Bool = false
-    /// 0…1 travel toward the lock, for the affordance above the shutter.
-    @State private var lockProgress: CGFloat = 0
-    /// The finger is still down after the recording already ended (the
-    /// 30 s cap fired, or a locked recording was stopped). Without this,
-    /// `onEnded` took its not-recording branch and fired a PHOTO that
-    /// overwrote the video the person had just finished recording.
-    @State private var suppressPhotoOnRelease: Bool = false
     @State private var showHint: Bool = true
 
     // Visual effects
@@ -141,7 +128,30 @@ struct CaptureView: View {
     /// zoom ramps from, Snapchat-style.
     @State private var recordZoomBase: CGFloat = 1.0
 
-    private let maxRecordSeconds: Double = 30
+    private var maxRecordSeconds: Double { ShutterController.maxRecordSeconds }
+    private var isRecording: Bool { shutter.isRecording }
+    private var isLocked: Bool { shutter.isLocked }
+    private var lockProgress: CGFloat { shutter.lockProgress }
+    private var recordElapsed: Double { shutter.recordElapsed }
+
+    /// Where photos and clips come from: the device camera, or under the
+    /// UI harness on a simulator a still source (HarnessMedia).
+    static var captureSource: CaptureSource {
+        #if DEBUG
+        if HarnessMedia.stubCamera { return HarnessCameraSource.shared }
+        #endif
+        return CameraService.shared
+    }
+
+    private var usesStubCamera: Bool {
+        #if DEBUG
+        return HarnessMedia.stubCamera
+        #else
+        return false
+        #endif
+    }
+
+    private var isShutterReady: Bool { shutter.source.isReady }
     private let recordTimer = Timer.publish(every: 0.05, on: .main, in: .common).autoconnect()
 
     var body: some View {
@@ -149,7 +159,7 @@ struct CaptureView: View {
             ZStack {
                 Color.black.ignoresSafeArea()
 
-                CameraProxyView(camera: camera)
+                viewfinder
                     .ignoresSafeArea()
                     .gesture(pinchGesture)
                     .simultaneousGesture(tapToFocusGesture(in: geo.size))
@@ -223,6 +233,8 @@ struct CaptureView: View {
         .toolbar(.hidden, for: .navigationBar)
         .task {
             refreshDraftState()
+            wireShutter()
+            guard !usesStubCamera else { return }
             await camera.requestAccessAndStart()
             if camera.authorization == .denied {
                 showPermissionDenied = true
@@ -238,15 +250,8 @@ struct CaptureView: View {
             withAnimation(.easeOut(duration: 0.5)) { showHint = false }
         }
         .onReceive(recordTimer) { _ in
-            guard isRecording, let start = recordStart else { return }
-            let elapsed = Date().timeIntervalSince(start)
-            recordElapsed = min(elapsed, maxRecordSeconds)
-            if elapsed >= maxRecordSeconds {
-                // The finger is still down. Whatever release follows is
-                // the end of THIS recording, not a new photo.
-                suppressPhotoOnRelease = true
-                stopRecording()
-            }
+            // Stops the recording itself at the 30 s cap.
+            shutter.tick()
         }
         .onChange(of: camera.recordingState) { _, state in
             guard state == .idle, isRecording else { return }
@@ -260,27 +265,18 @@ struct CaptureView: View {
                 // clears `isRecording` before the delegate lands, so
                 // reaching here with it still set means the end was not
                 // ours.
-            isRecording = false
-            isLocked = false
-            lockProgress = 0
-            recordStart = nil
-            recordElapsed = 0
-            suppressPhotoOnRelease = true
+            shutter.recordingEndedExternally()
             pinchBase = camera.currentZoom
         }
         .onDisappear {
-            pressTimerTask?.cancel()
+            shutter.cancelPress()
             camera.stop()
         }
-        .alert("Camera access needed", isPresented: $showPermissionDenied) {
-            Button("Open Settings") {
-                if let url = URL(string: UIApplication.openSettingsURLString) {
-                    UIApplication.shared.open(url)
-                }
-            }
+        .alert(PermissionDenial.camera.title, isPresented: $showPermissionDenied) {
+            Button(PermissionDenial.camera.actionTitle) { PermissionDenial.camera.openSettings() }
             Button("Not now", role: .cancel) { dismiss() }
         } message: {
-            Text("FrisFocus uses the camera to share a moment from your day. You can turn it on in Settings.")
+            Text(PermissionDenial.camera.message)
         }
         .fullScreenCover(item: $captureResult) { result in
             CaptureReviewView(
@@ -304,6 +300,23 @@ struct CaptureView: View {
             )
             .environment(store)
         }
+    }
+
+    // MARK: - Viewfinder
+
+    @ViewBuilder
+    private var viewfinder: some View {
+        #if DEBUG
+        if usesStubCamera {
+            Image(uiImage: HarnessMedia.still(size: CGSize(width: 270, height: 480)))
+                .resizable()
+                .scaledToFill()
+        } else {
+            CameraProxyView(camera: camera)
+        }
+        #else
+        CameraProxyView(camera: camera)
+        #endif
     }
 
     // MARK: - Top bar
@@ -530,7 +543,7 @@ struct CaptureView: View {
         .accessibilityAction(named: isRecording ? "Stop recording" : "Record video") {
             if isRecording { stopRecording() } else { startRecording() }
         }
-        .opacity(camera.isReady ? 1.0 : 0.45)
+        .opacity(isShutterReady ? 1.0 : 0.45)
     }
 
     private var accessibilityShutterLabel: String {
@@ -575,84 +588,34 @@ struct CaptureView: View {
     private var lockTravel: CGFloat { 90 }
 
     private var shutterGesture: some Gesture {
-        // Use a DragGesture with minimumDistance 0 so we get reliable
-        // onChanged-on-press and onEnded-on-release without UIKit-level
-        // long-press timing quirks. We arm the recording start after a
-        // 220 ms hold so a quick tap fires a photo instead.
+        // A DragGesture with minimumDistance 0 gives reliable
+        // press-down and release without UIKit long-press timing quirks.
+        // The controller arms the recording after a short hold, so a
+        // quick tap fires a photo instead.
         DragGesture(minimumDistance: 0)
             .onChanged { value in
                 if isRecording {
-                    let rise = -value.translation.height
-
-                    // The first `lockTravel` points of upward travel now
-                    // mean "lock", not "zoom". Both gestures want the
-                    // same axis, and hands-free recording is the one
-                    // people reach for — zoom simply starts once the
-                    // lock threshold is passed, so nothing is lost.
-                    if !isLocked {
-                        lockProgress = max(0, min(1, rise / lockTravel))
-                        if rise >= lockTravel {
-                            lockRecording()
-                        }
-                        return
-                    }
-
-                    // Once locked the finger is gone, so any drag that
-                    // arrives is a NEW touch starting at zero travel —
-                    // including the tap that stops the recording. Feeding
-                    // that to the zoom would yank it to
-                    // `recordZoomBase - lockTravel/110` on every stop.
-                    // Zoom during a locked recording is the pinch
-                    // gesture's job, which starts from the live value.
+                    // The first `lockTravel` points of upward travel mean
+                    // "lock"; once locked, a new touch is the stop tap
+                    // (zoom during a locked recording is the pinch's job).
+                    let wasLocked = isLocked
+                    shutter.dragged(rise: -value.translation.height, lockTravel: lockTravel)
+                    if !wasLocked, isLocked { didLock() }
                     return
                 }
-                guard pressTimerTask == nil, camera.isReady else { return }
-                pressTimerTask = Task { @MainActor in
-                    try? await Task.sleep(for: .milliseconds(220))
-                    guard !Task.isCancelled else { return }
-                    // Clear the slot from inside the task as well. It
-                    // used to be cleared only in onEnded, so any gesture
-                    // sequence that never delivered one (a system
-                    // interruption, a cancelled touch) left the slot
-                    // occupied and hold-to-record dead for the rest of
-                    // the session.
-                    pressTimerTask = nil
-                    startRecording()
-                }
+                shutter.pressBegan()
             }
             .onEnded { _ in
-                pressTimerTask?.cancel()
-                pressTimerTask = nil
-                lockProgress = 0
-
-                // A locked recording outlives the finger. Releasing is
-                // not a stop and certainly not a photo.
-                if isLocked { return }
-
-                if isRecording {
-                    stopRecording()
-                } else if suppressPhotoOnRelease {
-                    // The recording already ended under the finger (the
-                    // 30 s cap). This release closes that recording; it
-                    // is not a request for a photo.
-                    suppressPhotoOnRelease = false
-                } else {
-                    takePhoto()
-                }
+                shutter.pressEnded()
             }
     }
 
-    /// Hand the recording over to the lock: it keeps running with no
+    /// The recording was handed to the lock: it keeps running with no
     /// finger on the shutter, and a tap stops it.
-    private func lockRecording() {
-        guard isRecording, !isLocked else { return }
+    private func didLock() {
         UINotificationFeedbackGenerator().notificationOccurred(.success)
         // Hand the current zoom to pinch, which takes over from here.
         pinchBase = camera.currentZoom
-        withAnimation(.spring(response: 0.32, dampingFraction: 0.78)) {
-            isLocked = true
-            lockProgress = 1
-        }
     }
 
     // MARK: - Gestures (canvas)
@@ -707,18 +670,42 @@ struct CaptureView: View {
 
     // MARK: - Actions
 
-    private func takePhoto() {
-        guard camera.isReady else { return }
-        UIImpactFeedbackGenerator(style: .medium).impactOccurred()
-        withAnimation(.easeOut(duration: 0.06)) { flashOpacity = 0.85 }
-        Task { @MainActor in
-            try? await Task.sleep(for: .milliseconds(70))
-            withAnimation(.easeIn(duration: 0.18)) { flashOpacity = 0 }
-        }
+    private func takePhoto() { shutter.takePhoto() }
 
-        Task { @MainActor in
-            if let image = await camera.capturePhoto() {
+    /// What the shutter does around a capture: the flash, haptics, and
+    /// handing the result to the editor.
+    private func wireShutter() {
+        shutter.onShutter = {
+            UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+            withAnimation(.easeOut(duration: 0.06)) { flashOpacity = 0.85 }
+            Task { @MainActor in
+                try? await Task.sleep(for: .milliseconds(70))
+                withAnimation(.easeIn(duration: 0.18)) { flashOpacity = 0 }
+            }
+        }
+        shutter.onRecordingStarted = {
+            UINotificationFeedbackGenerator().notificationOccurred(.warning)
+            recordZoomBase = camera.currentZoom
+        }
+        shutter.onRecordingStopped = {
+            UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+            // The slide-zoom sticks: future pinches continue from here.
+            pinchBase = camera.currentZoom
+        }
+        shutter.onOutcome = { outcome in
+            switch outcome {
+            case .photo(let image):
                 captureResult = .photo(image)
+            case .video(let url, let polled):
+                Task { @MainActor in
+                    async let thumb = Self.generateThumbnail(for: url)
+                    async let seconds = CameraService.duration(of: url, fallback: polled)
+                    captureResult = .video(url: url, thumbnail: await thumb, duration: await seconds)
+                }
+            case .failure(let message):
+                // Silence was the whole complaint: a clip that vanished
+                // with nothing said. Say what happened.
+                showRecordingFailure(message)
             }
         }
     }
@@ -735,47 +722,9 @@ struct CaptureView: View {
         }
     }
 
-    private func startRecording() {
-        guard camera.isReady, !isRecording else { return }
-        // Only show a recording UI for a recording the service actually
-        // accepted. It used to flip isRecording first and ask never —
-        // so a refused start left a ring spinning over nothing.
-        guard camera.startRecording() else {
-            showRecordingFailure(camera.lastRecordingFailure ?? "Couldn't start recording.")
-            return
-        }
-        UINotificationFeedbackGenerator().notificationOccurred(.warning)
-        recordElapsed = 0
-        recordStart = Date()
-        recordZoomBase = camera.currentZoom
-        isRecording = true
-    }
+    private func startRecording() { shutter.startRecording() }
 
-    private func stopRecording() {
-        guard isRecording else { return }
-        isRecording = false
-        isLocked = false
-        lockProgress = 0
-        UIImpactFeedbackGenerator(style: .medium).impactOccurred()
-        // The slide-zoom sticks: future pinches continue from here.
-        pinchBase = camera.currentZoom
-        let polled = recordElapsed
-        camera.stopRecording { url in
-            guard let url else {
-                // Silence here was the whole complaint: a clip that
-                // vanished with nothing said. Say what happened.
-                Task { @MainActor in
-                    showRecordingFailure(camera.lastRecordingFailure ?? "That clip couldn't be saved.")
-                }
-                return
-            }
-            Task { @MainActor in
-                async let thumb = Self.generateThumbnail(for: url)
-                async let seconds = CameraService.duration(of: url, fallback: polled)
-                captureResult = .video(url: url, thumbnail: await thumb, duration: await seconds)
-            }
-        }
-    }
+    private func stopRecording() { shutter.stopRecording() }
 
     private static func generateThumbnail(for url: URL) async -> UIImage? {
         await Task.detached {
@@ -829,13 +778,11 @@ struct CameraProxyView: View {
         case .denied:
             statusCard(
                 icon: "video.slash",
-                title: "Camera access is off",
-                message: "Enable camera access in Settings to capture a moment from your day.",
-                buttonTitle: "Open Settings"
+                title: PermissionDenial.camera.title,
+                message: PermissionDenial.camera.message,
+                buttonTitle: PermissionDenial.camera.actionTitle
             ) {
-                if let url = URL(string: UIApplication.openSettingsURLString) {
-                    UIApplication.shared.open(url)
-                }
+                PermissionDenial.camera.openSettings()
             }
         case .failed:
             statusCard(
