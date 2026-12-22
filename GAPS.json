@@ -4122,6 +4122,81 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-273.log",
       "requirement": "REQ-325"
+    },
+    {
+      "id": "G-274",
+      "title": "Golden Hour streaks and attendance",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN posting history over several days WHEN the residue card or entry shows THEN 'X of Y made it' counts today's posters and the streak counts consecutive days the circle showed up"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-274 FrisFocusTests/GoldenHourTests/testStreakAndAttendance",
+      "owner": "agent",
+      "priority": 274,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-274.log",
+      "requirement": "REQ-326"
+    },
+    {
+      "id": "G-275",
+      "title": "Block",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN A blocks B WHEN it applies THEN friendship and requests are gone both ways and B cannot message, request, see A's stories (table or storage) or season card"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-275 FrisFocusTests/ModerationTests/testBlockSideEffects && bash scripts/verify/sql.sh backend/tests/sql/block_effects.sql",
+      "owner": "agent",
+      "priority": 275,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-275.log",
+      "requirement": "REQ-244"
+    },
+    {
+      "id": "G-276",
+      "title": "Report anything",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a person, proof, story, comment, cheer or Golden Hour post WHEN reported with a reason and note THEN a reports row is written with status open"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-276 FrisFocusUITests/ReportUITests/testReportSheet && bash scripts/verify/sql.sh backend/tests/sql/reports.sql",
+      "owner": "agent",
+      "priority": 276,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-276.log",
+      "requirement": "REQ-246"
+    },
+    {
+      "id": "G-277",
+      "title": "Hide survives sync",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a hidden story, proof or Golden Hour post WHEN a sync refreshes THEN it stays hidden"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-277 FrisFocusTests/ModerationTests/testHideSurvivesSync",
+      "owner": "agent",
+      "priority": 277,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-277.log",
+      "requirement": "REQ-247"
+    },
+    {
+      "id": "G-278",
+      "title": "Blocked and muted page",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN blocks and mutes WHEN the page opens THEN both lists show with Unblock / Unmute; with none 'No one blocked or muted'"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-278 FrisFocusUITests/ModerationUITests/testBlockedMutedPage",
+      "owner": "agent",
+      "priority": 278,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-278.log",
+      "requirement": "REQ-248"
     }
   ],
   "vision_sources": [
@@ -7560,9 +7635,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-244 FrisFocusTests/ModerationTests/testBlockSideEffects && bash scripts/verify/sql.sh backend/tests/sql/block_effects.sql",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-244.log"
     },
     {
       "id": "REQ-245",
@@ -7588,9 +7663,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-246 FrisFocusUITests/ReportUITests/testReportSheet && bash scripts/verify/sql.sh backend/tests/sql/reports.sql",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-246.log"
     },
     {
       "id": "REQ-247",
@@ -7602,9 +7677,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-247 FrisFocusTests/ModerationTests/testHideSurvivesSync",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-247.log"
     },
     {
       "id": "REQ-248",
@@ -7616,9 +7691,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-248 FrisFocusUITests/ModerationUITests/testBlockedMutedPage",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-248.log"
     },
     {
       "id": "REQ-249",
@@ -8710,9 +8785,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-326 FrisFocusTests/GoldenHourTests/testStreakAndAttendance",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-326.log"
     },
     {
       "id": "REQ-327",

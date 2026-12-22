@@ -1,0 +1,21 @@
+# finish-gaps evidence
+gap: REQ-326
+command: bash scripts/verify/ios.sh REQ-326 FrisFocusTests/GoldenHourTests/testStreakAndAttendance
+command_sha256: 932c886d752f702a9c63464e35a773670fbe6a1def794cf8e7153aa00d775da9
+commit: 70df3ac5757fb5cbe5ef1c0caf24623a27a7744e
+tree: ea4a6b012bf85544b6dbf813506b7805b272d0fc
+started: 2026-12-22T23:50:35+00:00
+finished: 2026-12-22T23:51:00+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/REQ-326.xcresult
+
+Testing started
+passed: FrisFocusTests/GoldenHourTests/testStreakAndAttendance
+
+2026-12-22 18:50:56.886 xcodebuild[70569:8182419] [MT] IDETestOperationsObserverDebug: 16.888 elapsed -- Testing started completed.
+2026-12-22 18:50:56.886 xcodebuild[70569:8182419] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 18:50:56.886 xcodebuild[70569:8182419] [MT] IDETestOperationsObserverDebug: 16.888 sec, +16.888 sec -- end
+
