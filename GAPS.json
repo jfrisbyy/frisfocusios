@@ -2239,6 +2239,36 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-148.log",
       "requirement": "REQ-329"
+    },
+    {
+      "id": "G-149",
+      "title": "Needs You ranks the right items",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN high-value open tasks pinned today, Cadence routines with a skip penalty, and non-quiet areas idle 7+ days WHEN Needs You builds THEN all appear ranked, and nothing else"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-149 FrisFocusTests/NeedsYouTests/testSourcesAndRanking",
+      "owner": "agent",
+      "priority": 149,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-149.log",
+      "requirement": "REQ-092"
+    },
+    {
+      "id": "G-150",
+      "title": "Needs You card actions",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a card WHEN Start focus, Log it, Open, 'Not today' or 'Snooze til evening' is tapped THEN that action happens, and dismiss/snooze persist for that day only"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-150 FrisFocusTests/NeedsYouTests/testActionsPersistPerDay FrisFocusUITests/NeedsYouUITests/testCardActions",
+      "owner": "agent",
+      "priority": 150,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-150.log",
+      "requirement": "REQ-094"
     }
   ],
   "vision_sources": [
@@ -3538,9 +3568,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-092 FrisFocusTests/NeedsYouTests/testSourcesAndRanking",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-092.log"
     },
     {
       "id": "REQ-093",
@@ -3568,7 +3598,7 @@
       "owner": "agent",
       "status": "todo",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-094.log"
     },
     {
       "id": "REQ-095",
