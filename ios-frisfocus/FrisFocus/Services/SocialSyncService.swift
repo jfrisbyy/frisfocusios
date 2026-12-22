@@ -211,6 +211,7 @@ final class SocialSyncService {
             store.eventRSVPs = []
             store.eventCheckIns = []
             store.storyViewerIds = [:]
+            store.storyPeople = [:]
             store.focusPresences = []
             store.persistAll()
         }

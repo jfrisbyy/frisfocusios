@@ -132,6 +132,10 @@ final class Store {
     /// local ids of everyone who's viewed it. In-memory only — the
     /// sync layer refills it on every refresh.
     var storyViewerIds: [UUID: Set<UUID>] = [:]
+    /// People who reached my stories without being my friends — circle
+    /// mates who watched, liked or commented on a clip — keyed by local
+    /// id, so "Seen by" can name them. In-memory, refilled by the sync.
+    var storyPeople: [UUID: Friend] = [:]
 
     /// When the user last opened the Recent Activity sheet — anything
     /// newer counts toward the unseen badge. Device-local and
@@ -5330,7 +5334,13 @@ extension Store {
         let viewedIds = storyViewerIds[postId] ?? []
         let allIds = likedIds.union(commentedIds).union(viewedIds)
 
-        return friends
+        // Friends first, in their usual order; then circle mates who
+        // aren't friends (a circle clip reaches everyone in the circle).
+        let friendIds = Set(friends.map(\.id))
+        let circleMates = storyPeople.values
+            .filter { !friendIds.contains($0.id) && $0.id != currentUserId }
+            .sorted { $0.displayName.localizedCaseInsensitiveCompare($1.displayName) == .orderedAscending }
+        return (friends + circleMates)
             .filter { allIds.contains($0.id) }
             .map { StoryViewer(friend: $0, didReact: likedIds.contains($0.id)) }
     }

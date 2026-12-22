@@ -322,6 +322,25 @@ extension SocialSyncService {
             }
             store.storyViewerIds = viewers
 
+            // Circle mates who aren't friends still watch, like and
+            // comment on my circle clips. Keep a face and a name for
+            // each so "Seen by" can show them rather than drop them.
+            let friendIds = Set(store.friends.map(\.id))
+            var people: [UUID: Friend] = [:]
+            for remote in involved where remote != myUserId {
+                let lid = localId(forRemote: remote)
+                guard !friendIds.contains(lid), let profile = profilesByRemote[remote] else { continue }
+                var person = Friend(
+                    id: lid,
+                    displayName: profile.displayName,
+                    initials: profile.initials,
+                    accentColorHex: RemoteIDMapper.accentHex(forRemoteId: remote)
+                )
+                person.avatarURL = profile.photoURL
+                people[lid] = person
+            }
+            store.storyPeople = people
+
             // Rehydrate my own viewed-state from the server — a reinstall
             // must not reset every story ring to unseen. Merge, never
             // replace, so a locally-marked view that hasn't written
