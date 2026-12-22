@@ -43,6 +43,9 @@ The orchestrator merges your branch and runs `gaps.py verify` itself.
     to harness types outside Harness/ must sit inside `#if DEBUG` (HarnessTests enforces this).
   - Labels: many controls have no identifiers. Add `.accessibilityIdentifier(...)` where a test needs
     a stable handle; it is harmless in production. Two buttons are labelled "Profile" (use firstMatch).
+- **Machine-wide test lock (mandatory):** this Mac can run only two test runs at once. Prefix EVERY
+  xcodebuild / ios.sh / build.sh call with `bash /Users/jordanfrisby/.ff-locks/run.sh` (it waits for a
+  free slot). Run only the tests you need. Don't leave background polling loops running.
 - **Run tests** (your own simulator, never another worker's):
   `SIM_UDID=<your udid> bash scripts/verify/ios.sh <TAG> FrisFocusTests/Class/testName ...`
   It fails unless every named test ran and passed. Failures: 
