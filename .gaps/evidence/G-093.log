@@ -1,0 +1,160 @@
+# finish-gaps evidence
+gap: G-093
+command: bash scripts/verify/ios.sh G-093 FrisFocusUITests/TaskUITests/testCreateEditTask
+command_sha256: 49b2a11c5640d5197c37a51cd993a6054acd8f5b7835588c23d635e8b377ec04
+commit: 20b2f192971e4f6a1b5fbb549547e0760418c7d2
+tree: 67cb5aea4f4ef38a64c3720e0de1dbcff8c29100
+started: 2026-12-22T02:19:52+00:00
+finished: 2026-12-22T02:22:49+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/G-093.xcresult
+
+error: the following command failed with exit code 0 but produced no further output
+SwiftCompile normal arm64 /Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Views/HomeView.swift (in target 'FrisFocus' from project 'FrisFocus')
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Views/HomeView.swift:712:9: warning: result of call to 'withAnimation' is unused [#NoUsage]
+710 |     private func dismissInvitation(_ invitation: SeasonInvitation) {
+711 |         SeasonInvitationStore.dismiss(invitation.kind, for: store.currentSeason.id)
+712 |         withAnimation(.easeInOut(duration: 0.25)) {
+    |         `- warning: result of call to 'withAnimation' is unused [#NoUsage]
+713 |             invitationDismissed.insert(invitation.kind)
+714 |         }
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+error: the following command failed with exit code 0 but produced no further output
+SwiftCompile normal arm64 (in target 'FrisFocus' from project 'FrisFocus')
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Models/SeasonSetupModels.swift:580:35: warning: main actor-isolated static property 'defaultDailyGoal' can not be referenced from a nonisolated context
+578 | /// it was not.
+579 | nonisolated struct RubricDraft: Equatable, Codable, Sendable {
+580 |     var dailyTarget: Int = Season.defaultDailyGoal
+    |                                   `- warning: main actor-isolated static property 'defaultDailyGoal' can not be referenced from a nonisolated context
+581 |     var weeklyTarget: Int = Season.defaultWeeklyGoal
+582 |     var categories: [DraftCategory] = []
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Models/Models.swift:1030:16: note: static property declared here
+1028 |     /// and nothing has been chosen yet. Named rather than repeated as
+1029 |     /// literals so "the starting target" is one fact in one place.
+1030 |     static let defaultDailyGoal = 50
+     |                `- note: static property declared here
+1031 |     static let defaultWeeklyGoal = 350
+1032 | }
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Models/SeasonSetupModels.swift:581:36: warning: main actor-isolated static property 'defaultWeeklyGoal' can not be referenced from a nonisolated context
+579 | nonisolated struct RubricDraft: Equatable, Codable, Sendable {
+580 |     var dailyTarget: Int = Season.defaultDailyGoal
+581 |     var weeklyTarget: Int = Season.defaultWeeklyGoal
+    |                                    `- warning: main actor-isolated static property 'defaultWeeklyGoal' can not be referenced from a nonisolated context
+582 |     var categories: [DraftCategory] = []
+583 |     var tasks: [DraftTask] = []
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Models/Models.swift:1031:16: note: static property declared here
+1029 |     /// literals so "the starting target" is one fact in one place.
+1030 |     static let defaultDailyGoal = 50
+1031 |     static let defaultWeeklyGoal = 350
+     |                `- note: static property declared here
+1032 | }
+1033 | 
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Views/Capture/CaptureView.swift:1620:1: warning: '@preconcurrency' on conformance to 'AVCapturePhotoCaptureDelegate' has no effect
+1618 | // MARK: - Photo capture delegate
+1619 | 
+1620 | extension CameraService: @preconcurrency AVCapturePhotoCaptureDelegate {
+     | `- warning: '@preconcurrency' on conformance to 'AVCapturePhotoCaptureDelegate' has no effect
+1621 |     nonisolated func photoOutput(
+1622 |         _ output: AVCapturePhotoOutput,
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Views/Capture/CaptureView.swift:1641:1: warning: '@preconcurrency' on conformance to 'AVCaptureFileOutputRecordingDelegate' has no effect
+1639 | // MARK: - Movie file output delegate
+1640 | 
+1641 | extension CameraService: @preconcurrency AVCaptureFileOutputRecordingDelegate {
+     | `- warning: '@preconcurrency' on conformance to 'AVCaptureFileOutputRecordingDelegate' has no effect
+1642 |     nonisolated func fileOutput(
+1643 |         _ output: AVCaptureFileOutput,
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Store+Rollover.swift:106:41: warning: main actor-isolated static property 'live' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 40 |     var liftLeftoverShield: @MainActor (Store) -> Void
+ 41 | 
+ 42 |     @MainActor static let live = DayRolloverEffects(
+    |                           `- note: static property declared here
+ 43 |         refreshReminders: { $0.schedulePlanReminderRefresh() },
+ 44 |         publishWidget: { WidgetBridge.publish(from: $0) },
+    :
+104 |     init(center: NotificationCenter = .default,
+105 |          clock: @escaping () -> Date = Date.init,
+106 |          effects: DayRolloverEffects = .live) {
+    |                                         `- warning: main actor-isolated static property 'live' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+107 |         self.center = center
+108 |         self.clock = clock
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Store+Rollover.swift:62:76: warning: main actor-isolated static property 'live' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 40 |     var liftLeftoverShield: @MainActor (Store) -> Void
+ 41 | 
+ 42 |     @MainActor static let live = DayRolloverEffects(
+    |                           `- note: static property declared here
+ 43 |         refreshReminders: { $0.schedulePlanReminderRefresh() },
+ 44 |         publishWidget: { WidgetBridge.publish(from: $0) },
+    :
+ 60 |     /// first is a no-op).
+ 61 |     @discardableResult
+ 62 |     func runDayRollover(now: Date = Date(), effects: DayRolloverEffects = .live) -> DayRolloverReport? {
+    |                                                                            `- warning: main actor-isolated static property 'live' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 63 |         let isFirst = UserDefaults.standard.object(forKey: Self.lastRolloverKey) == nil
+ 64 |         let weekMarkerBefore = UserDefaults.standard.object(forKey: Self.weekSweepKey) as? Date
+error: the following command failed with exit code 0 but produced no further output
+SwiftCompile normal arm64 (in target 'FrisFocusTests' from project 'FrisFocus')
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocusTests/HarnessTests.swift:90:31: warning: main actor-isolated property 'requests' can not be referenced from a nonisolated autoclosure
+88 |         let rows: [P] = try await supabase.from("profiles").select("id, name").in("id", values: ["b"]).execute().value
+89 |         XCTAssertEqual(rows.map(\.name), ["Ben"])
+90 |         XCTAssertTrue(backend.requests.contains { $0.path == "/rest/v1/profiles" })
+   |                               `- warning: main actor-isolated property 'requests' can not be referenced from a nonisolated autoclosure
+91 |     }
+92 | }
+
+FrisFocus.StubBackend.requests:2:25: note: property declared here
+1 | class StubBackend {
+2 | @MainActor internal var requests: [FrisFocus.StubRequestRecord] { get }}
+  |                         `- note: property declared here
+3 | 
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocusTests/HarnessTests.swift:90:54: warning: main actor-isolated property 'path' can not be referenced from a nonisolated context
+88 |         let rows: [P] = try await supabase.from("profiles").select("id, name").in("id", values: ["b"]).execute().value
+89 |         XCTAssertEqual(rows.map(\.name), ["Ben"])
+90 |         XCTAssertTrue(backend.requests.contains { $0.path == "/rest/v1/profiles" })
+   |                                                      `- warning: main actor-isolated property 'path' can not be referenced from a nonisolated context
+91 |     }
+92 | }
+
+FrisFocus.StubRequestRecord.path:2:25: note: property declared here
+1 | struct StubRequestRecord {
+2 | @MainActor internal let path: String}
+  |                         `- note: property declared here
+3 | 
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocusTests/HarnessTests.swift:82:35: warning: main actor-isolated class property 'shared' cannot be accessed from outside of the actor; this is an error in the Swift 6 language mode
+80 |     /// A Supabase query is answered by the stub, with PostgREST filters applied.
+81 |     func testSupabaseQueriesHitTheStub() async throws {
+82 |         let backend = StubBackend.shared
+   |                                   `- warning: main actor-isolated class property 'shared' cannot be accessed from outside of the actor; this is an error in the Swift 6 language mode
+83 |         backend.setRows("profiles", [
+84 |             ["id": "a", "name": "Ana", "username": "ana"],
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocusTests/HarnessTests.swift:83:17: warning: main actor-isolated instance method 'setRows' cannot be called from outside of the actor; this is an error in the Swift 6 language mode
+81 |     func testSupabaseQueriesHitTheStub() async throws {
+82 |         let backend = StubBackend.shared
+83 |         backend.setRows("profiles", [
+   |                 `- warning: main actor-isolated instance method 'setRows' cannot be called from outside of the actor; this is an error in the Swift 6 language mode
+84 |             ["id": "a", "name": "Ana", "username": "ana"],
+85 |             ["id": "b", "name": "Ben", "username": "ben"],
+Testing started
+passed: FrisFocusUITests/TaskUITests/testCreateEditTask
+
+2026-12-21 21:20:23.249 xcodebuild[26862:1683761] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-21 21:20:23.249 xcodebuild[26862:1683761] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-21 21:22:14.368 xcodebuild[26862:1683761] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-21 21:22:14.368 xcodebuild[26862:1683761] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-21 21:22:48.947 xcodebuild[26862:1683761] [MT] IDETestOperationsObserverDebug: 160.155 elapsed -- Testing started completed.
+2026-12-21 21:22:48.947 xcodebuild[26862:1683761] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-21 21:22:48.947 xcodebuild[26862:1683761] [MT] IDETestOperationsObserverDebug: 160.155 sec, +160.155 sec -- end
+

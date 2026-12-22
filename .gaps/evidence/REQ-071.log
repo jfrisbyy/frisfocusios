@@ -1,0 +1,22 @@
+# finish-gaps evidence
+gap: REQ-071
+command: bash scripts/verify/ios.sh REQ-071 FrisFocusTests/ScheduleTests/testSchedules FrisFocusTests/ScheduleTests/testOverrides
+command_sha256: d40646139b00c5c8eb742a29f745f242d1b60fbfbe9479fd12b3d33e0542c29c
+commit: 20b2f192971e4f6a1b5fbb549547e0760418c7d2
+tree: 67cb5aea4f4ef38a64c3720e0de1dbcff8c29100
+started: 2026-12-22T02:26:54+00:00
+finished: 2026-12-22T02:27:15+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/REQ-071.xcresult
+
+Testing started
+passed: FrisFocusTests/ScheduleTests/testSchedules
+passed: FrisFocusTests/ScheduleTests/testOverrides
+
+2026-12-21 21:27:11.771 xcodebuild[29329:1711093] [MT] IDETestOperationsObserverDebug: 13.278 elapsed -- Testing started completed.
+2026-12-21 21:27:11.771 xcodebuild[29329:1711093] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-21 21:27:11.771 xcodebuild[29329:1711093] [MT] IDETestOperationsObserverDebug: 13.278 sec, +13.278 sec -- end
+

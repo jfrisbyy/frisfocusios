@@ -1,0 +1,22 @@
+# finish-gaps evidence
+gap: REQ-072
+command: bash scripts/verify/ios.sh REQ-072 FrisFocusTests/TodoTests/testOnlyPointedDueTodayOnPlan FrisFocusTests/TodoTests/testQuickAddIsTwoPoints
+command_sha256: f2b0c8e54952f911496be5759f64e7f5e6c01f9cb1adbacf6acc5f179917f035
+commit: 20b2f192971e4f6a1b5fbb549547e0760418c7d2
+tree: 67cb5aea4f4ef38a64c3720e0de1dbcff8c29100
+started: 2026-12-22T02:27:36+00:00
+finished: 2026-12-22T02:27:57+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/REQ-072.xcresult
+
+Testing started
+passed: FrisFocusTests/TodoTests/testOnlyPointedDueTodayOnPlan
+passed: FrisFocusTests/TodoTests/testQuickAddIsTwoPoints
+
+2026-12-21 21:27:54.116 xcodebuild[30001:1717581] [MT] IDETestOperationsObserverDebug: 13.613 elapsed -- Testing started completed.
+2026-12-21 21:27:54.116 xcodebuild[30001:1717581] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-21 21:27:54.116 xcodebuild[30001:1717581] [MT] IDETestOperationsObserverDebug: 13.613 sec, +13.613 sec -- end
+

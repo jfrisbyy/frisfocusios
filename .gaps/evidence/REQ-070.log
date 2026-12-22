@@ -1,0 +1,25 @@
+# finish-gaps evidence
+gap: REQ-070
+command: bash scripts/verify/ios.sh REQ-070 FrisFocusTests/ScoringShapeTests/testFlat FrisFocusTests/ScoringShapeTests/testTiered FrisFocusTests/ScoringShapeTests/testQuantity FrisFocusTests/ScoringShapeTests/testZeroNeverPays FrisFocusTests/ScoringShapeTests/testPastCompletionBaseline
+command_sha256: fe9d48af74811e6cb1d2427815a189544a6ab6722f78e91e7aa73104258b665b
+commit: 20b2f192971e4f6a1b5fbb549547e0760418c7d2
+tree: 67cb5aea4f4ef38a64c3720e0de1dbcff8c29100
+started: 2026-12-22T02:26:11+00:00
+finished: 2026-12-22T02:26:33+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/REQ-070.xcresult
+
+Testing started
+passed: FrisFocusTests/ScoringShapeTests/testFlat
+passed: FrisFocusTests/ScoringShapeTests/testTiered
+passed: FrisFocusTests/ScoringShapeTests/testQuantity
+passed: FrisFocusTests/ScoringShapeTests/testZeroNeverPays
+passed: FrisFocusTests/ScoringShapeTests/testPastCompletionBaseline
+
+2026-12-21 21:26:29.840 xcodebuild[28659:1704286] [MT] IDETestOperationsObserverDebug: 14.495 elapsed -- Testing started completed.
+2026-12-21 21:26:29.840 xcodebuild[28659:1704286] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-21 21:26:29.840 xcodebuild[28659:1704286] [MT] IDETestOperationsObserverDebug: 14.495 sec, +14.495 sec -- end
+

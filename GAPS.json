@@ -1396,6 +1396,96 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-092.log",
       "requirement": "REQ-318"
+    },
+    {
+      "id": "G-093",
+      "title": "Create and edit a task",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN the capture sheet WHEN a task is created with title, area, value 1–100, scoring shape, minutes, schedule and window THEN it appears in the season library with those values and edits persist across relaunch"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-093 FrisFocusUITests/TaskUITests/testCreateEditTask",
+      "owner": "agent",
+      "priority": 93,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-093.log",
+      "requirement": "REQ-069"
+    },
+    {
+      "id": "G-094",
+      "title": "Scoring shapes price correctly",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN flat, tiered and quantity tasks WHEN amounts are logged THEN flat pays its value, tiered pays the matching level, quantity pays base at floor plus per unit, and 0 never pays; a past completion without amount pays baseline"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-094 FrisFocusTests/ScoringShapeTests/testFlat FrisFocusTests/ScoringShapeTests/testTiered FrisFocusTests/ScoringShapeTests/testQuantity FrisFocusTests/ScoringShapeTests/testZeroNeverPays FrisFocusTests/ScoringShapeTests/testPastCompletionBaseline",
+      "owner": "agent",
+      "priority": 94,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-094.log",
+      "requirement": "REQ-070"
+    },
+    {
+      "id": "G-095",
+      "title": "Schedules and overrides",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN unpinned, today-only, one-date, weekdays and daily schedules plus pin-today, skip-one-day and pause-until overrides WHEN a date's plan is built THEN exactly the right tasks appear"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-095 FrisFocusTests/ScheduleTests/testSchedules FrisFocusTests/ScheduleTests/testOverrides",
+      "owner": "agent",
+      "priority": 95,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-095.log",
+      "requirement": "REQ-071"
+    },
+    {
+      "id": "G-096",
+      "title": "To-dos and quick-add",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN to-dos with and without date and points WHEN today's plan is built THEN only pointed to-dos due today appear; quick-add makes a 2-point to-do for today"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-096 FrisFocusTests/TodoTests/testOnlyPointedDueTodayOnPlan FrisFocusTests/TodoTests/testQuickAddIsTwoPoints",
+      "owner": "agent",
+      "priority": 96,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-096.log",
+      "requirement": "REQ-072"
+    },
+    {
+      "id": "G-097",
+      "title": "One rule for overdue to-dos",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN an overdue to-do WHEN any surface (plan, agenda, card, Needs You) evaluates it THEN it is not on today, is never styled red or 'late', and is offered only through the carry-forward prompt"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-097 FrisFocusTests/TodoTests/testOverdueRuleConsistent",
+      "owner": "agent",
+      "priority": 97,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-097.log",
+      "requirement": "REQ-073"
+    },
+    {
+      "id": "G-098",
+      "title": "Carry-forward once a morning",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN yesterday's open items WHEN the first open of a new day happens THEN the carry-forward sheet offers them once; reopening that day does not show it again"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-098 FrisFocusTests/CarryForwardTests/testOncePerMorning FrisFocusUITests/PlanUITests/testCarryForwardSheet",
+      "owner": "agent",
+      "priority": 98,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-098.log",
+      "requirement": "REQ-074"
     }
   ],
   "vision_sources": [
@@ -2373,9 +2463,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-069 FrisFocusUITests/TaskUITests/testCreateEditTask",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-069.log"
     },
     {
       "id": "REQ-070",
@@ -2387,9 +2477,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-070 FrisFocusTests/ScoringShapeTests/testFlat FrisFocusTests/ScoringShapeTests/testTiered FrisFocusTests/ScoringShapeTests/testQuantity FrisFocusTests/ScoringShapeTests/testZeroNeverPays FrisFocusTests/ScoringShapeTests/testPastCompletionBaseline",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-070.log"
     },
     {
       "id": "REQ-071",
@@ -2401,9 +2491,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-071 FrisFocusTests/ScheduleTests/testSchedules FrisFocusTests/ScheduleTests/testOverrides",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-071.log"
     },
     {
       "id": "REQ-072",
@@ -2415,9 +2505,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-072 FrisFocusTests/TodoTests/testOnlyPointedDueTodayOnPlan FrisFocusTests/TodoTests/testQuickAddIsTwoPoints",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-072.log"
     },
     {
       "id": "REQ-073",
@@ -2429,9 +2519,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-073 FrisFocusTests/TodoTests/testOverdueRuleConsistent",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-073.log"
     },
     {
       "id": "REQ-074",
@@ -2443,9 +2533,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-074 FrisFocusTests/CarryForwardTests/testOncePerMorning FrisFocusUITests/PlanUITests/testCarryForwardSheet",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-074.log"
     },
     {
       "id": "REQ-075",
