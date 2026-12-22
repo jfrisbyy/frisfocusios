@@ -380,6 +380,7 @@ struct CaptionBlockText: View {
 struct CaptureReviewView: View {
     @Environment(Store.self) private var store
     @Environment(WalkthroughManager.self) private var walkthrough
+    @Environment(MessageGraphService.self) private var messageGraph
 
     let result: CaptureResult
     let mode: CaptureMode
@@ -2406,37 +2407,22 @@ struct CaptureReviewView: View {
             // A public story post (when `everyone` is on), one circle
             // CLIP per selected circle (so each circle's story + badge
             // light up), and/or one private send per selected friend.
-            if audience.everyone {
-                _ = store.postMedia(
-                    imageData: mediaData,
-                    type: mediaType,
-                    caption: captionToSend,
-                    circleId: nil,
-                    attachedCircleTaskId: nil,
-                    durationSeconds: duration
-                )
-            }
-            for circleId in audience.circleIds {
-                _ = store.postMedia(
-                    imageData: mediaData,
-                    type: mediaType,
-                    caption: captionToSend,
-                    circleId: circleId,
-                    attachedCircleTaskId: circleId == originatingCircleId ? earnedTaskId : nil,
-                    eventId: circleId == originatingCircleId ? originatingEventId : nil,
-                    durationSeconds: duration
-                )
-            }
-            if !audience.friendIds.isEmpty {
-                store.sendDirect(
-                    imageData: mediaData,
-                    type: mediaType,
-                    caption: captionToSend,
-                    friendIds: Array(audience.friendIds),
-                    circleIds: [],
-                    durationSeconds: duration
-                )
-            }
+            StoryAudienceRouter.route(
+                media: mediaData,
+                type: mediaType,
+                caption: captionToSend,
+                duration: duration,
+                audience: StoryAudience(
+                    story24h: audience.everyone,
+                    circleIds: Array(audience.circleIds),
+                    friendIds: Array(audience.friendIds)
+                ),
+                originatingCircleId: originatingCircleId,
+                earnedTaskId: earnedTaskId,
+                originatingEventId: originatingEventId,
+                store: store,
+                messages: messageGraph
+            )
             if audience.hasPrivateRecipients {
                 toast = "Proof sent to \(summaryLabel(tokens: privateTokens, empty: "your picks"))"
             }
