@@ -78,6 +78,7 @@ extension Store {
         if currentSeason.resolvedEndMode == .milestones,
            !currentSeason.milestones.isEmpty,
            currentSeason.milestones.allSatisfy({ $0.isCompleted }) {
+            seasonCompleteReason = .milestones
             showSeasonCompletePrompt = true
         }
 

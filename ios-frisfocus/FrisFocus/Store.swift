@@ -165,6 +165,9 @@ final class Store {
     /// purely a UI trigger that offers (never forces) starting the next
     /// season. Cleared when the user dismisses or acts on it.
     var showSeasonCompletePrompt: Bool = false
+    /// What the season-complete moment is about (last milestone, or
+    /// the end date of a date-ending season).
+    var seasonCompleteReason: SeasonCompleteReason = .milestones
 
     /// Event occurrences whose homescreen check-in glance the user
     /// swiped away. Per-occurrence — the next event shows the card
@@ -623,13 +626,15 @@ final class Store {
             } else {
                 // Season bytes exist but can't be read under the current
                 // shape (or are missing while other data survives).
-                // Preserve the raw bytes for recovery and start a fresh
-                // season — never reseed demo data over real history.
+                // Preserve the raw bytes for recovery and start from an
+                // empty season — never reseed demo data over real history.
+                // Empty is what lets season sync bring back the cloud copy
+                // or, offline, the newest on-device snapshot.
                 if let storedSeasonData {
                     userDefaults.set(storedSeasonData, forKey: "recovery.\(Keys.currentSeason)")
                     Log.store.error("Season decode failed — raw data preserved under 'recovery.\(Keys.currentSeason)'.")
                 }
-                self.currentSeason = Store.seedSeason()
+                self.currentSeason = Store.emptySeason()
             }
             self.pastSeasons = Store.loadArray(Keys.pastSeasons) ?? []
             self.archivedSeasons = Store.loadArray(Keys.archivedSeasons) ?? []
