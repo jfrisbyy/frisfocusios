@@ -4,9 +4,12 @@
 //
 //  Data for sharing a milestone — the season's biggest moments. The
 //  milestone share camera renders a live overlay (flag mark, serif
-//  title, progress / LANDED stamp, points, season name, timeline, and
-//  a strip of journey photos) entirely from these values. Everything
-//  is computed locally; no API calls anywhere in the flow.
+//  title, progress / LANDED stamp, season name, timeline, and a strip
+//  of journey photos) entirely from these values. Everything is
+//  computed locally; no API calls anywhere in the flow.
+//
+//  A milestone card never shows points (VISION §11): the context does
+//  not even carry the milestone's value, and there is no layer for it.
 //
 
 import Foundation
@@ -32,21 +35,28 @@ struct ShareMilestoneContext: Equatable {
     var isLanded: Bool
     var stepsDone: Int
     var stepsTotal: Int
-    var pointValue: Int
     var seasonName: String
-    var weekNumber: Int
+    var targetDate: Date?
     var completedDate: Date?
     var journeyThumbs: [MilestoneJourneyThumb]
 
-    /// "WEEK 2 → LANDED JUN 11" once complete; "AIMED AT WEEK 2" on
-    /// the road.
+    private static func dayText(_ date: Date) -> String {
+        let formatter = DateFormatter()
+        formatter.dateFormat = "MMM d"
+        return formatter.string(from: date).uppercased()
+    }
+
+    /// "AIMED AT OCT 12 → LANDED OCT 9" once complete (just "LANDED
+    /// OCT 9" without a target date); "AIMED AT OCT 12" on the road,
+    /// "ON THE ROAD" when no date was set.
     var timelineText: String {
         if isLanded, let completedDate {
-            let formatter = DateFormatter()
-            formatter.dateFormat = "MMM d"
-            return "WEEK \(weekNumber) → LANDED \(formatter.string(from: completedDate).uppercased())"
+            let landed = "LANDED \(Self.dayText(completedDate))"
+            if let targetDate { return "AIMED AT \(Self.dayText(targetDate)) → \(landed)" }
+            return landed
         }
-        return "AIMED AT WEEK \(weekNumber)"
+        if let targetDate { return "AIMED AT \(Self.dayText(targetDate))" }
+        return "ON THE ROAD"
     }
 
     /// "3 OF 5 STEPS" mid-journey (or "IN MOTION" without steps);
@@ -59,11 +69,12 @@ struct ShareMilestoneContext: Equatable {
 }
 
 /// The user's disclosure choices for the milestone card. The title and
-/// flag mark have no toggle — they are the card. Persisted so choices
-/// stick between shares.
+/// flag mark have no toggle — they are the card. There is deliberately
+/// no points toggle: a milestone share never shows points (an old saved
+/// `showPoints` key is simply ignored). Persisted so choices stick
+/// between shares.
 struct MilestoneShareOptions: Equatable, Codable {
     var showProgress: Bool = true
-    var showPoints: Bool = true
     var showSeasonName: Bool = true
     var showTimeline: Bool = true
     var showJourneyStrip: Bool = true
@@ -88,6 +99,80 @@ struct MilestoneShareOptions: Equatable, Codable {
     }
 }
 
+// MARK: - Card anatomy
+
+/// One piece of the milestone card, top to bottom. The overlay view
+/// draws exactly these parts, so what a test reads here is what the
+/// viewfinder shows and what leaves the app.
+enum MilestoneCardPart: Equatable {
+    case journeyStrip(count: Int)
+    case flag(landed: Bool)
+    case eyebrow(String)
+    case title(String)
+    case progress(String)
+    case landedStamp(String)
+    case seasonName(String)
+    case timeline(String)
+    case attribution(String)
+
+    enum Kind: Equatable {
+        case journeyStrip, flag, eyebrow, title, progress, landedStamp, seasonName, timeline, attribution
+    }
+
+    var kind: Kind {
+        switch self {
+        case .journeyStrip: return .journeyStrip
+        case .flag: return .flag
+        case .eyebrow: return .eyebrow
+        case .title: return .title
+        case .progress: return .progress
+        case .landedStamp: return .landedStamp
+        case .seasonName: return .seasonName
+        case .timeline: return .timeline
+        case .attribution: return .attribution
+        }
+    }
+
+    /// The words this part puts on the card, if any.
+    var text: String? {
+        switch self {
+        case .journeyStrip, .flag: return nil
+        case .eyebrow(let t), .title(let t), .progress(let t), .landedStamp(let t),
+             .seasonName(let t), .timeline(let t), .attribution(let t):
+            return t
+        }
+    }
+}
+
+/// The identity line on anything that leaves the app.
+enum ShareAttribution {
+    static func line(username: String) -> String {
+        "@\(username.uppercased()) · FRISFOCUS"
+    }
+}
+
+extension ShareMilestoneContext {
+    /// The card's parts for these choices. Title, flag and eyebrow are
+    /// always there; the four toggles add their lines; the attribution
+    /// closes the card whenever the overlay mode carries it.
+    func cardParts(options: MilestoneShareOptions, mode: ShareOverlayMode, username: String) -> [MilestoneCardPart] {
+        var parts: [MilestoneCardPart] = []
+        if options.showJourneyStrip && !journeyThumbs.isEmpty {
+            parts.append(.journeyStrip(count: journeyThumbs.count))
+        }
+        parts.append(.flag(landed: isLanded))
+        parts.append(.eyebrow("MILESTONE"))
+        parts.append(.title(title))
+        if options.showProgress {
+            parts.append(isLanded ? .landedStamp("LANDED") : .progress(progressText))
+        }
+        if options.showSeasonName { parts.append(.seasonName(seasonName)) }
+        if options.showTimeline { parts.append(.timeline(timelineText)) }
+        if mode.showsAttribution { parts.append(.attribution(ShareAttribution.line(username: username))) }
+        return parts
+    }
+}
+
 // MARK: - Context builder
 
 extension Store {
@@ -108,9 +193,8 @@ extension Store {
             isLanded: milestone.isCompleted,
             stepsDone: milestone.steps.filter(\.isCompleted).count,
             stepsTotal: milestone.steps.count,
-            pointValue: milestone.pointValue,
             seasonName: currentSeason.name,
-            weekNumber: milestone.weekNumber,
+            targetDate: milestone.targetDate,
             completedDate: milestone.completedDate,
             journeyThumbs: thumbs
         )

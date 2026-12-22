@@ -32,6 +32,15 @@ enum ShareOverlayMode: Equatable {
     /// Flattened for export. `attributed` adds the identity line —
     /// true for anything leaving the app, false for in-app shares.
     case render(attributed: Bool)
+
+    /// Whether the identity line is drawn: previewed while composing,
+    /// and in a render only when the result leaves the app.
+    var showsAttribution: Bool {
+        switch self {
+        case .composing: return true
+        case .render(let attributed): return attributed
+        }
+    }
 }
 
 /// Which layer of the overlay to draw. Layout is identical across
