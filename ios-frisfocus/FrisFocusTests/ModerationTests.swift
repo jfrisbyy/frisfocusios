@@ -69,4 +69,94 @@ final class ModerationTests: StubTestCase {
         XCTAssertTrue(backend.rows("blocks").isEmpty)
         XCTAssertEqual(backend.rows("friendships").count, 2)
     }
+
+    // MARK: REQ-247
+
+    /// A hidden story, proof and Golden Hour post stay hidden when each
+    /// service pulls from the server again, while their un-hidden
+    /// neighbours keep showing.
+    func testHideSurvivesSync() async throws {
+        signIn()
+        let me = TestHarness.meId
+        f.seedMe(backend)
+        f.seedFriends(backend)
+        f.seedCircle(backend)
+        let now = Date()
+        func at(_ minutesAgo: Double) -> String { StubBackend.iso(now.addingTimeInterval(-minutesAgo * 60)) }
+
+        // Two stories from Maya, two proofs from Maya, two Golden Hour captures.
+        let storyHidden = UUID(), storyShown = UUID()
+        backend.insert("story_posts", [
+            ["id": storyHidden.uuidString.lowercased(), "author_id": f.maya.id, "caption": "hide me", "created_at": at(20)],
+            ["id": storyShown.uuidString.lowercased(), "author_id": f.maya.id, "caption": "keep me", "created_at": at(10)],
+        ])
+        let proofHidden = UUID(), proofShown = UUID()
+        backend.insert("direct_messages", [
+            ["id": proofHidden.uuidString.lowercased(), "sender_id": f.maya.id, "recipient_id": me, "kind": "proof",
+             "media_path": "maya/hide.jpg", "media_kind": "photo", "body": "hide me", "created_at": at(20)],
+            ["id": proofShown.uuidString.lowercased(), "sender_id": f.maya.id, "recipient_id": me, "kind": "proof",
+             "media_path": "maya/keep.jpg", "media_kind": "photo", "body": "keep me", "created_at": at(10)],
+        ])
+        let postHidden = UUID(), postShown = UUID()
+        let day = SyncDates.dayKey(now)
+        backend.insert("golden_hour_settings", [[
+            "circle_id": HarnessFixtures.circleId, "enabled": true, "mode": "surprise",
+            "fire_minute": 600, "time_zone": TimeZone.current.identifier,
+        ]])
+        backend.insert("golden_hour_posts", [
+            ["id": postHidden.uuidString.lowercased(), "circle_id": HarnessFixtures.circleId, "day": day, "user_id": f.maya.id,
+             "media_kind": "photo", "fired_at": at(30), "posted_at": at(20)],
+            ["id": postShown.uuidString.lowercased(), "circle_id": HarnessFixtures.circleId, "day": day, "user_id": me,
+             "media_kind": "photo", "fired_at": at(30), "posted_at": at(10)],
+        ])
+
+        let store = FocusFixture.store()
+        store.friends = []
+        store.storyPosts = []
+        let social = SocialSyncService()
+        let messages = MessageGraphService()
+        let golden = GoldenHourService()
+        let moderation = ModerationService()
+        await moderation.loadBlocks(myUserId: me)
+
+        await social.start(myUserId: me, store: store)
+        await messages.load(myUserId: me)
+        await golden.load(myUserId: me)
+
+        // Before hiding, everything shows.
+        XCTAssertEqual(Set(store.storyPosts.map(\.id)), [storyHidden, storyShown])
+        XCTAssertEqual(Set(messages.messages.map(\.id)), [proofHidden, proofShown])
+        XCTAssertEqual(Set(golden.posts.map(\.id)), [postHidden, postShown])
+
+        moderation.hideStory(storyHidden)
+        moderation.hideProof(proofHidden)
+        moderation.hideGoldenHourPost(postHidden)
+
+        // A fresh sync, as a launch or foreground pull would run.
+        await social.refreshStories()
+        await messages.load(myUserId: me)
+        await golden.load(myUserId: me)
+        XCTAssertEqual(Set(store.storyPosts.map(\.id)), [storyShown], "a hidden story came back on sync")
+        XCTAssertEqual(Set(messages.messages.map(\.id)), [proofShown], "a hidden proof came back on sync")
+        XCTAssertEqual(Set(golden.posts.map(\.id)), [postShown], "a hidden Golden Hour post came back on sync")
+
+        // And on a different launch: brand-new services, same account.
+        let store2 = FocusFixture.store()
+        store2.friends = []
+        store2.storyPosts = []
+        let social2 = SocialSyncService()
+        let messages2 = MessageGraphService()
+        let golden2 = GoldenHourService()
+        await social2.start(myUserId: me, store: store2)
+        await messages2.load(myUserId: me)
+        await golden2.load(myUserId: me)
+        XCTAssertEqual(Set(store2.storyPosts.map(\.id)), [storyShown])
+        XCTAssertEqual(Set(messages2.messages.map(\.id)), [proofShown])
+        XCTAssertEqual(Set(golden2.posts.map(\.id)), [postShown])
+
+        // Another account on this phone is not affected by my hides.
+        XCTAssertTrue(ModerationService.persistedHiddenStories(userId: f.jun.id).isEmpty)
+        social.stop()
+        social2.stop()
+    }
 }
