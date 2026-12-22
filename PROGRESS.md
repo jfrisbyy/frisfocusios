@@ -558,3 +558,4 @@ Do not stop. Break it into gaps (`python3 .gaps/bin/gaps.py add --requirement RE
 - 2026-12-22T18:52:57+00:00 REQ-168 passed at 18007cf010 (Open is the default tier)
 - 2026-12-22T18:54:00+00:00 G-214 passed at 18007cf010 (Never-shared data stays private at every tier)
 - 2026-12-22T18:54:59+00:00 REQ-169 passed at 18007cf010 (Never-shared data stays private at every tier)
+- 2026-12-22T19:29:33+00:00 REQ-170 passed at 101e1b7d08 (See your page as friends do)

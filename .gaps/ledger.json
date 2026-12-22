@@ -2120,5 +2120,45 @@
     "requirement": "REQ-165",
     "title": "Friend menu actions",
     "verify_command": "bash scripts/verify/ios.sh G-211 FrisFocusUITests/FriendHubUITests/testMenuActions"
+  },
+  "G-212": {
+    "acceptance_criteria": [
+      "GIVEN Quiet, Open and Full WHEN a friend's view is projected THEN Quiet has season and mood only, Open has progress without task names, Full has the real day (open items only with the sub-switch)"
+    ],
+    "id": "G-212",
+    "owner": "agent",
+    "requirement": "REQ-167",
+    "title": "Visibility tiers render what they promise",
+    "verify_command": "bash scripts/verify/ios.sh G-212 FrisFocusTests/VisibilityTierTests/testQuiet FrisFocusTests/VisibilityTierTests/testOpen FrisFocusTests/VisibilityTierTests/testFull FrisFocusTests/VisibilityTierTests/testOpenItemsSubSwitch"
+  },
+  "G-213": {
+    "acceptance_criteria": [
+      "GIVEN a friendship with no share_tiers row WHEN read by client or get_season_cards THEN it is Open"
+    ],
+    "id": "G-213",
+    "owner": "agent",
+    "requirement": "REQ-168",
+    "title": "Open is the default tier",
+    "verify_command": "bash scripts/verify/ios.sh G-213 FrisFocusTests/VisibilityTierTests/testDefaultOpen && bash scripts/verify/sql.sh backend/tests/sql/season_cards.sql"
+  },
+  "G-214": {
+    "acceptance_criteria": [
+      "GIVEN Full tier WHEN any friend-facing payload is built THEN it contains no points, behaviors to reduce, penalty limits, private focus attachments, or Cadence points unless opted in"
+    ],
+    "id": "G-214",
+    "owner": "agent",
+    "requirement": "REQ-169",
+    "title": "Never-shared data stays private at every tier",
+    "verify_command": "bash scripts/verify/ios.sh G-214 FrisFocusTests/VisibilityTierTests/testNeverSharedFields"
+  },
+  "G-215": {
+    "acceptance_criteria": [
+      "GIVEN My profile WHEN the eye menu previews Quiet, Open or Full THEN the page renders exactly that tier and shows no point values anywhere"
+    ],
+    "id": "G-215",
+    "owner": "agent",
+    "requirement": "REQ-170",
+    "title": "See your page as friends do",
+    "verify_command": "bash scripts/verify/ios.sh G-215 FrisFocusUITests/ProfileUITests/testPreviewTiers"
   }
 }

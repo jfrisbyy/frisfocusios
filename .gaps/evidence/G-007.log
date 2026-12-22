@@ -2,16 +2,16 @@
 gap: G-007
 command: bash scripts/verify/deno.sh delete-account 'erases everything'
 command_sha256: 0dbda4c5e8b6672cd7b148fe74da37e38d37c5f9c24e2d5d74bcfbdc7ac26b89
-commit: 8b21402fc50d9c15f74b71fd7e91699a33d4c237
-tree: 9d123fca58fdaf851d4a6a277e250f3e2d3aa911
-started: 2026-12-22T17:13:09+00:00
-finished: 2026-12-22T17:13:10+00:00
+commit: 101e1b7d08a1b7c9a7eb1c86c905a109a8de0714
+tree: e0ab52a2c0296928937cb15caa0486bc6b287469
+started: 2026-12-22T19:14:22+00:00
+finished: 2026-12-22T19:14:24+00:00
 exit_code: 0
 timed_out: false
 --- output ---
 running 2 tests from ./backend/functions/delete-account/index_test.ts
-delete-account erases everything: every user-owned table and bucket, profile last ... ok (36ms)
-delete-account erases everything: every bucket in the migrations is covered ... ok (9ms)
+delete-account erases everything: every user-owned table and bucket, profile last ... ok (108ms)
+delete-account erases everything: every bucket in the migrations is covered ... ok (127ms)
 
-ok | 2 passed | 0 failed | 5 filtered out (151ms)
+ok | 2 passed | 0 failed | 5 filtered out (474ms)
 

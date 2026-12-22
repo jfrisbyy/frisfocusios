@@ -2,22 +2,22 @@
 gap: G-028
 command: bash scripts/verify/deno.sh task-tune 'sanitizeChange'
 command_sha256: 17bb6622b627c1f962302b1c5db7d91c8a0a2058add5ad59b94d10b748ee7e70
-commit: 8b21402fc50d9c15f74b71fd7e91699a33d4c237
-tree: 9d123fca58fdaf851d4a6a277e250f3e2d3aa911
-started: 2026-12-22T17:13:25+00:00
-finished: 2026-12-22T17:13:26+00:00
+commit: 101e1b7d08a1b7c9a7eb1c86c905a109a8de0714
+tree: e0ab52a2c0296928937cb15caa0486bc6b287469
+started: 2026-12-22T19:15:35+00:00
+finished: 2026-12-22T19:15:38+00:00
 exit_code: 0
 timed_out: false
 --- output ---
 running 8 tests from ./backend/functions/task-tune/sanitize_test.ts
-sanitizeChange: task keeps only the whitelisted kinds ... ok (831µs)
-sanitizeChange: milestone keeps only the whitelisted kinds ... ok (332µs)
-sanitizeChange: reschedule days clamp to 1-7, dedupe and sort ... ok (173µs)
-sanitizeChange: pause clamps to 1-14 days ... ok (98µs)
-sanitizeChange: shrink clamps minutes and trims name ... ok (106µs)
-sanitizeChange: task reprice is 1-100 and within +-50% of the current value ... ok (97µs)
-sanitizeChange: milestone reprice clamps to +-50% within 5-500 ... ok (64µs)
-sanitizeChange: push_date must be a real date within a year ... ok (70µs)
+sanitizeChange: task keeps only the whitelisted kinds ... ok (2ms)
+sanitizeChange: milestone keeps only the whitelisted kinds ... ok (811µs)
+sanitizeChange: reschedule days clamp to 1-7, dedupe and sort ... ok (1ms)
+sanitizeChange: pause clamps to 1-14 days ... ok (471µs)
+sanitizeChange: shrink clamps minutes and trims name ... ok (525µs)
+sanitizeChange: task reprice is 1-100 and within +-50% of the current value ... ok (183µs)
+sanitizeChange: milestone reprice clamps to +-50% within 5-500 ... ok (73µs)
+sanitizeChange: push_date must be a real date within a year ... ok (53µs)
 
-ok | 8 passed | 0 failed | 6 filtered out (137ms)
+ok | 8 passed | 0 failed | 6 filtered out (544ms)
 

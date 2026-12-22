@@ -3231,6 +3231,21 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-214.log",
       "requirement": "REQ-169"
+    },
+    {
+      "id": "G-215",
+      "title": "See your page as friends do",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN My profile WHEN the eye menu previews Quiet, Open or Full THEN the page renders exactly that tier and shows no point values anywhere"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-215 FrisFocusUITests/ProfileUITests/testPreviewTiers",
+      "owner": "agent",
+      "priority": 215,
+      "status": "todo",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-215.log",
+      "requirement": "REQ-170"
     }
   ],
   "vision_sources": [
@@ -5624,9 +5639,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-170 FrisFocusUITests/ProfileUITests/testPreviewTiers",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-170.log"
     },
     {
       "id": "REQ-171",
