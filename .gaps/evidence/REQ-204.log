@@ -1,0 +1,21 @@
+# finish-gaps evidence
+gap: REQ-204
+command: bash scripts/verify/ios.sh REQ-204 FrisFocusTests/GoldenHourTests/testHostRouting
+command_sha256: 8b8e02927cad06ce670497559d4a63fefcfab442adee429ff3b850428f6c8ac6
+commit: 000339e7d0648b73c6c424b4b458db9e2a4b5cbd
+tree: ea4a6b012bf85544b6dbf813506b7805b272d0fc
+started: 2026-12-22T23:38:55+00:00
+finished: 2026-12-22T23:39:27+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/REQ-204.xcresult
+
+Testing started
+passed: FrisFocusTests/GoldenHourTests/testHostRouting
+
+2026-12-22 18:39:23.994 xcodebuild[62199:8110075] [MT] IDETestOperationsObserverDebug: 24.173 elapsed -- Testing started completed.
+2026-12-22 18:39:23.994 xcodebuild[62199:8110075] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 18:39:23.994 xcodebuild[62199:8110075] [MT] IDETestOperationsObserverDebug: 24.173 sec, +24.173 sec -- end
+

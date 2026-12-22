@@ -3987,6 +3987,81 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-264.log",
       "requirement": "REQ-200"
+    },
+    {
+      "id": "G-265",
+      "title": "Golden Hour notifications",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN many circles WHEN scheduled THEN at most 12 moments over the next 3 days are pending, soonest first; only fixed mode gets the 10-minute heads-up; the wall-closing reminder is cancelled on opening the wall"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-265 FrisFocusTests/GoldenHourScheduleTests/testCapAndOrder FrisFocusTests/GoldenHourScheduleTests/testHeadsUpFixedOnly FrisFocusTests/GoldenHourScheduleTests/testWallReminderCancelled",
+      "owner": "agent",
+      "priority": 265,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-265.log",
+      "requirement": "REQ-202"
+    },
+    {
+      "id": "G-266",
+      "title": "Posting notifies the circle",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a member posts WHEN it uploads THEN other members are sent a golden_post push with time left"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-266 FrisFocusTests/GoldenHourTests/testPostNotifiesMembers",
+      "owner": "agent",
+      "priority": 266,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-266.log",
+      "requirement": "REQ-203"
+    },
+    {
+      "id": "G-267",
+      "title": "Host routing",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN upcoming, live-unposted, live-posted, viewing and over phases WHEN Golden Hour opens THEN residue card, camera, wall, wall and residue card show respectively"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-267 FrisFocusTests/GoldenHourTests/testHostRouting",
+      "owner": "agent",
+      "priority": 267,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-267.log",
+      "requirement": "REQ-204"
+    },
+    {
+      "id": "G-268",
+      "title": "Post to see",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN the wall WHEN the person hasn't posted THEN tiles are blurred; after posting they clear; having missed it they stay blurred with 'Tomorrow's hour is yours.'"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-268 FrisFocusUITests/GoldenHourUITests/testPostToSee",
+      "owner": "agent",
+      "priority": 268,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-268.log",
+      "requirement": "REQ-205"
+    },
+    {
+      "id": "G-269",
+      "title": "The wall closes",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN the wall WHEN shown THEN 'WALL CLOSES IN mm:ss' counts down, members show 'still has m:ss' or 'quiet today', long-press offers Report / Hide / Block, and the footer promises deletion"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-269 FrisFocusUITests/GoldenHourUITests/testWallDetails",
+      "owner": "agent",
+      "priority": 269,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-269.log",
+      "requirement": "REQ-206"
     }
   ],
   "vision_sources": [
@@ -6834,9 +6909,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-202 FrisFocusTests/GoldenHourScheduleTests/testCapAndOrder FrisFocusTests/GoldenHourScheduleTests/testHeadsUpFixedOnly FrisFocusTests/GoldenHourScheduleTests/testWallReminderCancelled",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-202.log"
     },
     {
       "id": "REQ-203",
@@ -6848,9 +6923,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-203 FrisFocusTests/GoldenHourTests/testPostNotifiesMembers",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-203.log"
     },
     {
       "id": "REQ-204",
@@ -6862,9 +6937,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-204 FrisFocusTests/GoldenHourTests/testHostRouting",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-204.log"
     },
     {
       "id": "REQ-205",
@@ -6876,9 +6951,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-205 FrisFocusUITests/GoldenHourUITests/testPostToSee",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-205.log"
     },
     {
       "id": "REQ-206",
@@ -6890,9 +6965,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-206 FrisFocusUITests/GoldenHourUITests/testWallDetails",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-206.log"
     },
     {
       "id": "REQ-207",

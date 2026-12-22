@@ -1,0 +1,21 @@
+# finish-gaps evidence
+gap: G-267
+command: bash scripts/verify/ios.sh G-267 FrisFocusTests/GoldenHourTests/testHostRouting
+command_sha256: f48bbc0ccc006dfe7288e17a7b68e1f58fde7fdef952771b2520232c14ebbd72
+commit: 000339e7d0648b73c6c424b4b458db9e2a4b5cbd
+tree: ea4a6b012bf85544b6dbf813506b7805b272d0fc
+started: 2026-12-22T23:38:25+00:00
+finished: 2026-12-22T23:38:55+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/G-267.xcresult
+
+Testing started
+passed: FrisFocusTests/GoldenHourTests/testHostRouting
+
+2026-12-22 18:38:51.702 xcodebuild[61744:8105860] [MT] IDETestOperationsObserverDebug: 22.349 elapsed -- Testing started completed.
+2026-12-22 18:38:51.702 xcodebuild[61744:8105860] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 18:38:51.702 xcodebuild[61744:8105860] [MT] IDETestOperationsObserverDebug: 22.349 sec, +22.349 sec -- end
+
