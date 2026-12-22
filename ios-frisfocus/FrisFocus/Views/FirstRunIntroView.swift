@@ -178,7 +178,8 @@ struct FirstRunIntroView: View {
                         DiagnosticsService.shared.record(.seasonSetupCommitted)
                         advance(to: .peopleCard)
                     },
-                    onExit: { advance(to: .fork) }
+                    onExit: { advance(to: .fork) },
+                    onQuickPath: { advance(to: .quickPath) }
                 )
                 .transition(.opacity)
 

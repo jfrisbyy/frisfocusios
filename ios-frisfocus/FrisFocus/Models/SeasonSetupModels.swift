@@ -207,6 +207,9 @@ nonisolated struct SetupConversationSnapshot: Codable, Sendable {
     /// Without it a resumed skip lost the "back to guided setup" escape
     /// hatch, which is the only way to undo an accidental Skip.
     var usedStarter: Bool? = nil
+    /// An answer that was typed but never reached the service (the turn
+    /// failed). Kept so it is waiting in the field when they come back.
+    var pendingText: String? = nil
 
     /// How long ago this was put down, phrased for the resume card, or
     /// nil when it was minutes ago and saying so would be noise.
