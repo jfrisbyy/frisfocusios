@@ -3186,6 +3186,51 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-211.log",
       "requirement": "REQ-165"
+    },
+    {
+      "id": "G-212",
+      "title": "Visibility tiers render what they promise",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN Quiet, Open and Full WHEN a friend's view is projected THEN Quiet has season and mood only, Open has progress without task names, Full has the real day (open items only with the sub-switch)"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-212 FrisFocusTests/VisibilityTierTests/testQuiet FrisFocusTests/VisibilityTierTests/testOpen FrisFocusTests/VisibilityTierTests/testFull FrisFocusTests/VisibilityTierTests/testOpenItemsSubSwitch",
+      "owner": "agent",
+      "priority": 212,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-212.log",
+      "requirement": "REQ-167"
+    },
+    {
+      "id": "G-213",
+      "title": "Open is the default tier",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a friendship with no share_tiers row WHEN read by client or get_season_cards THEN it is Open"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-213 FrisFocusTests/VisibilityTierTests/testDefaultOpen && bash scripts/verify/sql.sh backend/tests/sql/season_cards.sql",
+      "owner": "agent",
+      "priority": 213,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-213.log",
+      "requirement": "REQ-168"
+    },
+    {
+      "id": "G-214",
+      "title": "Never-shared data stays private at every tier",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN Full tier WHEN any friend-facing payload is built THEN it contains no points, behaviors to reduce, penalty limits, private focus attachments, or Cadence points unless opted in"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-214 FrisFocusTests/VisibilityTierTests/testNeverSharedFields",
+      "owner": "agent",
+      "priority": 214,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-214.log",
+      "requirement": "REQ-169"
     }
   ],
   "vision_sources": [
@@ -5537,9 +5582,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-167 FrisFocusTests/VisibilityTierTests/testQuiet FrisFocusTests/VisibilityTierTests/testOpen FrisFocusTests/VisibilityTierTests/testFull FrisFocusTests/VisibilityTierTests/testOpenItemsSubSwitch",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-167.log"
     },
     {
       "id": "REQ-168",
@@ -5551,9 +5596,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-168 FrisFocusTests/VisibilityTierTests/testDefaultOpen && bash scripts/verify/sql.sh backend/tests/sql/season_cards.sql",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-168.log"
     },
     {
       "id": "REQ-169",
@@ -5565,9 +5610,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-169 FrisFocusTests/VisibilityTierTests/testNeverSharedFields",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-169.log"
     },
     {
       "id": "REQ-170",

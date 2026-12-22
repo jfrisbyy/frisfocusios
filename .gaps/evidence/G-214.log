@@ -1,0 +1,21 @@
+# finish-gaps evidence
+gap: G-214
+command: bash scripts/verify/ios.sh G-214 FrisFocusTests/VisibilityTierTests/testNeverSharedFields
+command_sha256: 84e042f72c183252f00d4a353684f010ee874b3771eb2e069588a3c858534af6
+commit: 18007cf0104f962bb822a7667eb293409dfc6901
+tree: 9d123fca58fdaf851d4a6a277e250f3e2d3aa911
+started: 2026-12-22T18:52:58+00:00
+finished: 2026-12-22T18:54:00+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/G-214.xcresult
+
+Testing started
+passed: FrisFocusTests/VisibilityTierTests/testNeverSharedFields
+
+2026-12-22 13:53:57.292 xcodebuild[60977:6847464] [MT] IDETestOperationsObserverDebug: 46.570 elapsed -- Testing started completed.
+2026-12-22 13:53:57.292 xcodebuild[60977:6847464] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 13:53:57.292 xcodebuild[60977:6847464] [MT] IDETestOperationsObserverDebug: 46.570 sec, +46.570 sec -- end
+

@@ -1,0 +1,24 @@
+# finish-gaps evidence
+gap: REQ-167
+command: bash scripts/verify/ios.sh REQ-167 FrisFocusTests/VisibilityTierTests/testQuiet FrisFocusTests/VisibilityTierTests/testOpen FrisFocusTests/VisibilityTierTests/testFull FrisFocusTests/VisibilityTierTests/testOpenItemsSubSwitch
+command_sha256: e90f79498aecd20c08760170fc2ed3fa9181f2c43139b93c642ec2ce40d65210
+commit: 18007cf0104f962bb822a7667eb293409dfc6901
+tree: 9d123fca58fdaf851d4a6a277e250f3e2d3aa911
+started: 2026-12-22T18:49:48+00:00
+finished: 2026-12-22T18:50:35+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/REQ-167.xcresult
+
+Testing started
+passed: FrisFocusTests/VisibilityTierTests/testQuiet
+passed: FrisFocusTests/VisibilityTierTests/testOpen
+passed: FrisFocusTests/VisibilityTierTests/testFull
+passed: FrisFocusTests/VisibilityTierTests/testOpenItemsSubSwitch
+
+2026-12-22 13:50:31.463 xcodebuild[54537:6814105] [MT] IDETestOperationsObserverDebug: 29.289 elapsed -- Testing started completed.
+2026-12-22 13:50:31.463 xcodebuild[54537:6814105] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 13:50:31.463 xcodebuild[54537:6814105] [MT] IDETestOperationsObserverDebug: 29.289 sec, +29.289 sec -- end
+

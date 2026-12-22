@@ -1,0 +1,21 @@
+# finish-gaps evidence
+gap: REQ-169
+command: bash scripts/verify/ios.sh REQ-169 FrisFocusTests/VisibilityTierTests/testNeverSharedFields
+command_sha256: 508f2b46599780f31ea81cebd33d0f58af7358b56ed3c428c6f9e1329ebc1c2e
+commit: 18007cf0104f962bb822a7667eb293409dfc6901
+tree: 9d123fca58fdaf851d4a6a277e250f3e2d3aa911
+started: 2026-12-22T18:54:01+00:00
+finished: 2026-12-22T18:54:59+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/REQ-169.xcresult
+
+Testing started
+passed: FrisFocusTests/VisibilityTierTests/testNeverSharedFields
+
+2026-12-22 13:54:55.706 xcodebuild[62861:6858584] [MT] IDETestOperationsObserverDebug: 39.031 elapsed -- Testing started completed.
+2026-12-22 13:54:55.706 xcodebuild[62861:6858584] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 13:54:55.706 xcodebuild[62861:6858584] [MT] IDETestOperationsObserverDebug: 39.031 sec, +39.031 sec -- end
+

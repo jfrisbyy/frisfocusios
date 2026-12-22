@@ -552,3 +552,9 @@ Do not stop. Break it into gaps (`python3 .gaps/bin/gaps.py add --requirement RE
 - 2026-12-22T18:45:42+00:00 G-211 passed at b108e55d44 (Friend menu actions)
 - 2026-12-22T18:47:15+00:00 G-064 REGRESSED on re-verify; flipped to todo
 - 2026-12-22T18:48:29+00:00 REQ-165 passed at b108e55d44 (Friend menu actions)
+- 2026-12-22T18:49:46+00:00 G-212 passed at 18007cf010 (Visibility tiers render what they promise)
+- 2026-12-22T18:50:35+00:00 REQ-167 passed at 18007cf010 (Visibility tiers render what they promise)
+- 2026-12-22T18:51:47+00:00 G-213 passed at 18007cf010 (Open is the default tier)
+- 2026-12-22T18:52:57+00:00 REQ-168 passed at 18007cf010 (Open is the default tier)
+- 2026-12-22T18:54:00+00:00 G-214 passed at 18007cf010 (Never-shared data stays private at every tier)
+- 2026-12-22T18:54:59+00:00 REQ-169 passed at 18007cf010 (Never-shared data stays private at every tier)
