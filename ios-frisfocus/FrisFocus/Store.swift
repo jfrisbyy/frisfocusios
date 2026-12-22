@@ -1692,8 +1692,13 @@ extension Store {
     var planTasksToday: [FFTask] {
         // Reads the observable `today` (live) or `displayedDay` (past) so
         // the plan re-derives the instant the day rolls over at midnight.
+        planTasks(on: isViewingPast ? displayedDay : today, now: today)
+    }
+
+    /// The tasks on `day`'s plan as seen from `now`: schedule plus
+    /// overrides (`FFTask.isPinnedFor`), plus anything logged that day.
+    func planTasks(on day: Date, now: Date) -> [FFTask] {
         let cal = Calendar.current
-        let day = isViewingPast ? displayedDay : today
         // Anything completed on the displayed day stays on the plan even
         // when it's no longer pinned — so clearing today's plan never
         // erases the record of what you already got done. The repeat
@@ -1703,7 +1708,7 @@ extension Store {
                   cal.isDate(entry.date, inSameDayAs: day) else { return nil }
             return entry.taskId
         })
-        return tasks.filter { $0.isPinnedFor(day) || loggedIds.contains($0.id) }
+        return tasks.filter { $0.isPinnedFor(day, today: now) || loggedIds.contains($0.id) }
     }
 
     /// The flexible blocks (buckets) on the displayed day's plan — the
