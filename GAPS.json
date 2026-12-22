@@ -3306,6 +3306,21 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-219.log",
       "requirement": "REQ-355"
+    },
+    {
+      "id": "G-220",
+      "title": "Season stats",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN logged days WHEN Stats opens THEN Week (chart, goal line, day breakdown, vs last week), Month and Season (week chart, totals, days left, hit rate) show; with no data 'A quiet season — so far.'"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-220 FrisFocusUITests/SeasonUITests/testStats",
+      "owner": "agent",
+      "priority": 220,
+      "status": "todo",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-220.log",
+      "requirement": "REQ-146"
     }
   ],
   "vision_sources": [
@@ -5362,9 +5377,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-146 FrisFocusUITests/SeasonUITests/testStats",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-146.log"
     },
     {
       "id": "REQ-147",

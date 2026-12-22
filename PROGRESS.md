@@ -567,3 +567,4 @@ Do not stop. Break it into gaps (`python3 .gaps/bin/gaps.py add --requirement RE
 - 2026-12-22T20:51:13+00:00 REQ-353 passed at 262344684c (Friend row menu)
 - 2026-12-22T20:52:03+00:00 G-219 passed at 262344684c (Near you is opt-in and coarse)
 - 2026-12-22T20:52:55+00:00 REQ-355 passed at 262344684c (Near you is opt-in and coarse)
+- 2026-12-22T21:19:42+00:00 REQ-146 passed at 5bb928a9d9 (Season stats)

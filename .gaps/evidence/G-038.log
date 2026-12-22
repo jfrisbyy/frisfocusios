@@ -2,10 +2,10 @@
 gap: G-038
 command: bash scripts/verify/ios.sh G-038 FrisFocusTests/AuthManagerTests/testSignInUpsertsProfile
 command_sha256: de7853a6b921b74abd5e48f6a4dab73b99fb90b6eafa22c5663bade601fcc17b
-commit: 101e1b7d08a1b7c9a7eb1c86c905a109a8de0714
-tree: e0ab52a2c0296928937cb15caa0486bc6b287469
-started: 2026-12-22T19:20:35+00:00
-finished: 2026-12-22T19:22:45+00:00
+commit: 5bb928a9d91cf994baf338287dc6dee990341c96
+tree: ea4a6b012bf85544b6dbf813506b7805b272d0fc
+started: 2026-12-22T20:53:08+00:00
+finished: 2026-12-22T20:53:52+00:00
 exit_code: 0
 timed_out: false
 --- output ---
@@ -15,7 +15,7 @@ Writing result bundle at path:
 Testing started
 passed: FrisFocusTests/AuthManagerTests/testSignInUpsertsProfile
 
-2026-12-22 14:22:40.912 xcodebuild[98360:7001087] [MT] IDETestOperationsObserverDebug: 83.760 elapsed -- Testing started completed.
-2026-12-22 14:22:40.912 xcodebuild[98360:7001087] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
-2026-12-22 14:22:40.912 xcodebuild[98360:7001087] [MT] IDETestOperationsObserverDebug: 83.761 sec, +83.761 sec -- end
+2026-12-22 15:53:48.819 xcodebuild[42702:7192468] [MT] IDETestOperationsObserverDebug: 29.473 elapsed -- Testing started completed.
+2026-12-22 15:53:48.819 xcodebuild[42702:7192468] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 15:53:48.819 xcodebuild[42702:7192468] [MT] IDETestOperationsObserverDebug: 29.473 sec, +29.473 sec -- end
 

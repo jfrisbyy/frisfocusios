@@ -2190,5 +2190,25 @@
     "requirement": "REQ-353",
     "title": "Friend row menu",
     "verify_command": "bash scripts/verify/ios.sh G-218 FrisFocusUITests/FriendsUITests/testRowMenu"
+  },
+  "G-219": {
+    "acceptance_criteria": [
+      "GIVEN Near you off (default) WHEN Discover loads THEN no location is read or sent; GIVEN it on THEN only a coarse area (~50 km) is stored and matched, never coordinates"
+    ],
+    "id": "G-219",
+    "owner": "agent",
+    "requirement": "REQ-355",
+    "title": "Near you is opt-in and coarse",
+    "verify_command": "bash scripts/verify/ios.sh G-219 FrisFocusTests/DiscoverTests/testNearYouOptInCoarse"
+  },
+  "G-220": {
+    "acceptance_criteria": [
+      "GIVEN logged days WHEN Stats opens THEN Week (chart, goal line, day breakdown, vs last week), Month and Season (week chart, totals, days left, hit rate) show; with no data 'A quiet season — so far.'"
+    ],
+    "id": "G-220",
+    "owner": "agent",
+    "requirement": "REQ-146",
+    "title": "Season stats",
+    "verify_command": "bash scripts/verify/ios.sh G-220 FrisFocusUITests/SeasonUITests/testStats"
   }
 }
