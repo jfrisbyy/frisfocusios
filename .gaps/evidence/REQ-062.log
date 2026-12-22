@@ -1,0 +1,21 @@
+# finish-gaps evidence
+gap: REQ-062
+command: bash scripts/verify/ios.sh REQ-062 FrisFocusTests/ForwardSentenceTests/testAlwaysCalm
+command_sha256: 00c30eec5ecf0b6af7dc92c557d55dcc36136cf657f7624aea671cca6db3c7c8
+commit: aeb934a5fcebc1ba355be5e39c596f156a6826f1
+tree: f7d38afea8637526f4be5360ccc6934b1c32390e
+started: 2026-12-22T01:16:15+00:00
+finished: 2026-12-22T01:17:38+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/REQ-062.xcresult
+
+Testing started
+passed: FrisFocusTests/ForwardSentenceTests/testAlwaysCalm
+
+2026-12-21 20:17:34.123 xcodebuild[99884:1359924] [MT] IDETestOperationsObserverDebug: 64.149 elapsed -- Testing started completed.
+2026-12-21 20:17:34.123 xcodebuild[99884:1359924] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-21 20:17:34.123 xcodebuild[99884:1359924] [MT] IDETestOperationsObserverDebug: 64.149 sec, +64.149 sec -- end
+

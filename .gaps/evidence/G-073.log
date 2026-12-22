@@ -1,0 +1,21 @@
+# finish-gaps evidence
+gap: G-073
+command: bash scripts/verify/ios.sh G-073 FrisFocusTests/SunModelTests/testSunScaleByRatio
+command_sha256: 6cd621802240a4e1be912ce92510ac5d9def36f461f3d6d85c0cd7b575d9367b
+commit: aeb934a5fcebc1ba355be5e39c596f156a6826f1
+tree: f7d38afea8637526f4be5360ccc6934b1c32390e
+started: 2026-12-22T01:07:07+00:00
+finished: 2026-12-22T01:07:41+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/G-073.xcresult
+
+Testing started
+passed: FrisFocusTests/SunModelTests/testSunScaleByRatio
+
+2026-12-21 20:07:37.706 xcodebuild[95750:1311225] [MT] IDETestOperationsObserverDebug: 23.586 elapsed -- Testing started completed.
+2026-12-21 20:07:37.706 xcodebuild[95750:1311225] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-21 20:07:37.706 xcodebuild[95750:1311225] [MT] IDETestOperationsObserverDebug: 23.586 sec, +23.586 sec -- end
+

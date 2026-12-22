@@ -1,0 +1,21 @@
+# finish-gaps evidence
+gap: REQ-058
+command: bash scripts/verify/ios.sh REQ-058 FrisFocusTests/ScoringTests/testWeekFollowsLocale
+command_sha256: 4c1a32734efa2b813deed2abd04367023f452c6b2a51e6cfa4c9c251f2a1a311
+commit: aeb934a5fcebc1ba355be5e39c596f156a6826f1
+tree: f7d38afea8637526f4be5360ccc6934b1c32390e
+started: 2026-12-22T01:06:19+00:00
+finished: 2026-12-22T01:07:07+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/REQ-058.xcresult
+
+Testing started
+passed: FrisFocusTests/ScoringTests/testWeekFollowsLocale
+
+2026-12-21 20:07:04.216 xcodebuild[95241:1305799] [MT] IDETestOperationsObserverDebug: 31.161 elapsed -- Testing started completed.
+2026-12-21 20:07:04.216 xcodebuild[95241:1305799] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-21 20:07:04.216 xcodebuild[95241:1305799] [MT] IDETestOperationsObserverDebug: 31.161 sec, +31.161 sec -- end
+

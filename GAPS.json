@@ -1065,6 +1065,157 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-070.log",
       "requirement": "REQ-047"
+    },
+    {
+      "id": "G-071",
+      "title": "Day score sums the day's entries",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN completed, skipped, penalty, booster, train, milestone and step entries on a local day WHEN the score is read THEN it equals their point sum, and entries before the season's start time are excluded"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-071 FrisFocusTests/ScoringTests/testDayScoreSum FrisFocusTests/ScoringTests/testEntriesBeforeSeasonStartExcluded",
+      "owner": "agent",
+      "priority": 71,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-071.log",
+      "requirement": "REQ-057"
+    },
+    {
+      "id": "G-072",
+      "title": "Week score follows the locale's week",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a locale starting weeks on Monday and one on Sunday WHEN week scores are read THEN each sums its own calendar week"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-072 FrisFocusTests/ScoringTests/testWeekFollowsLocale",
+      "owner": "agent",
+      "priority": 72,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-072.log",
+      "requirement": "REQ-058"
+    },
+    {
+      "id": "G-073",
+      "title": "Sun size tracks progress",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN score 0, half goal, goal and past goal WHEN the sun is drawn THEN it is a small muted disc, growing, full size, and white-cored respectively"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-073 FrisFocusTests/SunModelTests/testSunScaleByRatio",
+      "owner": "agent",
+      "priority": 73,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-073.log",
+      "requirement": "REQ-059"
+    },
+    {
+      "id": "G-074",
+      "title": "NOAA sunrise/sunset with fallback times",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a known location and date WHEN sunrise/sunset are computed THEN they match NOAA reference times within 2 minutes",
+        "GIVEN location denied, unavailable or polar WHEN computed THEN 6:30 and 20:30 are used"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-074 FrisFocusTests/SolarCalculatorTests/testKnownLocations FrisFocusTests/SolarCalculatorTests/testFallbackTimes",
+      "owner": "agent",
+      "priority": 74,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-074.log",
+      "requirement": "REQ-060"
+    },
+    {
+      "id": "G-075",
+      "title": "Sun zone headline",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN an active season WHEN Home shows THEN the headline shows season name, day N, today's score and goal, week score and weekly goal, and a 7-segment week stripe"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-075 FrisFocusUITests/SunUITests/testHeadline",
+      "owner": "agent",
+      "priority": 75,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-075.log",
+      "requirement": "REQ-061"
+    },
+    {
+      "id": "G-076",
+      "title": "Forward sentence never pressures",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN any score/goal/time combination WHEN the forward sentence is built THEN it is one of the calm templates and never contains words like late, behind, failed or missed"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-076 FrisFocusTests/ForwardSentenceTests/testAlwaysCalm",
+      "owner": "agent",
+      "priority": 76,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-076.log",
+      "requirement": "REQ-062"
+    },
+    {
+      "id": "G-077",
+      "title": "Score band unfolds the season inline",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN Home WHEN the score band is tapped THEN the season detail unfolds in place and can be minimized"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-077 FrisFocusUITests/SunUITests/testSeasonUnfoldsInline",
+      "owner": "agent",
+      "priority": 77,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-077.log",
+      "requirement": "REQ-063"
+    },
+    {
+      "id": "G-078",
+      "title": "Time machine shows a past day",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a past day with entries WHEN it is picked from the date line THEN Home becomes that day's snapshot with a banner back to today, showing score, entries with proofs, tasks, to-dos, notes and milestone movement"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-078 FrisFocusUITests/TimeMachineUITests/testPastDaySnapshot",
+      "owner": "agent",
+      "priority": 78,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-078.log",
+      "requirement": "REQ-064"
+    },
+    {
+      "id": "G-079",
+      "title": "Editing a past day asks first",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a past-day snapshot WHEN the person changes an entry THEN an 'editing a previous day' confirmation shows first, and the change rescores that day"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-079 FrisFocusUITests/TimeMachineUITests/testEditPastDayConfirms",
+      "owner": "agent",
+      "priority": 79,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-079.log",
+      "requirement": "REQ-065"
+    },
+    {
+      "id": "G-080",
+      "title": "Future day shows its plan",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a future date WHEN picked THEN its scheduled to-dos are listed with quick-add, or 'Nothing planned yet.'"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-080 FrisFocusUITests/TimeMachineUITests/testFutureDay",
+      "owner": "agent",
+      "priority": 80,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-080.log",
+      "requirement": "REQ-066"
     }
   ],
   "vision_sources": [
@@ -1873,9 +2024,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-057 FrisFocusTests/ScoringTests/testDayScoreSum FrisFocusTests/ScoringTests/testEntriesBeforeSeasonStartExcluded",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-057.log"
     },
     {
       "id": "REQ-058",
@@ -1887,9 +2038,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-058 FrisFocusTests/ScoringTests/testWeekFollowsLocale",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-058.log"
     },
     {
       "id": "REQ-059",
@@ -1901,9 +2052,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-059 FrisFocusTests/SunModelTests/testSunScaleByRatio",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-059.log"
     },
     {
       "id": "REQ-060",
@@ -1916,9 +2067,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-060 FrisFocusTests/SolarCalculatorTests/testKnownLocations FrisFocusTests/SolarCalculatorTests/testFallbackTimes",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-060.log"
     },
     {
       "id": "REQ-061",
@@ -1930,9 +2081,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-061 FrisFocusUITests/SunUITests/testHeadline",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-061.log"
     },
     {
       "id": "REQ-062",
@@ -1944,9 +2095,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-062 FrisFocusTests/ForwardSentenceTests/testAlwaysCalm",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-062.log"
     },
     {
       "id": "REQ-063",
@@ -1958,9 +2109,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-063 FrisFocusUITests/SunUITests/testSeasonUnfoldsInline",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-063.log"
     },
     {
       "id": "REQ-064",
@@ -1972,9 +2123,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-064 FrisFocusUITests/TimeMachineUITests/testPastDaySnapshot",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-064.log"
     },
     {
       "id": "REQ-065",
@@ -1986,9 +2137,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-065 FrisFocusUITests/TimeMachineUITests/testEditPastDayConfirms",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-065.log"
     },
     {
       "id": "REQ-066",
@@ -2000,9 +2151,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-066 FrisFocusUITests/TimeMachineUITests/testFutureDay",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-066.log"
     },
     {
       "id": "REQ-067",
