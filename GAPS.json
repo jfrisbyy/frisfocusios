@@ -3321,6 +3321,21 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-220.log",
       "requirement": "REQ-146"
+    },
+    {
+      "id": "G-221",
+      "title": "End a season",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN season options WHEN 'End season, keep what I choose' is used THEN the carry-forward picker brings exactly the chosen items into the new season"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-221 FrisFocusTests/SeasonCarryForwardTests/testChosenItemsCarry FrisFocusUITests/SeasonUITests/testEndSeasonOptions",
+      "owner": "agent",
+      "priority": 221,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-221.log",
+      "requirement": "REQ-147"
     }
   ],
   "vision_sources": [
@@ -5391,9 +5406,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-147 FrisFocusTests/SeasonCarryForwardTests/testChosenItemsCarry FrisFocusUITests/SeasonUITests/testEndSeasonOptions",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-147.log"
     },
     {
       "id": "REQ-148",
