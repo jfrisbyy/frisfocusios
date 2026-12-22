@@ -269,3 +269,12 @@ Do not stop. Break it into gaps (`python3 .gaps/bin/gaps.py add --requirement RE
 - 2026-12-22T01:35:58+00:00 REQ-068 passed at 835b6ca387 (Day rollover does its work once)
 - 2026-12-22T01:37:30+00:00 G-083 passed at 835b6ca387 (Quick path builds a provisional season)
 - 2026-12-22T01:39:13+00:00 REQ-027 passed at 835b6ca387 (Quick path builds a provisional season)
+
+## Mac session handoff (2026-12-21, stopped at the weekly usage limit)
+- Build fixed (AIMessage restored, Logger availability); REQ-292/309/174/301 verified. iOS 27.3 simulator runtime installed; Postgres 16 + Deno via Homebrew (.gaps/env: PG_BIN, SIM_UDID).
+- Test harness (REQ-374): DEBUG-only stub backend in ios-frisfocus/FrisFocus/Harness; worker guide in .gaps/WORKER_BRIEF.md.
+- Merged but NOT yet verified (run `gaps.py add --requirement` + `gaps.py verify` for each): REQ-028..033, REQ-316..318, REQ-034..037, REQ-313..315, REQ-319, REQ-320, REQ-069..077, REQ-078, REQ-081, REQ-082, REQ-084..091.
+- In progress in worktrees (uncommitted/unfinished): .claude/worktrees/agent-aef727a1227dda871 (REQ-079, 080, 083, 328, 329 UI work, uncommitted); .claude/worktrees/agent-a06691e3808b9e25c (REQ-048..056, 321, 322, 384; check its branch for commits).
+- Known test bug: QuickPathUITests/testCapstoneCalibrateEnding compares a UTC calendar date from HarnessProbe (fails in the local evening). Fix the probe to format endDate in the local time zone.
+- Blocked on the human: REQ-001 (Rork native Apple endpoint; see GAPS.json blocker).
+- New migration for the human to apply to live Supabase: backend/migrations/20261221163700_age_check_passed_flag.sql (REQ-022).
