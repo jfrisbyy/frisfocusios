@@ -2059,5 +2059,35 @@
     "requirement": "REQ-159",
     "title": "Contacts matching is hashed",
     "verify_command": "bash scripts/verify/ios.sh G-205 FrisFocusTests/ContactsMatchTests/testEmailsAndPhonesHashed"
+  },
+  "G-206": {
+    "acceptance_criteria": [
+      "GIVEN contacts denied / no matches / matches WHEN the contacts screen opens THEN 'Contacts access is off' with Open Settings, 'No matches yet', or On FrisFocus and Invite sections show"
+    ],
+    "id": "G-206",
+    "owner": "agent",
+    "requirement": "REQ-160",
+    "title": "Contacts states",
+    "verify_command": "bash scripts/verify/ios.sh G-206 FrisFocusUITests/FriendsUITests/testContactsStates"
+  },
+  "G-207": {
+    "acceptance_criteria": [
+      "GIVEN Discover WHEN opened THEN live search, friends-of-friends by mutual count, newest members and opt-in Near you (coarse area) appear; empty shows 'No one new right now'"
+    ],
+    "id": "G-207",
+    "owner": "agent",
+    "requirement": "REQ-161",
+    "title": "Discover people",
+    "verify_command": "bash scripts/verify/ios.sh G-207 FrisFocusUITests/DiscoverUITests/testDiscoverSections"
+  },
+  "G-208": {
+    "acceptance_criteria": [
+      "GIVEN a signed-in role WHEN each discover query runs THEN it succeeds (no filter on unreadable columns) and test accounts are excluded server-side"
+    ],
+    "id": "G-208",
+    "owner": "agent",
+    "requirement": "REQ-162",
+    "title": "Discover queries work under the profiles lockdown",
+    "verify_command": "bash scripts/verify/ios.sh G-208 FrisFocusTests/DiscoverServiceTests/testQueriesUseReadableColumnsOnly && ! grep -n '\"is_test\"' ios-frisfocus/FrisFocus/Services/DiscoverService.swift && bash scripts/verify/sql.sh backend/tests/sql/discover_queries.sql"
   }
 }

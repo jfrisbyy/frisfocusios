@@ -3110,6 +3110,36 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-206.log",
       "requirement": "REQ-160"
+    },
+    {
+      "id": "G-207",
+      "title": "Discover people",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN Discover WHEN opened THEN live search, friends-of-friends by mutual count, newest members and opt-in Near you (coarse area) appear; empty shows 'No one new right now'"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-207 FrisFocusUITests/DiscoverUITests/testDiscoverSections",
+      "owner": "agent",
+      "priority": 207,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-207.log",
+      "requirement": "REQ-161"
+    },
+    {
+      "id": "G-208",
+      "title": "Discover queries work under the profiles lockdown",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a signed-in role WHEN each discover query runs THEN it succeeds (no filter on unreadable columns) and test accounts are excluded server-side"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-208 FrisFocusTests/DiscoverServiceTests/testQueriesUseReadableColumnsOnly && ! grep -n '\"is_test\"' ios-frisfocus/FrisFocus/Services/DiscoverService.swift && bash scripts/verify/sql.sh backend/tests/sql/discover_queries.sql",
+      "owner": "agent",
+      "priority": 208,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-208.log",
+      "requirement": "REQ-162"
     }
   ],
   "vision_sources": [
@@ -5376,9 +5406,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-161 FrisFocusUITests/DiscoverUITests/testDiscoverSections",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-161.log"
     },
     {
       "id": "REQ-162",
@@ -5390,9 +5420,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-162 FrisFocusTests/DiscoverServiceTests/testQueriesUseReadableColumnsOnly && ! grep -n '\"is_test\"' ios-frisfocus/FrisFocus/Services/DiscoverService.swift && bash scripts/verify/sql.sh backend/tests/sql/discover_queries.sql",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-162.log"
     },
     {
       "id": "REQ-163",
