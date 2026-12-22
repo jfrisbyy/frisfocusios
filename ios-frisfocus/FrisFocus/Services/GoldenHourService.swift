@@ -759,6 +759,7 @@ final class GoldenHourService {
                     Log.goldenHour.error("Failed to schedule heads-up: \(error)")
                 }
             }
+            await NotificationBudget.trim(center)
         }
     }
 

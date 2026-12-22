@@ -19,6 +19,14 @@ import UserNotifications
 @MainActor
 enum EventReminders {
     static var center: NotificationScheduling = UNUserNotificationCenter.current()
+
+    /// The latest reminder write, chained so writes land in order.
+    fileprivate static var inFlight: Task<Void, Never>?
+
+    /// Waits until every requested reminder write has been applied.
+    static func settled() async {
+        await inFlight?.value
+    }
 }
 
 extension Store {
@@ -410,8 +418,11 @@ extension Store {
             trigger: trigger
         )
         let center = EventReminders.center
-        Task { @MainActor in
+        let previous = EventReminders.inFlight
+        EventReminders.inFlight = Task { @MainActor in
+            await previous?.value
             do { try await center.add(request) } catch { Log.events.error("reminder schedule failed: \(error)") }
+            await NotificationBudget.trim(center)
         }
     }
 

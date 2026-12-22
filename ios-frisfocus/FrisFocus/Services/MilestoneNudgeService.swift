@@ -92,6 +92,7 @@ enum MilestoneNudgeService {
                     Log.milestoneNudge.error("schedule failed for \(milestone.title): \(error)")
                 }
             }
+            await NotificationBudget.trim(center)
         }
     }
 }
