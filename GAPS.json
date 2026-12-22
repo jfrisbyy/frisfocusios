@@ -3624,6 +3624,51 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-240.log",
       "requirement": "REQ-178"
+    },
+    {
+      "id": "G-241",
+      "title": "Join-request queue",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN requests to join WHEN an owner or admin approves or declines THEN the requester becomes a member or is told no"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-241 FrisFocusUITests/CirclesUITests/testJoinRequestQueue",
+      "owner": "agent",
+      "priority": 241,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-241.log",
+      "requirement": "REQ-179"
+    },
+    {
+      "id": "G-242",
+      "title": "Invite more friends",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a circle WHEN Invite is opened THEN non-member friends are listed; with none left 'Everyone's already here'"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-242 FrisFocusUITests/CirclesUITests/testInviteMore",
+      "owner": "agent",
+      "priority": 242,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-242.log",
+      "requirement": "REQ-180"
+    },
+    {
+      "id": "G-243",
+      "title": "Parallel circle detail",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a parallel circle WHEN its detail opens THEN 'The work' supports check-off, link to a personal task and add to story, with Today/Overall, and 'The circle today' shows each member's done of total"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-243 FrisFocusUITests/CircleDetailUITests/testParallel",
+      "owner": "agent",
+      "priority": 243,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-243.log",
+      "requirement": "REQ-183"
     }
   ],
   "vision_sources": [
@@ -6146,9 +6191,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-179 FrisFocusUITests/CirclesUITests/testJoinRequestQueue",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-179.log"
     },
     {
       "id": "REQ-180",
@@ -6160,9 +6205,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-180 FrisFocusUITests/CirclesUITests/testInviteMore",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-180.log"
     },
     {
       "id": "REQ-181",
@@ -6202,9 +6247,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-183 FrisFocusUITests/CircleDetailUITests/testParallel",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-183.log"
     },
     {
       "id": "REQ-184",
