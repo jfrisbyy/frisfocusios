@@ -139,6 +139,7 @@ struct MilestoneNoteLinkSheet: View {
         }
         .buttonStyle(.plain)
         .accessibilityLabel(isLinked ? "Unlink note" : "Link note")
+        .accessibilityValue(note.body ?? note.label ?? "")
     }
 
     private var emptyState: some View {

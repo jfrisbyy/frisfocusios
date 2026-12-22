@@ -10,9 +10,42 @@
 //
 
 import Foundation
+import Observation
 import UIKit
 
+/// Whether a journey file is on this phone yet.
+enum MilestoneMediaPresence: Equatable {
+    case onDevice
+    /// Referenced by the synced season but not downloaded here yet.
+    case stillSyncing
+}
+
+/// Bumped each time a journey file lands on this phone from sync, so
+/// any page showing "Still syncing…" redraws with the media.
+@Observable
+final class MilestoneMediaArrivals {
+    static let shared = MilestoneMediaArrivals()
+    private(set) var version = 0
+
+    func arrived(_ filename: String) {
+        version += 1
+    }
+}
+
 enum MilestoneMediaStore {
+    /// What a journey row shows while its file is still on the way.
+    static let stillSyncingText = "Still syncing…"
+
+    /// On this phone, or still on the way from sync. Reading it tracks
+    /// `MilestoneMediaArrivals`, so a view that asks redraws on arrival.
+    static func presence(of attachment: MilestoneAttachment) -> MilestoneMediaPresence {
+        _ = MilestoneMediaArrivals.shared.version
+        guard let url = attachment.url, FileManager.default.fileExists(atPath: url.path) else {
+            return .stillSyncing
+        }
+        return .onDevice
+    }
+
     private static var documentsDirectory: URL {
         FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
     }
@@ -74,6 +107,7 @@ enum MilestoneMediaStore {
     /// Load the UIImage for a photo attachment, or nil when the file
     /// is gone (e.g. still downloading from sync on a fresh install).
     static func image(for attachment: MilestoneAttachment) -> UIImage? {
+        _ = MilestoneMediaArrivals.shared.version
         guard attachment.kind == .photo,
               let url = attachment.url,
               let data = try? Data(contentsOf: url) else { return nil }

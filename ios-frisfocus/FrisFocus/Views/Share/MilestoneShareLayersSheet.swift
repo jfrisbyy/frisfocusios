@@ -4,8 +4,9 @@
 //
 //  The compact disclosure control for the milestone share overlay —
 //  the same quiet sheet language as the day card's. Governs the
-//  SUPPORTING lines only: progress, points, season name, timeline,
-//  and the journey-photo strip. The title and flag have no toggle
+//  SUPPORTING lines only: progress, season name, timeline, and the
+//  journey-photo strip. There is no points toggle — a milestone card
+//  never shows points. The title and flag have no toggle
 //  (they are the card), and attribution is identity, never a layer.
 //
 
@@ -46,16 +47,6 @@ struct MilestoneShareLayersSheet: View {
                         .font(.sans(12, weight: .regular))
                         .foregroundStyle(Theme.textPrimary.opacity(0.5))
                 }
-            }
-            .tint(Color(hex: 0xC2922F))
-            .padding(.vertical, 11)
-
-            hairline
-
-            Toggle(isOn: $options.showPoints) {
-                Text("Points")
-                    .font(.sans(15, weight: .medium))
-                    .foregroundStyle(Theme.textPrimary)
             }
             .tint(Color(hex: 0xC2922F))
             .padding(.vertical, 11)

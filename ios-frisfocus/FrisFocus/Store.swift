@@ -202,7 +202,7 @@ final class Store {
     /// The service is captured strongly for the hop: it is `weak` here
     /// only to avoid a retain cycle between the two long-lived objects,
     /// and a hop that outlives the service simply does nothing.
-    private func onSeasonSync(
+    func onSeasonSync(
         _ body: @escaping @Sendable @MainActor (SeasonSyncService) -> Void
     ) {
         guard let sync = seasonSync else { return }

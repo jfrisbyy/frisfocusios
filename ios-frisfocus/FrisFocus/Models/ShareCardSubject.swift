@@ -31,3 +31,16 @@ enum ShareCardComposition: Equatable {
     case milestone(ShareMilestoneContext, MilestoneShareOptions)
     case note(ShareNoteContext)
 }
+
+/// Where a composed card is headed. Anything leaving the app (the iOS
+/// share sheet, the camera roll) always carries the attribution line;
+/// in-app sends (stories, circles, friends, a journey) stay clean.
+enum ShareDestination: Equatable {
+    case inApp
+    case outside
+
+    var carriesAttribution: Bool { self == .outside }
+
+    /// The flattened overlay mode for this destination.
+    var overlayMode: ShareOverlayMode { .render(attributed: carriesAttribution) }
+}

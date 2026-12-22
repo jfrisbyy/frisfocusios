@@ -149,9 +149,12 @@ extension Store {
     /// Delete a milestone, any credit it produced, and its on-disk
     /// journey media.
     func deleteMilestone(_ milestone: Milestone) {
-        for attachment in milestone.attachments {
+        let stored = currentSeason.milestones.first { $0.id == milestone.id } ?? milestone
+        for attachment in stored.attachments {
             MilestoneMediaStore.delete(attachment)
         }
+        let filenames = stored.attachments.map(\.filename)
+        onSeasonSync { $0.milestoneMediaRemoved(filenames) }
         currentSeason.milestones.removeAll { $0.id == milestone.id }
         logEntries.removeAll { $0.milestoneId == milestone.id }
         persistAll()
@@ -161,6 +164,12 @@ extension Store {
     /// Look up a milestone by id in the current season.
     func milestone(by id: UUID) -> Milestone? {
         currentSeason.milestones.first { $0.id == id }
+    }
+
+    /// What a milestone's page shows: the milestone, or that it's gone
+    /// (deleted here or on another device while a link or page was open).
+    func milestonePage(for id: UUID) -> MilestonePage {
+        milestone(by: id).map(MilestonePage.present) ?? .gone
     }
 
     // MARK: - Steps
@@ -344,5 +353,25 @@ extension Store {
             .filter { $0.date >= start }
             .map(\.pointsEarned)
             .reduce(0, +)
+    }
+}
+
+/// A milestone page's two states.
+enum MilestonePage {
+    case present(Milestone)
+    case gone
+
+    static let goneTitle = "This milestone is gone"
+    static let goneDetail = "It may have been removed on another device."
+
+    var milestone: Milestone? {
+        if case .present(let m) = self { return m }
+        return nil
+    }
+}
+
+extension MilestonePage: Equatable {
+    static func == (lhs: MilestonePage, rhs: MilestonePage) -> Bool {
+        lhs.milestone?.id == rhs.milestone?.id
     }
 }
