@@ -24,7 +24,7 @@
 //                     agenda closes.
 //   7. sunset       — the close: tomorrow starts new, rhythms return.
 //
-//  "Skip tour" is the only skip. Every other button DOES something —
+//  "Skip tour" is the only skip, on every step. Every other button DOES something —
 //  a stuck user gets a "Next" (or "Do it for me") fallback after a few
 //  seconds, so the tour can never trap.
 //
@@ -189,10 +189,11 @@ struct MechanicsTourOverlay: View {
         case .sunset:
             // The closing beat — tomorrow's promise, plus the one quiet,
             // pull-only suggestion (no permission ask, no notification).
+            // Skip stays on the last beat too: it is always there.
             CoachmarkCard(
                 title: "Tomorrow the sun starts new.",
                 message: "Tonight this day closes. Rhythms return on their days by themselves; everything else waits in your season until you pin it. If you'd like your sun nearby, the FrisFocus widget lives on your home screen — add it any time from its edit mode.",
-                onSkip: nil,
+                onSkip: { walkthrough.skipTour() },
                 actionTitle: "Done",
                 onAction: { walkthrough.advanceTour() }
             ) { SunsetHint() }

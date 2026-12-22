@@ -101,7 +101,7 @@ enum HarnessScenarios {
 /// Scenarios added by individual features live in extensions of this
 /// type (one file per feature is fine) and are appended here.
 enum HarnessExtraScenarios {
-    static var list: [HarnessScenario] { [] + onboarding + sun + navigation + quickPath }
+    static var list: [HarnessScenario] { [] + onboarding + sun + navigation + quickPath + firstRun }
 }
 
 enum HarnessFixtures {
