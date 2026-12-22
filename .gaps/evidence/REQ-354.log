@@ -2,16 +2,16 @@
 gap: REQ-354
 command: bash scripts/verify/deno.sh invite 'install link'
 command_sha256: a263f6a9e1bc4c332d8b40c63eff3225e267f393ad70b030f6892340496aceea
-commit: a5430670efd799a19f926c6b760f336b1883d40b
-tree: 47a0dafaedee634137d730fb8a4d058a8f44a843
-started: 2026-12-21T19:40:37+00:00
-finished: 2026-12-21T19:40:38+00:00
+commit: f25aaf160068464d9e35fa8421c0581757b97866
+tree: 203ac7c270cb60229de798e937705a9fc072226f
+started: 2026-12-22T14:23:22+00:00
+finished: 2026-12-22T14:23:23+00:00
 exit_code: 0
 timed_out: false
 --- output ---
 running 2 tests from ./backend/functions/invite/index_test.ts
-invite install link: shown as 'Get FrisFocus' when INVITE_INSTALL_URL is set ... ok (26ms)
-invite install link: absent when INVITE_INSTALL_URL is unset ... ok (736µs)
+invite install link: shown as 'Get FrisFocus' when INVITE_INSTALL_URL is set ... ok (52ms)
+invite install link: absent when INVITE_INSTALL_URL is unset ... ok (897µs)
 
-ok | 2 passed | 0 failed | 5 filtered out (42ms)
+ok | 2 passed | 0 failed | 5 filtered out (62ms)
 

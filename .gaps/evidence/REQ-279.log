@@ -2,10 +2,10 @@
 gap: REQ-279
 command: bash scripts/verify/deno.sh _shared 'fails closed'
 command_sha256: b37f1503365422090ca8ceae4684d836efa049b0cf2fb6ebb1906891662f3a0b
-commit: a5430670efd799a19f926c6b760f336b1883d40b
-tree: 47a0dafaedee634137d730fb8a4d058a8f44a843
-started: 2026-12-21T19:40:13+00:00
-finished: 2026-12-21T19:40:14+00:00
+commit: f25aaf160068464d9e35fa8421c0581757b97866
+tree: 203ac7c270cb60229de798e937705a9fc072226f
+started: 2026-12-22T14:22:05+00:00
+finished: 2026-12-22T14:22:06+00:00
 exit_code: 0
 timed_out: false
 --- output ---
@@ -13,51 +13,51 @@ running 4 tests from ./backend/functions/_shared/rateLimit_test.ts
 quota fails closed when the ledger read errors ...
 ------- post-test output -------
 [rateLimit] fn: metering unavailable, refusing Error: ledger read down
-    at Object.recent (file:///home/user/frisfocusios/backend/functions/_shared/rateLimit_test.ts:111:48)
-    at consumeQuota (file:///home/user/frisfocusios/backend/functions/_shared/rateLimit.ts:93:29)
-    at file:///home/user/frisfocusios/backend/functions/_shared/rateLimit_test.ts:125:21
+    at Object.recent (file:///Users/jordanfrisby/frisfocusios/backend/functions/_shared/rateLimit_test.ts:111:48)
+    at consumeQuota (file:///Users/jordanfrisby/frisfocusios/backend/functions/_shared/rateLimit.ts:93:29)
+    at file:///Users/jordanfrisby/frisfocusios/backend/functions/_shared/rateLimit_test.ts:125:21
     at innerWrapped (ext:cli/40_test.js:300:11)
     at exitSanitizer (ext:cli/40_test.js:201:33)
     at outerWrapped (ext:cli/40_test.js:239:28)
 ----- post-test output end -----
-quota fails closed when the ledger read errors ... ok (1ms)
+quota fails closed when the ledger read errors ... ok (2ms)
 quota fails closed when the ledger write errors ...
 ------- post-test output -------
 [rateLimit] fn: metering unavailable, refusing Error: ledger write down
-    at Object.record (file:///home/user/frisfocusios/backend/functions/_shared/rateLimit_test.ts:116:49)
-    at consumeQuota (file:///home/user/frisfocusios/backend/functions/_shared/rateLimit.ts:124:16)
-    at async file:///home/user/frisfocusios/backend/functions/_shared/rateLimit_test.ts:132:15
+    at Object.record (file:///Users/jordanfrisby/frisfocusios/backend/functions/_shared/rateLimit_test.ts:116:49)
+    at consumeQuota (file:///Users/jordanfrisby/frisfocusios/backend/functions/_shared/rateLimit.ts:124:16)
+    at async file:///Users/jordanfrisby/frisfocusios/backend/functions/_shared/rateLimit_test.ts:132:15
     at async innerWrapped (ext:cli/40_test.js:300:5)
     at async exitSanitizer (ext:cli/40_test.js:201:27)
     at async outerWrapped (ext:cli/40_test.js:239:22)
 ----- post-test output end -----
-quota fails closed when the ledger write errors ... ok (285µs)
+quota fails closed when the ledger write errors ... ok (317µs)
 quota fails closed when the ledger cannot even be built ...
 ------- post-test output -------
 [rateLimit] fn: metering unavailable, refusing Error: supabaseUrl is required.
     at ve (https://esm.sh/@supabase/supabase-js@2.121.0/denonext/supabase-js.mjs:2:10123)
     at new be (https://esm.sh/@supabase/supabase-js@2.121.0/denonext/supabase-js.mjs:2:10490)
     at Ue (https://esm.sh/@supabase/supabase-js@2.121.0/denonext/supabase-js.mjs:2:14365)
-    at createAdminClient (file:///home/user/frisfocusios/backend/functions/_shared/auth.ts:73:10)
-    at supabaseLedger (file:///home/user/frisfocusios/backend/functions/_shared/rateLimit.ts:37:17)
-    at consumeQuota (file:///home/user/frisfocusios/backend/functions/_shared/rateLimit.ts:89:28)
-    at file:///home/user/frisfocusios/backend/functions/_shared/rateLimit_test.ts:143:23
+    at createAdminClient (file:///Users/jordanfrisby/frisfocusios/backend/functions/_shared/auth.ts:73:10)
+    at supabaseLedger (file:///Users/jordanfrisby/frisfocusios/backend/functions/_shared/rateLimit.ts:37:17)
+    at consumeQuota (file:///Users/jordanfrisby/frisfocusios/backend/functions/_shared/rateLimit.ts:89:28)
+    at file:///Users/jordanfrisby/frisfocusios/backend/functions/_shared/rateLimit_test.ts:143:23
     at innerWrapped (ext:cli/40_test.js:300:11)
     at exitSanitizer (ext:cli/40_test.js:201:33)
     at outerWrapped (ext:cli/40_test.js:239:28)
 ----- post-test output end -----
-quota fails closed when the ledger cannot even be built ... ok (752µs)
+quota fails closed when the ledger cannot even be built ... ok (815µs)
 quota fails closed: quotaResponse gives a friendly 503, and the gated model call never runs ...
 ------- post-test output -------
 [rateLimit] fn: metering unavailable, refusing Error: ledger read down
-    at Object.recent (file:///home/user/frisfocusios/backend/functions/_shared/rateLimit_test.ts:111:48)
-    at consumeQuota (file:///home/user/frisfocusios/backend/functions/_shared/rateLimit.ts:93:29)
-    at file:///home/user/frisfocusios/backend/functions/_shared/rateLimit_test.ts:156:23
+    at Object.recent (file:///Users/jordanfrisby/frisfocusios/backend/functions/_shared/rateLimit_test.ts:111:48)
+    at consumeQuota (file:///Users/jordanfrisby/frisfocusios/backend/functions/_shared/rateLimit.ts:93:29)
+    at file:///Users/jordanfrisby/frisfocusios/backend/functions/_shared/rateLimit_test.ts:156:23
     at innerWrapped (ext:cli/40_test.js:300:11)
     at exitSanitizer (ext:cli/40_test.js:201:33)
     at outerWrapped (ext:cli/40_test.js:239:28)
 ----- post-test output end -----
-quota fails closed: quotaResponse gives a friendly 503, and the gated model call never runs ... ok (5ms)
+quota fails closed: quotaResponse gives a friendly 503, and the gated model call never runs ... ok (8ms)
 
-ok | 4 passed | 0 failed | 17 filtered out (213ms)
+ok | 4 passed | 0 failed | 17 filtered out (156ms)
 

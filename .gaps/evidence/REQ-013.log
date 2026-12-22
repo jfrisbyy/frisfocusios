@@ -2,10 +2,10 @@
 gap: REQ-013
 command: bash scripts/verify/deno.sh delete-account 'partial failure'
 command_sha256: 04b6f634684f908200d2fa1b814aacfe0ab73d5239bb319078351a7631482582
-commit: a5430670efd799a19f926c6b760f336b1883d40b
-tree: 47a0dafaedee634137d730fb8a4d058a8f44a843
-started: 2026-12-21T19:40:04+00:00
-finished: 2026-12-21T19:40:04+00:00
+commit: f25aaf160068464d9e35fa8421c0581757b97866
+tree: 203ac7c270cb60229de798e937705a9fc072226f
+started: 2026-12-22T14:20:30+00:00
+finished: 2026-12-22T14:20:31+00:00
 exit_code: 0
 timed_out: false
 --- output ---
@@ -13,41 +13,41 @@ running 2 tests from ./backend/functions/delete-account/index_test.ts
 delete-account partial failure: lists the failed steps, keeps the profile, re-run finishes ...
 ------- post-test output -------
 delete-account step failed [owned circles]: Error: injected fault on select circles
-    at FakeDb.enter (file:///home/user/frisfocusios/backend/functions/delete-account/fakes_test.ts:232:50)
-    at FakeDb.select (file:///home/user/frisfocusios/backend/functions/delete-account/fakes_test.ts:238:12)
-    at file:///home/user/frisfocusios/backend/functions/delete-account/index.ts:130:35
-    at step (file:///home/user/frisfocusios/backend/functions/delete-account/index.ts:101:13)
-    at deleteAccount (file:///home/user/frisfocusios/backend/functions/delete-account/index.ts:129:9)
-    at async handle (file:///home/user/frisfocusios/backend/functions/delete-account/index.ts:335:20)
-    at async file:///home/user/frisfocusios/backend/functions/delete-account/index_test.ts:231:15
+    at FakeDb.enter (file:///Users/jordanfrisby/frisfocusios/backend/functions/delete-account/fakes_test.ts:232:50)
+    at FakeDb.select (file:///Users/jordanfrisby/frisfocusios/backend/functions/delete-account/fakes_test.ts:238:12)
+    at file:///Users/jordanfrisby/frisfocusios/backend/functions/delete-account/index.ts:130:35
+    at step (file:///Users/jordanfrisby/frisfocusios/backend/functions/delete-account/index.ts:101:13)
+    at deleteAccount (file:///Users/jordanfrisby/frisfocusios/backend/functions/delete-account/index.ts:129:9)
+    at async handle (file:///Users/jordanfrisby/frisfocusios/backend/functions/delete-account/index.ts:335:20)
+    at async file:///Users/jordanfrisby/frisfocusios/backend/functions/delete-account/index_test.ts:231:15
     at async innerWrapped (ext:cli/40_test.js:300:5)
     at async exitSanitizer (ext:cli/40_test.js:201:27)
     at async outerWrapped (ext:cli/40_test.js:239:22)
 delete-account step failed [mutes]: Error: injected fault on delete mutes
-    at FakeDb.enter (file:///home/user/frisfocusios/backend/functions/delete-account/fakes_test.ts:232:50)
-    at FakeDb.delete (file:///home/user/frisfocusios/backend/functions/delete-account/fakes_test.ts:251:12)
-    at file:///home/user/frisfocusios/backend/functions/delete-account/index.ts:189:20
-    at step (file:///home/user/frisfocusios/backend/functions/delete-account/index.ts:101:13)
-    at deleteAccount (file:///home/user/frisfocusios/backend/functions/delete-account/index.ts:188:9)
-    at async handle (file:///home/user/frisfocusios/backend/functions/delete-account/index.ts:335:20)
-    at async file:///home/user/frisfocusios/backend/functions/delete-account/index_test.ts:231:15
+    at FakeDb.enter (file:///Users/jordanfrisby/frisfocusios/backend/functions/delete-account/fakes_test.ts:232:50)
+    at FakeDb.delete (file:///Users/jordanfrisby/frisfocusios/backend/functions/delete-account/fakes_test.ts:251:12)
+    at file:///Users/jordanfrisby/frisfocusios/backend/functions/delete-account/index.ts:189:20
+    at step (file:///Users/jordanfrisby/frisfocusios/backend/functions/delete-account/index.ts:101:13)
+    at deleteAccount (file:///Users/jordanfrisby/frisfocusios/backend/functions/delete-account/index.ts:188:9)
+    at async handle (file:///Users/jordanfrisby/frisfocusios/backend/functions/delete-account/index.ts:335:20)
+    at async file:///Users/jordanfrisby/frisfocusios/backend/functions/delete-account/index_test.ts:231:15
     at async innerWrapped (ext:cli/40_test.js:300:5)
     at async exitSanitizer (ext:cli/40_test.js:201:27)
     at async outerWrapped (ext:cli/40_test.js:239:22)
 delete-account step failed [storage stories]: Error: injected storage fault on stories
-    at FakeStorage.remove (file:///home/user/frisfocusios/backend/functions/delete-account/fakes_test.ts:327:56)
-    at removePaths (file:///home/user/frisfocusios/backend/functions/delete-account/index.ts:297:19)
-    at clearFolder (file:///home/user/frisfocusios/backend/functions/delete-account/index.ts:316:11)
-    at async step (file:///home/user/frisfocusios/backend/functions/delete-account/index.ts:101:7)
-    at async deleteAccount (file:///home/user/frisfocusios/backend/functions/delete-account/index.ts:278:5)
-    at async handle (file:///home/user/frisfocusios/backend/functions/delete-account/index.ts:335:20)
-    at async file:///home/user/frisfocusios/backend/functions/delete-account/index_test.ts:231:15
+    at FakeStorage.remove (file:///Users/jordanfrisby/frisfocusios/backend/functions/delete-account/fakes_test.ts:327:56)
+    at removePaths (file:///Users/jordanfrisby/frisfocusios/backend/functions/delete-account/index.ts:297:19)
+    at clearFolder (file:///Users/jordanfrisby/frisfocusios/backend/functions/delete-account/index.ts:316:11)
+    at async step (file:///Users/jordanfrisby/frisfocusios/backend/functions/delete-account/index.ts:101:7)
+    at async deleteAccount (file:///Users/jordanfrisby/frisfocusios/backend/functions/delete-account/index.ts:278:5)
+    at async handle (file:///Users/jordanfrisby/frisfocusios/backend/functions/delete-account/index.ts:335:20)
+    at async file:///Users/jordanfrisby/frisfocusios/backend/functions/delete-account/index_test.ts:231:15
     at async innerWrapped (ext:cli/40_test.js:300:5)
     at async exitSanitizer (ext:cli/40_test.js:201:27)
     at async outerWrapped (ext:cli/40_test.js:239:22)
 ----- post-test output end -----
-delete-account partial failure: lists the failed steps, keeps the profile, re-run finishes ... ok (47ms)
-delete-account partial failure: Supabase errors returned in the result are failures ... ok (349µs)
+delete-account partial failure: lists the failed steps, keeps the profile, re-run finishes ... ok (72ms)
+delete-account partial failure: Supabase errors returned in the result are failures ... ok (759µs)
 
-ok | 2 passed | 0 failed | 5 filtered out (168ms)
+ok | 2 passed | 0 failed | 5 filtered out (193ms)
 

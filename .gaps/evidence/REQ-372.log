@@ -2,65 +2,65 @@
 gap: REQ-372
 command: bash scripts/verify/deno.sh season-setup 'quota limits' && bash scripts/verify/deno.sh task-tune 'quota limits' && bash scripts/verify/deno.sh todays-read 'quota limits'
 command_sha256: c0c103bf0f9c7c44b21eb55e7f63e7508ec2a6717ce260b5d8af8b4888d39c3d
-commit: a5430670efd799a19f926c6b760f336b1883d40b
-tree: 47a0dafaedee634137d730fb8a4d058a8f44a843
-started: 2026-12-21T19:40:38+00:00
-finished: 2026-12-21T19:40:40+00:00
+commit: f25aaf160068464d9e35fa8421c0581757b97866
+tree: 203ac7c270cb60229de798e937705a9fc072226f
+started: 2026-12-22T14:23:48+00:00
+finished: 2026-12-22T14:23:50+00:00
 exit_code: 0
 timed_out: false
 --- output ---
 running 4 tests from ./backend/functions/season-setup/index_test.ts
-quota limits are 80 per hour and 200 per day ... ok (577µs)
-quota limits: call 81 in an hour gets 429 without calling the model ... ok (20ms)
-quota limits: call 201 in a day gets 429 without calling the model ... ok (916µs)
+quota limits are 80 per hour and 200 per day ... ok (1ms)
+quota limits: call 81 in an hour gets 429 without calling the model ... ok (40ms)
+quota limits: call 201 in a day gets 429 without calling the model ... ok (1ms)
 quota limits: an unreadable ledger fails closed with 503 and no model call ...
 ------- output -------
 [rateLimit] season-setup: metering unavailable, refusing Error: db down
-    at Object.recent (file:///home/user/frisfocusios/backend/functions/season-setup/index_test.ts:217:34)
-    at consumeQuota (file:///home/user/frisfocusios/backend/functions/_shared/rateLimit.ts:93:29)
-    at handle (file:///home/user/frisfocusios/backend/functions/season-setup/index.ts:779:25)
-    at async file:///home/user/frisfocusios/backend/functions/season-setup/index_test.ts:220:15
+    at Object.recent (file:///Users/jordanfrisby/frisfocusios/backend/functions/season-setup/index_test.ts:217:34)
+    at consumeQuota (file:///Users/jordanfrisby/frisfocusios/backend/functions/_shared/rateLimit.ts:93:29)
+    at handle (file:///Users/jordanfrisby/frisfocusios/backend/functions/season-setup/index.ts:779:25)
+    at async file:///Users/jordanfrisby/frisfocusios/backend/functions/season-setup/index_test.ts:220:15
     at async innerWrapped (ext:cli/40_test.js:300:5)
     at async exitSanitizer (ext:cli/40_test.js:201:27)
     at async outerWrapped (ext:cli/40_test.js:239:22)
 ----- output end -----
-quota limits: an unreadable ledger fails closed with 503 and no model call ... ok (1ms)
+quota limits: an unreadable ledger fails closed with 503 and no model call ... ok (3ms)
 
-ok | 4 passed | 0 failed | 9 filtered out (29ms)
+ok | 4 passed | 0 failed | 9 filtered out (52ms)
 running 4 tests from ./backend/functions/task-tune/quota_test.ts
-quota limits: task-tune allows 60 per hour and 150 per day ... ok (573µs)
-quota limits: the 61st call in an hour gets 429 and the model is not called ... ok (10ms)
+quota limits: task-tune allows 60 per hour and 150 per day ... ok (807µs)
+quota limits: the 61st call in an hour gets 429 and the model is not called ... ok (18ms)
 quota limits: the 151st call in a day gets 429 and the model is not called ... ok (1ms)
 quota limits: a failing ledger refuses with 503 and the model is not called ...
 ------- post-test output -------
 [rateLimit] task-tune: metering unavailable, refusing Error: db down
-    at Object.recent (file:///home/user/frisfocusios/backend/functions/task-tune/quota_test.ts:95:34)
-    at consumeQuota (file:///home/user/frisfocusios/backend/functions/_shared/rateLimit.ts:93:29)
-    at handle (file:///home/user/frisfocusios/backend/functions/task-tune/index.ts:282:25)
-    at async file:///home/user/frisfocusios/backend/functions/task-tune/quota_test.ts:99:15
+    at Object.recent (file:///Users/jordanfrisby/frisfocusios/backend/functions/task-tune/quota_test.ts:95:34)
+    at consumeQuota (file:///Users/jordanfrisby/frisfocusios/backend/functions/_shared/rateLimit.ts:93:29)
+    at handle (file:///Users/jordanfrisby/frisfocusios/backend/functions/task-tune/index.ts:282:25)
+    at async file:///Users/jordanfrisby/frisfocusios/backend/functions/task-tune/quota_test.ts:99:15
     at async innerWrapped (ext:cli/40_test.js:300:5)
     at async exitSanitizer (ext:cli/40_test.js:201:27)
     at async outerWrapped (ext:cli/40_test.js:239:22)
 ----- post-test output end -----
-quota limits: a failing ledger refuses with 503 and the model is not called ... ok (1ms)
+quota limits: a failing ledger refuses with 503 and the model is not called ... ok (2ms)
 
-ok | 4 passed | 0 failed | 10 filtered out (255ms)
+ok | 4 passed | 0 failed | 10 filtered out (262ms)
 running 4 tests from ./backend/functions/todays-read/index_test.ts
-quota limits are 10 per hour and 30 per day ... ok (557µs)
-quota limits: the 11th call within an hour gets 429 without calling the model ... ok (10ms)
+quota limits are 10 per hour and 30 per day ... ok (997µs)
+quota limits: the 11th call within an hour gets 429 without calling the model ... ok (21ms)
 quota limits: the 31st call within a day gets 429 without calling the model ... ok (2ms)
 quota limits: a failing ledger refuses with 503 and never calls the model ...
 ------- output -------
 [rateLimit] todays-read: metering unavailable, refusing Error: db down
-    at Object.recent (file:///home/user/frisfocusios/backend/functions/todays-read/index_test.ts:175:34)
-    at consumeQuota (file:///home/user/frisfocusios/backend/functions/_shared/rateLimit.ts:93:29)
-    at handle (file:///home/user/frisfocusios/backend/functions/todays-read/index.ts:130:25)
-    at async file:///home/user/frisfocusios/backend/functions/todays-read/index_test.ts:179:15
+    at Object.recent (file:///Users/jordanfrisby/frisfocusios/backend/functions/todays-read/index_test.ts:175:34)
+    at consumeQuota (file:///Users/jordanfrisby/frisfocusios/backend/functions/_shared/rateLimit.ts:93:29)
+    at handle (file:///Users/jordanfrisby/frisfocusios/backend/functions/todays-read/index.ts:130:25)
+    at async file:///Users/jordanfrisby/frisfocusios/backend/functions/todays-read/index_test.ts:179:15
     at async innerWrapped (ext:cli/40_test.js:300:5)
     at async exitSanitizer (ext:cli/40_test.js:201:27)
     at async outerWrapped (ext:cli/40_test.js:239:22)
 ----- output end -----
-quota limits: a failing ledger refuses with 503 and never calls the model ... ok (1ms)
+quota limits: a failing ledger refuses with 503 and never calls the model ... ok (2ms)
 
-ok | 4 passed | 0 failed | 7 filtered out (21ms)
+ok | 4 passed | 0 failed | 7 filtered out (33ms)
 

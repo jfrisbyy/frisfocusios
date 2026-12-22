@@ -2,10 +2,10 @@
 gap: REQ-300
 command: ! grep -rnE 'DirectInboxView|DirectThreadView|sendDirectToFriends' ios-frisfocus/FrisFocus --include=*.swift
 command_sha256: 5c84abdb3f11a0b46eb5b7424ac9b9de96ab7d69e0af02f6d607d472cb9f089a
-commit: 0bc646c367b916478428d84e24ebd524bfdcb49a
-tree: 47a0dafaedee634137d730fb8a4d058a8f44a843
-started: 2026-12-21T19:38:26+00:00
-finished: 2026-12-21T19:38:26+00:00
+commit: f25aaf160068464d9e35fa8421c0581757b97866
+tree: 203ac7c270cb60229de798e937705a9fc072226f
+started: 2026-12-22T14:23:07+00:00
+finished: 2026-12-22T14:23:08+00:00
 exit_code: 0
 timed_out: false
 --- output ---

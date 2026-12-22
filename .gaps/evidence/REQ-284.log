@@ -2,10 +2,10 @@
 gap: REQ-284
 command: bash scripts/verify/sql.sh backend/tests/sql/definer_search_path.sql
 command_sha256: cbc2639e22dccbe72575b9b6285d2535cc16babc8821385de1064b810fc7ded8
-commit: a5430670efd799a19f926c6b760f336b1883d40b
-tree: 47a0dafaedee634137d730fb8a4d058a8f44a843
-started: 2026-12-21T19:40:23+00:00
-finished: 2026-12-21T19:40:25+00:00
+commit: f25aaf160068464d9e35fa8421c0581757b97866
+tree: 203ac7c270cb60229de798e937705a9fc072226f
+started: 2026-12-22T14:22:26+00:00
+finished: 2026-12-22T14:22:31+00:00
 exit_code: 0
 timed_out: false
 --- output ---

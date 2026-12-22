@@ -2,10 +2,10 @@
 gap: REQ-290
 command: y=$(grep -vE '^\s*#' .github/workflows/ios.yml) && echo "$y" | grep -q 'deno test' && echo "$y" | grep -q 'scripts/verify/sql.sh' && echo "$y" | grep -q 'xcodebuild test'
 command_sha256: da355174c2011e8c0b0c74eb8ce0583c663d6b764790d36813a776d1c3b2b145
-commit: 0bc646c367b916478428d84e24ebd524bfdcb49a
-tree: 47a0dafaedee634137d730fb8a4d058a8f44a843
-started: 2026-12-21T19:38:34+00:00
-finished: 2026-12-21T19:38:35+00:00
+commit: f25aaf160068464d9e35fa8421c0581757b97866
+tree: 203ac7c270cb60229de798e937705a9fc072226f
+started: 2026-12-22T14:23:05+00:00
+finished: 2026-12-22T14:23:06+00:00
 exit_code: 0
 timed_out: false
 --- output ---

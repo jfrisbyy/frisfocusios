@@ -422,7 +422,7 @@ struct HomeView: View {
                         profileInitials: profileStore.myProfile?.initials ?? auth.user?.initials ?? "",
                         profilePhotoURL: profileStore.myProfile?.photoURL ?? auth.user?.photoURL,
                         profileDot: friendGraph.hasUnseenRequests,
-                        onCaptureTap: { showCaptureSheet = true }
+                        onCapture: { showCaptureSheet = true }
                     )
                     .ignoresSafeArea(edges: .bottom)
                     .transition(.move(edge: .bottom).combined(with: .opacity))
