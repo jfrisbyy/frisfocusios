@@ -14,6 +14,7 @@ import UIKit
 struct NeedsYouSection: View {
     @Environment(Store.self) private var store
     @Environment(WalkthroughManager.self) private var walkthrough
+    @Environment(AuthManager.self) private var auth
     @Environment(\.openURL) private var openURL
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     /// The "ask for a read" concept lesson, fired once when a read first
@@ -26,6 +27,8 @@ struct NeedsYouSection: View {
     let onQuickAdd: () -> Void
 
     @State private var expanded: Bool = false
+    /// Signed out, the read prompt opens sign-in instead.
+    @State private var showSignIn: Bool = false
 
     private static let visibleCap = 3
 
@@ -42,6 +45,7 @@ struct NeedsYouSection: View {
         }
         .animation(reduceMotion ? nil : .spring(response: 0.4, dampingFraction: 0.85), value: store.rankedNeedsYou)
         .walkthroughLessonSheet($lesson) { walkthrough.markSeen($0); walkthrough.release($0) }
+        .sheet(isPresented: $showSignIn) { ProfileSheetView() }
         .onChange(of: store.canShowReadPrompt) { _, can in
             fireReadLessonIfReady(available: can)
         }
@@ -115,8 +119,13 @@ struct NeedsYouSection: View {
         }
 
         if store.canShowReadPrompt {
-            RestingReadPrompt {
-                Task { await store.generateTodaysRead() }
+            // The read needs an account: signed out, the prompt asks for one.
+            RestingReadPrompt(signedIn: auth.user != nil) {
+                if auth.user == nil {
+                    showSignIn = true
+                } else {
+                    Task { await store.generateTodaysRead() }
+                }
             }
             .padding(.top, 2)
         }
@@ -258,6 +267,8 @@ struct NeedsYouSection: View {
         .foregroundStyle(Theme.textPrimary.opacity(0.45))
         .frame(maxWidth: .infinity, alignment: .center)
         .padding(.top, 2)
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("todaysRead.failed")
     }
 
     // MARK: - Card action handling
@@ -274,6 +285,9 @@ struct NeedsYouSection: View {
             }
         case .open:
             if let url = store.needsYouOpenURL(item) {
+                #if DEBUG
+                HarnessRecorder.shared.recordOpened(url)
+                #endif
                 openURL(url)
             }
         case .notToday:
