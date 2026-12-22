@@ -209,6 +209,7 @@ struct ProposePactView: View {
             sectionEyebrow("THE PACT")
 
             TextField("e.g. Write every day", text: $title)
+                .accessibilityIdentifier("pact.title")
                 .font(.sans(15, weight: .medium))
                 .foregroundStyle(Theme.textPrimary)
                 .tint(Theme.textPrimary)
