@@ -257,7 +257,10 @@ enum NoteFormatting {
                 ))
             }
             // Odd-indexed segments sit between a balanced pair of `**`.
-            let isBold = i % 2 == 1
+            // An unclosed opener (an even part count) leaves the text
+            // after it plain, not bold to the end of the line.
+            let isUnclosedTail = parts.count % 2 == 0 && i == parts.count - 1
+            let isBold = i % 2 == 1 && !isUnclosedTail
             var attrs: [NSAttributedString.Key: Any] = [
                 .font: isBold ? boldFont : font,
                 .foregroundColor: color,
