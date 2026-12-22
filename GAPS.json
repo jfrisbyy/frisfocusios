@@ -3050,6 +3050,21 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-202.log",
       "requirement": "REQ-155"
+    },
+    {
+      "id": "G-203",
+      "title": "Invite link and QR",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN Invite friends WHEN opened THEN share link, QR code and copy link work and carry the person's id"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-203 FrisFocusUITests/FriendsUITests/testInviteLinkAndQR",
+      "owner": "agent",
+      "priority": 203,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-203.log",
+      "requirement": "REQ-156"
     }
   ],
   "vision_sources": [
@@ -5246,9 +5261,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-156 FrisFocusUITests/FriendsUITests/testInviteLinkAndQR",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-156.log"
     },
     {
       "id": "REQ-157",

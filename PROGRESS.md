@@ -529,3 +529,5 @@ Do not stop. Break it into gaps (`python3 .gaps/bin/gaps.py add --requirement RE
 - 2026-12-22T17:12:03+00:00 REQ-385 passed at 8b21402fc5 (Grove rows are participant-only)
 - 2026-12-22T17:36:56+00:00 G-202 passed at b07f9fb0f3 (Find and add by username)
 - 2026-12-22T17:39:38+00:00 REQ-155 passed at b07f9fb0f3 (Find and add by username)
+- 2026-12-22T17:50:18+00:00 G-203 passed at 4896edfe5e (Invite link and QR)
+- 2026-12-22T17:52:30+00:00 REQ-156 passed at 4896edfe5e (Invite link and QR)

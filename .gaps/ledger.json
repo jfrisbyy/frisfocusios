@@ -2019,5 +2019,15 @@
     "requirement": "REQ-343",
     "title": "Setup snapshot lifecycle",
     "verify_command": "bash scripts/verify/ios.sh G-201 FrisFocusTests/SeasonSetupResumeTests/testSnapshotOnlyAfterEngagement FrisFocusTests/SeasonSetupResumeTests/testClearedAtLockIn"
+  },
+  "G-202": {
+    "acceptance_criteria": [
+      "GIVEN Friends WHEN a @username, name or email is searched THEN matches show with Add; none shows 'No one found…'"
+    ],
+    "id": "G-202",
+    "owner": "agent",
+    "requirement": "REQ-155",
+    "title": "Find and add by username",
+    "verify_command": "bash scripts/verify/ios.sh G-202 FrisFocusUITests/FriendsUITests/testSearchAdd"
   }
 }

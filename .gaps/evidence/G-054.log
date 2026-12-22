@@ -2,10 +2,10 @@
 gap: G-054
 command: bash scripts/verify/ios.sh G-054 FrisFocusTests/AgeGateTests/testBirthDateNotStored
 command_sha256: 5961c952accc65c04fdf74f3c7c49a9b368d9eccde22d13c3213a6da211c16e4
-commit: 4696e6a1cfd70c45afb949dd658823436f8b378d
-tree: b0dc86a589e82b28bb0098aa285ea07c530bf347
-started: 2026-12-22T15:57:34+00:00
-finished: 2026-12-22T15:58:32+00:00
+commit: 4896edfe5ed22538f7a3f15c80e22818d0ed176f
+tree: 9d123fca58fdaf851d4a6a277e250f3e2d3aa911
+started: 2026-12-22T17:48:42+00:00
+finished: 2026-12-22T17:49:47+00:00
 exit_code: 0
 timed_out: false
 --- output ---
@@ -15,7 +15,7 @@ Writing result bundle at path:
 Testing started
 passed: FrisFocusTests/AgeGateTests/testBirthDateNotStored
 
-2026-12-22 10:58:29.113 xcodebuild[59543:5406024] [MT] IDETestOperationsObserverDebug: 43.696 elapsed -- Testing started completed.
-2026-12-22 10:58:29.113 xcodebuild[59543:5406024] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
-2026-12-22 10:58:29.113 xcodebuild[59543:5406024] [MT] IDETestOperationsObserverDebug: 43.696 sec, +43.696 sec -- end
+2026-12-22 12:49:43.421 xcodebuild[47757:6285790] [MT] IDETestOperationsObserverDebug: 48.483 elapsed -- Testing started completed.
+2026-12-22 12:49:43.423 xcodebuild[47757:6285790] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 12:49:43.423 xcodebuild[47757:6285790] [MT] IDETestOperationsObserverDebug: 48.483 sec, +48.483 sec -- end
 
