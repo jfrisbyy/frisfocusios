@@ -86,13 +86,23 @@ final class SeasonSetupViewModel {
     private(set) var suggestedOpenEnded: Bool = false
     /// True when the user skipped the conversation into the starter board.
     private(set) var usedStarter: Bool = false
+    /// An answer carried back from a save whose turn had failed; the
+    /// conversation puts it back in the field, ready to send.
+    var restoredAnswer: String?
 
     private var history: [AIMessage] = []
     /// Set on resume: whole days the conversation sat untouched. Sent
     /// once, on the first turn back, then cleared.
     private var pendingPausedDays: Int? = nil
     private var userTurns: Int = 0
-    private let synthesizer = AVSpeechSynthesizer()
+    /// Reads replies aloud when `speakReplies` is on. Behind a small
+    /// protocol so the choice of what is spoken, and when it stops, is
+    /// testable without a speaker.
+    private let synthesizer: SetupReplySpeaking
+
+    init(speaker: SetupReplySpeaking? = nil) {
+        self.synthesizer = speaker ?? SystemReplySpeaker()
+    }
 
     // MARK: - Flow
 
@@ -120,6 +130,7 @@ final class SeasonSetupViewModel {
         teaching = snapshot.teaching
         arcProgress = snapshot.arcProgress
         userTurns = snapshot.userTurns
+        restoredAnswer = snapshot.pendingText
         // Tell the model, once, that time passed. Without it the
         // conversation picks up as though the last answer were seconds
         // old, on a question the person no longer remembers being asked.
@@ -203,7 +214,8 @@ final class SeasonSetupViewModel {
         // save on that whole path: someone who tapped Skip and then spent
         // ten minutes correcting the starter board had nothing on disk,
         // which is exactly the loss this saving exists to prevent.
-        guard userTurns > 0 || usedStarter else { return }
+        // An answer that failed to send counts too: they said it.
+        guard userTurns > 0 || usedStarter || pendingText != nil else { return }
         let stageName: String
         switch stage {
         case .review: stageName = "review"
@@ -227,7 +239,8 @@ final class SeasonSetupViewModel {
             suggestedLengthDays: suggestedLengthDays,
             suggestedEndDate: suggestedEndDate,
             suggestedOpenEnded: suggestedOpenEnded,
-            usedStarter: usedStarter
+            usedStarter: usedStarter,
+            pendingText: pendingText
         )
         SeasonSetupResumeStore.save(snapshot)
     }
@@ -242,7 +255,7 @@ final class SeasonSetupViewModel {
     /// precisely so skipping can be undone, and it cannot undo anything
     /// that has been erased.
     func skipToStarter() {
-        synthesizer.stopSpeaking(at: .immediate)
+        synthesizer.stop()
         draft = RubricDraft.starter()
         usedStarter = true
         suggestedName = nil
@@ -258,7 +271,7 @@ final class SeasonSetupViewModel {
     /// was underway, or opening a fresh one otherwise.
     func returnToGuidedSetup() {
         guard usedStarter else { return }
-        synthesizer.stopSpeaking(at: .immediate)
+        synthesizer.stop()
         usedStarter = false
         draft = nil
         suggestedName = nil
@@ -274,7 +287,7 @@ final class SeasonSetupViewModel {
     /// Called by the conversation view after the crest animation lands.
     func advanceToReview() {
         guard conversationDone, draft != nil else { return }
-        synthesizer.stopSpeaking(at: .immediate)
+        synthesizer.stop()
         stage = .review
         saveProgress()
     }
@@ -304,16 +317,16 @@ final class SeasonSetupViewModel {
 
     /// Freeze the rubric into the Store and land on the closing screen.
     /// After this, daily scoring is local math — no further AI calls.
-    func lockIn(store: Store, name: String, endMode: SeasonEndMode, endDate: Date?) {
+    func lockIn(store: Store, name: String, endMode: SeasonEndMode, endDate: Date?, intention: String? = nil) {
         guard let draft else { return }
         // One-season rule: a cold-start user's provisional season is edited
         // IN PLACE (same id, dates, and log history) rather than replaced,
         // so the conversation never spawns a parallel first season.
         // Everyone else freezes a brand-new season as before.
         if store.currentSeason.isProvisional {
-            store.editProvisionalSeason(from: draft, name: name, endMode: endMode, endDate: endDate)
+            store.editProvisionalSeason(from: draft, name: name, endMode: endMode, endDate: endDate, intention: intention)
         } else {
-            store.startSeason(from: draft, name: name, endMode: endMode, endDate: endDate)
+            store.startSeason(from: draft, name: name, endMode: endMode, endDate: endDate, intention: intention)
         }
         SeasonSetupResumeStore.clear()
         stage = .begins
@@ -403,7 +416,8 @@ final class SeasonSetupViewModel {
                     )
                 }
             }
-            threads = merged
+            // The arc has room for eight areas, and so does a season.
+            threads = Array(merged.prefix(8))
 
             if reply.done == true, let wireRubric = reply.rubric {
                 draft = RubricDraft(wire: wireRubric)
@@ -471,14 +485,64 @@ final class SeasonSetupViewModel {
     // MARK: - Optional TTS
 
     private func speak(_ text: String) {
-        synthesizer.stopSpeaking(at: .immediate)
+        synthesizer.stop()
+        synthesizer.speak(text)
+    }
+
+    func stopSpeaking() {
+        synthesizer.stop()
+    }
+
+    /// The person began to answer (the mic, the keyboard, a pill). A
+    /// question being read aloud stops at once rather than talking over
+    /// them.
+    func personStartedAnswering() {
+        synthesizer.stop()
+    }
+
+    // MARK: - Naming defaults
+
+    /// The name the naming screen opens with: the conversation's
+    /// suggestion, or "New Season" when there is none.
+    var initialSeasonName: String {
+        let suggested = suggestedName?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        return suggested.isEmpty ? "New Season" : suggested
+    }
+
+    /// How the season ends, as read from the conversation: a named date
+    /// ends on that date; anything else stays open until they end it.
+    var initialEndMode: SeasonEndMode {
+        suggestedEndDate != nil ? .date : .openEnded
+    }
+
+    /// The end date the date picker opens on.
+    var initialEndDate: Date {
+        if let suggestedEndDate { return suggestedEndDate }
+        let days = suggestedLengthDays ?? 90
+        return Calendar.current.date(byAdding: .day, value: days, to: Date()) ?? Date()
+    }
+}
+
+/// Something that can read a reply aloud and stop.
+@MainActor
+protocol SetupReplySpeaking: AnyObject {
+    func speak(_ text: String)
+    func stop()
+}
+
+/// The system voice.
+@MainActor
+final class SystemReplySpeaker: SetupReplySpeaking {
+    private let synthesizer = AVSpeechSynthesizer()
+
+    func speak(_ text: String) {
         let utterance = AVSpeechUtterance(string: text)
         utterance.rate = 0.48
         utterance.pitchMultiplier = 0.95
         synthesizer.speak(utterance)
     }
 
-    func stopSpeaking() {
+    func stop() {
         synthesizer.stopSpeaking(at: .immediate)
     }
 }
