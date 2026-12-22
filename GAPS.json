@@ -914,6 +914,21 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-060.log",
       "requirement": "REQ-026"
+    },
+    {
+      "id": "G-061",
+      "title": "Demo seeds a sample life",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN the welcome screen WHEN Explore a demo first is chosen (after the age check) THEN a sample season and social graph appear and a 'Demo — a sample life · Exit' pill stays on Home"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-061 FrisFocusUITests/DemoUITests/testDemoSeeds",
+      "owner": "agent",
+      "priority": 61,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-061.log",
+      "requirement": "REQ-038"
     }
   ],
   "vision_sources": [
@@ -1453,9 +1468,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-038 FrisFocusUITests/DemoUITests/testDemoSeeds",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-038.log"
     },
     {
       "id": "REQ-039",

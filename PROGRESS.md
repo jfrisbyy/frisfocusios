@@ -223,3 +223,5 @@ Do not stop. Break it into gaps (`python3 .gaps/bin/gaps.py add --requirement RE
 - 2026-12-21T23:54:26+00:00 REQ-024 passed at 6c4796a50f (Claim a handle)
 - 2026-12-21T23:59:37+00:00 G-060 passed at 6c4796a50f (Fork is the landing without a season)
 - 2026-12-22T00:02:08+00:00 REQ-026 passed at 6c4796a50f (The fork is the landing for any account without a season)
+- 2026-12-22T00:08:00+00:00 G-061 passed at b227d809d3 (Demo seeds a sample life)
+- 2026-12-22T00:11:31+00:00 REQ-038 passed at b227d809d3 (Demo seeds a sample life)
