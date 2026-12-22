@@ -31,6 +31,9 @@ struct SharedCirclesListView: View {
             Theme.warmWheat.ignoresSafeArea()
             content
         }
+        #if DEBUG
+        .harnessServerProbe()
+        #endif
         .navigationTitle("Circles")
         .navigationBarTitleDisplayMode(.inline)
         .toolbarBackground(Theme.warmWheat, for: .navigationBar)
@@ -146,6 +149,7 @@ struct SharedCirclesListView: View {
                         .clipShape(RoundedRectangle(cornerRadius: 12))
                 }
                 .buttonStyle(.plain)
+                .accessibilityLabel("Decline \(invite.circleName)")
 
                 Button {
                     guard let myId else { return }
@@ -161,6 +165,7 @@ struct SharedCirclesListView: View {
                         .clipShape(RoundedRectangle(cornerRadius: 12))
                 }
                 .buttonStyle(.plain)
+                .accessibilityLabel("Join \(invite.circleName)")
             }
         }
         .padding(14)
@@ -256,7 +261,7 @@ struct SharedCirclesListView: View {
             Image(systemName: hasFriends ? "circle.hexagongrid" : "person.2")
                 .font(.system(size: 30, weight: .light))
                 .foregroundStyle(Theme.textTertiary)
-            Text(hasFriends ? "No circles yet" : "Add a friend first")
+            Text(hasFriends ? "No circles yet — start one with a friend" : "Add a friend first")
                 .font(.serif(19, weight: .medium))
                 .foregroundStyle(Theme.textPrimary)
             Text(hasFriends

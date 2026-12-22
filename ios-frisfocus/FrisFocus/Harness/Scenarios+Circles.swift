@@ -67,7 +67,7 @@ enum HarnessCircleHandlers {
                 guard (c["visibility"] as? String) == "public",
                       !members.contains(where: { s($0["user_id"]) == me }),
                       !testers.contains(s(c["owner_id"])) else { return nil }
-                if let end = StubBackend.str(c["end_date"]), let d = ISO8601DateFormatter().date(from: end), d < Date() { return nil }
+                if let end = StubBackend.str(c["end_date"]), let d = parse(end), d < Date() { return nil }
                 let name = c["name"] as? String ?? ""
                 if !search.isEmpty, !name.lowercased().contains(search) { return nil }
                 return [
@@ -240,6 +240,43 @@ extension HarnessExtraScenarios {
                 let mine = [2, 4, 6].map { ["circle_id": HarnessFixtures.circleId, "task_id": task, "user_id": TestHarness.meId, "completed_on": H.day($0)] as HarnessFixtures.Row }
                 let mayas = [1, 2, 3, 5, 8].map { ["circle_id": HarnessFixtures.circleId, "task_id": task, "user_id": HarnessFixtures.maya.id, "completed_on": H.day($0)] as HarnessFixtures.Row }
                 b.insert("circle_task_completions", mine + mayas)
+            },
+            seedLocal: { HarnessFixtures.seedHome() }
+        ),
+        // Jun's "Long Run" (I'm a member) ended an hour ago.
+        HarnessScenario(
+            name: "circleClosedMember", signedIn: true,
+            seedBackend: { b in
+                H.seedSocial(b)
+                let jun = HarnessFixtures.jun.id
+                b.insert("circles", [H.circle(H.longRunId, owner: jun, name: "Long Run", type: "parallel", daysOld: 15,
+                                              extra: ["timeframe_kind": "time_boxed", "end_date": StubBackend.iso(Date().addingTimeInterval(-3600))])])
+                b.insert("circle_members", [
+                    ["circle_id": H.longRunId, "user_id": jun, "role": "owner"],
+                    ["circle_id": H.longRunId, "user_id": TestHarness.meId, "role": "member"],
+                ])
+                b.insert("circle_tasks", [["circle_id": H.longRunId, "title": "Run 5k", "position": 0]])
+            },
+            seedLocal: { HarnessFixtures.seedHome() }
+        ),
+        // Morning Pages with a history: a number completed, a list set
+        // aside, a presence stretch returned from, and the list again now.
+        HarnessScenario(
+            name: "circleStory", signedIn: true,
+            seedBackend: { b in
+                H.seedSocial(b)
+                let c = HarnessFixtures.circleId, me = TestHarness.meId
+                func at(_ d: Double) -> String { StubBackend.iso(Date().addingTimeInterval(-d * 86_400)) }
+                b.insert("circle_chapters", [
+                    ["circle_id": c, "layers": ["sharedNumber"], "title": "Shared number", "detail": "300 pages",
+                     "outcome": "completed", "started_at": at(40), "ended_at": at(30), "actor_id": me],
+                    ["circle_id": c, "layers": ["sharedList"], "title": "Shared list", "detail": "Write three pages",
+                     "outcome": "set_aside", "started_at": at(30), "ended_at": at(20), "actor_id": me],
+                    ["circle_id": c, "layers": [String](), "title": "Just present", "detail": "Everyone kept their own goals",
+                     "outcome": "returned", "started_at": at(20), "ended_at": at(7), "actor_id": me],
+                    ["circle_id": c, "layers": ["sharedList"], "title": "Back to the list", "detail": "Write three pages",
+                     "outcome": "ongoing", "started_at": at(7), "actor_id": me],
+                ])
             },
             seedLocal: { HarnessFixtures.seedHome() }
         ),

@@ -301,6 +301,8 @@ struct ContentView: View {
                     .environment(store)
                     .onAppear { presentedClosingPactID = pact.id }
             }
+            // A time-boxed circle's window closing gets the same moment.
+            .circleClosingCard()
             // Re-runs on leaving the demo too: the sync services refuse a
             // demo store, so a person who signed in from inside the demo
             // starts syncing only once the sample life is gone.

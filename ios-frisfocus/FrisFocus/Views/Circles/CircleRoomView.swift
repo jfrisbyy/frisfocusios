@@ -78,6 +78,9 @@ struct CircleRoomView: View {
         }
         .navigationBarBackButtonHidden(true)
         .toolbar(.hidden, for: .navigationBar)
+        #if DEBUG
+        .harnessServerProbe()
+        #endif
         .edgeSwipeBack()
         .profileDestination($profileTarget, store: store)
         .walkthroughLessonSheet($lesson) { walkthrough.markSeen($0); walkthrough.release($0) }
@@ -93,6 +96,13 @@ struct CircleRoomView: View {
             await friendService.load(myUserId: myUserId)
             await service.loadJoinRequests(circleId: circleId)
         }
+        #if DEBUG
+        // UI tests: another member acted on the stub server; catch up the
+        // way a realtime change does.
+        .onReceive(NotificationCenter.default.publisher(for: HarnessServerEvents.didChange)) { _ in
+            Task { await service.load(myUserId: myUserId) }
+        }
+        #endif
         .onChange(of: service.circles.map(\.id)) { _, ids in
             if !ids.contains(circleId) { dismiss() }
         }
@@ -105,7 +115,8 @@ struct CircleRoomView: View {
         }
         .confirmationDialog("Delete this circle?", isPresented: $showDeleteConfirm, titleVisibility: .visible) {
             Button("Delete circle", role: .destructive) {
-                Task { await service.deleteCircle(circleId); dismiss() }
+                // Losing the circle from the list dismisses the room (onChange below).
+                Task { await service.deleteCircle(circleId) }
             }
             Button("Cancel", role: .cancel) { }
         } message: {
@@ -113,11 +124,11 @@ struct CircleRoomView: View {
         }
         .confirmationDialog("Leave this circle?", isPresented: $showLeaveConfirm, titleVisibility: .visible) {
             Button("Leave circle", role: .destructive) {
-                Task { await service.leaveCircle(circleId, myUserId: myUserId); dismiss() }
+                Task { await service.leaveCircle(circleId, myUserId: myUserId) }
             }
             Button("Cancel", role: .cancel) { }
         } message: {
-            Text("You'll stop seeing this circle. A member can add you back later.")
+            Text("You'll stop seeing this circle. A member can invite you back later.")
         }
         .alert("Something went wrong", isPresented: $service.showError) {
             Button("OK") { }
@@ -184,6 +195,7 @@ struct CircleRoomView: View {
                 hero(circle)
 
                 VStack(alignment: .leading, spacing: 26) {
+                    CircleGovernanceSection(service: service, circleId: circleId, myUserId: myUserId)
                     switch circle.kind {
                     case .witness:
                         witnessBody(circle)
@@ -480,8 +492,14 @@ struct CircleRoomView: View {
 
     @ViewBuilder
     private func parallelBody(_ circle: SharedCircle) -> some View {
-        yourListSection(circle)
-        circleBoardSection(circle)
+        if let mirrored = store.circle(by: circle.id) {
+            // "The work" (check off, link, add to story; Today/Overall)
+            // and "The circle today", on the server-fed Store mirror.
+            CircleWorkSection(circle: mirrored, isClosed: circle.isClosed())
+        } else {
+            yourListSection(circle)
+            circleBoardSection(circle)
+        }
     }
 
     private func yourListSection(_ circle: SharedCircle) -> some View {
@@ -1008,6 +1026,17 @@ struct CircleRoomView: View {
 
     @ViewBuilder
     private func witnessBody(_ circle: SharedCircle) -> some View {
+        if let mirrored = store.circle(by: circle.id) {
+            // Each member at the tier they share with me (the friend
+            // graph's tiers live on the Store mirror of this circle);
+            // members across a block aren't shown.
+            CirclePresenceSection(circle: mirrored, hiddenMemberIds: Set(circle.hiddenMemberIds.map { socialSync.localId(forRemote: $0) }))
+        } else {
+            witnessFallback(circle)
+        }
+    }
+
+    private func witnessFallback(_ circle: SharedCircle) -> some View {
         VStack(alignment: .leading, spacing: 12) {
             VStack(alignment: .leading, spacing: 3) {
                 sectionEyebrow("IN THE ROOM")
@@ -1483,7 +1512,7 @@ struct CircleRoomView: View {
 
             Text(isOwner
                  ? "You own this circle. Deleting it removes it for everyone."
-                 : "Leaving removes you from this circle. A member can add you back later.")
+                 : "Leaving removes you from this circle. A member can invite you back later.")
                 .font(.sans(11, weight: .regular))
                 .foregroundStyle(Theme.textTertiary)
                 .multilineTextAlignment(.center)

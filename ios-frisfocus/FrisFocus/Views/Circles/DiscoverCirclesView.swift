@@ -71,6 +71,9 @@ struct DiscoverCirclesView: View {
         // (SharedCirclesListView, NotificationRouteHost) already do this;
         // this one was the odd one out.
         .onDisappear { service.stopRealtime() }
+        #if DEBUG
+        .harnessServerProbe()
+        #endif
         .task(id: query) {
             // Debounced server-side search — waits for a typing pause.
             guard let myId else { return }
@@ -366,7 +369,8 @@ struct DiscoverCirclesView: View {
             .padding(.horizontal, 14)
             .padding(.vertical, 9)
             .background(Capsule(style: .continuous).fill(Theme.textPrimary.opacity(0.07)))
-            .accessibilityLabel("Request pending")
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel("Requested \u{2014} waiting for approval")
         } else {
             Button {
                 handleJoin(circle)
