@@ -1,0 +1,21 @@
+# finish-gaps evidence
+gap: G-177
+command: bash scripts/verify/ios.sh G-177 FrisFocusTests/MilestoneNudgeTests/testSingleNudge
+command_sha256: ed8d757da5d2e1841dabea2d977db0ed1e76c6c6f9efd04d5d8b1f536378940a
+commit: 3d0412dcc51f0be44cd6daa4c7e039eda442f641
+tree: 570cd1c39870d113002ce2bc45c79ab7c253b7e3
+started: 2026-12-22T14:55:47+00:00
+finished: 2026-12-22T15:02:05+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/G-177.xcresult
+
+Testing started
+passed: FrisFocusTests/MilestoneNudgeTests/testSingleNudge
+
+2026-12-22 10:02:02.167 xcodebuild[60410:4923344] [MT] IDETestOperationsObserverDebug: 348.950 elapsed -- Testing started completed.
+2026-12-22 10:02:02.167 xcodebuild[60410:4923344] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 10:02:02.167 xcodebuild[60410:4923344] [MT] IDETestOperationsObserverDebug: 348.950 sec, +348.950 sec -- end
+

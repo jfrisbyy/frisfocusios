@@ -1,0 +1,357 @@
+# finish-gaps evidence
+gap: G-176
+command: bash scripts/verify/ios.sh G-176 FrisFocusTests/MilestoneTests/testDeleteKeepsNotes
+command_sha256: e9947b87de964449c275a5e9e7fbcbc6a6bcee276576cd2cd23cf85e6ee9f961
+commit: 3d0412dcc51f0be44cd6daa4c7e039eda442f641
+tree: 570cd1c39870d113002ce2bc45c79ab7c253b7e3
+started: 2026-12-22T14:51:16+00:00
+finished: 2026-12-22T14:54:13+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/G-176.xcresult
+
+error: the following command failed with exit code 0 but produced no further output
+SwiftCompile normal arm64 (in target 'FrisFocus' from project 'FrisFocus')
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Harness/Scenarios+Friends.swift:142:30: warning: call to main actor-isolated static method 'installFriendsHandlers' in a synchronous nonisolated context [#ActorIsolatedCall]
+140 |             seedBackend: { seedFriendsWorld($0, nearYou: false) },
+141 |             seedLocal: { HarnessFixtures.seedHome() },
+142 |             installHandlers: installFriendsHandlers
+    |                              `- warning: call to main actor-isolated static method 'installFriendsHandlers' in a synchronous nonisolated context [#ActorIsolatedCall]
+143 |         ),
+144 |         // `friends`, with Near you on for me and Ren nearby.
+    :
+211 |     )
+212 | 
+213 |     static func installFriendsHandlers(_ b: StubBackend) {
+    |                 `- note: calls to static method 'installFriendsHandlers' from outside of its actor context are implicitly asynchronous
+214 |         HarnessFixtures.installDefaultHandlers(b)
+215 |         HarnessFriendsBackend.install(b)
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Harness/Scenarios+Friends.swift:150:30: warning: call to main actor-isolated static method 'installFriendsHandlers' in a synchronous nonisolated context [#ActorIsolatedCall]
+148 |             seedBackend: { seedFriendsWorld($0, nearYou: true) },
+149 |             seedLocal: { HarnessFixtures.seedHome() },
+150 |             installHandlers: installFriendsHandlers
+    |                              `- warning: call to main actor-isolated static method 'installFriendsHandlers' in a synchronous nonisolated context [#ActorIsolatedCall]
+151 |         ),
+152 |         // Everyone on the app is already my friend: nothing to discover.
+    :
+211 |     )
+212 | 
+213 |     static func installFriendsHandlers(_ b: StubBackend) {
+    |                 `- note: calls to static method 'installFriendsHandlers' from outside of its actor context are implicitly asynchronous
+214 |         HarnessFixtures.installDefaultHandlers(b)
+215 |         HarnessFriendsBackend.install(b)
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Harness/Scenarios+Friends.swift:161:30: warning: call to main actor-isolated static method 'installFriendsHandlers' in a synchronous nonisolated context [#ActorIsolatedCall]
+159 |             },
+160 |             seedLocal: { HarnessFixtures.seedHome() },
+161 |             installHandlers: installFriendsHandlers
+    |                              `- warning: call to main actor-isolated static method 'installFriendsHandlers' in a synchronous nonisolated context [#ActorIsolatedCall]
+162 |         ),
+163 |         // No friends yet; Theo and Nia to suggest, Bo blocked, Tess a test account.
+    :
+211 |     )
+212 | 
+213 |     static func installFriendsHandlers(_ b: StubBackend) {
+    |                 `- note: calls to static method 'installFriendsHandlers' from outside of its actor context are implicitly asynchronous
+214 |         HarnessFixtures.installDefaultHandlers(b)
+215 |         HarnessFriendsBackend.install(b)
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Harness/Scenarios+Friends.swift:176:30: warning: call to main actor-isolated static method 'installFriendsHandlers' in a synchronous nonisolated context [#ActorIsolatedCall]
+174 |             },
+175 |             seedLocal: { HarnessFixtures.seedHome() },
+176 |             installHandlers: installFriendsHandlers
+    |                              `- warning: call to main actor-isolated static method 'installFriendsHandlers' in a synchronous nonisolated context [#ActorIsolatedCall]
+177 |         ),
+178 |         // No friends, and the only other people are blocked or test accounts.
+    :
+211 |     )
+212 | 
+213 |     static func installFriendsHandlers(_ b: StubBackend) {
+    |                 `- note: calls to static method 'installFriendsHandlers' from outside of its actor context are implicitly asynchronous
+214 |         HarnessFixtures.installDefaultHandlers(b)
+215 |         HarnessFriendsBackend.install(b)
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Harness/Scenarios+Friends.swift:190:30: warning: call to main actor-isolated static method 'installFriendsHandlers' in a synchronous nonisolated context [#ActorIsolatedCall]
+188 |             },
+189 |             seedLocal: { HarnessFixtures.seedHome() },
+190 |             installHandlers: installFriendsHandlers
+    |                              `- warning: call to main actor-isolated static method 'installFriendsHandlers' in a synchronous nonisolated context [#ActorIsolatedCall]
+191 |         ),
+192 |     ]
+    :
+211 |     )
+212 | 
+213 |     static func installFriendsHandlers(_ b: StubBackend) {
+    |                 `- note: calls to static method 'installFriendsHandlers' from outside of its actor context are implicitly asynchronous
+214 |         HarnessFixtures.installDefaultHandlers(b)
+215 |         HarnessFriendsBackend.install(b)
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Harness/Scenarios+SeasonSetup.swift:31:30: warning: call to main actor-isolated static method 'installSeasonSetupHandlers' in a synchronous nonisolated context [#ActorIsolatedCall]
+ 29 |             seedBackend: { HarnessFixtures.seedMe($0) },
+ 30 |             seedLocal: { HarnessFixtures.seedOnboardedNoSeason() },
+ 31 |             installHandlers: HarnessFixtures.installSeasonSetupHandlers
+    |                              `- warning: call to main actor-isolated static method 'installSeasonSetupHandlers' in a synchronous nonisolated context [#ActorIsolatedCall]
+ 32 |         ),
+ 33 |         // The fork with a conversation put down three days ago.
+    :
+195 |     }
+196 | 
+197 |     static func installSeasonSetupHandlers(_ b: StubBackend) {
+    |                 `- note: calls to static method 'installSeasonSetupHandlers' from outside of its actor context are implicitly asynchronous
+198 |         installDefaultHandlers(b)
+199 |         let failures = (TestHarness.argument(after: "-FFSetupFail") ?? "")
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Harness/Scenarios+SeasonSetup.swift:42:30: warning: call to main actor-isolated static method 'installSeasonSetupHandlers' in a synchronous nonisolated context [#ActorIsolatedCall]
+ 40 |                 SeasonSetupResumeStore.save(HarnessFixtures.savedSetupSnapshot(daysAgo: 3))
+ 41 |             },
+ 42 |             installHandlers: HarnessFixtures.installSeasonSetupHandlers
+    |                              `- warning: call to main actor-isolated static method 'installSeasonSetupHandlers' in a synchronous nonisolated context [#ActorIsolatedCall]
+ 43 |         ),
+ 44 |         // Home with a live season ("Album Season"): season detail's Next
+    :
+195 |     }
+196 | 
+197 |     static func installSeasonSetupHandlers(_ b: StubBackend) {
+    |                 `- note: calls to static method 'installSeasonSetupHandlers' from outside of its actor context are implicitly asynchronous
+198 |         installDefaultHandlers(b)
+199 |         let failures = (TestHarness.argument(after: "-FFSetupFail") ?? "")
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Harness/Scenarios+SeasonSetup.swift:54:30: warning: call to main actor-isolated static method 'installSeasonSetupHandlers' in a synchronous nonisolated context [#ActorIsolatedCall]
+ 52 |                 HarnessFixtures.quietHome()
+ 53 |             },
+ 54 |             installHandlers: HarnessFixtures.installSeasonSetupHandlers
+    |                              `- warning: call to main actor-isolated static method 'installSeasonSetupHandlers' in a synchronous nonisolated context [#ActorIsolatedCall]
+ 55 |         ),
+ 56 |         // That home with a conversation put down three days ago.
+    :
+195 |     }
+196 | 
+197 |     static func installSeasonSetupHandlers(_ b: StubBackend) {
+    |                 `- note: calls to static method 'installSeasonSetupHandlers' from outside of its actor context are implicitly asynchronous
+198 |         installDefaultHandlers(b)
+199 |         let failures = (TestHarness.argument(after: "-FFSetupFail") ?? "")
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Harness/Scenarios+SeasonSetup.swift:66:30: warning: call to main actor-isolated static method 'installSeasonSetupHandlers' in a synchronous nonisolated context [#ActorIsolatedCall]
+ 64 |                 SeasonSetupResumeStore.save(HarnessFixtures.savedSetupSnapshot(daysAgo: 3))
+ 65 |             },
+ 66 |             installHandlers: HarnessFixtures.installSeasonSetupHandlers
+    |                              `- warning: call to main actor-isolated static method 'installSeasonSetupHandlers' in a synchronous nonisolated context [#ActorIsolatedCall]
+ 67 |         ),
+ 68 |         // The same home, signed out.
+    :
+195 |     }
+196 | 
+197 |     static func installSeasonSetupHandlers(_ b: StubBackend) {
+    |                 `- note: calls to static method 'installSeasonSetupHandlers' from outside of its actor context are implicitly asynchronous
+198 |         installDefaultHandlers(b)
+199 |         let failures = (TestHarness.argument(after: "-FFSetupFail") ?? "")
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Harness/Scenarios+SeasonSetup.swift:76:30: warning: call to main actor-isolated static method 'installSeasonSetupHandlers' in a synchronous nonisolated context [#ActorIsolatedCall]
+ 74 |                 HarnessFixtures.quietHome()
+ 75 |             },
+ 76 |             installHandlers: HarnessFixtures.installSeasonSetupHandlers
+    |                              `- warning: call to main actor-isolated static method 'installSeasonSetupHandlers' in a synchronous nonisolated context [#ActorIsolatedCall]
+ 77 |         ),
+ 78 |         // A provisional season begun today with two of the person's own
+    :
+195 |     }
+196 | 
+197 |     static func installSeasonSetupHandlers(_ b: StubBackend) {
+    |                 `- note: calls to static method 'installSeasonSetupHandlers' from outside of its actor context are implicitly asynchronous
+198 |         installDefaultHandlers(b)
+199 |         let failures = (TestHarness.argument(after: "-FFSetupFail") ?? "")
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Harness/Scenarios+SeasonSetup.swift:85:30: warning: call to main actor-isolated static method 'installSeasonSetupHandlers' in a synchronous nonisolated context [#ActorIsolatedCall]
+ 83 |             seedBackend: { HarnessFixtures.seedMe($0) },
+ 84 |             seedLocal: { HarnessFixtures.seedSetupInvitation() },
+ 85 |             installHandlers: HarnessFixtures.installSeasonSetupHandlers
+    |                              `- warning: call to main actor-isolated static method 'installSeasonSetupHandlers' in a synchronous nonisolated context [#ActorIsolatedCall]
+ 86 |         ),
+ 87 |         // A season that ends when its milestones land, one left to go
+    :
+195 |     }
+196 | 
+197 |     static func installSeasonSetupHandlers(_ b: StubBackend) {
+    |                 `- note: calls to static method 'installSeasonSetupHandlers' from outside of its actor context are implicitly asynchronous
+198 |         installDefaultHandlers(b)
+199 |         let failures = (TestHarness.argument(after: "-FFSetupFail") ?? "")
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Harness/Scenarios+SeasonSetup.swift:94:30: warning: call to main actor-isolated static method 'installSeasonSetupHandlers' in a synchronous nonisolated context [#ActorIsolatedCall]
+ 92 |             seedBackend: { HarnessFixtures.seedMe($0) },
+ 93 |             seedLocal: { HarnessFixtures.seedLastMilestone() },
+ 94 |             installHandlers: HarnessFixtures.installSeasonSetupHandlers
+    |                              `- warning: call to main actor-isolated static method 'installSeasonSetupHandlers' in a synchronous nonisolated context [#ActorIsolatedCall]
+ 95 |         ),
+ 96 |     ]
+    :
+195 |     }
+196 | 
+197 |     static func installSeasonSetupHandlers(_ b: StubBackend) {
+    |                 `- note: calls to static method 'installSeasonSetupHandlers' from outside of its actor context are implicitly asynchronous
+198 |         installDefaultHandlers(b)
+199 |         let failures = (TestHarness.argument(after: "-FFSetupFail") ?? "")
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Models/SeasonSetupModels.swift:583:35: warning: main actor-isolated static property 'defaultDailyGoal' can not be referenced from a nonisolated context
+581 | /// it was not.
+582 | nonisolated struct RubricDraft: Equatable, Codable, Sendable {
+583 |     var dailyTarget: Int = Season.defaultDailyGoal
+    |                                   `- warning: main actor-isolated static property 'defaultDailyGoal' can not be referenced from a nonisolated context
+584 |     var weeklyTarget: Int = Season.defaultWeeklyGoal
+585 |     var categories: [DraftCategory] = []
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Models/Models.swift:1030:16: note: static property declared here
+1028 |     /// and nothing has been chosen yet. Named rather than repeated as
+1029 |     /// literals so "the starting target" is one fact in one place.
+1030 |     static let defaultDailyGoal = 50
+     |                `- note: static property declared here
+1031 |     static let defaultWeeklyGoal = 350
+1032 | }
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Models/SeasonSetupModels.swift:584:36: warning: main actor-isolated static property 'defaultWeeklyGoal' can not be referenced from a nonisolated context
+582 | nonisolated struct RubricDraft: Equatable, Codable, Sendable {
+583 |     var dailyTarget: Int = Season.defaultDailyGoal
+584 |     var weeklyTarget: Int = Season.defaultWeeklyGoal
+    |                                    `- warning: main actor-isolated static property 'defaultWeeklyGoal' can not be referenced from a nonisolated context
+585 |     var categories: [DraftCategory] = []
+586 |     var tasks: [DraftTask] = []
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Models/Models.swift:1031:16: note: static property declared here
+1029 |     /// literals so "the starting target" is one fact in one place.
+1030 |     static let defaultDailyGoal = 50
+1031 |     static let defaultWeeklyGoal = 350
+     |                `- note: static property declared here
+1032 | }
+1033 | 
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Services/FocusSessionController.swift:47:43: warning: main actor-isolated static property 'shared' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 45 |     init(
+ 46 |         store: Store,
+ 47 |         blocking: FocusBlockingService = .shared,
+    |                                           `- warning: main actor-isolated static property 'shared' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 48 |         activity: FocusActivityManager = .shared,
+ 49 |         canopyTotal: Int
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Services/FocusBlockingService.swift:95:16: note: static property declared here
+ 93 | @MainActor
+ 94 | final class FocusBlockingService {
+ 95 |     static let shared: FocusBlockingService = {
+    |                `- note: static property declared here
+ 96 |         #if DEBUG
+ 97 |         if let harness = HarnessScreenTime.installedForUITest() {
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Services/FocusSessionController.swift:48:43: warning: main actor-isolated static property 'shared' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 46 |         store: Store,
+ 47 |         blocking: FocusBlockingService = .shared,
+ 48 |         activity: FocusActivityManager = .shared,
+    |                                           `- warning: main actor-isolated static property 'shared' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 49 |         canopyTotal: Int
+ 50 |     ) {
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Services/FocusActivityManager.swift:69:16: note: static property declared here
+ 67 | @MainActor
+ 68 | final class FocusActivityManager {
+ 69 |     static let shared = FocusActivityManager(publisher: ActivityKitPublisher())
+    |                `- note: static property declared here
+ 70 | 
+ 71 |     private let publisher: FocusActivityPublishing
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Views/Capture/CaptureView.swift:1567:1: warning: '@preconcurrency' on conformance to 'AVCapturePhotoCaptureDelegate' has no effect
+1565 | // MARK: - Photo capture delegate
+1566 | 
+1567 | extension CameraService: @preconcurrency AVCapturePhotoCaptureDelegate {
+     | `- warning: '@preconcurrency' on conformance to 'AVCapturePhotoCaptureDelegate' has no effect
+1568 |     nonisolated func photoOutput(
+1569 |         _ output: AVCapturePhotoOutput,
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Views/Capture/CaptureView.swift:1588:1: warning: '@preconcurrency' on conformance to 'AVCaptureFileOutputRecordingDelegate' has no effect
+1586 | // MARK: - Movie file output delegate
+1587 | 
+1588 | extension CameraService: @preconcurrency AVCaptureFileOutputRecordingDelegate {
+     | `- warning: '@preconcurrency' on conformance to 'AVCaptureFileOutputRecordingDelegate' has no effect
+1589 |     nonisolated func fileOutput(
+1590 |         _ output: AVCaptureFileOutput,
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Store+Rollover.swift:102:41: warning: main actor-isolated static property 'live' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 40 |     var liftLeftoverShield: @MainActor (Store) -> Void
+ 41 | 
+ 42 |     @MainActor static let live = DayRolloverEffects(
+    |                           `- note: static property declared here
+ 43 |         refreshReminders: { $0.schedulePlanReminderRefresh() },
+ 44 |         publishWidget: { WidgetBridge.publish(from: $0) },
+    :
+100 |     init(center: NotificationCenter = .default,
+101 |          clock: @escaping () -> Date = Date.init,
+102 |          effects: DayRolloverEffects = .live) {
+    |                                         `- warning: main actor-isolated static property 'live' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+103 |         self.center = center
+104 |         self.clock = clock
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Store+Rollover.swift:58:76: warning: main actor-isolated static property 'live' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 40 |     var liftLeftoverShield: @MainActor (Store) -> Void
+ 41 | 
+ 42 |     @MainActor static let live = DayRolloverEffects(
+    |                           `- note: static property declared here
+ 43 |         refreshReminders: { $0.schedulePlanReminderRefresh() },
+ 44 |         publishWidget: { WidgetBridge.publish(from: $0) },
+    :
+ 56 |     /// first is a no-op).
+ 57 |     @discardableResult
+ 58 |     func runDayRollover(now: Date = Date(), effects: DayRolloverEffects = .live) -> DayRolloverReport? {
+    |                                                                            `- warning: main actor-isolated static property 'live' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 59 |         let isFirst = UserDefaults.standard.object(forKey: Self.lastRolloverKey) == nil
+ 60 |         let weekMarkerBefore = UserDefaults.standard.object(forKey: Self.weekSweepKey) as? Date
+
+[#ActorIsolatedCall]: <https://docs.swift.org/compiler/documentation/diagnostics/actor-isolated-call>
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocusTests/HarnessTests.swift:90:31: warning: main actor-isolated property 'requests' can not be referenced from a nonisolated autoclosure
+88 |         let rows: [P] = try await supabase.from("profiles").select("id, name").in("id", values: ["b"]).execute().value
+89 |         XCTAssertEqual(rows.map(\.name), ["Ben"])
+90 |         XCTAssertTrue(backend.requests.contains { $0.path == "/rest/v1/profiles" })
+   |                               `- warning: main actor-isolated property 'requests' can not be referenced from a nonisolated autoclosure
+91 |     }
+92 | }
+
+FrisFocus.StubBackend.requests:2:25: note: property declared here
+1 | class StubBackend {
+2 | @MainActor internal var requests: [FrisFocus.StubRequestRecord] { get }}
+  |                         `- note: property declared here
+3 | 
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocusTests/HarnessTests.swift:90:54: warning: main actor-isolated property 'path' can not be referenced from a nonisolated context
+88 |         let rows: [P] = try await supabase.from("profiles").select("id, name").in("id", values: ["b"]).execute().value
+89 |         XCTAssertEqual(rows.map(\.name), ["Ben"])
+90 |         XCTAssertTrue(backend.requests.contains { $0.path == "/rest/v1/profiles" })
+   |                                                      `- warning: main actor-isolated property 'path' can not be referenced from a nonisolated context
+91 |     }
+92 | }
+
+FrisFocus.StubRequestRecord.path:2:25: note: property declared here
+1 | struct StubRequestRecord {
+2 | @MainActor internal let path: String}
+  |                         `- note: property declared here
+3 | 
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocusTests/HarnessTests.swift:82:35: warning: main actor-isolated class property 'shared' cannot be accessed from outside of the actor; this is an error in the Swift 6 language mode
+80 |     /// A Supabase query is answered by the stub, with PostgREST filters applied.
+81 |     func testSupabaseQueriesHitTheStub() async throws {
+82 |         let backend = StubBackend.shared
+   |                                   `- warning: main actor-isolated class property 'shared' cannot be accessed from outside of the actor; this is an error in the Swift 6 language mode
+83 |         backend.setRows("profiles", [
+84 |             ["id": "a", "name": "Ana", "username": "ana"],
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocusTests/HarnessTests.swift:83:17: warning: main actor-isolated instance method 'setRows' cannot be called from outside of the actor; this is an error in the Swift 6 language mode
+81 |     func testSupabaseQueriesHitTheStub() async throws {
+82 |         let backend = StubBackend.shared
+83 |         backend.setRows("profiles", [
+   |                 `- warning: main actor-isolated instance method 'setRows' cannot be called from outside of the actor; this is an error in the Swift 6 language mode
+84 |             ["id": "a", "name": "Ana", "username": "ana"],
+85 |             ["id": "b", "name": "Ben", "username": "ben"],
+Testing started
+passed: FrisFocusTests/MilestoneTests/testDeleteKeepsNotes
+
+2026-12-22 09:54:07.034 xcodebuild[53294:4892688] [MT] IDETestOperationsObserverDebug: 66.148 elapsed -- Testing started completed.
+2026-12-22 09:54:07.034 xcodebuild[53294:4892688] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 09:54:07.034 xcodebuild[53294:4892688] [MT] IDETestOperationsObserverDebug: 66.148 sec, +66.148 sec -- end
+

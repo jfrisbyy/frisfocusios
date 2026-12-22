@@ -2645,6 +2645,36 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-175.log",
       "requirement": "REQ-126"
+    },
+    {
+      "id": "G-176",
+      "title": "Deleting a milestone",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a milestone with credits and linked notes WHEN deleted and confirmed THEN its steps, media and credits are removed and the notes remain; open elsewhere it shows 'This milestone is gone'"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-176 FrisFocusTests/MilestoneTests/testDeleteKeepsNotes",
+      "owner": "agent",
+      "priority": 176,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-176.log",
+      "requirement": "REQ-127"
+    },
+    {
+      "id": "G-177",
+      "title": "Milestone nudge",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a dated, unfinished milestone WHEN nudges refresh THEN one notification is pending at 9 AM on that date; completing or deleting removes it; undated milestones get none"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-177 FrisFocusTests/MilestoneNudgeTests/testSingleNudge",
+      "owner": "agent",
+      "priority": 177,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-177.log",
+      "requirement": "REQ-128"
     }
   ],
   "vision_sources": [
@@ -4435,9 +4465,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-127 FrisFocusTests/MilestoneTests/testDeleteKeepsNotes",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-127.log"
     },
     {
       "id": "REQ-128",
@@ -4449,9 +4479,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-128 FrisFocusTests/MilestoneNudgeTests/testSingleNudge",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-128.log"
     },
     {
       "id": "REQ-129",

@@ -1,0 +1,21 @@
+# finish-gaps evidence
+gap: REQ-128
+command: bash scripts/verify/ios.sh REQ-128 FrisFocusTests/MilestoneNudgeTests/testSingleNudge
+command_sha256: 1bcbc05be43553701e675d85a0bfc081aa8e8f802f6a03ad46f1577e14c250e4
+commit: 3d0412dcc51f0be44cd6daa4c7e039eda442f641
+tree: 570cd1c39870d113002ce2bc45c79ab7c253b7e3
+started: 2026-12-22T15:02:05+00:00
+finished: 2026-12-22T15:04:32+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/REQ-128.xcresult
+
+Testing started
+passed: FrisFocusTests/MilestoneNudgeTests/testSingleNudge
+
+2026-12-22 10:04:29.359 xcodebuild[68861:4957268] [MT] IDETestOperationsObserverDebug: 135.629 elapsed -- Testing started completed.
+2026-12-22 10:04:29.359 xcodebuild[68861:4957268] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 10:04:29.359 xcodebuild[68861:4957268] [MT] IDETestOperationsObserverDebug: 135.629 sec, +135.629 sec -- end
+

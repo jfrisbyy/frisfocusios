@@ -415,3 +415,7 @@ Do not stop. Break it into gaps (`python3 .gaps/bin/gaps.py add --requirement RE
 - 2026-12-22T14:40:41+00:00 REQ-125 passed at 7d498a8bec (Milestone zone)
 - 2026-12-22T14:44:26+00:00 G-175 passed at 7d498a8bec (Milestone detail)
 - 2026-12-22T14:47:13+00:00 REQ-126 passed at 7d498a8bec (Milestone detail)
+- 2026-12-22T14:54:13+00:00 G-176 passed at 3d0412dcc5 (Deleting a milestone)
+- 2026-12-22T14:55:45+00:00 REQ-127 passed at 3d0412dcc5 (Deleting a milestone)
+- 2026-12-22T15:02:05+00:00 G-177 passed at 3d0412dcc5 (Milestone nudge)
+- 2026-12-22T15:04:32+00:00 REQ-128 passed at 3d0412dcc5 (Milestone nudge)
