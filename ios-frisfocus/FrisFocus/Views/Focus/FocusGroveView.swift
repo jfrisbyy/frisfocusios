@@ -40,6 +40,33 @@ struct GroveParticipant: Identifiable {
     let fallenLeafIDs: Set<Int>
 }
 
+extension GroveParticipant {
+    /// The words under a tree. Coarse on purpose: a friend's tree says
+    /// how it looks, never how many leaves fell.
+    var stateCaption: String {
+        if isYou {
+            switch tier {
+            case .full: return "STILL IN"
+            case .thinning: return "STILL IN · A FEW LEAVES"
+            case .sparse: return "STILL IN · WINDED"
+            }
+        }
+        if isWaiting { return "WAITING TO JOIN…" }
+        if isSteppedAway { return "STEPPED AWAY · TAP TO NUDGE" }
+        switch tier {
+        case .full: return "STILL IN"
+        case .thinning: return "STILL IN · THINNING"
+        case .sparse: return "STILL IN · SPARSE"
+        }
+    }
+
+    /// A friend who stepped away or whose tree is thinning can be sent a
+    /// nudge-back cheer.
+    var canNudgeBack: Bool {
+        !isYou && !isWaiting && (isSteppedAway || tier != .full)
+    }
+}
+
 struct FocusGroveView: View {
     let participants: [GroveParticipant]
     let sessionLabel: String
@@ -172,7 +199,7 @@ struct FocusGroveView: View {
                 Text(p.name)
                     .font(.serif(p.isYou ? 14 : 12, weight: .medium))
                     .foregroundStyle(Theme.textPrimary.opacity(p.isYou ? 0.95 : 0.75))
-                Text(stateLabel(for: p))
+                Text(p.stateCaption)
                     .font(.sans(9, weight: .medium))
                     .tracking(1.6)
                     .foregroundStyle(stateColor(for: p).opacity(0.78))
@@ -187,19 +214,6 @@ struct FocusGroveView: View {
             onNudge(p)
         }
         .position(x: size.width * p.xUnit, y: yCenter)
-    }
-
-    private func stateLabel(for p: GroveParticipant) -> String {
-        if p.isYou {
-            switch p.tier {
-            case .full: return "STILL IN"
-            case .thinning: return "STILL IN · A FEW LEAVES"
-            case .sparse: return "STILL IN · WINDED"
-            }
-        }
-        if p.isWaiting { return "WAITING TO JOIN…" }
-        if p.isSteppedAway { return "STEPPED AWAY · TAP TO NUDGE" }
-        return "STILL IN"
     }
 
     private func stateColor(for p: GroveParticipant) -> Color {

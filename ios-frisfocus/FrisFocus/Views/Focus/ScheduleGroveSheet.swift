@@ -20,6 +20,9 @@ struct ScheduleGroveSheet: View {
     @State private var startAt: Date = ScheduleGroveSheet.defaultStart()
     @State private var recurrence: GroveRecurrence = .once
     @State private var label: String = ""
+    /// Days a weekly grove repeats on (Calendar weekdays, 1 = Sunday).
+    /// Empty means the weekday of the start.
+    @State private var weekdays: Set<Int> = []
 
     private let presets: [Int] = [25, 45, 60]
     private let friendCap: Int = 3
@@ -42,6 +45,9 @@ struct ScheduleGroveSheet: View {
                         ForEach(GroveRecurrence.allCases, id: \.self) { r in
                             recurrenceChip(r)
                         }
+                    }
+                    if recurrence == .weekly {
+                        weekdayPicker
                     }
 
                     sectionHeader("Friends (up to \(friendCap))")
@@ -105,6 +111,39 @@ struct ScheduleGroveSheet: View {
     }
 
     // MARK: - Rows
+
+    /// Which days a weekly grove repeats on.
+    @ViewBuilder
+    private var weekdayPicker: some View {
+        let cal = Calendar.current
+        let symbols = cal.veryShortWeekdaySymbols
+        let order = (0..<7).map { (cal.firstWeekday - 1 + $0) % 7 + 1 }
+        let startDay = cal.component(.weekday, from: startAt)
+        HStack(spacing: 6) {
+            ForEach(order, id: \.self) { day in
+                let on = weekdays.isEmpty ? day == startDay : weekdays.contains(day)
+                Button {
+                    UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                    var next = weekdays.isEmpty ? [startDay] : weekdays
+                    if next.contains(day) { next.remove(day) } else { next.insert(day) }
+                    weekdays = next
+                } label: {
+                    Text(symbols[day - 1])
+                        .font(.sans(12, weight: .semibold))
+                        .foregroundStyle(on ? Theme.warmWheat : Theme.textPrimary.opacity(0.75))
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 9)
+                        .background(
+                            RoundedRectangle(cornerRadius: 9, style: .continuous)
+                                .fill(on ? Theme.textPrimary : Theme.warmWheat)
+                        )
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(cal.weekdaySymbols[day - 1])
+                .accessibilityAddTraits(on ? .isSelected : [])
+            }
+        }
+    }
 
     @ViewBuilder
     private func sectionHeader(_ text: String) -> some View {
@@ -210,6 +249,7 @@ struct ScheduleGroveSheet: View {
             plannedDuration: TimeInterval(selectedMinutes * 60),
             startAt: startAt,
             recurrence: recurrence,
+            weekdays: weekdays.sorted(),
             label: trimmed.isEmpty ? nil : trimmed
         )
         dismiss()

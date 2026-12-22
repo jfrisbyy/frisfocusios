@@ -248,9 +248,10 @@ final class SocialSyncService {
         async let c: Void = refreshPacts()
         async let d: Void = refreshCircles()
         async let e: Void = refreshGrove()
+        async let h: Void = refreshScheduledGroves()
         async let f: Void = refreshEvents()
         async let g: Void = refreshMyEngagementHistory()
-        _ = await (a, b, c, d, e, f, g)
+        _ = await (a, b, c, d, e, f, g, h)
     }
 
     /// Batch-resolve profiles into the cache, registering id mappings.

@@ -78,7 +78,7 @@ private nonisolated struct FocusParticipantRow: Codable, Sendable {
     let userId: String
     let state: String
     let leafTier: String
-    let updatedAt: String
+    let updatedAt: String?
     enum CodingKeys: String, CodingKey {
         case state
         case blockId = "block_id"
@@ -272,6 +272,152 @@ extension SocialSyncService {
             } catch {
                 Log.socialSync.error("grove end failed: \(error)")
             }
+        }
+    }
+}
+
+// MARK: - Scheduled groves
+
+private nonisolated struct ScheduledGroveRow: Codable, Sendable {
+    let id: String
+    let hostId: String
+    let label: String?
+    let plannedMinutes: Int
+    let startAt: String
+    let recurrence: String
+    let weekdays: [Int]?
+    enum CodingKeys: String, CodingKey {
+        case id, label, recurrence, weekdays
+        case hostId = "host_id"
+        case plannedMinutes = "planned_minutes"
+        case startAt = "start_at"
+    }
+}
+
+private nonisolated struct ScheduledGroveInviteeRow: Codable, Sendable {
+    let groveId: String
+    let userId: String
+    enum CodingKeys: String, CodingKey {
+        case groveId = "grove_id"
+        case userId = "user_id"
+    }
+}
+
+extension SocialSyncService {
+    /// Store a grove I scheduled on the server (so invitees see it) and
+    /// send each invitee an invite push.
+    nonisolated func scheduledGroveSaved(_ grove: ScheduledGrove) {
+        Task { @MainActor [weak self] in
+            guard let self, let myUserId = self.myUserId else { return }
+            do {
+                try await supabase.from("scheduled_groves").insert(ScheduledGroveRow(
+                    id: grove.id.uuidString,
+                    hostId: myUserId,
+                    label: grove.label,
+                    plannedMinutes: max(1, Int(grove.plannedDuration / 60)),
+                    startAt: SyncDates.iso(grove.startAt),
+                    recurrence: grove.recurrence.rawValue,
+                    weekdays: grove.recurrence == .weekly ? grove.repeatWeekdays : []
+                )).execute()
+                let invitees = grove.friendIds.compactMap { self.remoteId(forLocal: $0) }
+                if !invitees.isEmpty {
+                    try await supabase.from("scheduled_grove_invitees")
+                        .insert(invitees.map { ScheduledGroveInviteeRow(groveId: grove.id.uuidString, userId: $0) })
+                        .execute()
+                }
+                for remote in invitees {
+                    PushService.send(to: remote, kind: .focusInvite, preview: grove.label)
+                }
+            } catch {
+                Log.socialSync.error("scheduled grove save failed: \(error)")
+            }
+        }
+    }
+
+    /// Cancel a grove I host on the server.
+    nonisolated func scheduledGroveRemoved(_ id: UUID) {
+        Task { @MainActor [weak self] in
+            guard let self, let myUserId = self.myUserId else { return }
+            do {
+                try await supabase.from("scheduled_groves")
+                    .delete()
+                    .eq("id", value: id.uuidString)
+                    .eq("host_id", value: myUserId)
+                    .execute()
+            } catch {
+                Log.socialSync.error("scheduled grove cancel failed: \(error)")
+            }
+        }
+    }
+
+    /// Pull the groves I host or was invited to. The server's copy wins;
+    /// a grove I scheduled that hasn't reached the server yet stays.
+    func refreshScheduledGroves() async {
+        guard let store, let myUserId else { return }
+        do {
+            let mine: [ScheduledGroveInviteeRow] = try await supabase
+                .from("scheduled_grove_invitees")
+                .select("grove_id, user_id")
+                .eq("user_id", value: myUserId)
+                .execute()
+                .value
+            let hosted: [ScheduledGroveRow] = try await supabase
+                .from("scheduled_groves")
+                .select("id, host_id, label, planned_minutes, start_at, recurrence, weekdays")
+                .eq("host_id", value: myUserId)
+                .execute()
+                .value
+            var invited: [ScheduledGroveRow] = []
+            let invitedIds = mine.map(\.groveId)
+            if !invitedIds.isEmpty {
+                invited = try await supabase
+                    .from("scheduled_groves")
+                    .select("id, host_id, label, planned_minutes, start_at, recurrence, weekdays")
+                    .in("id", values: invitedIds)
+                    .execute()
+                    .value
+            }
+            let rows = hosted + invited.filter { $0.hostId != myUserId }
+            var invitees: [ScheduledGroveInviteeRow] = []
+            if !rows.isEmpty {
+                invitees = try await supabase
+                    .from("scheduled_grove_invitees")
+                    .select("grove_id, user_id")
+                    .in("grove_id", values: rows.map(\.id))
+                    .execute()
+                    .value
+            }
+            await ensureProfiles(remoteIds: rows.map(\.hostId) + invitees.map(\.userId))
+
+            let server: [ScheduledGrove] = rows.compactMap { row in
+                guard let id = UUID(uuidString: row.id) else { return nil }
+                // The other people coming: the host (if not me) and the
+                // invitees other than me.
+                let others = ([row.hostId] + invitees.filter { $0.groveId == row.id }.map(\.userId))
+                    .filter { $0 != myUserId }
+                return ScheduledGrove(
+                    id: id,
+                    label: row.label,
+                    friendIds: others.map { localId(forRemote: $0) },
+                    plannedDuration: TimeInterval(row.plannedMinutes * 60),
+                    startAt: SyncDates.parse(row.startAt),
+                    recurrence: GroveRecurrence(rawValue: row.recurrence) ?? .once,
+                    weekdays: (row.weekdays ?? []).isEmpty ? nil : row.weekdays,
+                    hostId: localId(forRemote: row.hostId)
+                )
+            }
+            let serverIds = Set(server.map(\.id))
+            let pendingMine = store.scheduledGroves.filter {
+                !serverIds.contains($0.id) && ($0.hostId == nil || $0.hostId == store.currentUserId)
+            }
+            let fresh = server.filter { s in !store.scheduledGroves.contains { $0 == s } }
+            store.scheduledGroves = server + pendingMine
+            store.persistAll()
+            for grove in fresh {
+                await store.armGroveReminders(for: grove)
+            }
+        } catch {
+            Log.socialSync.error("scheduled groves refresh failed: \(error)")
         }
     }
 }

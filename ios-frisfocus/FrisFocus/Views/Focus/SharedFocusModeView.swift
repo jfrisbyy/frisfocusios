@@ -216,69 +216,7 @@ struct SharedFocusModeView: View {
     }
 
     private var groveParticipants: [GroveParticipant] {
-        var out: [GroveParticipant] = []
-
-        let myTier = LeafTier.bucket(leavesFallen: fallenLeafIDs.count)
-        let myThinning: FocusTreeView.ThinningTier = {
-            switch myTier {
-            case .full: return .full
-            case .thinning: return .thinning
-            case .sparse: return .sparse
-            }
-        }()
-        out.append(
-            GroveParticipant(
-                id: store.currentUserId,
-                name: "You",
-                isYou: true,
-                tier: myThinning,
-                isSteppedAway: false,
-                depth: 0,
-                xUnit: 0.50,
-                leafSeed: treeSeed(for: store.currentUserId),
-                fallenLeafIDs: fallenLeafIDs
-            )
-        )
-
-        // Friend slots — limited to 3. Each friend's tree grows from
-        // their own identity seed so it's recognizably theirs.
-        let slots: [(depth: Int, x: CGFloat)] = [
-            (1, 0.18),
-            (1, 0.82),
-            (2, 0.50)
-        ]
-        for (i, fid) in currentFriendIds.prefix(3).enumerated() {
-            guard let friend = store.friends.first(where: { $0.id == fid }) else { continue }
-            let presence = store.focusPresences.first(where: { $0.userId == fid })
-            let tier = presence?.leafTier ?? .full
-            let mapped: FocusTreeView.ThinningTier = {
-                switch tier {
-                case .full: return .full
-                case .thinning: return .thinning
-                case .sparse: return .sparse
-                }
-            }()
-            // No presence row yet, or an explicit `.invited` row, means
-            // they haven't dropped into the grove — show the waiting tree
-            // until their device publishes `inBlock`.
-            let isWaiting = presence == nil || presence?.state == .invited
-            let slot = slots[i]
-            out.append(
-                GroveParticipant(
-                    id: fid,
-                    name: friend.displayName,
-                    isYou: false,
-                    tier: mapped,
-                    isSteppedAway: presence?.state == .steppedAway,
-                    isWaiting: isWaiting,
-                    depth: slot.depth,
-                    xUnit: slot.x,
-                    leafSeed: treeSeed(for: fid),
-                    fallenLeafIDs: []
-                )
-            )
-        }
-        return out
+        store.groveRoster(myFallenLeafIDs: fallenLeafIDs, friendIds: currentFriendIds)
     }
 
     // MARK: - Lifecycle
@@ -347,7 +285,7 @@ struct SharedFocusModeView: View {
         // Stepped-away friends get the nudge composer ("come back in").
         // Everyone else gets a quick, silent cheer that floats over
         // their tree — keeping the grove alive without words.
-        if participant.isSteppedAway {
+        if participant.canNudgeBack {
             nudgeTarget = friend
         } else {
             sendQuickCheer(to: friend)
