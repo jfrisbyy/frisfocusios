@@ -65,7 +65,9 @@ struct GoldenHourWallView: View {
             ReportSheet(
                 reportedUserId: target.reportedUserId,
                 messageId: target.messageId,
-                subjectName: target.subjectName
+                subjectName: target.subjectName,
+                goldenHourPostId: target.goldenHourPostId,
+                circleId: target.circleId
             )
         }
         .confirmationDialog(
@@ -158,7 +160,9 @@ struct GoldenHourWallView: View {
                                 reportTarget = ReportTarget(
                                     reportedUserId: post.userId,
                                     messageId: nil,
-                                    subjectName: circle?.profile(post.userId)?.displayName ?? "this member"
+                                    subjectName: circle?.profile(post.userId)?.displayName ?? "this member",
+                                    goldenHourPostId: post.id,
+                                    circleId: post.circleId
                                 )
                             },
                             onHide: {

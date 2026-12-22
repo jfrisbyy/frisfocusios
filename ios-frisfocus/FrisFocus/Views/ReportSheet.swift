@@ -21,6 +21,8 @@ struct ReportTarget: Identifiable {
     let subjectName: String
     var storyPostId: UUID? = nil
     var storyCommentId: UUID? = nil
+    var goldenHourPostId: UUID? = nil
+    var circleId: UUID? = nil
     /// Optional content snapshot (e.g. the exact cheer text) carried
     /// into the report so review has the content in hand.
     var contextDetails: String? = nil
@@ -36,6 +38,8 @@ struct ReportSheet: View {
     let subjectName: String
     var storyPostId: UUID? = nil
     var storyCommentId: UUID? = nil
+    var goldenHourPostId: UUID? = nil
+    var circleId: UUID? = nil
     /// Optional content snapshot appended to whatever the reporter
     /// writes — used by surfaces (like cheers) whose content has no
     /// dedicated column on the reports table.
@@ -48,7 +52,7 @@ struct ReportSheet: View {
     private let reasons = [
         "Spam",
         "Harassment or bullying",
-        "Inappropriate or explicit content",
+        "Inappropriate or explicit",
         "Impersonation",
         "Something else",
     ]
@@ -56,6 +60,7 @@ struct ReportSheet: View {
     private var subtitle: String {
         if storyCommentId != nil { return "Report this comment from \(subjectName)" }
         if storyPostId != nil { return "Report this story from \(subjectName)" }
+        if goldenHourPostId != nil { return "Report this Golden Hour post from \(subjectName)" }
         return messageId != nil ? "Report this proof from \(subjectName)" : "Report \(subjectName)"
     }
 
@@ -164,6 +169,7 @@ struct ReportSheet: View {
                 .tracking(1.5)
                 .foregroundStyle(Theme.textPrimary.opacity(0.5))
             TextField("A short note for whoever reviews this…", text: $details, axis: .vertical)
+                .accessibilityIdentifier("report.note")
                 .font(.sans(15, weight: .regular))
                 .foregroundStyle(Theme.textPrimary)
                 .lineLimit(3...6)
@@ -212,6 +218,8 @@ struct ReportSheet: View {
             messageId: messageId,
             storyPostId: storyPostId,
             storyCommentId: storyCommentId,
+            goldenHourPostId: goldenHourPostId,
+            circleId: circleId,
             reason: reason,
             details: merged,
             myUserId: myId

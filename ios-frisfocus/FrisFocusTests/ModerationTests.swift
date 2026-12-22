@@ -159,4 +159,56 @@ final class ModerationTests: StubTestCase {
         social.stop()
         social2.stop()
     }
+
+    // MARK: REQ-246
+
+    /// Each kind of thing that can be reported lands as an open row that
+    /// names it, with the reason and the (trimmed) note; a blank note is
+    /// no note.
+    func testReportTargets() async throws {
+        signIn()
+        f.seedMe(backend)
+        f.seedFriends(backend)
+        let me = TestHarness.meId
+        let moderation = ModerationService()
+        let message = UUID(), post = UUID(), comment = UUID(), golden = UUID(), circle = UUID()
+
+        var ok = await moderation.report(reportedUserId: f.maya.id, messageId: nil, reason: "Harassment or bullying",
+                                         details: "  keeps messaging me \n", myUserId: me)
+        XCTAssertTrue(ok)
+        ok = await moderation.report(reportedUserId: f.maya.id, messageId: message, reason: "Spam", details: "   ", myUserId: me)
+        XCTAssertTrue(ok)
+        ok = await moderation.report(reportedUserId: f.maya.id, messageId: nil, storyPostId: post,
+                                     reason: "Inappropriate or explicit", details: nil, myUserId: me)
+        XCTAssertTrue(ok)
+        ok = await moderation.report(reportedUserId: f.maya.id, messageId: nil, storyPostId: post, storyCommentId: comment,
+                                     reason: "Impersonation", details: nil, myUserId: me)
+        XCTAssertTrue(ok)
+        ok = await moderation.report(reportedUserId: f.maya.id, messageId: nil, goldenHourPostId: golden, circleId: circle,
+                                     reason: "Something else", details: "off topic", myUserId: me)
+        XCTAssertTrue(ok)
+        ok = await moderation.report(reportedUserId: f.maya.id, messageId: nil, reason: "Spam",
+                                     details: "Cheer: \"nope\"", myUserId: me)
+        XCTAssertTrue(ok)
+
+        let rows = backend.rows("reports")
+        XCTAssertEqual(rows.count, 6)
+        XCTAssertTrue(rows.allSatisfy { $0["status"] as? String == "open" }, "every report starts open")
+        XCTAssertTrue(rows.allSatisfy { $0["reporter_id"] as? String == me && $0["reported_user_id"] as? String == f.maya.id })
+        func row(_ reason: String, _ details: String? = nil) -> [String: Any]? {
+            rows.first { $0["reason"] as? String == reason && (details == nil || $0["details"] as? String == details) }
+        }
+        XCTAssertEqual(row("Harassment or bullying")?["details"] as? String, "keeps messaging me")
+        let proof = rows.first { ($0["message_id"] as? String)?.lowercased() == message.uuidString.lowercased() }
+        XCTAssertNotNil(proof, "the proof report names the message")
+        XCTAssertNil(proof?["details"] as? String, "a blank note is not stored")
+        XCTAssertEqual((row("Inappropriate or explicit")?["story_post_id"] as? String)?.lowercased(), post.uuidString.lowercased())
+        let commentRow = row("Impersonation")
+        XCTAssertEqual((commentRow?["story_comment_id"] as? String)?.lowercased(), comment.uuidString.lowercased())
+        let goldenRow = row("Something else")
+        XCTAssertEqual((goldenRow?["golden_hour_post_id"] as? String)?.lowercased(), golden.uuidString.lowercased())
+        XCTAssertEqual((goldenRow?["circle_id"] as? String)?.lowercased(), circle.uuidString.lowercased())
+        XCTAssertEqual(goldenRow?["details"] as? String, "off topic")
+        XCTAssertEqual(row("Spam", "Cheer: \"nope\"")?["details"] as? String, "Cheer: \"nope\"")
+    }
 }
