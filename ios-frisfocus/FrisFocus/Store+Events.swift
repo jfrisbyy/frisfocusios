@@ -14,7 +14,23 @@ import CryptoKit
 import Foundation
 import UserNotifications
 
+/// Where circle-event reminders are scheduled: the system's notification
+/// center in the app; tests (and the UI harness) swap in a stand-in.
+@MainActor
+enum EventReminders {
+    static var center: NotificationScheduling = UNUserNotificationCenter.current()
+}
+
 extension Store {
+    /// The wall clock the event rules read (a fixed clock under the
+    /// DEBUG harness, so the check-in window and repeats are testable).
+    var eventsNow: Date {
+        #if DEBUG
+        if let fixed = HarnessClock.now { return fixed }
+        #endif
+        return Date()
+    }
+
     // MARK: - Queries
 
     /// Every event in a circle, sorted soonest-first.
@@ -119,7 +135,9 @@ extension Store {
 
     /// Remove an event and everything attached to it (RSVPs, check-ins).
     /// Event proofs already posted to the circle story are left in place.
-    func deleteEvent(_ eventId: UUID) {
+    @discardableResult
+    func deleteEvent(_ eventId: UUID) -> Bool {
+        guard let event = event(by: eventId), canManageEvent(event) else { return false }
         circleEvents.removeAll { $0.id == eventId }
         eventRSVPs.removeAll { $0.eventId == eventId }
         eventCheckIns.removeAll { $0.eventId == eventId }
@@ -127,6 +145,7 @@ extension Store {
         clearEventCreatePending(eventId)
         persistAll()
         social?.eventDeleted(eventId)
+        return true
     }
 
     /// True when the current user may edit/delete an event — the
@@ -202,12 +221,16 @@ extension Store {
     /// Stamp the current user present at an event. Idempotent within the
     /// presence window. Allowed from one hour before the start through
     /// the event's effective end (see `CircleEvent.isCheckInOpen`).
-    func checkIn(eventId: UUID) {
-        guard !isCheckedIn(eventId: eventId) else { return }
-        let stamp = EventCheckIn(eventId: eventId, memberId: currentUserId)
+    @discardableResult
+    func checkIn(eventId: UUID, now: Date? = nil) -> Bool {
+        let now = now ?? eventsNow
+        guard let event = event(by: eventId), event.isCheckInOpen(at: now) else { return false }
+        guard !isCheckedIn(eventId: eventId, now: now) else { return true }
+        let stamp = EventCheckIn(eventId: eventId, memberId: currentUserId, at: now)
         eventCheckIns.append(stamp)
         persistAll()
         social?.eventCheckedIn(stamp)
+        return true
     }
 
     /// True when the current user has EVER checked into the event —
@@ -264,7 +287,8 @@ extension Store {
     /// latest occurrence has ended, honoring the end date / count caps.
     /// Cheap and idempotent — safe to call on load and when opening a
     /// circle.
-    func refreshRecurringEvents(now: Date = Date()) {
+    func refreshRecurringEvents(now: Date? = nil) {
+        let now = now ?? eventsNow
         var added: [CircleEvent] = []
         let bySeries = Dictionary(grouping: circleEvents, by: { $0.seriesId })
         for (_, occurrences) in bySeries {
@@ -275,8 +299,11 @@ extension Store {
             guard latest.isPast(at: now) else { continue }
             let rule = template.repeatRule
             if let cap = rule.endAfterCount, occurrences.count >= cap { continue }
-            guard let nextStart = Self.nextOccurrence(after: latest.startAt, rule: rule, now: now) else { continue }
-            if let end = rule.endDate, nextStart > end { continue }
+            let anchor = occurrences.min(by: { $0.startAt < $1.startAt })?.startAt ?? latest.startAt
+            guard let nextStart = Self.nextOccurrence(after: latest.startAt, anchor: anchor, rule: rule, now: now) else { continue }
+            // The end date is a day: an occurrence on that day still counts.
+            if let end = rule.endDate,
+               nextStart >= Calendar.current.startOfDay(for: end).addingTimeInterval(86_400) { continue }
 
             let duration = latest.endAt.map { $0.timeIntervalSince(latest.startAt) }
             var next = template
@@ -315,13 +342,20 @@ extension Store {
     /// Next start date strictly after `previous`, respecting the rule.
     /// Walks forward so a long-dormant series catches up to the next
     /// future slot rather than scheduling something already past.
-    private static func nextOccurrence(after previous: Date, rule: EventRepeat, now: Date) -> Date? {
+    static func nextOccurrence(after previous: Date, anchor: Date, rule: EventRepeat, now: Date) -> Date? {
         let cal = Calendar.current
         func advance(_ date: Date) -> Date? {
             switch rule.frequency {
             case .none: return nil
             case .daily: return cal.date(byAdding: .day, value: 1, to: date)
-            case .monthly: return cal.date(byAdding: .month, value: 1, to: date)
+            case .monthly:
+                // Counted from the series' first start, so the 31st stays
+                // the 31st (or the month's last day), never drifting to the 28th.
+                for k in 1...1200 {
+                    guard let c = cal.date(byAdding: .month, value: k, to: anchor) else { return nil }
+                    if c > date { return c }
+                }
+                return nil
             case .weekly:
                 // Step a day at a time until we land on a selected weekday.
                 let days = rule.weekdays.isEmpty ? [cal.component(.weekday, from: previous)] : Array(rule.weekdays)
@@ -351,7 +385,8 @@ extension Store {
     /// Schedule a local pre-event reminder for the current user, unless
     /// they declined or the lead time has already passed. Replaces any
     /// existing reminder for the same event.
-    func scheduleReminder(for event: CircleEvent, now: Date = Date()) {
+    func scheduleReminder(for event: CircleEvent, now: Date? = nil) {
+        let now = now ?? eventsNow
         cancelReminder(eventId: event.id)
         guard event.reminderMinutes > 0 else { return }
         guard myRSVPStatus(forEventId: event.id) != .cant else { return }
@@ -365,7 +400,7 @@ extension Store {
             : "in \(event.reminderMinutes) min"
         content.body = "\(event.title) starts \(lead)"
         content.sound = .default
-        content.userInfo = ["route": "circle", "circleId": event.circleId.uuidString]
+        content.userInfo = ["route": "event", "circleId": event.circleId.uuidString, "eventId": event.id.uuidString]
 
         let interval = max(1, fireDate.timeIntervalSince(now))
         let trigger = UNTimeIntervalNotificationTrigger(timeInterval: interval, repeats: false)
@@ -374,14 +409,15 @@ extension Store {
             content: content,
             trigger: trigger
         )
-        UNUserNotificationCenter.current().add(request) { error in
-            if let error { Log.events.error("reminder schedule failed: \(error)") }
+        let center = EventReminders.center
+        Task { @MainActor in
+            do { try await center.add(request) } catch { Log.events.error("reminder schedule failed: \(error)") }
         }
     }
 
     /// Drop any pending reminder for an event.
     func cancelReminder(eventId: UUID) {
-        UNUserNotificationCenter.current()
+        EventReminders.center
             .removePendingNotificationRequests(withIdentifiers: [reminderIdentifier(eventId: eventId)])
     }
 }

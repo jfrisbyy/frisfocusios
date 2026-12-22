@@ -74,6 +74,15 @@ struct NotificationRouteHost: View {
                 RouteFallbackView(message: "This Golden Hour link is no longer valid.") { dismiss() }
             }
 
+        case .event(let eventId):
+            // A planned event (or its reminder) opens that event's page.
+            if let uuid = UUID(uuidString: eventId), store.event(by: uuid) != nil {
+                CircleEventDetailView(eventId: uuid)
+                    .environment(store)
+            } else {
+                RouteFallbackView(message: "This event was removed.") { dismiss() }
+            }
+
         case .milestone(let milestoneId):
             // A target-week nudge lands directly on that milestone's page.
             if let uuid = UUID(uuidString: milestoneId),

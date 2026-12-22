@@ -226,6 +226,12 @@ Deno.test("send-push delivery: payload carries the route for the tap", async () 
   assertEquals(sent[0].payload.aps.alert.title, "Golden Hour · Morning Crew");
 
   sent.length = 0;
+  await handle(post({ recipientId: RECIPIENT, type: "circle_event", circleId: "c-1", eventId: "e-7", preview: "Run" }), deps);
+  assertEquals(sent[0].payload.route, "event");
+  assertEquals(sent[0].payload.eventId, "e-7");
+  assertEquals(sent[0].payload.circleId, "c-1");
+
+  sent.length = 0;
   await handle(post({ recipientId: RECIPIENT, type: "friend_accept" }), deps);
   assertEquals(sent[0].payload.route, "friends");
 });

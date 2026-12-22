@@ -54,6 +54,9 @@ nonisolated struct PushPayload: Encodable, Sendable {
     /// The direct-message row this push is about (proof/note), so the
     /// tap can deep-link straight into the player rather than the inbox.
     let messageId: String?
+    /// The circle event a `circle_event` push is about, so the tap opens
+    /// that event rather than only its circle.
+    var eventId: String? = nil
 }
 
 /// Lenient decode of the function's response — we only fire-and-forget, so
@@ -71,7 +74,8 @@ enum PushService {
         kind: PushKind,
         circleId: String? = nil,
         preview: String? = nil,
-        messageId: String? = nil
+        messageId: String? = nil,
+        eventId: String? = nil
     ) {
         guard !recipientId.isEmpty else { return }
         let payload = PushPayload(
@@ -79,7 +83,8 @@ enum PushService {
             type: kind.rawValue,
             circleId: circleId,
             preview: preview,
-            messageId: messageId
+            messageId: messageId,
+            eventId: eventId
         )
         Task {
             do {

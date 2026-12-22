@@ -306,7 +306,8 @@ extension SocialSyncService {
                                 to: remote,
                                 kind: .circleEvent,
                                 circleId: event.circleId.uuidString,
-                                preview: event.title
+                                preview: event.title,
+                                eventId: event.id.uuidString
                             )
                         }
                     }

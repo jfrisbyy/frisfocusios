@@ -44,6 +44,8 @@ enum DeepLinkRoute: Identifiable, Equatable {
     /// the 5-minute window is live, the ephemeral wall during the hour,
     /// and only the attendance residue after.
     case golden(circleId: String)
+    /// Open one circle event's page (a member planned it, or its reminder).
+    case event(eventId: String)
     /// Open one milestone's page (a target-week nudge was tapped).
     case milestone(milestoneId: String)
     /// A cheer / cheer reaction — the home itself is the destination.
@@ -63,6 +65,7 @@ enum DeepLinkRoute: Identifiable, Equatable {
         case .circles: return "circles"
         case .circle(let circleId): return "circle:\(circleId)"
         case .golden(let circleId): return "golden:\(circleId)"
+        case .event(let eventId): return "event:\(eventId)"
         case .milestone(let milestoneId): return "milestone:\(milestoneId)"
         case .home: return "home"
         case .stories: return "stories"
@@ -89,6 +92,9 @@ enum DeepLinkRoute: Identifiable, Equatable {
         case "golden":
             guard let circleId = userInfo["circleId"] as? String, !circleId.isEmpty else { return nil }
             self = .golden(circleId: circleId)
+        case "event":
+            guard let eventId = userInfo["eventId"] as? String, !eventId.isEmpty else { return nil }
+            self = .event(eventId: eventId)
         case "milestone":
             guard let milestoneId = userInfo["milestoneId"] as? String, !milestoneId.isEmpty else { return nil }
             self = .milestone(milestoneId: milestoneId)

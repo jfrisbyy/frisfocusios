@@ -250,4 +250,24 @@ extension CircleEvent {
     func isCheckInOpen(at now: Date = Date()) -> Bool {
         now >= checkInOpensAt && now <= effectiveEnd
     }
+
+    /// The badge the event wears right now: HAPPENING NOW while it runs,
+    /// STARTING SOON in the hour before; none otherwise.
+    func badge(at now: Date = Date()) -> EventBadge? {
+        if isHappeningNow(at: now) { return .happeningNow }
+        if isCheckInOpen(at: now) { return .startingSoon }
+        return nil
+    }
+}
+
+/// The live tag on an event card / detail header.
+enum EventBadge: Equatable {
+    case happeningNow, startingSoon
+
+    var label: String {
+        switch self {
+        case .happeningNow: return "HAPPENING NOW"
+        case .startingSoon: return "STARTING SOON"
+        }
+    }
 }
