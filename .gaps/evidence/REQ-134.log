@@ -1,0 +1,21 @@
+# finish-gaps evidence
+gap: REQ-134
+command: bash scripts/verify/ios.sh REQ-134 FrisFocusTests/SpeechCaptureTests/testUsesChosenLocale
+command_sha256: 269000da25b07fd166a20716cd409594b5f32e257e087f18997925b3b395c914
+commit: 435d9d6474d75d00d43a2737a861ab2e43718ea3
+tree: b0dc86a589e82b28bb0098aa285ea07c530bf347
+started: 2026-12-22T15:42:22+00:00
+finished: 2026-12-22T15:43:27+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/REQ-134.xcresult
+
+Testing started
+passed: FrisFocusTests/SpeechCaptureTests/testUsesChosenLocale
+
+2026-12-22 10:43:22.821 xcodebuild[35609:5275976] [MT] IDETestOperationsObserverDebug: 40.988 elapsed -- Testing started completed.
+2026-12-22 10:43:22.822 xcodebuild[35609:5275976] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 10:43:22.822 xcodebuild[35609:5275976] [MT] IDETestOperationsObserverDebug: 40.988 sec, +40.988 sec -- end
+

@@ -435,3 +435,7 @@ Do not stop. Break it into gaps (`python3 .gaps/bin/gaps.py add --requirement RE
 - 2026-12-22T15:27:58+00:00 REQ-132 passed at 49e9eb349d (Begin offers the saved conversation)
 - 2026-12-22T15:38:44+00:00 G-185 passed at e5523e20a9 (Conversation surface)
 - 2026-12-22T15:40:51+00:00 REQ-133 passed at e5523e20a9 (Conversation surface)
+- 2026-12-22T15:42:22+00:00 G-186 passed at 435d9d6474 (Voice answers in the chosen language)
+- 2026-12-22T15:43:27+00:00 REQ-134 passed at 435d9d6474 (Voice answers in the chosen language)
+- 2026-12-22T15:45:14+00:00 G-187 passed at 435d9d6474 (Close keeps or discards)
+- 2026-12-22T15:47:01+00:00 REQ-135 passed at 435d9d6474 (Close keeps or discards)

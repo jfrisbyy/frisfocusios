@@ -2795,6 +2795,36 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-185.log",
       "requirement": "REQ-133"
+    },
+    {
+      "id": "G-186",
+      "title": "Voice answers in the chosen language",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a transcription language in Settings → Language WHEN the mic is used THEN speech is transcribed in that locale into an editable transcript"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-186 FrisFocusTests/SpeechCaptureTests/testUsesChosenLocale",
+      "owner": "agent",
+      "priority": 186,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-186.log",
+      "requirement": "REQ-134"
+    },
+    {
+      "id": "G-187",
+      "title": "Close keeps or discards",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN the conversation WHEN Close is tapped THEN Save & exit keeps the snapshot, Discard clears it, Keep going returns"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-187 FrisFocusUITests/SeasonSetupUITests/testCloseOptions",
+      "owner": "agent",
+      "priority": 187,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-187.log",
+      "requirement": "REQ-135"
     }
   ],
   "vision_sources": [
@@ -4683,9 +4713,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-134 FrisFocusTests/SpeechCaptureTests/testUsesChosenLocale",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-134.log"
     },
     {
       "id": "REQ-135",
@@ -4697,9 +4727,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-135 FrisFocusUITests/SeasonSetupUITests/testCloseOptions",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-135.log"
     },
     {
       "id": "REQ-136",

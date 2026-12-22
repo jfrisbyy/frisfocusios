@@ -1849,5 +1849,35 @@
     "requirement": "REQ-132",
     "title": "Begin offers the saved conversation",
     "verify_command": "bash scripts/verify/ios.sh G-184 FrisFocusUITests/SeasonSetupUITests/testBeginWithSave"
+  },
+  "G-185": {
+    "acceptance_criteria": [
+      "GIVEN a reply with threads, a teaching note and answer options WHEN shown THEN the question types out large, thread chips (≤8) appear, the note shows, and tapping a pill sends it"
+    ],
+    "id": "G-185",
+    "owner": "agent",
+    "requirement": "REQ-133",
+    "title": "Conversation surface",
+    "verify_command": "bash scripts/verify/ios.sh G-185 FrisFocusUITests/SeasonSetupUITests/testConversationSurface"
+  },
+  "G-186": {
+    "acceptance_criteria": [
+      "GIVEN a transcription language in Settings → Language WHEN the mic is used THEN speech is transcribed in that locale into an editable transcript"
+    ],
+    "id": "G-186",
+    "owner": "agent",
+    "requirement": "REQ-134",
+    "title": "Voice answers in the chosen language",
+    "verify_command": "bash scripts/verify/ios.sh G-186 FrisFocusTests/SpeechCaptureTests/testUsesChosenLocale"
+  },
+  "G-187": {
+    "acceptance_criteria": [
+      "GIVEN the conversation WHEN Close is tapped THEN Save & exit keeps the snapshot, Discard clears it, Keep going returns"
+    ],
+    "id": "G-187",
+    "owner": "agent",
+    "requirement": "REQ-135",
+    "title": "Close keeps or discards",
+    "verify_command": "bash scripts/verify/ios.sh G-187 FrisFocusUITests/SeasonSetupUITests/testCloseOptions"
   }
 }
