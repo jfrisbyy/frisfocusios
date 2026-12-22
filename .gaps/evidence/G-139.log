@@ -1,0 +1,1468 @@
+# finish-gaps evidence
+gap: G-139
+command: bash scripts/verify/ios.sh G-139 FrisFocusTests/NoteFormattingTests/testRoundTrip
+command_sha256: 39292edead35fa3835ed128899ce2eeefabc4d73b9e787741b47cad5318ba517
+commit: db8a62796f2ae6b3257544b33e94cca353bc1b2d
+tree: 604cde3a7411429b83d9376e110f61397ee14be0
+started: 2026-12-22T04:49:10+00:00
+finished: 2026-12-22T04:53:43+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/G-139.xcresult
+
+error: the following command failed with exit code 0 but produced no further output
+SwiftCompile normal arm64 (in target 'FrisFocus' from project 'FrisFocus')
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Models/SeasonSetupModels.swift:580:35: warning: main actor-isolated static property 'defaultDailyGoal' can not be referenced from a nonisolated context
+578 | /// it was not.
+579 | nonisolated struct RubricDraft: Equatable, Codable, Sendable {
+580 |     var dailyTarget: Int = Season.defaultDailyGoal
+    |                                   `- warning: main actor-isolated static property 'defaultDailyGoal' can not be referenced from a nonisolated context
+581 |     var weeklyTarget: Int = Season.defaultWeeklyGoal
+582 |     var categories: [DraftCategory] = []
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Models/Models.swift:1030:16: note: static property declared here
+1028 |     /// and nothing has been chosen yet. Named rather than repeated as
+1029 |     /// literals so "the starting target" is one fact in one place.
+1030 |     static let defaultDailyGoal = 50
+     |                `- note: static property declared here
+1031 |     static let defaultWeeklyGoal = 350
+1032 | }
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Models/SeasonSetupModels.swift:581:36: warning: main actor-isolated static property 'defaultWeeklyGoal' can not be referenced from a nonisolated context
+579 | nonisolated struct RubricDraft: Equatable, Codable, Sendable {
+580 |     var dailyTarget: Int = Season.defaultDailyGoal
+581 |     var weeklyTarget: Int = Season.defaultWeeklyGoal
+    |                                    `- warning: main actor-isolated static property 'defaultWeeklyGoal' can not be referenced from a nonisolated context
+582 |     var categories: [DraftCategory] = []
+583 |     var tasks: [DraftTask] = []
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Models/Models.swift:1031:16: note: static property declared here
+1029 |     /// literals so "the starting target" is one fact in one place.
+1030 |     static let defaultDailyGoal = 50
+1031 |     static let defaultWeeklyGoal = 350
+     |                `- note: static property declared here
+1032 | }
+1033 | 
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Services/FocusSessionController.swift:47:43: warning: main actor-isolated static property 'shared' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 45 |     init(
+ 46 |         store: Store,
+ 47 |         blocking: FocusBlockingService = .shared,
+    |                                           `- warning: main actor-isolated static property 'shared' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 48 |         activity: FocusActivityManager = .shared,
+ 49 |         canopyTotal: Int
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Services/FocusBlockingService.swift:95:16: note: static property declared here
+ 93 | @MainActor
+ 94 | final class FocusBlockingService {
+ 95 |     static let shared: FocusBlockingService = {
+    |                `- note: static property declared here
+ 96 |         #if DEBUG
+ 97 |         if let harness = HarnessScreenTime.installedForUITest() {
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Services/FocusSessionController.swift:48:43: warning: main actor-isolated static property 'shared' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 46 |         store: Store,
+ 47 |         blocking: FocusBlockingService = .shared,
+ 48 |         activity: FocusActivityManager = .shared,
+    |                                           `- warning: main actor-isolated static property 'shared' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 49 |         canopyTotal: Int
+ 50 |     ) {
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Services/FocusActivityManager.swift:69:16: note: static property declared here
+ 67 | @MainActor
+ 68 | final class FocusActivityManager {
+ 69 |     static let shared = FocusActivityManager(publisher: ActivityKitPublisher())
+    |                `- note: static property declared here
+ 70 | 
+ 71 |     private let publisher: FocusActivityPublishing
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Views/Capture/CaptureView.swift:1567:1: warning: '@preconcurrency' on conformance to 'AVCapturePhotoCaptureDelegate' has no effect
+1565 | // MARK: - Photo capture delegate
+1566 | 
+1567 | extension CameraService: @preconcurrency AVCapturePhotoCaptureDelegate {
+     | `- warning: '@preconcurrency' on conformance to 'AVCapturePhotoCaptureDelegate' has no effect
+1568 |     nonisolated func photoOutput(
+1569 |         _ output: AVCapturePhotoOutput,
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Views/Capture/CaptureView.swift:1588:1: warning: '@preconcurrency' on conformance to 'AVCaptureFileOutputRecordingDelegate' has no effect
+1586 | // MARK: - Movie file output delegate
+1587 | 
+1588 | extension CameraService: @preconcurrency AVCaptureFileOutputRecordingDelegate {
+     | `- warning: '@preconcurrency' on conformance to 'AVCaptureFileOutputRecordingDelegate' has no effect
+1589 |     nonisolated func fileOutput(
+1590 |         _ output: AVCaptureFileOutput,
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Store+Rollover.swift:102:41: warning: main actor-isolated static property 'live' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 40 |     var liftLeftoverShield: @MainActor (Store) -> Void
+ 41 | 
+ 42 |     @MainActor static let live = DayRolloverEffects(
+    |                           `- note: static property declared here
+ 43 |         refreshReminders: { $0.schedulePlanReminderRefresh() },
+ 44 |         publishWidget: { WidgetBridge.publish(from: $0) },
+    :
+100 |     init(center: NotificationCenter = .default,
+101 |          clock: @escaping () -> Date = Date.init,
+102 |          effects: DayRolloverEffects = .live) {
+    |                                         `- warning: main actor-isolated static property 'live' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+103 |         self.center = center
+104 |         self.clock = clock
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Store+Rollover.swift:58:76: warning: main actor-isolated static property 'live' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 40 |     var liftLeftoverShield: @MainActor (Store) -> Void
+ 41 | 
+ 42 |     @MainActor static let live = DayRolloverEffects(
+    |                           `- note: static property declared here
+ 43 |         refreshReminders: { $0.schedulePlanReminderRefresh() },
+ 44 |         publishWidget: { WidgetBridge.publish(from: $0) },
+    :
+ 56 |     /// first is a no-op).
+ 57 |     @discardableResult
+ 58 |     func runDayRollover(now: Date = Date(), effects: DayRolloverEffects = .live) -> DayRolloverReport? {
+    |                                                                            `- warning: main actor-isolated static property 'live' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 59 |         let isFirst = UserDefaults.standard.object(forKey: Self.lastRolloverKey) == nil
+ 60 |         let weekMarkerBefore = UserDefaults.standard.object(forKey: Self.weekSweepKey) as? Date
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Views/Capture/CaptureView.swift:1567:1: warning: '@preconcurrency' on conformance to 'AVCapturePhotoCaptureDelegate' has no effect
+1565 | // MARK: - Photo capture delegate
+1566 | 
+1567 | extension CameraService: @preconcurrency AVCapturePhotoCaptureDelegate {
+     | `- warning: '@preconcurrency' on conformance to 'AVCapturePhotoCaptureDelegate' has no effect
+1568 |     nonisolated func photoOutput(
+1569 |         _ output: AVCapturePhotoOutput,
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Views/Capture/CaptureView.swift:1588:1: warning: '@preconcurrency' on conformance to 'AVCaptureFileOutputRecordingDelegate' has no effect
+1586 | // MARK: - Movie file output delegate
+1587 | 
+1588 | extension CameraService: @preconcurrency AVCaptureFileOutputRecordingDelegate {
+     | `- warning: '@preconcurrency' on conformance to 'AVCaptureFileOutputRecordingDelegate' has no effect
+1589 |     nonisolated func fileOutput(
+1590 |         _ output: AVCaptureFileOutput,
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Views/Capture/CaptureView.swift:735:34: warning: 'copyCGImage(at:actualTime:)' was deprecated in iOS 18.0: Use generateCGImageAsynchronouslyForTime:completionHandler: instead [#DeprecatedDeclaration]
+ 733 |             gen.appliesPreferredTrackTransform = true
+ 734 |             do {
+ 735 |                 let cg = try gen.copyCGImage(at: CMTime(seconds: 0.0, preferredTimescale: 600), actualTime: nil)
+     |                                  `- warning: 'copyCGImage(at:actualTime:)' was deprecated in iOS 18.0: Use generateCGImageAsynchronouslyForTime:completionHandler: instead [#DeprecatedDeclaration]
+ 736 |                 return UIImage(cgImage: cg)
+ 737 |             } catch {
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Views/Capture/CaptureView.swift:1180:21: warning: main actor-isolated property 'movieOutput' can not be referenced from a Sendable closure
+ 961 |     private let sessionQueue = DispatchQueue(label: "frisfocus.camera.session")
+ 962 |     private let photoOutput = AVCapturePhotoOutput()
+ 963 |     private let movieOutput = AVCaptureMovieFileOutput()
+     |                 `- note: property declared here
+ 964 |     private var currentInput: AVCaptureDeviceInput?
+ 965 |     private var pendingCapture: CheckedContinuation<UIImage?, Never>?
+     :
+1178 |         sessionQueue.async { [weak self] in
+1179 |             guard let self else { return }
+1180 |             if self.movieOutput.isRecording {
+     |                     `- warning: main actor-isolated property 'movieOutput' can not be referenced from a Sendable closure
+1181 |                 self.movieOutput.stopRecording()
+1182 |             }
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Views/Capture/CaptureView.swift:1181:22: warning: main actor-isolated property 'movieOutput' can not be referenced from a Sendable closure
+ 961 |     private let sessionQueue = DispatchQueue(label: "frisfocus.camera.session")
+ 962 |     private let photoOutput = AVCapturePhotoOutput()
+ 963 |     private let movieOutput = AVCaptureMovieFileOutput()
+     |                 `- note: property declared here
+ 964 |     private var currentInput: AVCaptureDeviceInput?
+ 965 |     private var pendingCapture: CheckedContinuation<UIImage?, Never>?
+     :
+1179 |             guard let self else { return }
+1180 |             if self.movieOutput.isRecording {
+1181 |                 self.movieOutput.stopRecording()
+     |                      `- warning: main actor-isolated property 'movieOutput' can not be referenced from a Sendable closure
+1182 |             }
+1183 |             if self.session.isRunning { self.session.stopRunning() }
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Views/Capture/CaptureView.swift:1183:21: warning: main actor-isolated property 'session' can not be referenced from a Sendable closure
+ 944 |     }
+ 945 | 
+ 946 |     let session = AVCaptureSession()
+     |         `- note: property declared here
+ 947 |     private(set) var authorization: AuthState = .unknown
+ 948 |     private(set) var isReady: Bool = false
+     :
+1181 |                 self.movieOutput.stopRecording()
+1182 |             }
+1183 |             if self.session.isRunning { self.session.stopRunning() }
+     |                     `- warning: main actor-isolated property 'session' can not be referenced from a Sendable closure
+1184 |         }
+1185 |     }
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Views/Capture/CaptureView.swift:1183:46: warning: main actor-isolated property 'session' can not be referenced from a Sendable closure
+ 944 |     }
+ 945 | 
+ 946 |     let session = AVCaptureSession()
+     |         `- note: property declared here
+ 947 |     private(set) var authorization: AuthState = .unknown
+ 948 |     private(set) var isReady: Bool = false
+     :
+1181 |                 self.movieOutput.stopRecording()
+1182 |             }
+1183 |             if self.session.isRunning { self.session.stopRunning() }
+     |                                              `- warning: main actor-isolated property 'session' can not be referenced from a Sendable closure
+1184 |         }
+1185 |     }
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Views/Capture/CaptureView.swift:1203:21: warning: capture of 'device' with non-Sendable type 'AVCaptureDevice' in a '@Sendable' closure [#SendableClosureCaptures]
+1201 |         sessionQueue.async {
+1202 |             do {
+1203 |                 try device.lockForConfiguration()
+     |                     `- warning: capture of 'device' with non-Sendable type 'AVCaptureDevice' in a '@Sendable' closure [#SendableClosureCaptures]
+1204 |                 device.videoZoomFactor = clamped
+1205 |                 device.unlockForConfiguration()
+
+/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.3.sdk/System/Library/Frameworks/AVFoundation.framework/Headers/AVCaptureDevice.h:134:12: note: class 'AVCaptureDevice' does not conform to the 'Sendable' protocol
+ 132 |  */
+ 133 | API_AVAILABLE(macos(10.7), ios(4.0), macCatalyst(14.0), tvos(17.0), visionos(1.0)) API_UNAVAILABLE(watchos)
+ 134 | @interface AVCaptureDevice : NSObject
+     |            `- note: class 'AVCaptureDevice' does not conform to the 'Sendable' protocol
+ 135 | {
+ 136 | @private
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Views/Capture/CaptureView.swift:21:1: warning: add '@preconcurrency' to suppress 'Sendable'-related warnings from module 'AVFoundation' [#AddPreconcurrencyImport]
+  19 | //
+  20 | 
+  21 | import AVFoundation
+     | `- warning: add '@preconcurrency' to suppress 'Sendable'-related warnings from module 'AVFoundation' [#AddPreconcurrencyImport]
+  22 | import Combine
+  23 | import SwiftUI
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Views/Capture/CaptureView.swift:1216:21: warning: capture of 'device' with non-Sendable type 'AVCaptureDevice' in a '@Sendable' closure [#SendableClosureCaptures]
+1214 |         sessionQueue.async {
+1215 |             do {
+1216 |                 try device.lockForConfiguration()
+     |                     `- warning: capture of 'device' with non-Sendable type 'AVCaptureDevice' in a '@Sendable' closure [#SendableClosureCaptures]
+1217 |                 if device.isFocusPointOfInterestSupported {
+1218 |                     device.focusPointOfInterest = normalized
+
+/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.3.sdk/System/Library/Frameworks/AVFoundation.framework/Headers/AVCaptureDevice.h:134:12: note: class 'AVCaptureDevice' does not conform to the 'Sendable' protocol
+ 132 |  */
+ 133 | API_AVAILABLE(macos(10.7), ios(4.0), macCatalyst(14.0), tvos(17.0), visionos(1.0)) API_UNAVAILABLE(watchos)
+ 134 | @interface AVCaptureDevice : NSObject
+     |            `- note: class 'AVCaptureDevice' does not conform to the 'Sendable' protocol
+ 135 | {
+ 136 | @private
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Views/Capture/CaptureView.swift:1247:36: warning: main actor-isolated property 'currentInput' can not be referenced from a Sendable closure
+ 962 |     private let photoOutput = AVCapturePhotoOutput()
+ 963 |     private let movieOutput = AVCaptureMovieFileOutput()
+ 964 |     private var currentInput: AVCaptureDeviceInput?
+     |                 `- note: property declared here
+ 965 |     private var pendingCapture: CheckedContinuation<UIImage?, Never>?
+ 966 |     private var pendingRecording: ((URL?) -> Void)?
+     :
+1245 |                 // Mirror front-camera stills so the saved photo matches
+1246 |                 // the mirrored viewfinder exactly; back camera stays true.
+1247 |                 let isFront = self.currentInput?.device.position == .front
+     |                                    `- warning: main actor-isolated property 'currentInput' can not be referenced from a Sendable closure
+1248 |                 if let connection = self.photoOutput.connection(with: .video),
+1249 |                    connection.isVideoMirroringSupported {
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Views/Capture/CaptureView.swift:1248:42: warning: main actor-isolated property 'photoOutput' can not be referenced from a Sendable closure
+ 960 | 
+ 961 |     private let sessionQueue = DispatchQueue(label: "frisfocus.camera.session")
+ 962 |     private let photoOutput = AVCapturePhotoOutput()
+     |                 `- note: property declared here
+ 963 |     private let movieOutput = AVCaptureMovieFileOutput()
+ 964 |     private var currentInput: AVCaptureDeviceInput?
+     :
+1246 |                 // the mirrored viewfinder exactly; back camera stays true.
+1247 |                 let isFront = self.currentInput?.device.position == .front
+1248 |                 if let connection = self.photoOutput.connection(with: .video),
+     |                                          `- warning: main actor-isolated property 'photoOutput' can not be referenced from a Sendable closure
+1249 |                    connection.isVideoMirroringSupported {
+1250 |                     connection.automaticallyAdjustsVideoMirroring = false
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Views/Capture/CaptureView.swift:1254:38: warning: main actor-isolated property 'currentInput' can not be referenced from a Sendable closure
+ 962 |     private let photoOutput = AVCapturePhotoOutput()
+ 963 |     private let movieOutput = AVCaptureMovieFileOutput()
+ 964 |     private var currentInput: AVCaptureDeviceInput?
+     |                 `- note: property declared here
+ 965 |     private var pendingCapture: CheckedContinuation<UIImage?, Never>?
+ 966 |     private var pendingRecording: ((URL?) -> Void)?
+     :
+1252 |                 }
+1253 |                 let settings = AVCapturePhotoSettings()
+1254 |                 if let device = self.currentInput?.device,
+     |                                      `- warning: main actor-isolated property 'currentInput' can not be referenced from a Sendable closure
+1255 |                    device.hasFlash,
+1256 |                    self.photoOutput.supportedFlashModes.contains(.on) {
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Views/Capture/CaptureView.swift:1256:25: warning: main actor-isolated property 'photoOutput' can not be referenced from a Sendable closure
+ 960 | 
+ 961 |     private let sessionQueue = DispatchQueue(label: "frisfocus.camera.session")
+ 962 |     private let photoOutput = AVCapturePhotoOutput()
+     |                 `- note: property declared here
+ 963 |     private let movieOutput = AVCaptureMovieFileOutput()
+ 964 |     private var currentInput: AVCaptureDeviceInput?
+     :
+1254 |                 if let device = self.currentInput?.device,
+1255 |                    device.hasFlash,
+1256 |                    self.photoOutput.supportedFlashModes.contains(.on) {
+     |                         `- warning: main actor-isolated property 'photoOutput' can not be referenced from a Sendable closure
+1257 |                     settings.flashMode = self.isFlashOn ? .on : .off
+1258 |                 }
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Views/Capture/CaptureView.swift:1257:47: warning: main actor-isolated property 'isFlashOn' can not be referenced from a Sendable closure
+ 950 |     private(set) var startupFailed: Bool = false
+ 951 |     private(set) var isInterrupted: Bool = false
+ 952 |     private(set) var isFlashOn: Bool = false
+     |                      `- note: property declared here
+ 953 |     private(set) var position: AVCaptureDevice.Position = .back
+ 954 |     private(set) var currentZoom: CGFloat = 1.0
+     :
+1255 |                    device.hasFlash,
+1256 |                    self.photoOutput.supportedFlashModes.contains(.on) {
+1257 |                     settings.flashMode = self.isFlashOn ? .on : .off
+     |                                               `- warning: main actor-isolated property 'isFlashOn' can not be referenced from a Sendable closure
+1258 |                 }
+1259 |                 self.photoOutput.capturePhoto(with: settings, delegate: self)
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Views/Capture/CaptureView.swift:1259:22: warning: main actor-isolated property 'photoOutput' can not be referenced from a Sendable closure
+ 960 | 
+ 961 |     private let sessionQueue = DispatchQueue(label: "frisfocus.camera.session")
+ 962 |     private let photoOutput = AVCapturePhotoOutput()
+     |                 `- note: property declared here
+ 963 |     private let movieOutput = AVCaptureMovieFileOutput()
+ 964 |     private var currentInput: AVCaptureDeviceInput?
+     :
+1257 |                     settings.flashMode = self.isFlashOn ? .on : .off
+1258 |                 }
+1259 |                 self.photoOutput.capturePhoto(with: settings, delegate: self)
+     |                      `- warning: main actor-isolated property 'photoOutput' can not be referenced from a Sendable closure
+1260 |             }
+1261 |         }
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Views/Capture/CaptureView.swift:1312:31: warning: 'isVideoOrientationSupported' was deprecated in iOS 17.0: Use -isVideoRotationAngleSupported: instead [#DeprecatedDeclaration]
+1310 |             self.attachAudioInput()
+1311 |             if let connection = self.movieOutput.connection(with: .video) {
+1312 |                 if connection.isVideoOrientationSupported {
+     |                               `- warning: 'isVideoOrientationSupported' was deprecated in iOS 17.0: Use -isVideoRotationAngleSupported: instead [#DeprecatedDeclaration]
+1313 |                     connection.videoOrientation = .portrait
+1314 |                 }
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Views/Capture/CaptureView.swift:1313:32: warning: 'videoOrientation' was deprecated in iOS 17.0: Use -videoRotationAngle instead [#DeprecatedDeclaration]
+1311 |             if let connection = self.movieOutput.connection(with: .video) {
+1312 |                 if connection.isVideoOrientationSupported {
+1313 |                     connection.videoOrientation = .portrait
+     |                                `- warning: 'videoOrientation' was deprecated in iOS 17.0: Use -videoRotationAngle instead [#DeprecatedDeclaration]
+1314 |                 }
+1315 |                 // Mirror front-camera clips so the recording matches
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Views/Capture/CaptureView.swift:1311:38: warning: main actor-isolated property 'movieOutput' can not be referenced from a Sendable closure
+ 961 |     private let sessionQueue = DispatchQueue(label: "frisfocus.camera.session")
+ 962 |     private let photoOutput = AVCapturePhotoOutput()
+ 963 |     private let movieOutput = AVCaptureMovieFileOutput()
+     |                 `- note: property declared here
+ 964 |     private var currentInput: AVCaptureDeviceInput?
+ 965 |     private var pendingCapture: CheckedContinuation<UIImage?, Never>?
+     :
+1309 |             guard let self else { return }
+1310 |             self.attachAudioInput()
+1311 |             if let connection = self.movieOutput.connection(with: .video) {
+     |                                      `- warning: main actor-isolated property 'movieOutput' can not be referenced from a Sendable closure
+1312 |                 if connection.isVideoOrientationSupported {
+1313 |                     connection.videoOrientation = .portrait
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Views/Capture/CaptureView.swift:1320:55: warning: main actor-isolated property 'currentInput' can not be referenced from a Sendable closure
+ 962 |     private let photoOutput = AVCapturePhotoOutput()
+ 963 |     private let movieOutput = AVCaptureMovieFileOutput()
+ 964 |     private var currentInput: AVCaptureDeviceInput?
+     |                 `- note: property declared here
+ 965 |     private var pendingCapture: CheckedContinuation<UIImage?, Never>?
+ 966 |     private var pendingRecording: ((URL?) -> Void)?
+     :
+1318 |                 if connection.isVideoMirroringSupported {
+1319 |                     connection.automaticallyAdjustsVideoMirroring = false
+1320 |                     connection.isVideoMirrored = self.currentInput?.device.position == .front
+     |                                                       `- warning: main actor-isolated property 'currentInput' can not be referenced from a Sendable closure
+1321 |                 }
+1322 |             }
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Views/Capture/CaptureView.swift:1323:18: warning: main actor-isolated property 'movieOutput' can not be referenced from a Sendable closure
+ 961 |     private let sessionQueue = DispatchQueue(label: "frisfocus.camera.session")
+ 962 |     private let photoOutput = AVCapturePhotoOutput()
+ 963 |     private let movieOutput = AVCaptureMovieFileOutput()
+     |                 `- note: property declared here
+ 964 |     private var currentInput: AVCaptureDeviceInput?
+ 965 |     private var pendingCapture: CheckedContinuation<UIImage?, Never>?
+     :
+1321 |                 }
+1322 |             }
+1323 |             self.movieOutput.startRecording(to: url, recordingDelegate: self)
+     |                  `- warning: main actor-isolated property 'movieOutput' can not be referenced from a Sendable closure
+1324 | 
+1325 |         }
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Views/Capture/CaptureView.swift:1333:31: warning: main actor-isolated property 'session' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 944 |     }
+ 945 | 
+ 946 |     let session = AVCaptureSession()
+     |         `- note: property declared here
+ 947 |     private(set) var authorization: AuthState = .unknown
+ 948 |     private(set) var isReady: Bool = false
+     :
+1331 |     nonisolated private func attachAudioInput() {
+1332 |         guard AVCaptureDevice.authorizationStatus(for: .audio) == .authorized else { return }
+1333 |         let alreadyAttached = session.inputs
+     |                               `- warning: main actor-isolated property 'session' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+1334 |             .compactMap { $0 as? AVCaptureDeviceInput }
+1335 |             .contains { $0.device.hasMediaType(.audio) }
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Views/Capture/CaptureView.swift:1339:9: warning: main actor-isolated property 'session' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 944 |     }
+ 945 | 
+ 946 |     let session = AVCaptureSession()
+     |         `- note: property declared here
+ 947 |     private(set) var authorization: AuthState = .unknown
+ 948 |     private(set) var isReady: Bool = false
+     :
+1337 |               let audioDevice = AVCaptureDevice.default(for: .audio),
+1338 |               let input = try? AVCaptureDeviceInput(device: audioDevice) else { return }
+1339 |         session.beginConfiguration()
+     |         `- warning: main actor-isolated property 'session' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+1340 |         if session.canAddInput(input) {
+1341 |             session.addInput(input)
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Views/Capture/CaptureView.swift:1340:12: warning: main actor-isolated property 'session' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 944 |     }
+ 945 | 
+ 946 |     let session = AVCaptureSession()
+     |         `- note: property declared here
+ 947 |     private(set) var authorization: AuthState = .unknown
+ 948 |     private(set) var isReady: Bool = false
+     :
+1338 |               let input = try? AVCaptureDeviceInput(device: audioDevice) else { return }
+1339 |         session.beginConfiguration()
+1340 |         if session.canAddInput(input) {
+     |            `- warning: main actor-isolated property 'session' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+1341 |             session.addInput(input)
+1342 |         }
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Views/Capture/CaptureView.swift:1341:13: warning: main actor-isolated property 'session' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 944 |     }
+ 945 | 
+ 946 |     let session = AVCaptureSession()
+     |         `- note: property declared here
+ 947 |     private(set) var authorization: AuthState = .unknown
+ 948 |     private(set) var isReady: Bool = false
+     :
+1339 |         session.beginConfiguration()
+1340 |         if session.canAddInput(input) {
+1341 |             session.addInput(input)
+     |             `- warning: main actor-isolated property 'session' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+1342 |         }
+1343 |         session.commitConfiguration()
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Views/Capture/CaptureView.swift:1343:9: warning: main actor-isolated property 'session' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 944 |     }
+ 945 | 
+ 946 |     let session = AVCaptureSession()
+     |         `- note: property declared here
+ 947 |     private(set) var authorization: AuthState = .unknown
+ 948 |     private(set) var isReady: Bool = false
+     :
+1341 |             session.addInput(input)
+1342 |         }
+1343 |         session.commitConfiguration()
+     |         `- warning: main actor-isolated property 'session' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+1344 |     }
+1345 | 
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Views/Capture/CaptureView.swift:1349:27: warning: main actor-isolated property 'session' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 944 |     }
+ 945 | 
+ 946 |     let session = AVCaptureSession()
+     |         `- note: property declared here
+ 947 |     private(set) var authorization: AuthState = .unknown
+ 948 |     private(set) var isReady: Bool = false
+     :
+1347 |     /// holds the audio device while idle. Runs on the session queue.
+1348 |     nonisolated private func detachAudioInput() {
+1349 |         let audioInputs = session.inputs
+     |                           `- warning: main actor-isolated property 'session' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+1350 |             .compactMap { $0 as? AVCaptureDeviceInput }
+1351 |             .filter { $0.device.hasMediaType(.audio) }
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Views/Capture/CaptureView.swift:1353:9: warning: main actor-isolated property 'session' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 944 |     }
+ 945 | 
+ 946 |     let session = AVCaptureSession()
+     |         `- note: property declared here
+ 947 |     private(set) var authorization: AuthState = .unknown
+ 948 |     private(set) var isReady: Bool = false
+     :
+1351 |             .filter { $0.device.hasMediaType(.audio) }
+1352 |         guard !audioInputs.isEmpty else { return }
+1353 |         session.beginConfiguration()
+     |         `- warning: main actor-isolated property 'session' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+1354 |         for input in audioInputs {
+1355 |             session.removeInput(input)
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Views/Capture/CaptureView.swift:1355:13: warning: main actor-isolated property 'session' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 944 |     }
+ 945 | 
+ 946 |     let session = AVCaptureSession()
+     |         `- note: property declared here
+ 947 |     private(set) var authorization: AuthState = .unknown
+ 948 |     private(set) var isReady: Bool = false
+     :
+1353 |         session.beginConfiguration()
+1354 |         for input in audioInputs {
+1355 |             session.removeInput(input)
+     |             `- warning: main actor-isolated property 'session' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+1356 |         }
+1357 |         session.commitConfiguration()
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Views/Capture/CaptureView.swift:1357:9: warning: main actor-isolated property 'session' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 944 |     }
+ 945 | 
+ 946 |     let session = AVCaptureSession()
+     |         `- note: property declared here
+ 947 |     private(set) var authorization: AuthState = .unknown
+ 948 |     private(set) var isReady: Bool = false
+     :
+1355 |             session.removeInput(input)
+1356 |         }
+1357 |         session.commitConfiguration()
+     |         `- warning: main actor-isolated property 'session' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+1358 |     }
+1359 | 
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Views/Capture/CaptureView.swift:1416:21: warning: main actor-isolated property 'movieOutput' can not be referenced from a Sendable closure
+ 961 |     private let sessionQueue = DispatchQueue(label: "frisfocus.camera.session")
+ 962 |     private let photoOutput = AVCapturePhotoOutput()
+ 963 |     private let movieOutput = AVCaptureMovieFileOutput()
+     |                 `- note: property declared here
+ 964 |     private var currentInput: AVCaptureDeviceInput?
+ 965 |     private var pendingCapture: CheckedContinuation<UIImage?, Never>?
+     :
+1414 |         sessionQueue.async { [weak self] in
+1415 |             guard let self else { return }
+1416 |             if self.movieOutput.isRecording {
+     |                     `- warning: main actor-isolated property 'movieOutput' can not be referenced from a Sendable closure
+1417 |                 self.movieOutput.stopRecording()
+1418 |             }
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Views/Capture/CaptureView.swift:1417:22: warning: main actor-isolated property 'movieOutput' can not be referenced from a Sendable closure
+ 961 |     private let sessionQueue = DispatchQueue(label: "frisfocus.camera.session")
+ 962 |     private let photoOutput = AVCapturePhotoOutput()
+ 963 |     private let movieOutput = AVCaptureMovieFileOutput()
+     |                 `- note: property declared here
+ 964 |     private var currentInput: AVCaptureDeviceInput?
+ 965 |     private var pendingCapture: CheckedContinuation<UIImage?, Never>?
+     :
+1415 |             guard let self else { return }
+1416 |             if self.movieOutput.isRecording {
+1417 |                 self.movieOutput.stopRecording()
+     |                      `- warning: main actor-isolated property 'movieOutput' can not be referenced from a Sendable closure
+1418 |             }
+1419 |         }
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Views/Capture/CaptureView.swift:1454:25: warning: main actor-isolated property 'movieOutput' can not be referenced from a Sendable closure
+ 961 |     private let sessionQueue = DispatchQueue(label: "frisfocus.camera.session")
+ 962 |     private let photoOutput = AVCapturePhotoOutput()
+ 963 |     private let movieOutput = AVCaptureMovieFileOutput()
+     |                 `- note: property declared here
+ 964 |     private var currentInput: AVCaptureDeviceInput?
+ 965 |     private var pendingCapture: CheckedContinuation<UIImage?, Never>?
+     :
+1452 |             self.sessionQueue.async { [weak self] in
+1453 |                 guard let self else { return }
+1454 |                 if self.movieOutput.isRecording { self.movieOutput.stopRecording() }
+     |                         `- warning: main actor-isolated property 'movieOutput' can not be referenced from a Sendable closure
+1455 |                 self.detachAudioInput()
+1456 |             }
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Views/Capture/CaptureView.swift:1454:56: warning: main actor-isolated property 'movieOutput' can not be referenced from a Sendable closure
+ 961 |     private let sessionQueue = DispatchQueue(label: "frisfocus.camera.session")
+ 962 |     private let photoOutput = AVCapturePhotoOutput()
+ 963 |     private let movieOutput = AVCaptureMovieFileOutput()
+     |                 `- note: property declared here
+ 964 |     private var currentInput: AVCaptureDeviceInput?
+ 965 |     private var pendingCapture: CheckedContinuation<UIImage?, Never>?
+     :
+1452 |             self.sessionQueue.async { [weak self] in
+1453 |                 guard let self else { return }
+1454 |                 if self.movieOutput.isRecording { self.movieOutput.stopRecording() }
+     |                                                        `- warning: main actor-isolated property 'movieOutput' can not be referenced from a Sendable closure
+1455 |                 self.detachAudioInput()
+1456 |             }
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Views/Capture/CaptureView.swift:1466:24: warning: main actor-isolated property 'session' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 944 |     }
+ 945 | 
+ 946 |     let session = AVCaptureSession()
+     |         `- note: property declared here
+ 947 |     private(set) var authorization: AuthState = .unknown
+ 948 |     private(set) var isReady: Bool = false
+     :
+1464 |         // The serial queue owns configuration. A prewarm and presentation
+1465 |         // can share it; never add a second video input on reentry.
+1466 |         if let input = session.inputs.compactMap({ $0 as? AVCaptureDeviceInput })
+     |                        `- warning: main actor-isolated property 'session' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+1467 |             .first(where: { $0.device.hasMediaType(.video) }) {
+1468 |             if !session.isRunning { session.startRunning() }
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Views/Capture/CaptureView.swift:1468:17: warning: main actor-isolated property 'session' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 944 |     }
+ 945 | 
+ 946 |     let session = AVCaptureSession()
+     |         `- note: property declared here
+ 947 |     private(set) var authorization: AuthState = .unknown
+ 948 |     private(set) var isReady: Bool = false
+     :
+1466 |         if let input = session.inputs.compactMap({ $0 as? AVCaptureDeviceInput })
+1467 |             .first(where: { $0.device.hasMediaType(.video) }) {
+1468 |             if !session.isRunning { session.startRunning() }
+     |                 `- warning: main actor-isolated property 'session' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+1469 |             publishStartup(input: input)
+1470 |             return
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Views/Capture/CaptureView.swift:1468:37: warning: main actor-isolated property 'session' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 944 |     }
+ 945 | 
+ 946 |     let session = AVCaptureSession()
+     |         `- note: property declared here
+ 947 |     private(set) var authorization: AuthState = .unknown
+ 948 |     private(set) var isReady: Bool = false
+     :
+1466 |         if let input = session.inputs.compactMap({ $0 as? AVCaptureDeviceInput })
+1467 |             .first(where: { $0.device.hasMediaType(.video) }) {
+1468 |             if !session.isRunning { session.startRunning() }
+     |                                     `- warning: main actor-isolated property 'session' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+1469 |             publishStartup(input: input)
+1470 |             return
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Views/Capture/CaptureView.swift:1472:9: warning: main actor-isolated property 'session' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 944 |     }
+ 945 | 
+ 946 |     let session = AVCaptureSession()
+     |         `- note: property declared here
+ 947 |     private(set) var authorization: AuthState = .unknown
+ 948 |     private(set) var isReady: Bool = false
+     :
+1470 |             return
+1471 |         }
+1472 |         session.beginConfiguration()
+     |         `- warning: main actor-isolated property 'session' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+1473 |         // External cameras do not always offer `.high`; asking anyway
+1474 |         // throws the configuration away and takes the viewfinder with it.
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Views/Capture/CaptureView.swift:1475:12: warning: main actor-isolated property 'session' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 944 |     }
+ 945 | 
+ 946 |     let session = AVCaptureSession()
+     |         `- note: property declared here
+ 947 |     private(set) var authorization: AuthState = .unknown
+ 948 |     private(set) var isReady: Bool = false
+     :
+1473 |         // External cameras do not always offer `.high`; asking anyway
+1474 |         // throws the configuration away and takes the viewfinder with it.
+1475 |         if session.canSetSessionPreset(.high) {
+     |            `- warning: main actor-isolated property 'session' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+1476 |             session.sessionPreset = .high
+1477 |         }
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Views/Capture/CaptureView.swift:1476:13: warning: main actor-isolated property 'session' can not be mutated from a nonisolated context; this is an error in the Swift 6 language mode
+ 944 |     }
+ 945 | 
+ 946 |     let session = AVCaptureSession()
+     |         `- note: mutation of this property is only permitted within the actor
+ 947 |     private(set) var authorization: AuthState = .unknown
+ 948 |     private(set) var isReady: Bool = false
+     :
+1474 |         // throws the configuration away and takes the viewfinder with it.
+1475 |         if session.canSetSessionPreset(.high) {
+1476 |             session.sessionPreset = .high
+     |             `- warning: main actor-isolated property 'session' can not be mutated from a nonisolated context; this is an error in the Swift 6 language mode
+1477 |         }
+1478 | 
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Views/Capture/CaptureView.swift:1481:15: warning: main actor-isolated property 'session' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 944 |     }
+ 945 | 
+ 946 |     let session = AVCaptureSession()
+     |         `- note: property declared here
+ 947 |     private(set) var authorization: AuthState = .unknown
+ 948 |     private(set) var isReady: Bool = false
+     :
+1479 |         guard let device = Self.defaultDevice(position: .back) ?? Self.defaultDevice(position: .front),
+1480 |               let input = try? AVCaptureDeviceInput(device: device),
+1481 |               session.canAddInput(input) else {
+     |               `- warning: main actor-isolated property 'session' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+1482 |             session.commitConfiguration()
+1483 |             // A device exists but couldn't be wired up → a real failure
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Views/Capture/CaptureView.swift:1482:13: warning: main actor-isolated property 'session' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 944 |     }
+ 945 | 
+ 946 |     let session = AVCaptureSession()
+     |         `- note: property declared here
+ 947 |     private(set) var authorization: AuthState = .unknown
+ 948 |     private(set) var isReady: Bool = false
+     :
+1480 |               let input = try? AVCaptureDeviceInput(device: device),
+1481 |               session.canAddInput(input) else {
+1482 |             session.commitConfiguration()
+     |             `- warning: main actor-isolated property 'session' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+1483 |             // A device exists but couldn't be wired up → a real failure
+1484 |             // worth a Retry. No device at all → the simulator placeholder.
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Views/Capture/CaptureView.swift:1493:9: warning: main actor-isolated property 'session' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 944 |     }
+ 945 | 
+ 946 |     let session = AVCaptureSession()
+     |         `- note: property declared here
+ 947 |     private(set) var authorization: AuthState = .unknown
+ 948 |     private(set) var isReady: Bool = false
+     :
+1491 |             return
+1492 |         }
+1493 |         session.addInput(input)
+     |         `- warning: main actor-isolated property 'session' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+1494 | 
+1495 |         // NOTE: no audio input here — the mic attaches just-in-time in
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Views/Capture/CaptureView.swift:1499:12: warning: main actor-isolated property 'session' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 944 |     }
+ 945 | 
+ 946 |     let session = AVCaptureSession()
+     |         `- note: property declared here
+ 947 |     private(set) var authorization: AuthState = .unknown
+ 948 |     private(set) var isReady: Bool = false
+     :
+1497 |         // device (which can silently interrupt the session → black).
+1498 | 
+1499 |         if session.canAddOutput(photoOutput) {
+     |            `- warning: main actor-isolated property 'session' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+1500 |             session.addOutput(photoOutput)
+1501 |         }
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Views/Capture/CaptureView.swift:1499:33: warning: main actor-isolated property 'photoOutput' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 960 | 
+ 961 |     private let sessionQueue = DispatchQueue(label: "frisfocus.camera.session")
+ 962 |     private let photoOutput = AVCapturePhotoOutput()
+     |                 `- note: property declared here
+ 963 |     private let movieOutput = AVCaptureMovieFileOutput()
+ 964 |     private var currentInput: AVCaptureDeviceInput?
+     :
+1497 |         // device (which can silently interrupt the session → black).
+1498 | 
+1499 |         if session.canAddOutput(photoOutput) {
+     |                                 `- warning: main actor-isolated property 'photoOutput' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+1500 |             session.addOutput(photoOutput)
+1501 |         }
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Views/Capture/CaptureView.swift:1500:13: warning: main actor-isolated property 'session' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 944 |     }
+ 945 | 
+ 946 |     let session = AVCaptureSession()
+     |         `- note: property declared here
+ 947 |     private(set) var authorization: AuthState = .unknown
+ 948 |     private(set) var isReady: Bool = false
+     :
+1498 | 
+1499 |         if session.canAddOutput(photoOutput) {
+1500 |             session.addOutput(photoOutput)
+     |             `- warning: main actor-isolated property 'session' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+1501 |         }
+1502 |         if session.canAddOutput(movieOutput) {
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Views/Capture/CaptureView.swift:1500:31: warning: main actor-isolated property 'photoOutput' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 960 | 
+ 961 |     private let sessionQueue = DispatchQueue(label: "frisfocus.camera.session")
+ 962 |     private let photoOutput = AVCapturePhotoOutput()
+     |                 `- note: property declared here
+ 963 |     private let movieOutput = AVCaptureMovieFileOutput()
+ 964 |     private var currentInput: AVCaptureDeviceInput?
+     :
+1498 | 
+1499 |         if session.canAddOutput(photoOutput) {
+1500 |             session.addOutput(photoOutput)
+     |                               `- warning: main actor-isolated property 'photoOutput' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+1501 |         }
+1502 |         if session.canAddOutput(movieOutput) {
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Views/Capture/CaptureView.swift:1502:12: warning: main actor-isolated property 'session' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 944 |     }
+ 945 | 
+ 946 |     let session = AVCaptureSession()
+     |         `- note: property declared here
+ 947 |     private(set) var authorization: AuthState = .unknown
+ 948 |     private(set) var isReady: Bool = false
+     :
+1500 |             session.addOutput(photoOutput)
+1501 |         }
+1502 |         if session.canAddOutput(movieOutput) {
+     |            `- warning: main actor-isolated property 'session' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+1503 |             session.addOutput(movieOutput)
+1504 |         }
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Views/Capture/CaptureView.swift:1502:33: warning: main actor-isolated property 'movieOutput' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 961 |     private let sessionQueue = DispatchQueue(label: "frisfocus.camera.session")
+ 962 |     private let photoOutput = AVCapturePhotoOutput()
+ 963 |     private let movieOutput = AVCaptureMovieFileOutput()
+     |                 `- note: property declared here
+ 964 |     private var currentInput: AVCaptureDeviceInput?
+ 965 |     private var pendingCapture: CheckedContinuation<UIImage?, Never>?
+     :
+1500 |             session.addOutput(photoOutput)
+1501 |         }
+1502 |         if session.canAddOutput(movieOutput) {
+     |                                 `- warning: main actor-isolated property 'movieOutput' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+1503 |             session.addOutput(movieOutput)
+1504 |         }
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Views/Capture/CaptureView.swift:1503:13: warning: main actor-isolated property 'session' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 944 |     }
+ 945 | 
+ 946 |     let session = AVCaptureSession()
+     |         `- note: property declared here
+ 947 |     private(set) var authorization: AuthState = .unknown
+ 948 |     private(set) var isReady: Bool = false
+     :
+1501 |         }
+1502 |         if session.canAddOutput(movieOutput) {
+1503 |             session.addOutput(movieOutput)
+     |             `- warning: main actor-isolated property 'session' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+1504 |         }
+1505 |         session.commitConfiguration()
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Views/Capture/CaptureView.swift:1503:31: warning: main actor-isolated property 'movieOutput' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 961 |     private let sessionQueue = DispatchQueue(label: "frisfocus.camera.session")
+ 962 |     private let photoOutput = AVCapturePhotoOutput()
+ 963 |     private let movieOutput = AVCaptureMovieFileOutput()
+     |                 `- note: property declared here
+ 964 |     private var currentInput: AVCaptureDeviceInput?
+ 965 |     private var pendingCapture: CheckedContinuation<UIImage?, Never>?
+     :
+1501 |         }
+1502 |         if session.canAddOutput(movieOutput) {
+1503 |             session.addOutput(movieOutput)
+     |                               `- warning: main actor-isolated property 'movieOutput' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+1504 |         }
+1505 |         session.commitConfiguration()
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Views/Capture/CaptureView.swift:1505:9: warning: main actor-isolated property 'session' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 944 |     }
+ 945 | 
+ 946 |     let session = AVCaptureSession()
+     |         `- note: property declared here
+ 947 |     private(set) var authorization: AuthState = .unknown
+ 948 |     private(set) var isReady: Bool = false
+     :
+1503 |             session.addOutput(movieOutput)
+1504 |         }
+1505 |         session.commitConfiguration()
+     |         `- warning: main actor-isolated property 'session' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+1506 |         session.startRunning()
+1507 | 
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Views/Capture/CaptureView.swift:1506:9: warning: main actor-isolated property 'session' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 944 |     }
+ 945 | 
+ 946 |     let session = AVCaptureSession()
+     |         `- note: property declared here
+ 947 |     private(set) var authorization: AuthState = .unknown
+ 948 |     private(set) var isReady: Bool = false
+     :
+1504 |         }
+1505 |         session.commitConfiguration()
+1506 |         session.startRunning()
+     |         `- warning: main actor-isolated property 'session' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+1507 | 
+1508 |         publishStartup(input: input)
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Views/Capture/CaptureView.swift:1512:23: warning: main actor-isolated property 'session' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 944 |     }
+ 945 | 
+ 946 |     let session = AVCaptureSession()
+     |         `- note: property declared here
+ 947 |     private(set) var authorization: AuthState = .unknown
+ 948 |     private(set) var isReady: Bool = false
+     :
+1510 | 
+1511 |     nonisolated private func publishStartup(input: AVCaptureDeviceInput) {
+1512 |         let running = session.isRunning
+     |                       `- warning: main actor-isolated property 'session' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+1513 |         let devicePosition = input.device.position
+1514 |         let multipleCameras = Set(Self.discoverCameras().map(\.uniqueID)).count > 1
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Views/Capture/CaptureView.swift:1527:9: warning: main actor-isolated property 'session' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 944 |     }
+ 945 | 
+ 946 |     let session = AVCaptureSession()
+     |         `- note: property declared here
+ 947 |     private(set) var authorization: AuthState = .unknown
+ 948 |     private(set) var isReady: Bool = false
+     :
+1525 | 
+1526 |     nonisolated private func switchCamera(to next: AVCaptureDevice.Position) {
+1527 |         session.beginConfiguration()
+     |         `- warning: main actor-isolated property 'session' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+1528 |         defer { session.commitConfiguration() }
+1529 | 
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Views/Capture/CaptureView.swift:1528:17: warning: main actor-isolated property 'session' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 944 |     }
+ 945 | 
+ 946 |     let session = AVCaptureSession()
+     |         `- note: property declared here
+ 947 |     private(set) var authorization: AuthState = .unknown
+ 948 |     private(set) var isReady: Bool = false
+     :
+1526 |     nonisolated private func switchCamera(to next: AVCaptureDevice.Position) {
+1527 |         session.beginConfiguration()
+1528 |         defer { session.commitConfiguration() }
+     |                 `- warning: main actor-isolated property 'session' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+1529 | 
+1530 |         let videoInputs = session.inputs
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Views/Capture/CaptureView.swift:1530:27: warning: main actor-isolated property 'session' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 944 |     }
+ 945 | 
+ 946 |     let session = AVCaptureSession()
+     |         `- note: property declared here
+ 947 |     private(set) var authorization: AuthState = .unknown
+ 948 |     private(set) var isReady: Bool = false
+     :
+1528 |         defer { session.commitConfiguration() }
+1529 | 
+1530 |         let videoInputs = session.inputs
+     |                           `- warning: main actor-isolated property 'session' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+1531 |             .compactMap { $0 as? AVCaptureDeviceInput }
+1532 |             .filter { $0.device.hasMediaType(.video) }
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Views/Capture/CaptureView.swift:1534:13: warning: main actor-isolated property 'session' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 944 |     }
+ 945 | 
+ 946 |     let session = AVCaptureSession()
+     |         `- note: property declared here
+ 947 |     private(set) var authorization: AuthState = .unknown
+ 948 |     private(set) var isReady: Bool = false
+     :
+1532 |             .filter { $0.device.hasMediaType(.video) }
+1533 |         for input in videoInputs {
+1534 |             session.removeInput(input)
+     |             `- warning: main actor-isolated property 'session' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+1535 |         }
+1536 | 
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Views/Capture/CaptureView.swift:1539:15: warning: main actor-isolated property 'session' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 944 |     }
+ 945 | 
+ 946 |     let session = AVCaptureSession()
+     |         `- note: property declared here
+ 947 |     private(set) var authorization: AuthState = .unknown
+ 948 |     private(set) var isReady: Bool = false
+     :
+1537 |         guard let device = Self.defaultDevice(position: next),
+1538 |               let input = try? AVCaptureDeviceInput(device: device),
+1539 |               session.canAddInput(input) else {
+     |               `- warning: main actor-isolated property 'session' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+1540 |             for input in videoInputs where session.canAddInput(input) {
+1541 |                 session.addInput(input)
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Views/Capture/CaptureView.swift:1540:44: warning: main actor-isolated property 'session' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 944 |     }
+ 945 | 
+ 946 |     let session = AVCaptureSession()
+     |         `- note: property declared here
+ 947 |     private(set) var authorization: AuthState = .unknown
+ 948 |     private(set) var isReady: Bool = false
+     :
+1538 |               let input = try? AVCaptureDeviceInput(device: device),
+1539 |               session.canAddInput(input) else {
+1540 |             for input in videoInputs where session.canAddInput(input) {
+     |                                            `- warning: main actor-isolated property 'session' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+1541 |                 session.addInput(input)
+1542 |             }
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Views/Capture/CaptureView.swift:1541:17: warning: main actor-isolated property 'session' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 944 |     }
+ 945 | 
+ 946 |     let session = AVCaptureSession()
+     |         `- note: property declared here
+ 947 |     private(set) var authorization: AuthState = .unknown
+ 948 |     private(set) var isReady: Bool = false
+     :
+1539 |               session.canAddInput(input) else {
+1540 |             for input in videoInputs where session.canAddInput(input) {
+1541 |                 session.addInput(input)
+     |                 `- warning: main actor-isolated property 'session' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+1542 |             }
+1543 |             return
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Views/Capture/CaptureView.swift:1546:9: warning: main actor-isolated property 'session' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 944 |     }
+ 945 | 
+ 946 |     let session = AVCaptureSession()
+     |         `- note: property declared here
+ 947 |     private(set) var authorization: AuthState = .unknown
+ 948 |     private(set) var isReady: Bool = false
+     :
+1544 |         }
+1545 | 
+1546 |         session.addInput(input)
+     |         `- warning: main actor-isolated property 'session' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+1547 |         Task { @MainActor in
+1548 |             self.currentInput = input
+
+[#AddPreconcurrencyImport]: <https://docs.swift.org/compiler/documentation/diagnostics/add-preconcurrency-import>
+[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+[#SendableClosureCaptures]: <https://docs.swift.org/compiler/documentation/diagnostics/sendable-closure-captures>
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Views/Season/CategorySectionView.swift:139:46: warning: application of result builder 'ViewBuilder' disabled by explicit 'return' statement
+135 |     // MARK: - Tier pill
+136 | 
+137 |     @ViewBuilder
+    |     `- note: remove the attribute to explicitly disable the result builder
+138 |     private var tierPill: AnyView? {
+139 |         guard let sc = seasonCategory else { return nil }
+    |                                              |- warning: application of result builder 'ViewBuilder' disabled by explicit 'return' statement
+    |                                              `- note: remove 'return' statements to apply the result builder
+140 |         let label: String
+141 |         switch sc.tier {
+error: the following command failed with exit code 0 but produced no further output
+SwiftCompile normal arm64 /Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Views/Circles/DiscoverCirclesView.swift (in target 'FrisFocus' from project 'FrisFocus')
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Views/Circles/DiscoverCirclesView.swift:79:39: warning: reference to captured var 'service' in concurrently-executing code; this is an error in the Swift 6 language mode [#SendableClosureCaptures]
+ 77 |             try? await Task.sleep(for: .milliseconds(250))
+ 78 |             guard !Task.isCancelled else { return }
+ 79 |             async let circles: Void = service.loadDiscover(search: query, myUserId: myId)
+    |                                       `- warning: reference to captured var 'service' in concurrently-executing code; this is an error in the Swift 6 language mode [#SendableClosureCaptures]
+ 80 |             let found = await friendGraph.lookupPeople(query: query, myUserId: myId)
+ 81 |             if !Task.isCancelled { people = found }
+
+[#SendableClosureCaptures]: <https://docs.swift.org/compiler/documentation/diagnostics/sendable-closure-captures>
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Services/FocusSessionController.swift:48:43: warning: main actor-isolated static property 'shared' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 46 |         store: Store,
+ 47 |         blocking: FocusBlockingService = .shared,
+ 48 |         activity: FocusActivityManager = .shared,
+    |                                           `- warning: main actor-isolated static property 'shared' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 49 |         canopyTotal: Int
+ 50 |     ) {
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Services/FocusActivityManager.swift:69:16: note: static property declared here
+ 67 | @MainActor
+ 68 | final class FocusActivityManager {
+ 69 |     static let shared = FocusActivityManager(publisher: ActivityKitPublisher())
+    |                `- note: static property declared here
+ 70 | 
+ 71 |     private let publisher: FocusActivityPublishing
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Views/Note/NotePhotoGridView.swift:153:28: warning: main actor-isolated static method 'image(for:)' cannot be called from outside of the actor; this is an error in the Swift 6 language mode
+151 |         }
+152 |         return await Task.detached(priority: .userInitiated) {
+153 |             NotePhotoStore.image(for: target)
+    |                            `- warning: main actor-isolated static method 'image(for:)' cannot be called from outside of the actor; this is an error in the Swift 6 language mode
+154 |         }.value
+155 |     }
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Views/Note/NotePhotoViewerView.swift:124:32: warning: main actor-isolated static method 'image(for:)' cannot be called from outside of the actor; this is an error in the Swift 6 language mode
+122 |             let target = photo
+123 |             image = await Task.detached(priority: .userInitiated) {
+124 |                 NotePhotoStore.image(for: target)
+    |                                `- warning: main actor-isolated static method 'image(for:)' cannot be called from outside of the actor; this is an error in the Swift 6 language mode
+125 |             }.value
+126 |         }
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Views/HomeView.swift:712:9: warning: result of call to 'withAnimation' is unused [#NoUsage]
+710 |     private func dismissInvitation(_ invitation: SeasonInvitation) {
+711 |         SeasonInvitationStore.dismiss(invitation.kind, for: store.currentSeason.id)
+712 |         withAnimation(.easeInOut(duration: 0.25)) {
+    |         `- warning: result of call to 'withAnimation' is unused [#NoUsage]
+713 |             invitationDismissed.insert(invitation.kind)
+714 |         }
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Views/ColdStart/ColdStartCapstoneView.swift:146:21: warning: result of call to 'withAnimation' is unused [#NoUsage]
+144 |                 Button {
+145 |                     UIImpactFeedbackGenerator(style: .light).impactOccurred()
+146 |                     withAnimation(.spring(response: 0.35, dampingFraction: 0.8)) {
+    |                     `- warning: result of call to 'withAnimation' is unused [#NoUsage]
+147 |                         viewModel.milestones.remove(at: i)
+148 |                     }
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Store+Rollover.swift:102:41: warning: main actor-isolated static property 'live' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 40 |     var liftLeftoverShield: @MainActor (Store) -> Void
+ 41 | 
+ 42 |     @MainActor static let live = DayRolloverEffects(
+    |                           `- note: static property declared here
+ 43 |         refreshReminders: { $0.schedulePlanReminderRefresh() },
+ 44 |         publishWidget: { WidgetBridge.publish(from: $0) },
+    :
+100 |     init(center: NotificationCenter = .default,
+101 |          clock: @escaping () -> Date = Date.init,
+102 |          effects: DayRolloverEffects = .live) {
+    |                                         `- warning: main actor-isolated static property 'live' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+103 |         self.center = center
+104 |         self.clock = clock
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/ContentView.swift:315:95: warning: reference to captured var 'store' in concurrently-executing code; this is an error in the Swift 6 language mode [#SendableClosureCaptures]
+313 |                     // instead of six stacked ones. Realtime subscriptions
+314 |                     // attach right after each load lands.
+315 |                     async let proofLoad: Void = proofLibrarySync.start(myUserId: myId, store: store)
+    |                                                                                               `- warning: reference to captured var 'store' in concurrently-executing code; this is an error in the Swift 6 language mode [#SendableClosureCaptures]
+316 |                     async let messagesLoad: Void = messageGraph.load(myUserId: myId)
+317 |                     async let friendsLoad: Void = friendGraph.load(myUserId: myId)
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Store+Rollover.swift:58:76: warning: main actor-isolated static property 'live' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 40 |     var liftLeftoverShield: @MainActor (Store) -> Void
+ 41 | 
+ 42 |     @MainActor static let live = DayRolloverEffects(
+    |                           `- note: static property declared here
+ 43 |         refreshReminders: { $0.schedulePlanReminderRefresh() },
+ 44 |         publishWidget: { WidgetBridge.publish(from: $0) },
+    :
+ 56 |     /// first is a no-op).
+ 57 |     @discardableResult
+ 58 |     func runDayRollover(now: Date = Date(), effects: DayRolloverEffects = .live) -> DayRolloverReport? {
+    |                                                                            `- warning: main actor-isolated static property 'live' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 59 |         let isFirst = UserDefaults.standard.object(forKey: Self.lastRolloverKey) == nil
+ 60 |         let weekMarkerBefore = UserDefaults.standard.object(forKey: Self.weekSweepKey) as? Date
+
+[#SendableClosureCaptures]: <https://docs.swift.org/compiler/documentation/diagnostics/sendable-closure-captures>
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Views/Sun/SeasonCheerCard.swift:302:9: warning: result of call to 'withAnimation' is unused [#NoUsage]
+300 |     private func react(_ cheer: Cheer, with emoji: String) {
+301 |         UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+302 |         withAnimation(.spring(response: 0.3, dampingFraction: 0.65)) {
+    |         `- warning: result of call to 'withAnimation' is unused [#NoUsage]
+303 |             store.reactToCheer(cheer, emoji: emoji)
+304 |         }
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocusTests/HarnessTests.swift:90:31: warning: main actor-isolated property 'requests' can not be referenced from a nonisolated autoclosure
+88 |         let rows: [P] = try await supabase.from("profiles").select("id, name").in("id", values: ["b"]).execute().value
+89 |         XCTAssertEqual(rows.map(\.name), ["Ben"])
+90 |         XCTAssertTrue(backend.requests.contains { $0.path == "/rest/v1/profiles" })
+   |                               `- warning: main actor-isolated property 'requests' can not be referenced from a nonisolated autoclosure
+91 |     }
+92 | }
+
+FrisFocus.StubBackend.requests:2:25: note: property declared here
+1 | class StubBackend {
+2 | @MainActor internal var requests: [FrisFocus.StubRequestRecord] { get }}
+  |                         `- note: property declared here
+3 | 
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocusTests/HarnessTests.swift:90:54: warning: main actor-isolated property 'path' can not be referenced from a nonisolated context
+88 |         let rows: [P] = try await supabase.from("profiles").select("id, name").in("id", values: ["b"]).execute().value
+89 |         XCTAssertEqual(rows.map(\.name), ["Ben"])
+90 |         XCTAssertTrue(backend.requests.contains { $0.path == "/rest/v1/profiles" })
+   |                                                      `- warning: main actor-isolated property 'path' can not be referenced from a nonisolated context
+91 |     }
+92 | }
+
+FrisFocus.StubRequestRecord.path:2:25: note: property declared here
+1 | struct StubRequestRecord {
+2 | @MainActor internal let path: String}
+  |                         `- note: property declared here
+3 | 
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocusTests/HarnessTests.swift:82:35: warning: main actor-isolated class property 'shared' cannot be accessed from outside of the actor; this is an error in the Swift 6 language mode
+80 |     /// A Supabase query is answered by the stub, with PostgREST filters applied.
+81 |     func testSupabaseQueriesHitTheStub() async throws {
+82 |         let backend = StubBackend.shared
+   |                                   `- warning: main actor-isolated class property 'shared' cannot be accessed from outside of the actor; this is an error in the Swift 6 language mode
+83 |         backend.setRows("profiles", [
+84 |             ["id": "a", "name": "Ana", "username": "ana"],
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocusTests/HarnessTests.swift:83:17: warning: main actor-isolated instance method 'setRows' cannot be called from outside of the actor; this is an error in the Swift 6 language mode
+81 |     func testSupabaseQueriesHitTheStub() async throws {
+82 |         let backend = StubBackend.shared
+83 |         backend.setRows("profiles", [
+   |                 `- warning: main actor-isolated instance method 'setRows' cannot be called from outside of the actor; this is an error in the Swift 6 language mode
+84 |             ["id": "a", "name": "Ana", "username": "ana"],
+85 |             ["id": "b", "name": "Ben", "username": "ben"],
+macro expansion #expect:1:55: warning: main actor-isolated conformance of 'BoosterReference' to 'Equatable' cannot be used in nonisolated context; this is an error in the Swift 6 language mode [#IsolatedConformances]
+`- /Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocusTests/FrisFocusTests.swift:645:46: note: expanded code originates here
+643 |     func manualWatchesNothing() {
+644 |         let booster = WeeklyBooster(name: "Apartment clean", reference: .manual, bonusPoints: 30)
+645 |         #expect(booster.reference == .manual)
+    |         `- note: in expansion of macro 'expect' here
+    +--- macro expansion #expect ---------------------------------------
+    |1 | Testing.__checkBinaryOperation(booster.reference,{ $0 == $1() },.manual,expression: .__fromBinaryOperation(.__fromSyntaxNode("booster.reference"),"==",.__fromSyntaxNode(".manual")),comments: [],isRequired: false,sourceLocation: Testing.SourceLocation.__here()).__expected()
+    |  |                                                       `- warning: main actor-isolated conformance of 'BoosterReference' to 'Equatable' cannot be used in nonisolated context; this is an error in the Swift 6 language mode [#IsolatedConformances]
+    +-------------------------------------------------------------------
+646 |         #expect(booster.bonusPoints == 30)
+647 |     }
+
+macro expansion #expect:1:63: warning: main actor-isolated conformance of 'BoosterReference' to 'Equatable' cannot be used in nonisolated context; this is an error in the Swift 6 language mode [#IsolatedConformances]
+`- /Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocusTests/FrisFocusTests.swift:652:70: note: expanded code originates here
+650 |     func referencesAreDistinct() {
+651 |         let id = UUID()
+652 |         #expect(BoosterReference.task(id) != BoosterReference.manual)
+    |         `- note: in expansion of macro 'expect' here
+    +--- macro expansion #expect ---------------------------------------
+    |1 | Testing.__checkBinaryOperation(BoosterReference.task(id),{ $0 != $1() },BoosterReference.manual,expression: .__fromBinaryOperation(.__fromSyntaxNode("BoosterReference.task(id)"),"!=",.__fromSyntaxNode("BoosterReference.manual")),comments: [],isRequired: false,sourceLocation: Testing.SourceLocation.__here()).__expected()
+    |  |                                                               `- warning: main actor-isolated conformance of 'BoosterReference' to 'Equatable' cannot be used in nonisolated context; this is an error in the Swift 6 language mode [#IsolatedConformances]
+    +-------------------------------------------------------------------
+653 |         #expect(BoosterReference.category(.fitness) != BoosterReference.manual)
+654 |         #expect(BoosterReference.task(id) != BoosterReference.task(UUID()))
+
+macro expansion #expect:1:73: warning: main actor-isolated conformance of 'BoosterReference' to 'Equatable' cannot be used in nonisolated context; this is an error in the Swift 6 language mode [#IsolatedConformances]
+`- /Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocusTests/FrisFocusTests.swift:653:80: note: expanded code originates here
+651 |         let id = UUID()
+652 |         #expect(BoosterReference.task(id) != BoosterReference.manual)
+653 |         #expect(BoosterReference.category(.fitness) != BoosterReference.manual)
+    |         `- note: in expansion of macro 'expect' here
+    +--- macro expansion #expect ---------------------------------------
+    |1 | Testing.__checkBinaryOperation(BoosterReference.category(.fitness),{ $0 != $1() },BoosterReference.manual,expression: .__fromBinaryOperation(.__fromSyntaxNode("BoosterReference.category(.fitness)"),"!=",.__fromSyntaxNode("BoosterReference.manual")),comments: [],isRequired: false,sourceLocation: Testing.SourceLocation.__here()).__expected()
+    |  |                                                                         `- warning: main actor-isolated conformance of 'BoosterReference' to 'Equatable' cannot be used in nonisolated context; this is an error in the Swift 6 language mode [#IsolatedConformances]
+    +-------------------------------------------------------------------
+654 |         #expect(BoosterReference.task(id) != BoosterReference.task(UUID()))
+655 |         #expect(BoosterReference.category(.fitness) != BoosterReference.category(.learning))
+
+macro expansion #expect:1:63: warning: main actor-isolated conformance of 'BoosterReference' to 'Equatable' cannot be used in nonisolated context; this is an error in the Swift 6 language mode [#IsolatedConformances]
+`- /Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocusTests/FrisFocusTests.swift:654:76: note: expanded code originates here
+652 |         #expect(BoosterReference.task(id) != BoosterReference.manual)
+653 |         #expect(BoosterReference.category(.fitness) != BoosterReference.manual)
+654 |         #expect(BoosterReference.task(id) != BoosterReference.task(UUID()))
+    |         `- note: in expansion of macro 'expect' here
+    +--- macro expansion #expect ---------------------------------------
+    |1 | Testing.__checkBinaryOperation(BoosterReference.task(id),{ $0 != $1() },BoosterReference.task(UUID()),expression: .__fromBinaryOperation(.__fromSyntaxNode("BoosterReference.task(id)"),"!=",.__fromSyntaxNode("BoosterReference.task(UUID())")),comments: [],isRequired: false,sourceLocation: Testing.SourceLocation.__here()).__expected()
+    |  |                                                               `- warning: main actor-isolated conformance of 'BoosterReference' to 'Equatable' cannot be used in nonisolated context; this is an error in the Swift 6 language mode [#IsolatedConformances]
+    +-------------------------------------------------------------------
+655 |         #expect(BoosterReference.category(.fitness) != BoosterReference.category(.learning))
+656 |     }
+
+macro expansion #expect:1:73: warning: main actor-isolated conformance of 'BoosterReference' to 'Equatable' cannot be used in nonisolated context; this is an error in the Swift 6 language mode [#IsolatedConformances]
+`- /Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocusTests/FrisFocusTests.swift:655:93: note: expanded code originates here
+653 |         #expect(BoosterReference.category(.fitness) != BoosterReference.manual)
+654 |         #expect(BoosterReference.task(id) != BoosterReference.task(UUID()))
+655 |         #expect(BoosterReference.category(.fitness) != BoosterReference.category(.learning))
+    |         `- note: in expansion of macro 'expect' here
+    +--- macro expansion #expect ---------------------------------------
+    |1 | Testing.__checkBinaryOperation(BoosterReference.category(.fitness),{ $0 != $1() },BoosterReference.category(.learning),expression: .__fromBinaryOperation(.__fromSyntaxNode("BoosterReference.category(.fitness)"),"!=",.__fromSyntaxNode("BoosterReference.category(.learning)")),comments: [],isRequired: false,sourceLocation: Testing.SourceLocation.__here()).__expected()
+    |  |                                                                         `- warning: main actor-isolated conformance of 'BoosterReference' to 'Equatable' cannot be used in nonisolated context; this is an error in the Swift 6 language mode [#IsolatedConformances]
+    +-------------------------------------------------------------------
+656 |     }
+657 | 
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocusTests/FrisFocusTests.swift:661:42: warning: main actor-isolated conformance of 'BoosterReference' to 'Encodable' cannot be used in nonisolated context; this is an error in the Swift 6 language mode [#IsolatedConformances]
+659 |     func referenceRoundTrips() throws {
+660 |         for reference in [BoosterReference.manual, .category(.people), .task(UUID())] {
+661 |             let data = try JSONEncoder().encode(reference)
+    |                                          `- warning: main actor-isolated conformance of 'BoosterReference' to 'Encodable' cannot be used in nonisolated context; this is an error in the Swift 6 language mode [#IsolatedConformances]
+662 |             #expect(try JSONDecoder().decode(BoosterReference.self, from: data) == reference)
+663 |         }
+
+macro expansion #expect:1:82: warning: main actor-isolated conformance of 'BoosterReference' to 'Equatable' cannot be used in nonisolated context; this is an error in the Swift 6 language mode [#IsolatedConformances]
+`- /Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocusTests/FrisFocusTests.swift:662:94: note: expanded code originates here
+660 |         for reference in [BoosterReference.manual, .category(.people), .task(UUID())] {
+661 |             let data = try JSONEncoder().encode(reference)
+662 |             #expect(try JSONDecoder().decode(BoosterReference.self, from: data) == reference)
+    |             `- note: in expansion of macro 'expect' here
+    +--- macro expansion #expect ---------------------------------------
+    |1 | Testing.__checkValue(try JSONDecoder().decode(BoosterReference.self, from: data) == reference,expression: .__fromSyntaxNode("try JSONDecoder().decode(BoosterReference.self, from: data) == reference"),comments: [],isRequired: false,sourceLocation: Testing.SourceLocation.__here()).__expected()
+    |  |                                                                                  `- warning: main actor-isolated conformance of 'BoosterReference' to 'Equatable' cannot be used in nonisolated context; this is an error in the Swift 6 language mode [#IsolatedConformances]
+    +-------------------------------------------------------------------
+663 |         }
+664 |     }
+
+macro expansion #expect:1:40: warning: main actor-isolated conformance of 'BoosterReference' to 'Decodable' cannot be used in nonisolated context; this is an error in the Swift 6 language mode [#IsolatedConformances]
+`- /Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocusTests/FrisFocusTests.swift:662:94: note: expanded code originates here
+660 |         for reference in [BoosterReference.manual, .category(.people), .task(UUID())] {
+661 |             let data = try JSONEncoder().encode(reference)
+662 |             #expect(try JSONDecoder().decode(BoosterReference.self, from: data) == reference)
+    |             `- note: in expansion of macro 'expect' here
+    +--- macro expansion #expect ---------------------------------------
+    |1 | Testing.__checkValue(try JSONDecoder().decode(BoosterReference.self, from: data) == reference,expression: .__fromSyntaxNode("try JSONDecoder().decode(BoosterReference.self, from: data) == reference"),comments: [],isRequired: false,sourceLocation: Testing.SourceLocation.__here()).__expected()
+    |  |                                        `- warning: main actor-isolated conformance of 'BoosterReference' to 'Decodable' cannot be used in nonisolated context; this is an error in the Swift 6 language mode [#IsolatedConformances]
+    +-------------------------------------------------------------------
+663 |         }
+664 |     }
+
+[#IsolatedConformances]: <https://docs.swift.org/compiler/documentation/diagnostics/isolated-conformances>
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocusTests/PermissionCopyTests.swift:65:9: warning: main actor-isolated conformance of 'PermissionDenial' to 'Equatable' cannot be used in nonisolated context; this is an error in the Swift 6 language mode [#IsolatedConformances]
+63 | 
+64 |         // The photo-save outcome the editor gets maps to the same copy.
+65 |         XCTAssertEqual(PermissionDenial.for(.photoSave), .photoSave)
+   |         `- warning: main actor-isolated conformance of 'PermissionDenial' to 'Equatable' cannot be used in nonisolated context; this is an error in the Swift 6 language mode [#IsolatedConformances]
+66 |     }
+67 | }
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocusTests/RolloverTests.swift:179:21: warning: 'expectation' mutated after capture by sendable closure
+158 | 
+159 |         var reports: [DayRolloverReport] = []
+160 |         var expectation = XCTestExpectation(description: "rollover at midnight")
+    |             `- note: variable defined here
+161 |         watcher.start(store: store) { report in
+    |                                     `- note: variable captured by sendable closure
+162 |             reports.append(report)
+163 |             expectation.fulfill()
+    |             `- note: capturing use
+164 |         }
+165 | 
+    :
+177 | 
+178 |         // A second day-change notice for the same day (time zone, DST) does nothing.
+179 |         expectation = XCTestExpectation(description: "no second rollover")
+    |                     `- warning: 'expectation' mutated after capture by sendable closure
+180 |         expectation.isInverted = true
+181 |         center.post(name: .NSCalendarDayChanged, object: nil)
+
+[#IsolatedConformances]: <https://docs.swift.org/compiler/documentation/diagnostics/isolated-conformances>
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocusTests/HarnessTests.swift:90:31: warning: main actor-isolated property 'requests' can not be referenced from a nonisolated autoclosure
+88 |         let rows: [P] = try await supabase.from("profiles").select("id, name").in("id", values: ["b"]).execute().value
+89 |         XCTAssertEqual(rows.map(\.name), ["Ben"])
+90 |         XCTAssertTrue(backend.requests.contains { $0.path == "/rest/v1/profiles" })
+   |                               `- warning: main actor-isolated property 'requests' can not be referenced from a nonisolated autoclosure
+91 |     }
+92 | }
+
+FrisFocus.StubBackend.requests:2:25: note: property declared here
+1 | class StubBackend {
+2 | @MainActor internal var requests: [FrisFocus.StubRequestRecord] { get }}
+  |                         `- note: property declared here
+3 | 
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocusTests/HarnessTests.swift:90:54: warning: main actor-isolated property 'path' can not be referenced from a nonisolated context
+88 |         let rows: [P] = try await supabase.from("profiles").select("id, name").in("id", values: ["b"]).execute().value
+89 |         XCTAssertEqual(rows.map(\.name), ["Ben"])
+90 |         XCTAssertTrue(backend.requests.contains { $0.path == "/rest/v1/profiles" })
+   |                                                      `- warning: main actor-isolated property 'path' can not be referenced from a nonisolated context
+91 |     }
+92 | }
+
+FrisFocus.StubRequestRecord.path:2:25: note: property declared here
+1 | struct StubRequestRecord {
+2 | @MainActor internal let path: String}
+  |                         `- note: property declared here
+3 | 
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocusTests/HarnessTests.swift:82:35: warning: main actor-isolated class property 'shared' cannot be accessed from outside of the actor; this is an error in the Swift 6 language mode
+80 |     /// A Supabase query is answered by the stub, with PostgREST filters applied.
+81 |     func testSupabaseQueriesHitTheStub() async throws {
+82 |         let backend = StubBackend.shared
+   |                                   `- warning: main actor-isolated class property 'shared' cannot be accessed from outside of the actor; this is an error in the Swift 6 language mode
+83 |         backend.setRows("profiles", [
+84 |             ["id": "a", "name": "Ana", "username": "ana"],
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocusTests/HarnessTests.swift:83:17: warning: main actor-isolated instance method 'setRows' cannot be called from outside of the actor; this is an error in the Swift 6 language mode
+81 |     func testSupabaseQueriesHitTheStub() async throws {
+82 |         let backend = StubBackend.shared
+83 |         backend.setRows("profiles", [
+   |                 `- warning: main actor-isolated instance method 'setRows' cannot be called from outside of the actor; this is an error in the Swift 6 language mode
+84 |             ["id": "a", "name": "Ana", "username": "ana"],
+85 |             ["id": "b", "name": "Ben", "username": "ben"],
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocusTests/AuthManagerTests.swift:220:41: warning: instance method 'makeIterator' is unavailable from asynchronous contexts; this is an error in the Swift 6 language mode
+218 |         for root in [library, documents] {
+219 |             guard let walker = fm.enumerator(at: root, includingPropertiesForKeys: [.isRegularFileKey]) else { continue }
+220 |             for case let file as URL in walker {
+    |                                         `- warning: instance method 'makeIterator' is unavailable from asynchronous contexts; this is an error in the Swift 6 language mode
+221 |                 guard (try? file.resourceValues(forKeys: [.isRegularFileKey]).isRegularFile) == true else { continue }
+222 |                 if file.lastPathComponent == "frisfocus.harness.keychain.plist" { continue }
+
+<unknown>:0: warning: main actor-isolated conformance of 'FocusActivityAttributes.ContentState' to 'Equatable' cannot be used in nonisolated context; this is an error in the Swift 6 language mode [#IsolatedConformances]
+<unknown>:0: warning: main actor-isolated conformance of 'FocusActivityAttributes.ContentState' to 'Equatable' cannot be used in nonisolated context; this is an error in the Swift 6 language mode [#IsolatedConformances]
+
+[#IsolatedConformances]: <https://docs.swift.org/compiler/documentation/diagnostics/isolated-conformances>
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocusTests/NoteFormattingTests.swift:45:9: warning: main actor-isolated conformance of 'NoteMarker' to 'Equatable' cannot be used in nonisolated context; this is an error in the Swift 6 language mode [#IsolatedConformances]
+ 43 |         // Parsing: each line carries the marker it was written with.
+ 44 |         let lines = body.components(separatedBy: "\n").map { NoteFormatting.parse(Substring($0)) }
+ 45 |         XCTAssertEqual(lines[0].marker, .heading)
+    |         `- warning: main actor-isolated conformance of 'NoteMarker' to 'Equatable' cannot be used in nonisolated context; this is an error in the Swift 6 language mode [#IsolatedConformances]
+ 46 |         XCTAssertEqual(lines[1].marker, .bullet)
+ 47 |         XCTAssertEqual(lines[2].marker, .dash)
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocusTests/NoteFormattingTests.swift:46:9: warning: main actor-isolated conformance of 'NoteMarker' to 'Equatable' cannot be used in nonisolated context; this is an error in the Swift 6 language mode [#IsolatedConformances]
+ 44 |         let lines = body.components(separatedBy: "\n").map { NoteFormatting.parse(Substring($0)) }
+ 45 |         XCTAssertEqual(lines[0].marker, .heading)
+ 46 |         XCTAssertEqual(lines[1].marker, .bullet)
+    |         `- warning: main actor-isolated conformance of 'NoteMarker' to 'Equatable' cannot be used in nonisolated context; this is an error in the Swift 6 language mode [#IsolatedConformances]
+ 47 |         XCTAssertEqual(lines[2].marker, .dash)
+ 48 |         XCTAssertEqual(lines[3].marker, .numbered(1, closeParen: false))
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocusTests/NoteFormattingTests.swift:47:9: warning: main actor-isolated conformance of 'NoteMarker' to 'Equatable' cannot be used in nonisolated context; this is an error in the Swift 6 language mode [#IsolatedConformances]
+ 45 |         XCTAssertEqual(lines[0].marker, .heading)
+ 46 |         XCTAssertEqual(lines[1].marker, .bullet)
+ 47 |         XCTAssertEqual(lines[2].marker, .dash)
+    |         `- warning: main actor-isolated conformance of 'NoteMarker' to 'Equatable' cannot be used in nonisolated context; this is an error in the Swift 6 language mode [#IsolatedConformances]
+ 48 |         XCTAssertEqual(lines[3].marker, .numbered(1, closeParen: false))
+ 49 |         XCTAssertEqual(lines[4].marker, .numbered(2, closeParen: true))
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocusTests/NoteFormattingTests.swift:48:9: warning: main actor-isolated conformance of 'NoteMarker' to 'Equatable' cannot be used in nonisolated context; this is an error in the Swift 6 language mode [#IsolatedConformances]
+ 46 |         XCTAssertEqual(lines[1].marker, .bullet)
+ 47 |         XCTAssertEqual(lines[2].marker, .dash)
+ 48 |         XCTAssertEqual(lines[3].marker, .numbered(1, closeParen: false))
+    |         `- warning: main actor-isolated conformance of 'NoteMarker' to 'Equatable' cannot be used in nonisolated context; this is an error in the Swift 6 language mode [#IsolatedConformances]
+ 49 |         XCTAssertEqual(lines[4].marker, .numbered(2, closeParen: true))
+ 50 |         XCTAssertEqual(lines[5].marker, .checkbox(false))
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocusTests/NoteFormattingTests.swift:49:9: warning: main actor-isolated conformance of 'NoteMarker' to 'Equatable' cannot be used in nonisolated context; this is an error in the Swift 6 language mode [#IsolatedConformances]
+ 47 |         XCTAssertEqual(lines[2].marker, .dash)
+ 48 |         XCTAssertEqual(lines[3].marker, .numbered(1, closeParen: false))
+ 49 |         XCTAssertEqual(lines[4].marker, .numbered(2, closeParen: true))
+    |         `- warning: main actor-isolated conformance of 'NoteMarker' to 'Equatable' cannot be used in nonisolated context; this is an error in the Swift 6 language mode [#IsolatedConformances]
+ 50 |         XCTAssertEqual(lines[5].marker, .checkbox(false))
+ 51 |         XCTAssertEqual(lines[6].marker, .checkbox(true))
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocusTests/NoteFormattingTests.swift:50:9: warning: main actor-isolated conformance of 'NoteMarker' to 'Equatable' cannot be used in nonisolated context; this is an error in the Swift 6 language mode [#IsolatedConformances]
+ 48 |         XCTAssertEqual(lines[3].marker, .numbered(1, closeParen: false))
+ 49 |         XCTAssertEqual(lines[4].marker, .numbered(2, closeParen: true))
+ 50 |         XCTAssertEqual(lines[5].marker, .checkbox(false))
+    |         `- warning: main actor-isolated conformance of 'NoteMarker' to 'Equatable' cannot be used in nonisolated context; this is an error in the Swift 6 language mode [#IsolatedConformances]
+ 51 |         XCTAssertEqual(lines[6].marker, .checkbox(true))
+ 52 |         XCTAssertEqual(lines[7].marker, .bullet)
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocusTests/NoteFormattingTests.swift:51:9: warning: main actor-isolated conformance of 'NoteMarker' to 'Equatable' cannot be used in nonisolated context; this is an error in the Swift 6 language mode [#IsolatedConformances]
+ 49 |         XCTAssertEqual(lines[4].marker, .numbered(2, closeParen: true))
+ 50 |         XCTAssertEqual(lines[5].marker, .checkbox(false))
+ 51 |         XCTAssertEqual(lines[6].marker, .checkbox(true))
+    |         `- warning: main actor-isolated conformance of 'NoteMarker' to 'Equatable' cannot be used in nonisolated context; this is an error in the Swift 6 language mode [#IsolatedConformances]
+ 52 |         XCTAssertEqual(lines[7].marker, .bullet)
+ 53 |         XCTAssertEqual(lines[7].indent, 1)
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocusTests/NoteFormattingTests.swift:52:9: warning: main actor-isolated conformance of 'NoteMarker' to 'Equatable' cannot be used in nonisolated context; this is an error in the Swift 6 language mode [#IsolatedConformances]
+ 50 |         XCTAssertEqual(lines[5].marker, .checkbox(false))
+ 51 |         XCTAssertEqual(lines[6].marker, .checkbox(true))
+ 52 |         XCTAssertEqual(lines[7].marker, .bullet)
+    |         `- warning: main actor-isolated conformance of 'NoteMarker' to 'Equatable' cannot be used in nonisolated context; this is an error in the Swift 6 language mode [#IsolatedConformances]
+ 53 |         XCTAssertEqual(lines[7].indent, 1)
+ 54 |         XCTAssertEqual(lines[8].marker, .none)
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocusTests/NoteFormattingTests.swift:54:9: warning: main actor-isolated conformance of 'NoteMarker' to 'Equatable' cannot be used in nonisolated context; this is an error in the Swift 6 language mode [#IsolatedConformances]
+ 52 |         XCTAssertEqual(lines[7].marker, .bullet)
+ 53 |         XCTAssertEqual(lines[7].indent, 1)
+ 54 |         XCTAssertEqual(lines[8].marker, .none)
+    |         `- warning: main actor-isolated conformance of 'NoteMarker' to 'Equatable' cannot be used in nonisolated context; this is an error in the Swift 6 language mode [#IsolatedConformances]
+ 55 |         XCTAssertEqual(lines[9].marker, .none)
+ 56 |         XCTAssertEqual(String(lines[3].content), "call the clinic")
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocusTests/NoteFormattingTests.swift:55:9: warning: main actor-isolated conformance of 'NoteMarker' to 'Equatable' cannot be used in nonisolated context; this is an error in the Swift 6 language mode [#IsolatedConformances]
+ 53 |         XCTAssertEqual(lines[7].indent, 1)
+ 54 |         XCTAssertEqual(lines[8].marker, .none)
+ 55 |         XCTAssertEqual(lines[9].marker, .none)
+    |         `- warning: main actor-isolated conformance of 'NoteMarker' to 'Equatable' cannot be used in nonisolated context; this is an error in the Swift 6 language mode [#IsolatedConformances]
+ 56 |         XCTAssertEqual(String(lines[3].content), "call the clinic")
+ 57 | 
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocusTests/NoteFormattingTests.swift:95:38: warning: main actor-isolated conformance of 'Note' to 'Encodable' cannot be used in nonisolated context; this is an error in the Swift 6 language mode [#IsolatedConformances]
+ 93 |         // Save and load: the stored body is exactly what was written.
+ 94 |         let note = Note(body: body)
+ 95 |         let data = try JSONEncoder().encode(note)
+    |                                      `- warning: main actor-isolated conformance of 'Note' to 'Encodable' cannot be used in nonisolated context; this is an error in the Swift 6 language mode [#IsolatedConformances]
+ 96 |         let back = try JSONDecoder().decode(Note.self, from: data)
+ 97 |         XCTAssertEqual(back.body, body)
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocusTests/NoteFormattingTests.swift:96:38: warning: main actor-isolated conformance of 'Note' to 'Decodable' cannot be used in nonisolated context; this is an error in the Swift 6 language mode [#IsolatedConformances]
+ 94 |         let note = Note(body: body)
+ 95 |         let data = try JSONEncoder().encode(note)
+ 96 |         let back = try JSONDecoder().decode(Note.self, from: data)
+    |                                      `- warning: main actor-isolated conformance of 'Note' to 'Decodable' cannot be used in nonisolated context; this is an error in the Swift 6 language mode [#IsolatedConformances]
+ 97 |         XCTAssertEqual(back.body, body)
+ 98 |         XCTAssertEqual(NoteFormatting.attributed(back.body ?? "", cfg: cfg).string, body)
+
+[#IsolatedConformances]: <https://docs.swift.org/compiler/documentation/diagnostics/isolated-conformances>
+Testing started
+passed: FrisFocusTests/NoteFormattingTests/testRoundTrip
+
+2026-12-21 23:53:39.100 xcodebuild[93205:2363862] [MT] IDETestOperationsObserverDebug: 33.912 elapsed -- Testing started completed.
+2026-12-21 23:53:39.101 xcodebuild[93205:2363862] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-21 23:53:39.101 xcodebuild[93205:2363862] [MT] IDETestOperationsObserverDebug: 33.912 sec, +33.912 sec -- end
+

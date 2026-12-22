@@ -2089,6 +2089,51 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-138.log",
       "requirement": "REQ-109"
+    },
+    {
+      "id": "G-139",
+      "title": "Light formatting",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN bullets, numbers, checkboxes, headings and bold markers WHEN rendered THEN each shows formatted and round-trips unchanged"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-139 FrisFocusTests/NoteFormattingTests/testRoundTrip",
+      "owner": "agent",
+      "priority": 139,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-139.log",
+      "requirement": "REQ-115"
+    },
+    {
+      "id": "G-140",
+      "title": "Notes sync offline-first",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN edits made offline on two devices WHEN both reconnect THEN queued changes upload and the latest edit wins; the first sync after sign-in pushes all local notes"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-140 FrisFocusTests/NotesSyncTests/testOfflineQueue FrisFocusTests/NotesSyncTests/testLatestWins FrisFocusTests/NotesSyncTests/testFirstSyncPushesAll",
+      "owner": "agent",
+      "priority": 140,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-140.log",
+      "requirement": "REQ-120"
+    },
+    {
+      "id": "G-141",
+      "title": "One capture draft",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN an unfinished capture WHEN the camera is closed THEN one draft is kept and offered next time; a newer draft replaces it"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-141 FrisFocusTests/CaptureDraftTests/testSingleDraft",
+      "owner": "agent",
+      "priority": 141,
+      "status": "todo",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-141.log",
+      "requirement": "REQ-122"
     }
   ],
   "vision_sources": [
@@ -3711,9 +3756,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-115 FrisFocusTests/NoteFormattingTests/testRoundTrip",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-115.log"
     },
     {
       "id": "REQ-116",
@@ -3781,9 +3826,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-120 FrisFocusTests/NotesSyncTests/testOfflineQueue FrisFocusTests/NotesSyncTests/testLatestWins FrisFocusTests/NotesSyncTests/testFirstSyncPushesAll",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-120.log"
     },
     {
       "id": "REQ-121",
@@ -3811,7 +3856,7 @@
       "owner": "agent",
       "status": "todo",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-122.log"
     },
     {
       "id": "REQ-123",

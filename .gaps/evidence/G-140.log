@@ -1,0 +1,23 @@
+# finish-gaps evidence
+gap: G-140
+command: bash scripts/verify/ios.sh G-140 FrisFocusTests/NotesSyncTests/testOfflineQueue FrisFocusTests/NotesSyncTests/testLatestWins FrisFocusTests/NotesSyncTests/testFirstSyncPushesAll
+command_sha256: 47eda4e77f51e405ad29d952cab30ee110380836b5070aa4e535317fab1bd68c
+commit: db8a62796f2ae6b3257544b33e94cca353bc1b2d
+tree: 604cde3a7411429b83d9376e110f61397ee14be0
+started: 2026-12-22T04:54:29+00:00
+finished: 2026-12-22T04:55:39+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/G-140.xcresult
+
+Testing started
+passed: FrisFocusTests/NotesSyncTests/testOfflineQueue
+passed: FrisFocusTests/NotesSyncTests/testLatestWins
+passed: FrisFocusTests/NotesSyncTests/testFirstSyncPushesAll
+
+2026-12-21 23:55:34.936 xcodebuild[96206:2389225] [MT] IDETestOperationsObserverDebug: 46.834 elapsed -- Testing started completed.
+2026-12-21 23:55:34.936 xcodebuild[96206:2389225] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-21 23:55:34.936 xcodebuild[96206:2389225] [MT] IDETestOperationsObserverDebug: 46.834 sec, +46.834 sec -- end
+
