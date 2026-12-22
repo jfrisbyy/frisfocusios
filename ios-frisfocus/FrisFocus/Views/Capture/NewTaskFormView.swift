@@ -29,6 +29,8 @@ struct NewTaskFormView: View {
     @State private var category: Category
     @State private var pointValue: Int
     @State private var scheduleDraft: ScheduleDraft
+    /// Estimated minutes; 0 means "not set".
+    @State private var minutes: Int
 
     // Scoring style
     @State private var scoringType: ScoringType
@@ -56,6 +58,7 @@ struct NewTaskFormView: View {
         _category = State(initialValue: editing?.category ?? .work)
         _pointValue = State(initialValue: editing?.pointValue ?? 5)
         _scheduleDraft = State(initialValue: ScheduleDraft(task: editing))
+        _minutes = State(initialValue: editing?.estimatedMinutes ?? 0)
 
         let scoring = editing?.scoring ?? ScoringConfig()
         _scoringType = State(initialValue: scoring.type)
@@ -88,6 +91,7 @@ struct NewTaskFormView: View {
                             .font(.serif(18, weight: .regular))
                             .foregroundStyle(Theme.textPrimary)
                             .lineLimit(1...3)
+                            .accessibilityIdentifier("taskForm.title")
                     }
 
                     sectionCard(eyebrow: "Category") {
@@ -96,6 +100,22 @@ struct NewTaskFormView: View {
 
                     sectionCard(eyebrow: "Scoring", footer: scoringType.blurb) {
                         scoringContent
+                    }
+
+                    sectionCard(eyebrow: "Time", footer: "Roughly how long it takes. Optional.") {
+                        Stepper(value: $minutes, in: 0...480, step: 5) {
+                            HStack {
+                                Text("Minutes")
+                                    .font(.sans(14, weight: .medium))
+                                    .foregroundStyle(Theme.textPrimary)
+                                Spacer()
+                                Text(minutes == 0 ? "not set" : "\(minutes) min")
+                                    .font(.serif(17, weight: .medium))
+                                    .foregroundStyle(Theme.textPrimary)
+                            }
+                        }
+                        .accessibilityIdentifier("taskForm.minutes")
+                        .accessibilityValue(minutes == 0 ? "not set" : "\(minutes) min")
                     }
 
                     sectionCard(
@@ -136,6 +156,7 @@ struct NewTaskFormView: View {
                 }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("Save", action: save)
+                        .accessibilityIdentifier("taskForm.save")
                         .font(.sans(15, weight: .semibold))
                         .foregroundStyle(canSave ? Theme.alertGreen : Theme.textPrimary.opacity(0.3))
                         .disabled(!canSave)
@@ -221,6 +242,7 @@ struct NewTaskFormView: View {
                     )
                 }
                 .buttonStyle(.plain)
+                .accessibilityIdentifier("taskForm.area.\(cat.rawValue)")
                 .accessibilityAddTraits(selected ? .isSelected : [])
             }
         }
@@ -248,6 +270,8 @@ struct NewTaskFormView: View {
                         )
                 }
                 .buttonStyle(.plain)
+                .accessibilityIdentifier("taskForm.shape.\(type.rawValue)")
+                .accessibilityAddTraits(selected ? .isSelected : [])
             }
         }
 
@@ -264,6 +288,8 @@ struct NewTaskFormView: View {
                         .foregroundStyle(Theme.textPrimary)
                 }
             }
+            .accessibilityIdentifier("taskForm.value")
+            .accessibilityValue("\(pointValue) pts")
         case .tiered:
             tieredEditor
         case .quantity:
@@ -474,6 +500,8 @@ struct NewTaskFormView: View {
             return "Not on Today's Plan — the task stays in your library."
         case .today:
             return "On Today's Plan until the day rolls over."
+        case .oneDate:
+            return "On the plan for that one day only."
         case .specificDays:
             return "Lands on Today's Plan every week on the chosen days."
         case .everyDay:
@@ -531,6 +559,7 @@ struct NewTaskFormView: View {
             updated.pointValue = resolvedValue
             updated.scoring = config
             updated.skipPenalty = resolvedSkip
+            updated.estimatedMinutes = minutes > 0 ? minutes : nil
             updated.pinSchedule = schedule
             updated.timeWindow = window
             // "Not pinned" explicitly clears any one-off pin too.
@@ -547,6 +576,7 @@ struct NewTaskFormView: View {
                 category: category,
                 pointValue: resolvedValue,
                 skipPenalty: resolvedSkip,
+                estimatedMinutes: minutes > 0 ? minutes : nil,
                 pinSchedule: schedule,
                 timeWindow: window,
                 penalty: penaltyRule,
