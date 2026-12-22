@@ -92,7 +92,7 @@ enum HarnessNotesProbe {
                 default: return nil
                 }
             },
-            "tasks": store.tasks.map(\.title),
+            "taskTitles": store.tasks.map(\.title),
             "doneToday": Array(todaysDone).sorted(),
             "captureExport": CaptureExportReceipt.shared.last ?? NSNull(),
         ]

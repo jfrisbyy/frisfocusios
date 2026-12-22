@@ -50,6 +50,7 @@ struct NewVoiceMemoFormView: View {
                 ToolbarItem(placement: .topBarTrailing) {
                     if completed != nil {
                         Button("Save", action: save)
+                            .accessibilityIdentifier("voiceMemoForm.save")
                             .font(.sans(15, weight: .semibold))
                             .foregroundStyle(Theme.alertGreen)
                     }

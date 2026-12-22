@@ -123,7 +123,7 @@ final class CaptureUITests: XCTestCase {
     func testCaptureSheetFourKinds() {
         let app = launch()
         let before = app.probe()
-        let tasksBefore = (before["tasks"] as? [String] ?? []).count
+        let tasksBefore = (before["taskTitles"] as? [String] ?? []).count
         let notesBefore = (before["notes"] as? [[String: Any]] ?? []).count
 
         // The sheet offers all four.
@@ -141,14 +141,14 @@ final class CaptureUITests: XCTestCase {
         app.buttons["nav.home"].waitToAppear()
         XCTAssertTrue(waitFor {
             let p = app.probe()
-            return (p["tasks"] as? [String] ?? []).contains("Stretch hamstrings")
+            return (p["taskTitles"] as? [String] ?? []).contains("Stretch hamstrings")
                 && (p["todaysPlan"] as? [String] ?? []).contains("Stretch hamstrings")
         }, "the task is in the season and on today: \(app.probe())")
-        XCTAssertEqual((app.probe()["tasks"] as? [String] ?? []).count, tasksBefore + 1)
+        XCTAssertEqual((app.probe()["taskTitles"] as? [String] ?? []).count, tasksBefore + 1)
         let season = app.probe()["season"] as? [String: Any]
         XCTAssertNotNil(season?["name"])
 
-        // To-do: a one-time item due today, on today's plan.
+        // To-do: a one-time item, due today.
         closeSheetIfOpen(app)
         openCaptureSheet(app)
         option(app, "New To-do").tap()
@@ -159,9 +159,11 @@ final class CaptureUITests: XCTestCase {
         XCTAssertTrue(waitFor {
             let p = app.probe()
             let todo = (p["todos"] as? [[String: Any]] ?? []).first { $0["title"] as? String == "Return library book" }
-            return todo?["dueDay"] as? Int == 0 && (p["todaysPlan"] as? [String] ?? []).contains("Return library book")
-        }, "the to-do is due today and on today's plan: \(app.probe())")
-        XCTAssertFalse((app.probe()["tasks"] as? [String] ?? []).contains("Return library book"), "a to-do is not a task")
+            // Due today. (Only a pointed to-do joins Today's Plan, per
+            // the one to-do rule in TodoDayRule.swift; this one has none.)
+            return todo?["dueDay"] as? Int == 0
+        }, "the to-do is due today: \(app.probe())")
+        XCTAssertFalse((app.probe()["taskTitles"] as? [String] ?? []).contains("Return library book"), "a to-do is not a task")
 
         // Note: a note on today's page.
         closeSheetIfOpen(app)
@@ -189,6 +191,6 @@ final class CaptureUITests: XCTestCase {
             return notes.contains { $0["voiceMemos"] as? Int == 1 && $0["voiceMemoFilesOnDisk"] as? Int == 1 && $0["day"] as? Int == 0 }
         }, "the memo is a note with its recording, on today: \(app.probe())")
         XCTAssertEqual((app.probe()["notes"] as? [[String: Any]] ?? []).count, notesBefore + 2)
-        XCTAssertEqual((app.probe()["tasks"] as? [String] ?? []).count, tasksBefore + 1, "only the Task made a task")
+        XCTAssertEqual((app.probe()["taskTitles"] as? [String] ?? []).count, tasksBefore + 1, "only the Task made a task")
     }
 }
