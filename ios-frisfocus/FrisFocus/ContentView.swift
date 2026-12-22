@@ -376,9 +376,7 @@ struct ContentView: View {
                 if closingPact == nil { closingPact = store.pactAwaitingClosing }
                 // Safety net: if no focus block is running, make sure no
                 // app shield was left applied by a previous crash/kill.
-                if store.activeFocusSession == nil && store.activeSharedFocusBlock == nil {
-                    FocusBlockingService.shared.endShielding()
-                }
+                FocusBlockingService.shared.liftLeftoverShield(for: store)
                 // True midnight watcher: iOS posts NSCalendarDayChanged the
                 // moment the local day changes (midnight, timezone, DST).
                 // With the app open overnight the day rolls on the spot

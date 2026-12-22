@@ -44,7 +44,8 @@ struct SharedFocusModeView: View {
     @State private var startedAt: Date = Date()
     @State private var leaves: [CanopyLeaf] = buildCanopyLeaves()
     @State private var fallenLeafIDs: Set<Int> = []
-    @State private var isLocking: Bool = false
+    /// The session's behavior (leave vs. lock, presence, Live Activity, shield).
+    @State private var controller: FocusSessionController?
     @State private var showReturnOverlay: Bool = false
     @State private var returnLeaveCount: Int = 0
     @State private var returnAwaySeconds: TimeInterval = 0
@@ -165,8 +166,11 @@ struct SharedFocusModeView: View {
                 for: UIApplication.protectedDataWillBecomeUnavailableNotification
             )
         ) { _ in
-            isLocking = true
+            controller?.deviceWillLock()
         }
+        #if DEBUG
+        .focusHarnessProbe()
+        #endif
         .sheet(item: $nudgeTarget) { friend in
             CheerComposerView(friend: friend)
         }
@@ -286,69 +290,45 @@ struct SharedFocusModeView: View {
         // Grow my own recognizable tree — same seed every session.
         leaves = buildCanopyLeaves(seed: treeSeed(for: store.currentUserId))
 
-        // Local F1 session for my tree's exact leaf record.
-        if let active = store.activeFocusSession,
-           active.endedAt == nil,
-           active.startedAt.addingTimeInterval(active.plannedDuration) > Date() {
-            startedAt = active.startedAt
-            let count = min(active.leaves.count, leaves.count)
-            fallenLeafIDs = Set(leaves.prefix(count).map(\.id))
-        } else {
-            let started = store.startFocusSession(
-                plannedDuration: sessionLength,
-                label: label,
-                linkedTaskId: nil
-            )
-            startedAt = started.startedAt
-        }
+        // Local F1 session for my tree's exact leaf record — the solo
+        // block that blossomed into this grove keeps its timer.
+        let controller = FocusSessionController(store: store, blocking: blocking, canopyTotal: leaves.count)
+        self.controller = controller
+        let session = controller.begin(plannedDuration: sessionLength, label: label, attachments: attachments)
+        startedAt = session.startedAt
+        let count = min(session.leaves.count, leaves.count)
+        fallenLeafIDs = Set(leaves.prefix(count).map(\.id))
 
         // Shared block — start a fresh one if there isn't already an
         // active one (e.g. resumed after backgrounding).
         if store.activeSharedFocusBlock == nil {
             store.startSharedFocusBlock(
                 friendIds: participantFriendIds,
-                plannedDuration: sessionLength,
-                label: label
+                plannedDuration: session.plannedDuration,
+                label: session.label ?? label
             )
         }
         publishMyPresence()
         store.publishMyGroveSharedTasks()
-        blocking.beginShielding()
     }
 
     private func handleScenePhase(_ old: ScenePhase, _ new: ScenePhase) {
-        guard !sessionEnded else { return }
-        switch new {
-        case .background:
-            if isLocking { return }
-            recordLeave()
-        case .active:
-            let hadOpenLeave = store.activeFocusSession?.leaves.last?.awaySeconds == nil
-            store.closeOpenFocusLeave()
-            if isLocking {
-                isLocking = false
-            } else if hadOpenLeave, let last = store.activeFocusSession?.leaves.last {
-                returnLeaveCount = store.activeFocusSession?.leaves.count ?? 0
-                returnAwaySeconds = last.awaySeconds ?? 0
-                withAnimation(.easeOut(duration: 0.25)) {
-                    showReturnOverlay = true
-                }
+        guard !sessionEnded, let controller else { return }
+        switch controller.handleScenePhase(new) {
+        case .leafFell:
+            dropLeaf()
+        case .welcomeBack(let leavesFell, let away):
+            returnLeaveCount = leavesFell
+            returnAwaySeconds = away
+            withAnimation(.easeOut(duration: 0.25)) {
+                showReturnOverlay = true
             }
-            publishMyPresence()
-        case .inactive:
-            break
-        @unknown default:
+        case .none, .returnedFromLock:
             break
         }
     }
 
-    private func recordLeave() {
-        store.recordFocusLeave()
-        // Also broadcast my coarse presence to the grove.
-        store.publishMyFocusPresence(
-            state: .steppedAway,
-            leafTier: LeafTier.bucket(leavesFallen: fallenLeafIDs.count + 1)
-        )
+    private func dropLeaf() {
         guard let next = leaves.first(where: { !fallenLeafIDs.contains($0.id) }) else { return }
         withAnimation(.timingCurve(0.22, 0.72, 0.30, 1.0, duration: 2.1)) {
             _ = fallenLeafIDs.insert(next.id)
@@ -388,9 +368,8 @@ struct SharedFocusModeView: View {
     private func finish() {
         guard !sessionEnded else { return }
         sessionEnded = true
-        store.endFocusSession()
-        store.endSharedFocusBlock()
-        blocking.endShielding()
+        // Ends my session and the grove, the Live Activity, and lifts the shield.
+        controller?.finish()
         UIImpactFeedbackGenerator(style: .soft).impactOccurred()
         withAnimation(.easeOut(duration: 0.28)) {
             showReturnOverlay = false
@@ -408,9 +387,10 @@ struct SharedFocusModeView: View {
                 Spacer()
                 VStack(alignment: .leading, spacing: 16) {
                     VStack(alignment: .leading, spacing: 4) {
-                        Text("Welcome back")
-                            .font(.serif(26, weight: .regular))
+                        Text(FocusSessionController.welcomeBackTitle(leavesFell: returnLeaveCount))
+                            .font(.serif(24, weight: .regular))
                             .foregroundStyle(Theme.textPrimary)
+                            .accessibilityIdentifier("focusWelcomeBack")
                         Text("\(minutesLeftDisplay) left in the grove")
                             .font(.serifItalic(15))
                             .foregroundStyle(Theme.textPrimary.opacity(0.65))
@@ -422,17 +402,6 @@ struct SharedFocusModeView: View {
                             .tracking(1.8)
                             .foregroundStyle(Color(hex: 0x9E7E40))
                         HStack(spacing: 14) {
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text("\(returnLeaveCount)")
-                                    .font(.serif(22, weight: .regular))
-                                    .foregroundStyle(Theme.textPrimary)
-                                Text(returnLeaveCount == 1 ? "leaf fell" : "leaves fell")
-                                    .font(.sans(11))
-                                    .foregroundStyle(Theme.textPrimary.opacity(0.6))
-                            }
-                            Rectangle()
-                                .fill(Theme.textPrimary.opacity(0.12))
-                                .frame(width: 0.5, height: 36)
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(awayString(returnAwaySeconds))
                                     .font(.serif(22, weight: .regular))

@@ -43,11 +43,7 @@ struct DayRolloverEffects {
         refreshReminders: { $0.schedulePlanReminderRefresh() },
         publishWidget: { WidgetBridge.publish(from: $0) },
         refreshMilestoneNudges: { $0.refreshMilestoneNudges() },
-        liftLeftoverShield: { store in
-            if store.activeFocusSession == nil && store.activeSharedFocusBlock == nil {
-                FocusBlockingService.shared.endShielding()
-            }
-        }
+        liftLeftoverShield: { FocusBlockingService.shared.liftLeftoverShield(for: $0) }
     )
 }
 
