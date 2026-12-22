@@ -24,7 +24,10 @@ struct MyProfileView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
-    @State private var previewTier: VisibilityTier = .full
+    /// The tier being previewed ("See your page as friends do"), or nil
+    /// for your own page. A preview renders `FriendFacingPage` — exactly
+    /// what a friend at that tier receives.
+    @State private var previewTier: VisibilityTier?
     @State private var showEditProfile: Bool = false
     @State private var showHeaderStudio: Bool = false
     @State private var showAccount: Bool = false
@@ -82,11 +85,14 @@ struct MyProfileView: View {
     /// The sun-ring ratio resolved to the currently previewed tier — a
     /// friend at that tier sees exactly this.
     private var ringRatio: Double {
-        switch previewTier {
-        case .full: return todayRatio
-        case .open: return day.momentum
-        case .quiet: return 0
-        }
+        guard let page = previewPage else { return todayRatio }
+        return page.progress ?? 0
+    }
+
+    /// What a friend at the previewed tier receives (Full without the
+    /// open-items sub-switch, its default).
+    private var previewPage: FriendFacingPage? {
+        previewTier.map { store.friendFacingPage(tier: $0) }
     }
 
     private var horizonRatios: [Double] { Array(day.rhythmBars.suffix(7)) }
@@ -110,6 +116,8 @@ struct MyProfileView: View {
 
     private var statusText: String {
         if let mood = store.currentSeason.moodLine, !mood.isEmpty { return mood }
+        // Quiet shares nothing about the day, so no line drawn from it.
+        if previewTier == .quiet { return "A quieter stretch — still here." }
         return makeWitnessLine(day: day, card: store.mySeasonCard) ?? "A quieter stretch — still here."
     }
 
@@ -129,6 +137,7 @@ struct MyProfileView: View {
     /// The real all-time counter — omitted entirely when it would
     /// read "0 days shown up".
     private var daysShownUp: Int? {
+        if let page = previewPage { return page.daysShownUp }
         let days = store.lifetimeDaysShownUp
         return days > 0 ? days : nil
     }
@@ -161,6 +170,8 @@ struct MyProfileView: View {
                 .containerRelativeFrame(.horizontal)
             }
             .background(Theme.warmWheat)
+            .accessibilityElement(children: .contain)
+            .accessibilityIdentifier("myProfile.page")
             .ignoresSafeArea(edges: .top)
             .onScrollGeometryChange(for: CGFloat.self) { geo in
                 geo.contentOffset.y
@@ -271,7 +282,7 @@ struct MyProfileView: View {
                 ForEach(VisibilityTier.allCases, id: \.self) { t in
                     Button {
                         UIImpactFeedbackGenerator(style: .light).impactOccurred()
-                        withAnimation(.easeInOut(duration: 0.25)) { previewTier = t }
+                        withAnimation(.easeInOut(duration: 0.25)) { previewTier = previewTier == t ? nil : t }
                     } label: {
                         Label(tierName(t), systemImage: previewTier == t ? "checkmark" : "eye")
                     }
@@ -290,7 +301,7 @@ struct MyProfileView: View {
                         }
                     )
                     .overlay(Circle().strokeBorder(Color.white.opacity(0.10), lineWidth: 0.8))
-                if previewTier != .full {
+                if previewTier != nil {
                     Circle()
                         .fill(Theme.sunOuter)
                         .frame(width: 8, height: 8)
@@ -300,7 +311,8 @@ struct MyProfileView: View {
             }
             .contentShape(Circle())
         }
-        .accessibilityLabel("Preview how friends see you. Currently \(tierName(previewTier)).")
+        .accessibilityLabel(previewTier.map { "Preview how friends see you. Currently \(tierName($0))." }
+                            ?? "Preview how friends see you. Currently your own page.")
     }
 
     private func tierName(_ t: VisibilityTier) -> String {
@@ -332,7 +344,7 @@ struct MyProfileView: View {
                         Spacer(minLength: 0)
                     }
                     // The season's intention, in the person's own words.
-                    if let intention = store.currentSeason.intention, !intention.isEmpty {
+                    if previewTier != .quiet, let intention = store.currentSeason.intention, !intention.isEmpty {
                         Text("\u{201C}\(intention)\u{201D}")
                             .font(.serifItalic(13, weight: .regular))
                             .foregroundStyle(Theme.textPrimary.opacity(0.62))
@@ -404,7 +416,7 @@ struct MyProfileView: View {
 
     private var bodyContent: some View {
         VStack(alignment: .leading, spacing: 22) {
-            if previewTier != .full {
+            if previewTier != nil {
                 previewingNote
             }
 
@@ -418,8 +430,8 @@ struct MyProfileView: View {
                     onTapDay: openDay
                 )
 
-                if !categorySections.isEmpty {
-                    MirrorTodayBoard(sections: categorySections, showsRows: previewTier == .full)
+                if !boardSections.isEmpty {
+                    MirrorTodayBoard(sections: boardSections, showsRows: previewTier != .open)
                 } else {
                     // Day-1 teaching instead of a silent gap — say what
                     // will live here once the plan has shape.
@@ -441,12 +453,12 @@ struct MyProfileView: View {
     private var previewingNote: some View {
         Button {
             UIImpactFeedbackGenerator(style: .light).impactOccurred()
-            withAnimation(.easeInOut(duration: 0.25)) { previewTier = .full }
+            withAnimation(.easeInOut(duration: 0.25)) { previewTier = nil }
         } label: {
             HStack(spacing: 8) {
                 Image(systemName: "eye")
                     .font(.sans(11, weight: .semibold))
-                Text("Previewing the \(tierName(previewTier)) view — what those friends see. Tap to show everything.")
+                Text("Previewing the \(tierName(previewTier ?? .full)) view — what those friends see. Tap to show everything.")
                     .font(.sans(12, weight: .medium))
                     .fixedSize(horizontal: false, vertical: true)
                     .multilineTextAlignment(.leading)
@@ -462,7 +474,8 @@ struct MyProfileView: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .accessibilityLabel("Previewing the \(tierName(previewTier)) view. Tap to show your full page.")
+        .accessibilityLabel("Previewing the \(tierName(previewTier ?? .full)) view. Tap to show your full page.")
+        .accessibilityIdentifier("profile.previewing")
     }
 
     private var quietNote: some View {
@@ -474,6 +487,21 @@ struct MyProfileView: View {
     }
 
     // MARK: Categories
+
+    /// The board as the current view shows it: my whole day on my own
+    /// page; a Full friend's named items (finished ones, unless the
+    /// sub-switch is on); Open's area counts with no names.
+    private var boardSections: [(Category, [MirrorTaskRow])] {
+        guard previewTier == .full, let page = previewPage else { return categorySections }
+        var order: [Category] = []
+        var byCat: [Category: [MirrorTaskRow]] = [:]
+        for item in page.items {
+            let cat = Category.allCases.first { $0.displayName == item.area } ?? .work
+            if byCat[cat] == nil { order.append(cat) }
+            byCat[cat, default: []].append(MirrorTaskRow(title: item.title, isDone: item.isDone))
+        }
+        return order.map { ($0, byCat[$0] ?? []) }
+    }
 
     /// Today's tasks grouped by category, preserving first-appearance
     /// order, rows sorted checked-first.
@@ -494,7 +522,7 @@ struct MyProfileView: View {
 
     private var recordBelow: some View {
         VStack(alignment: .leading, spacing: 22) {
-            if previewTier == .full {
+            if previewTier != .quiet {
                 pointsPrivacyRow
             }
 
