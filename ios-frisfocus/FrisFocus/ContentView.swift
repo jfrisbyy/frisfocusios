@@ -48,6 +48,10 @@ struct ContentView: View {
     @State private var presentedClosingPactID: UUID?
     @State private var showSeasonSetupFromComplete: Bool = false
     @State private var showExitDemoDialog: Bool = false
+    /// The cloud restore gets a bounded wait (8 s, as after a sign-in).
+    /// Offline it can't finish for a minute or more, and the fork, whose
+    /// quick path needs no network at all, must not wait on it.
+    @State private var restoreWaitElapsed: Bool = false
 
     /// True when a signed-in account has finished (or exhausted) its
     /// cloud restore and still has no season — the fork is the landing,
@@ -56,8 +60,7 @@ struct ContentView: View {
         auth.user != nil
             && store.appMode == .clean
             && store.needsSeasonSetup
-            && seasonSync.hasAttemptedRestore
-            && !seasonSync.isRestoring
+            && ((seasonSync.hasAttemptedRestore && !seasonSync.isRestoring) || restoreWaitElapsed)
     }
 
     /// True while the onboarding flow should cover the home. The setter
@@ -87,6 +90,9 @@ struct ContentView: View {
     var body: some View {
         @Bindable var store = store
         return HomeView(showProfileSheet: $showProfileSheet)
+            #if DEBUG
+            .harnessProbe()
+            #endif
             // Quiet top-of-home layers: cloud-restore state, the demo
             // marker, and the soft notification prime card.
             .overlay(alignment: .top) {
@@ -181,6 +187,10 @@ struct ContentView: View {
                 SeasonSetupFlowView()
             }
             .environment(store)
+            .task {
+                try? await Task.sleep(for: .seconds(8))
+                restoreWaitElapsed = true
+            }
             .onOpenURL { url in
                 // A shared invite link (or scanned QR) opens us straight
                 // to the inviter's profile with an Add control. Arriving
