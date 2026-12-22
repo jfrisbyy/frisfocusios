@@ -108,4 +108,63 @@ final class QuickPathUITests: XCTestCase {
         XCTAssertEqual(ProbeSnapshot(app.probe()).seasonName, "Quiet Season")
         assertNoErrorShown(app, "after a relaunch")
     }
+
+    // MARK: REQ-029
+
+    @MainActor
+    func testBoardEditing() throws {
+        let app = launch()
+        app.openQuickPath()
+        app.pickDirection("Health & Fitness")
+        app.continueFromPick()
+
+        // Add their own task: it lands in the tray, then on the board.
+        app.element("coldStartAddOwnChip").waitToAppear().tap()
+        let field = app.element("coldStartAddOwnField").waitToAppear()
+        field.tap()
+        field.typeText("Climb the stairs")
+        app.element("coldStartAddOwnButton").tap()
+        app.trayCard("Climb the stairs").waitToAppear()
+        app.place("Climb the stairs", in: "floor")
+
+        // Edit a card's name and area.
+        app.place("Real meals", in: "normal")
+        app.boardCard("Real meals", in: "normal").tap()
+        let name = app.element("editTaskName").waitToAppear()
+        // Put the caret after the text, then clear it.
+        name.coordinate(withNormalizedOffset: CGVector(dx: 0.97, dy: 0.5)).tap()
+        name.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 12))
+        XCTAssertFalse(((name.value as? String) ?? "").contains("Real meals"), "the old name should be cleared")
+        name.typeText("Cook dinner")
+        app.button(containing: "Mind & Rest").tap()
+        app.buttons["Save"].firstMatch.tap()
+        app.boardCard("Cook dinner", in: "normal").waitToAppear()
+        XCTAssertFalse(app.boardCard("Real meals", in: "normal").exists, "the old name is gone from the board")
+
+        // Remove a card.
+        app.place("Water", in: "normal")
+        app.boardCard("Water", in: "normal").tap()
+        app.button(containing: "Remove").waitToAppear().tap()
+        app.boardCard("Water", in: "normal").waitToVanish()
+        XCTAssertFalse(app.trayCard("Water").exists, "a removed card leaves the page entirely")
+
+        // Browse more: a bench card joins the tray.
+        app.button(containing: "Browse more").tap()
+        app.button(containing: "Protein with every meal").waitToAppear().tap()
+        app.buttons["Done"].firstMatch.tap()
+        app.trayCard("Protein with every meal").waitToAppear()
+        app.place("Protein with every meal", in: "ideal")
+
+        app.nextBoardPage()
+        app.leaveCapstone()
+        app.acceptTarget()
+        app.beginSeason()
+        app.notNowToHome()
+
+        let probe = ProbeSnapshot(app.probe())
+        XCTAssertEqual(Set(probe.taskTitles), ["Climb the stairs", "Cook dinner", "Protein with every meal"])
+        XCTAssertEqual(probe.task("Cook dinner")?["category"] as? String, "health", "the edited area committed")
+        XCTAssertNil(probe.task("Real meals"))
+        XCTAssertNil(probe.task("Water"))
+    }
 }
