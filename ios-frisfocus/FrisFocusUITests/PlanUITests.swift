@@ -153,4 +153,51 @@ final class PlanUITests: XCTestCase {
         XCTAssertTrue(app.descendants(matching: .any)["schedule.mode.everyDay"].firstMatch.waitToAppear().isSelected,
                       "still every day, so it is back tomorrow")
     }
+
+    // MARK: REQ-077
+
+    func testAmountSheet() {
+        let app = XCUIApplication.harness("plan")
+        app.launch()
+        app.buttons["sun.scoreBand"].firstMatch.waitToAppear(15)
+
+        // Tiered: tapping opens the sheet; points follow the dial.
+        let sleep = row(app, "Sleep")
+        reveal(sleep, in: app)
+        sleep.tap()
+        let points = app.descendants(matching: .any)["amount.points"].firstMatch
+        let amount = app.descendants(matching: .any)["amount.value"].firstMatch
+        points.waitToAppear()
+        XCTAssertEqual(amount.value as? String, "6 hours", "starts at the first level")
+        XCTAssertEqual(points.value as? String, "2")
+        let plus = app.buttons["amount.plus"], minus = app.buttons["amount.minus"]
+        minus.tap()
+        XCTAssertEqual(amount.value as? String, "5.5 hours")
+        XCTAssertEqual(points.value as? String, "0", "below the first level")
+        XCTAssertTrue(app.anyElement(containing: "Below your first level").exists)
+        for _ in 0..<5 { plus.tap() }
+        XCTAssertEqual(amount.value as? String, "8 hours")
+        XCTAssertEqual(points.value as? String, "4", "the top level")
+        XCTAssertTrue(app.buttons["amount.log"].label.contains("4"))
+        app.buttons["amount.log"].tap()
+        points.waitToVanish()
+        XCTAssertTrue(waitFor("label BEGINSWITH 'Mark '", row(app, "Sleep")), "logged")
+        XCTAssertTrue(score(app).hasPrefix("4 of"), "the dialled level paid: \(score(app))")
+
+        // Quantity: swiping right also asks for the amount rather than paying 0.
+        let pushups = row(app, "Pushups")
+        reveal(pushups, in: app)
+        swipe(pushups, right: true)
+        points.waitToAppear()
+        XCTAssertEqual(amount.value as? String, "20 pushups")
+        XCTAssertEqual(points.value as? String, "3", "the base at the floor")
+        plus.tap(); plus.tap(); plus.tap()
+        XCTAssertEqual(amount.value as? String, "50 pushups")
+        XCTAssertEqual(points.value as? String, "6", "base plus three units")
+        app.buttons["amount.log"].tap()
+        points.waitToVanish()
+        XCTAssertTrue(waitFor("label BEGINSWITH 'Mark '", row(app, "Pushups")), "logged")
+        // 4 + 6 landed on today's score.
+        XCTAssertTrue(score(app).hasPrefix("10 of"), "score: \(score(app))")
+    }
 }

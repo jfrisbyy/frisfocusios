@@ -115,6 +115,8 @@ struct LogQuantitySheet: View {
             roundButton(systemName: "minus") {
                 amount = max(0, amount - step)
             }
+            .accessibilityLabel("Less")
+            .accessibilityIdentifier("amount.minus")
 
             VStack(spacing: 0) {
                 Text(amountText)
@@ -129,10 +131,16 @@ struct LogQuantitySheet: View {
                 }
             }
             .frame(minWidth: 120)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel("Amount")
+            .accessibilityValue(unitLabel.isEmpty ? amountText : "\(amountText) \(unitLabel)")
+            .accessibilityIdentifier("amount.value")
 
             roundButton(systemName: "plus") {
                 amount = min(maxAmount, amount + step)
             }
+            .accessibilityLabel("More")
+            .accessibilityIdentifier("amount.plus")
         }
     }
 
@@ -175,6 +183,10 @@ struct LogQuantitySheet: View {
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 18)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("Points")
+        .accessibilityValue("\(earned)")
+        .accessibilityIdentifier("amount.points")
         .background(Theme.paperCream)
         .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
         .animation(.easeInOut(duration: 0.2), value: isSubTier)
@@ -232,6 +244,7 @@ struct LogQuantitySheet: View {
         .buttonStyle(.plain)
         // Zero of anything isn't a log — dial in an amount first.
         .disabled(amount <= 0)
+        .accessibilityIdentifier("amount.log")
         .padding(.horizontal, 24)
         .padding(.bottom, 8)
     }
