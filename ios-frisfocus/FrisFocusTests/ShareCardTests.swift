@@ -147,4 +147,34 @@ final class ShareCardTests: XCTestCase {
         XCTAssertFalse(noThumbs.cardParts(options: MilestoneShareOptions(), mode: .composing, username: username)
             .contains { $0.kind == .journeyStrip })
     }
+
+    // MARK: REQ-387
+
+    func testMilestoneCardHasNoPoints() {
+        // Nothing on the card's data or its options can hold or reveal points.
+        let contextFields = Mirror(reflecting: context(landed: true)).children.compactMap(\.label)
+        XCTAssertFalse(contextFields.contains { $0.lowercased().contains("point") }, "\(contextFields)")
+        let optionFields = Mirror(reflecting: MilestoneShareOptions()).children.compactMap(\.label)
+        XCTAssertFalse(optionFields.contains { $0.lowercased().contains("point") }, "\(optionFields)")
+
+        // An old saved choice that still says "show points" turns nothing on.
+        let legacy = #"{"showProgress":true,"showPoints":true,"showSeasonName":true,"showTimeline":true,"showJourneyStrip":true}"#
+        let decoded = try? JSONDecoder().decode(MilestoneShareOptions.self, from: Data(legacy.utf8))
+        XCTAssertEqual(decoded, MilestoneShareOptions())
+
+        for points in [437, 1200, 9977] {
+            for landed in [false, true] {
+                let ctx = context(landed: landed, points: points)
+                for options in allOptions {
+                    for mode in allModes {
+                        for part in ctx.cardParts(options: options, mode: mode, username: username) {
+                            let text = (part.text ?? "").uppercased()
+                            XCTAssertFalse(text.contains(String(points)), "\(part) shows the point value")
+                            XCTAssertFalse(text.contains("PTS") || text.contains("POINT"), "\(part) mentions points")
+                        }
+                    }
+                }
+            }
+        }
+    }
 }
