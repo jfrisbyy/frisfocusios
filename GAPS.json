@@ -1216,6 +1216,51 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-080.log",
       "requirement": "REQ-066"
+    },
+    {
+      "id": "G-081",
+      "title": "Empty past day",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a past day with no entries WHEN shown THEN 'No activity logged this day.' appears"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-081 FrisFocusUITests/TimeMachineUITests/testEmptyPastDay",
+      "owner": "agent",
+      "priority": 81,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-081.log",
+      "requirement": "REQ-067"
+    },
+    {
+      "id": "G-082",
+      "title": "Day rollover does its work once",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN the date changes (real midnight, launch or foreground) WHEN rollover runs THEN yesterday's skip penalties, week floors (first rollover of a week), assigned templates, pact settlement, carry-forward, reminders, widget and milestone nudges each run exactly once for that day"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-082 FrisFocusTests/RolloverTests/testRolloverRunsOncePerDay FrisFocusTests/RolloverTests/testMidnightTriggersRollover",
+      "owner": "agent",
+      "priority": 82,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-082.log",
+      "requirement": "REQ-068"
+    },
+    {
+      "id": "G-083",
+      "title": "Quick path builds a provisional season",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN the quick door WHEN the person picks directions, places cards in the three bands, adds a milestone, accepts the target and names the season THEN a provisional season exists with those tasks unpinned and Today's Plan empty"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-083 FrisFocusUITests/QuickPathUITests/testQuickPathEndToEnd",
+      "owner": "agent",
+      "priority": 83,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-083.log",
+      "requirement": "REQ-027"
     }
   ],
   "vision_sources": [
@@ -1600,9 +1645,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-027 FrisFocusUITests/QuickPathUITests/testQuickPathEndToEnd",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-027.log"
     },
     {
       "id": "REQ-028",
@@ -2165,9 +2210,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-067 FrisFocusUITests/TimeMachineUITests/testEmptyPastDay",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-067.log"
     },
     {
       "id": "REQ-068",
@@ -2179,9 +2224,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-068 FrisFocusTests/RolloverTests/testRolloverRunsOncePerDay FrisFocusTests/RolloverTests/testMidnightTriggersRollover",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-068.log"
     },
     {
       "id": "REQ-069",

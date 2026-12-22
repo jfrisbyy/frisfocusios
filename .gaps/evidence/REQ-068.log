@@ -1,0 +1,22 @@
+# finish-gaps evidence
+gap: REQ-068
+command: bash scripts/verify/ios.sh REQ-068 FrisFocusTests/RolloverTests/testRolloverRunsOncePerDay FrisFocusTests/RolloverTests/testMidnightTriggersRollover
+command_sha256: 0c083879b23d33c89952d766151016f971f79f6a0d822429a49b78c8f1fb1e3b
+commit: 835b6ca387c49788e0ef62f1e1710cf069986682
+tree: f7d38afea8637526f4be5360ccc6934b1c32390e
+started: 2026-12-22T01:35:24+00:00
+finished: 2026-12-22T01:35:58+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/REQ-068.xcresult
+
+Testing started
+passed: FrisFocusTests/RolloverTests/testRolloverRunsOncePerDay
+passed: FrisFocusTests/RolloverTests/testMidnightTriggersRollover
+
+2026-12-21 20:35:54.980 xcodebuild[9178:1463067] [MT] IDETestOperationsObserverDebug: 23.827 elapsed -- Testing started completed.
+2026-12-21 20:35:54.980 xcodebuild[9178:1463067] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-21 20:35:54.980 xcodebuild[9178:1463067] [MT] IDETestOperationsObserverDebug: 23.827 sec, +23.827 sec -- end
+

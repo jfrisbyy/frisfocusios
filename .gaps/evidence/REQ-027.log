@@ -1,0 +1,23 @@
+# finish-gaps evidence
+gap: REQ-027
+command: bash scripts/verify/ios.sh REQ-027 FrisFocusUITests/QuickPathUITests/testQuickPathEndToEnd
+command_sha256: ef36c302647532fd3dabb143b493e39da85025f0ad778ee1c1f1105c34c5d73d
+commit: 835b6ca387c49788e0ef62f1e1710cf069986682
+tree: f7d38afea8637526f4be5360ccc6934b1c32390e
+started: 2026-12-22T01:37:30+00:00
+finished: 2026-12-22T01:39:13+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/REQ-027.xcresult
+
+Testing started
+passed: FrisFocusUITests/QuickPathUITests/testQuickPathEndToEnd
+
+2026-12-21 20:37:57.174 xcodebuild[10306:1475373] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-21 20:37:57.175 xcodebuild[10306:1475373] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-21 20:39:09.793 xcodebuild[10306:1475373] [MT] IDETestOperationsObserverDebug: 93.554 elapsed -- Testing started completed.
+2026-12-21 20:39:09.793 xcodebuild[10306:1475373] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-21 20:39:09.793 xcodebuild[10306:1475373] [MT] IDETestOperationsObserverDebug: 93.554 sec, +93.554 sec -- end
+
