@@ -539,4 +539,227 @@ final class OnboardingUITests: XCTestCase {
         XCTAssertTrue(skip.element("harnessProbe").waitForExistence(timeout: 20))
         XCTAssertFalse(skip.anyElement(containing: "or don't.").exists)
     }
+
+    // MARK: REQ-035
+
+    /// From a brand-new install through every onboarding step to Home,
+    /// with every permission undecided: iOS never asks anything.
+    @MainActor
+    func testNoSystemAlertAtStartup() throws {
+        let app = XCUIApplication.harness("fresh", extra: ["-FFNoAnimations"])
+        for resource: XCUIProtectedResource in [.location, .contacts, .camera, .microphone, .photos, .calendar, .reminders] {
+            app.resetAuthorizationStatus(for: resource)
+        }
+        let springboard = XCUIApplication.springboard
+        func assertNoSystemAlert(_ moment: String, file: StaticString = #filePath, line: UInt = #line) {
+            let alerts = springboard.alerts
+            XCTAssertEqual(alerts.count, 0, "a system alert showed \(moment): \(alerts.firstMatch.label)", file: file, line: line)
+        }
+
+        app.launch()
+        welcome(app).waitToAppear(20)
+        assertNoSystemAlert("on the welcome")
+        button(app, "Get started").tap()
+        app.buttons["Skip"].waitToAppear().tap()
+        answerAge(app, year: "1990")
+        app.anyElement(containing: "every season kept.").waitToAppear()
+        assertNoSystemAlert("on the account step")
+
+        app.anyElement(containing: "Continue with Google").waitToAppear().tap()
+        claimName(app).waitToAppear(15)
+        XCTAssertTrue(waitForStatus(app, containing: "is available"), "the suggested handle settles")
+        assertNoSystemAlert("on claim name")
+        app.buttons["Continue"].tap()
+
+        app.buildQuickSeasonToHome()
+        assertNoSystemAlert("as Home first appears")
+        // Home's first-appear work (sun, location, sync, prime card) has run.
+        sleep(5)
+        assertNoSystemAlert("after Home settled")
+        XCTAssertTrue(app.element("harnessProbe").exists, "still on Home")
+    }
+
+    // MARK: REQ-036
+
+    /// A reinstall with the refresh token still in the keychain: the
+    /// cold launch holds "Restoring your account…" while the silent
+    /// refresh is out, never the welcome, then lands on the account's home.
+    @MainActor
+    func testRestoringCover() throws {
+        let app = XCUIApplication.harness("restoringAccount")
+        app.launch()
+
+        let cover = app.anyElement(containing: "Restoring your account…")
+        XCTAssertTrue(cover.waitForExistence(timeout: 15), "no restoring cover on a cold launch with restorable credentials")
+        XCTAssertFalse(welcome(app).exists, "the welcome showed with the restoring cover")
+        XCTAssertFalse(button(app, "Get started").exists)
+
+        // Until the restore resolves the welcome never flashes.
+        var landed = false
+        let end = Date().addingTimeInterval(40)
+        while Date() < end {
+            XCTAssertFalse(welcome(app).exists || button(app, "Get started").exists, "the welcome flashed during the restore")
+            if app.element("harnessProbe").exists, !cover.exists { landed = true; break }
+            usleep(150_000)
+        }
+        XCTAssertTrue(landed, "the restore never resolved to Home")
+        XCTAssertFalse(cover.exists, "the restoring cover outlived the restore")
+        XCTAssertEqual(ProbeSnapshot(app.probe()).seasonName, "Album Season", "the account's season came back")
+    }
+
+    // MARK: REQ-313
+
+    @MainActor
+    func testAccountStepPromiseAndLegal() throws {
+        let app = XCUIApplication.harness("fresh", extra: ["-FFNoAnimations"])
+        app.launch()
+        welcome(app).waitToAppear(20)
+        button(app, "Get started").tap()
+        app.buttons["Skip"].waitToAppear().tap()
+        answerAge(app, year: "1990")
+        app.anyElement(containing: "every season kept.").waitToAppear()
+
+        XCTAssertTrue(app.anyElement(containing: "Nothing you build here is public").exists, "the privacy promise")
+
+        // Each legal link opens its document, and closing it returns here.
+        for (link, heading) in [("Privacy Policy", "The short version"), ("Terms of Use", "The agreement")] {
+            let anchor = app.links[link]
+            XCTAssertTrue(anchor.waitForExistence(timeout: 5), "no \(link) link")
+            anchor.tap()
+            XCTAssertTrue(app.navigationBars[link].waitForExistence(timeout: 5), "\(link) did not open")
+            XCTAssertTrue(app.anyElement(containing: heading).exists, "\(link) shows its text")
+            app.navigationBars[link].buttons["Done"].tap()
+            app.navigationBars[link].waitToVanish()
+            XCTAssertTrue(app.anyElement(containing: "Nothing you build here is public").exists, "back on the account step")
+        }
+    }
+
+    // MARK: REQ-314
+
+    /// The cloud season answers only after 14 s. Sign-in waits its 8 s,
+    /// then onboarding carries on by the handle rule with the restore
+    /// banner up, which goes when the restore resolves.
+    @MainActor
+    func testSlowRestoreFallsThrough() throws {
+        let cases: [(id: String, landing: (XCUIApplication) -> XCUIElement, name: String)] = [
+            ("00000000-0000-4000-8000-0000000000d2", { self.fork($0) }, "the fork"),        // has a handle
+            ("00000000-0000-4000-8000-0000000000d3", { self.claimName($0) }, "claim name"), // no handle
+        ]
+        for c in cases {
+            let app = XCUIApplication.harness("signInSlowRestore", extra: ["-FFSignInAs", c.id, "-FFNoAnimations"])
+            app.launch()
+            signInFromWelcome(app)
+            let signedInAt = Date()
+
+            let landing = c.landing(app)
+            XCTAssertTrue(landing.waitForExistence(timeout: 20), "a slow restore should fall through to \(c.name)")
+            XCTAssertLessThan(Date().timeIntervalSince(signedInAt), 13, "the flow waited on the restore instead of falling through")
+
+            // The restore is still out: the banner says so, over onboarding.
+            let banner = app.element("cloudRestoreBanner")
+            XCTAssertTrue(banner.waitForExistence(timeout: 3), "no restoring banner on \(c.name)")
+            XCTAssertTrue(banner.label.contains("Restoring"), banner.label)
+
+            // It goes when the restore resolves, and the person is where they were.
+            banner.waitToVanish(25)
+            XCTAssertTrue(landing.exists, "the late restore moved the person off \(c.name)")
+            app.terminate()
+        }
+    }
+
+    // MARK: REQ-315
+
+    private func coverProbe(_ app: XCUIApplication) -> [String: Any] {
+        let el = app.element("harnessCoverProbe").waitToAppear(10)
+        guard let text = el.value as? String, let data = text.data(using: .utf8),
+              let obj = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else {
+            XCTFail("unreadable cover probe: \(String(describing: el.value))")
+            return [:]
+        }
+        return obj
+    }
+
+    /// The saved row on the server for the signed-in person.
+    private func savedProfile(_ app: XCUIApplication) -> [String: Any] {
+        coverProbe(app)["serverProfile"] as? [String: Any] ?? [:]
+    }
+
+    @MainActor
+    func testClaimNameSuggestionAndPhoto() throws {
+        // Robin Harness, with @robin already someone else's.
+        let app = XCUIApplication.harness("claimNameSuggest", extra: ["-FFNoAnimations"])
+        app.launch()
+        claimName(app).waitToAppear(20)
+
+        // A suggested, available handle is waiting in the field.
+        XCTAssertTrue(waitForStatus(app, containing: "@robin1 is available", timeout: 10),
+                      "the suggestion should walk past the taken @robin: \(handleStatus(app).label)")
+        XCTAssertEqual(handleField(app).value as? String, "robin1")
+        XCTAssertTrue(app.buttons["Continue"].isEnabled)
+
+        // Add a photo from the library. The system picker draws its grid
+        // out of process, so its first photo is tapped by where it sits.
+        app.buttons["Add a photo"].waitToAppear().tap()
+        app.navigationBars["PUPickerUnavailableView"].waitToAppear(10)
+        let loading = app.staticTexts["Loading…"]
+        if loading.exists { loading.waitToVanish(30) }
+        sleep(2)
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.165, dy: 0.42)).tap()
+        XCTAssertTrue(app.buttons["Change photo"].waitForExistence(timeout: 15), "the picked photo did not land")
+
+        // Save: the profile carries the handle and the photo.
+        app.buttons["Continue"].tap()
+        fork(app).waitToAppear(20)
+        let saved = savedProfile(app)
+        XCTAssertEqual(saved["username"] as? String, "robin1")
+        let avatar = saved["avatarUrl"] as? String ?? ""
+        XCTAssertFalse(avatar.isEmpty, "the photo was not saved on the profile: \(saved)")
+        app.terminate()
+
+        // Skipping the photo is fine too: the handle saves, no photo.
+        let skip = XCUIApplication.harness("claimNameSuggest", extra: ["-FFNoAnimations"])
+        skip.launch()
+        claimName(skip).waitToAppear(20)
+        XCTAssertTrue(waitForStatus(skip, containing: "@robin1 is available", timeout: 10))
+        retype(skip, "robin_nophoto")
+        XCTAssertTrue(waitForStatus(skip, containing: "@robin_nophoto is available"))
+        skip.buttons["Continue"].tap()
+        fork(skip).waitToAppear(20)
+        let plain = savedProfile(skip)
+        XCTAssertEqual(plain["username"] as? String, "robin_nophoto")
+        XCTAssertTrue(plain["avatarUrl"] == nil || plain["avatarUrl"] is NSNull, "no photo was chosen: \(plain)")
+    }
+
+    // MARK: REQ-319
+
+    @MainActor
+    func testFirstCheckCoachBanner() throws {
+        let app = XCUIApplication.harness("tourFirstRun", extra: ["-FFNoAnimations"])
+        app.launch()
+        app.buildQuickSeasonToHome()
+
+        // Home after onboarding: the coaching banner.
+        XCTAssertTrue(app.coachBanner.waitForExistence(timeout: 10), "no coaching banner after onboarding")
+        XCTAssertTrue(app.coachBanner.label.contains("Check your first task"), app.coachBanner.label)
+
+        // Pin the card (the tour's "Do it for me"), then leave and come back
+        // before checking anything: the coaching waits for the first check.
+        app.buttons["Do it for me"].waitToAppear(12).tap()
+        app.buttons["Complete Water"].waitToAppear()
+        sleep(2)
+        app.relaunchKeepingState()
+        app.element("harnessProbe").waitToAppear(25)
+        XCTAssertTrue(app.coachBanner.waitForExistence(timeout: 10), "the coaching went before the first check")
+
+        // The first check retires it.
+        app.buttons["Complete Water"].waitToAppear().tap()
+        XCTAssertTrue(app.buttons["Mark Water incomplete"].waitForExistence(timeout: 5))
+        app.coachBanner.waitToVanish(8)
+
+        // For good.
+        sleep(2)
+        app.relaunchKeepingState()
+        app.element("harnessProbe").waitToAppear(25)
+        XCTAssertFalse(app.coachBanner.waitForExistence(timeout: 4), "the coaching came back after the first check")
+    }
 }

@@ -93,11 +93,16 @@ struct FirstRunIntroView: View {
             case .welcome:
                 ZStack {
                     DawnBackdrop(progress: 0).ignoresSafeArea()
-                    WelcomePanel(
-                        onStart: { advance(to: .manifesto) },
-                        onDemo: { startDemoThroughAgeCheck() },
-                        onSignIn: { showSignIn = true }
-                    )
+                    // Someone already signed in (a restored session being
+                    // resolved) never sees the welcome's buttons, not even
+                    // for the frame before the entry resolves.
+                    if auth.user == nil {
+                        WelcomePanel(
+                            onStart: { advance(to: .manifesto) },
+                            onDemo: { startDemoThroughAgeCheck() },
+                            onSignIn: { showSignIn = true }
+                        )
+                    }
                 }
                 .transition(stageTransition)
 

@@ -75,6 +75,16 @@ struct ContentView: View {
         )
     }
 
+    /// The account's season is still coming down from the cloud: nothing
+    /// is on the phone yet, or the person built something while it was
+    /// out (a slow restore). Shown until the restore resolves.
+    private var showsCloudRestoreBanner: Bool {
+        auth.user != nil
+            && seasonSync.isRestoring
+            && store.appMode != .demo
+            && (store.currentSeason.name.isEmpty || seasonSync.restoringUnderLocalWork)
+    }
+
     /// The honest moment for the notification offer: signed in, on the
     /// live home, OS dialog never shown, offer never declined, and
     /// something push-worthy has actually arrived.
@@ -105,10 +115,7 @@ struct ContentView: View {
                         }
                         .transition(.move(edge: .top).combined(with: .opacity))
                     }
-                    if auth.user != nil,
-                       seasonSync.isRestoring,
-                       store.appMode == .clean,
-                       store.currentSeason.name.isEmpty {
+                    if showsCloudRestoreBanner {
                         CloudRestoreBanner()
                             .transition(.move(edge: .top).combined(with: .opacity))
                     }
@@ -169,7 +176,20 @@ struct ContentView: View {
                         FirstRunIntroView()
                     }
                 }
+                // The restore is app-wide news: a slow one lets the flow
+                // go on without it, so it shows over onboarding too.
+                .overlay(alignment: .top) {
+                    if showsCloudRestoreBanner {
+                        CloudRestoreBanner()
+                            .padding(.top, 8)
+                            .transition(.move(edge: .top).combined(with: .opacity))
+                    }
+                }
+                .animation(.easeInOut(duration: 0.3), value: seasonSync.isRestoring)
                 .interactiveDismissDisabled(true)
+                #if DEBUG
+                .harnessProbe("harnessCoverProbe")
+                #endif
             }
             .sheet(isPresented: $store.showCarryForwardPrompt) {
                 CarryForwardPromptView(candidates: store.carryForwardCandidates)
@@ -639,7 +659,9 @@ private struct CloudRestoreBanner: View {
                 .strokeBorder(Theme.sunWarm.opacity(0.45), lineWidth: 1)
         )
         .shadow(color: .black.opacity(0.12), radius: 8, y: 3)
+        .accessibilityElement(children: .combine)
         .accessibilityLabel("Restoring your season from your account")
+        .accessibilityIdentifier("cloudRestoreBanner")
     }
 }
 
