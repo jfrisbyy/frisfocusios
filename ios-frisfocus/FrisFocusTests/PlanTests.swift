@@ -73,4 +73,49 @@ final class PlanTests: XCTestCase {
         // The agenda groups exactly the same items.
         XCTAssertEqual(Set(store.todaysPlanByBand.flatMap(\.items).map(\.id)), afterClear)
     }
+
+    /// REQ-078: "Clear today's plan" skips recurring items for today
+    /// only; they are back on tomorrow's plan, schedule untouched.
+    func testClearTodayOnly() throws {
+        let d = UserDefaults.standard
+        let store = Store()
+        store.viewingDay = nil
+        store.logEntries = []
+        store.todos = []
+        store.cadenceLinks = []
+        store.weekTemplateAssignments = []
+        store.daySwaps = []
+        let todayStart = cal.startOfDay(for: Date())
+        store.today = todayStart
+        d.set(todayStart, forKey: "lastRolloverDate")
+        let weekday = cal.component(.weekday, from: todayStart)
+        let tomorrow = cal.date(byAdding: .day, value: 1, to: todayStart)!
+        let tomorrowWeekday = cal.component(.weekday, from: tomorrow)
+
+        let daily = FFTask(title: "Morning pages", category: .creative, pointValue: 10, pinSchedule: .daily)
+        let weekly = FFTask(title: "Long run", category: .fitness, pointValue: 8,
+                            pinSchedule: .daysOfWeek([weekday, tomorrowWeekday]))
+        let block = Bucket(title: "Deep work", category: .work, pointValue: 6, pinSchedule: .daily)
+        store.tasks = [daily, weekly]
+        store.buckets = [block]
+
+        XCTAssertEqual(Set(store.todaysPlan.map(\.id)), [daily.id, weekly.id, block.id])
+
+        store.clearTodaysPlan()
+
+        XCTAssertTrue(store.todaysPlan.isEmpty, "every recurring item is off today's plan")
+        XCTAssertEqual(store.tasks.first { $0.id == daily.id }?.pinSchedule, .daily)
+        XCTAssertEqual(store.tasks.first { $0.id == weekly.id }?.pinSchedule, .daysOfWeek([weekday, tomorrowWeekday]))
+        XCTAssertEqual(store.buckets.first { $0.id == block.id }?.pinSchedule, .daily)
+
+        // Tomorrow's plan already holds them again…
+        XCTAssertEqual(Set(store.planTasks(on: tomorrow, now: tomorrow).map(\.id)), [daily.id, weekly.id])
+        XCTAssertEqual(store.bucketsPinned(on: tomorrow).map(\.id), [block.id])
+
+        // …and once the day actually turns, today's plan is whole again.
+        XCTAssertTrue(store.performDayRolloverIfNeeded(now: tomorrow.addingTimeInterval(8 * 3600)))
+        XCTAssertNil(store.tasks.first { $0.id == daily.id }?.skipDate, "the one-day skip is swept")
+        XCTAssertEqual(Set(store.planTasks(on: tomorrow, now: tomorrow).map(\.id)), [daily.id, weekly.id])
+        d.set(todayStart, forKey: "lastRolloverDate")
+    }
 }
