@@ -2450,6 +2450,36 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-162.log",
       "requirement": "REQ-370"
+    },
+    {
+      "id": "G-163",
+      "title": "Compose a note",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN the note composer WHEN text, two voice memos, a photo, a folder, a tag and a pin are added THEN the saved note shows all of them after relaunch"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-163 FrisFocusUITests/NotesUITests/testComposeRichNote",
+      "owner": "agent",
+      "priority": 163,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-163.log",
+      "requirement": "REQ-114"
+    },
+    {
+      "id": "G-164",
+      "title": "Notes autosave",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN an open note WHEN it is edited and the app is killed THEN the edit is there on relaunch"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-164 FrisFocusUITests/NotesUITests/testAutosave",
+      "owner": "agent",
+      "priority": 164,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-164.log",
+      "requirement": "REQ-116"
     }
   ],
   "vision_sources": [
@@ -4058,9 +4088,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-114 FrisFocusUITests/NotesUITests/testComposeRichNote",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-114.log"
     },
     {
       "id": "REQ-115",
@@ -4086,9 +4116,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-116 FrisFocusUITests/NotesUITests/testAutosave",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-116.log"
     },
     {
       "id": "REQ-117",
