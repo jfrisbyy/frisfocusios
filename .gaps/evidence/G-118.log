@@ -1,0 +1,22 @@
+# finish-gaps evidence
+gap: G-118
+command: bash scripts/verify/ios.sh G-118 FrisFocusTests/BoosterTests/testPaysOnce FrisFocusTests/BoosterTests/testRevokedBelowThreshold
+command_sha256: 3ce747d520f60c4b43d3197a3ef0888f74da37f8da2e88abe466b04d955a2f89
+commit: 9510d70a375392c9cff5392a034be3ff4173cdd5
+tree: 67cb5aea4f4ef38a64c3720e0de1dbcff8c29100
+started: 2026-12-22T03:15:13+00:00
+finished: 2026-12-22T03:19:54+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/G-118.xcresult
+
+Testing started
+passed: FrisFocusTests/BoosterTests/testPaysOnce
+passed: FrisFocusTests/BoosterTests/testRevokedBelowThreshold
+
+2026-12-21 22:19:50.915 xcodebuild[47853:1916243] [MT] IDETestOperationsObserverDebug: 239.994 elapsed -- Testing started completed.
+2026-12-21 22:19:50.915 xcodebuild[47853:1916243] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-21 22:19:50.915 xcodebuild[47853:1916243] [MT] IDETestOperationsObserverDebug: 239.994 sec, +239.994 sec -- end
+

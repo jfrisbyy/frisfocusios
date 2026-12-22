@@ -1,0 +1,21 @@
+# finish-gaps evidence
+gap: G-119
+command: bash scripts/verify/ios.sh G-119 FrisFocusTests/HabitTrainTests/testTrainBonus
+command_sha256: 5f614380d2e5ff2867bdd56a3e1d2839bd171950e37c94e5a31a27d509428f8c
+commit: 9510d70a375392c9cff5392a034be3ff4173cdd5
+tree: 67cb5aea4f4ef38a64c3720e0de1dbcff8c29100
+started: 2026-12-22T03:25:07+00:00
+finished: 2026-12-22T03:31:48+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/G-119.xcresult
+
+Testing started
+passed: FrisFocusTests/HabitTrainTests/testTrainBonus
+
+2026-12-21 22:31:43.740 xcodebuild[48645:1925278] [MT] IDETestOperationsObserverDebug: 391.019 elapsed -- Testing started completed.
+2026-12-21 22:31:43.740 xcodebuild[48645:1925278] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-21 22:31:43.740 xcodebuild[48645:1925278] [MT] IDETestOperationsObserverDebug: 391.019 sec, +391.019 sec -- end
+

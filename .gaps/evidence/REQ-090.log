@@ -1,0 +1,22 @@
+# finish-gaps evidence
+gap: REQ-090
+command: bash scripts/verify/ios.sh REQ-090 FrisFocusTests/GoalTests/testDefaults FrisFocusTests/GoalTests/testProvisionalRecalibrates
+command_sha256: 93273973071702814453f3ae0d783d3d5e2495eb798a5421cadfc0b0c38d41a4
+commit: 9510d70a375392c9cff5392a034be3ff4173cdd5
+tree: 67cb5aea4f4ef38a64c3720e0de1dbcff8c29100
+started: 2026-12-22T03:32:39+00:00
+finished: 2026-12-22T03:33:00+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/REQ-090.xcresult
+
+Testing started
+passed: FrisFocusTests/GoalTests/testDefaults
+passed: FrisFocusTests/GoalTests/testProvisionalRecalibrates
+
+2026-12-21 22:32:56.881 xcodebuild[49741:1937759] [MT] IDETestOperationsObserverDebug: 13.157 elapsed -- Testing started completed.
+2026-12-21 22:32:56.881 xcodebuild[49741:1937759] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-21 22:32:56.881 xcodebuild[49741:1937759] [MT] IDETestOperationsObserverDebug: 13.157 sec, +13.157 sec -- end
+

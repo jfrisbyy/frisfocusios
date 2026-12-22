@@ -1,0 +1,21 @@
+# finish-gaps evidence
+gap: REQ-091
+command: bash scripts/verify/ios.sh REQ-091 FrisFocusTests/GoalTests/testReminderThreshold
+command_sha256: 486bbe61d49b2e971b9b4c62249912527186e21b41607511ade9020ae6ba21cd
+commit: 9510d70a375392c9cff5392a034be3ff4173cdd5
+tree: 67cb5aea4f4ef38a64c3720e0de1dbcff8c29100
+started: 2026-12-22T03:33:22+00:00
+finished: 2026-12-22T03:33:44+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/REQ-091.xcresult
+
+Testing started
+passed: FrisFocusTests/GoalTests/testReminderThreshold
+
+2026-12-21 22:33:40.630 xcodebuild[50419:1944606] [MT] IDETestOperationsObserverDebug: 14.158 elapsed -- Testing started completed.
+2026-12-21 22:33:40.630 xcodebuild[50419:1944606] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-21 22:33:40.630 xcodebuild[50419:1944606] [MT] IDETestOperationsObserverDebug: 14.158 sec, +14.158 sec -- end
+

@@ -1772,6 +1772,97 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-117.log",
       "requirement": "REQ-087"
+    },
+    {
+      "id": "G-118",
+      "title": "Boosters",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN task, area and manual boosters with a days or sum threshold WHEN the threshold is met THEN the bonus pays once per period, and is revoked if the count drops below"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-118 FrisFocusTests/BoosterTests/testPaysOnce FrisFocusTests/BoosterTests/testRevokedBelowThreshold",
+      "owner": "agent",
+      "priority": 118,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-118.log",
+      "requirement": "REQ-088"
+    },
+    {
+      "id": "G-119",
+      "title": "Habit trains",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a train of task and note steps WHEN every task step is done the same day THEN the bonus pays once that day"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-119 FrisFocusTests/HabitTrainTests/testTrainBonus",
+      "owner": "agent",
+      "priority": 119,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-119.log",
+      "requirement": "REQ-089"
+    },
+    {
+      "id": "G-120",
+      "title": "Goals and provisional recalibration",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a new season THEN goals default to 50/350; GIVEN a provisional season WHEN its board changes THEN the daily goal recalibrates to its strong day"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-120 FrisFocusTests/GoalTests/testDefaults FrisFocusTests/GoalTests/testProvisionalRecalibrates",
+      "owner": "agent",
+      "priority": 120,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-120.log",
+      "requirement": "REQ-090"
+    },
+    {
+      "id": "G-121",
+      "title": "Reminder value threshold",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN Scoring settings WHEN the threshold N is set THEN only items worth N+ (default 8) drive reminders and Needs You"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-121 FrisFocusTests/GoalTests/testReminderThreshold",
+      "owner": "agent",
+      "priority": 121,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-121.log",
+      "requirement": "REQ-091"
+    },
+    {
+      "id": "G-122",
+      "title": "Add-friend deep links",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN frisfocus://add-friend?u=<id> or the hosted invite URL WHEN opened signed in THEN the Add friend sheet shows that person; a self-invite is ignored",
+        "GIVEN the link opens while signed out WHEN the person signs in THEN the sheet shows then"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-122 FrisFocusUITests/DeepLinkUITests/testAddFriendLink FrisFocusUITests/DeepLinkUITests/testAddFriendLinkHeldThroughSignIn",
+      "owner": "agent",
+      "priority": 122,
+      "status": "todo",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-122.log",
+      "requirement": "REQ-048"
+    },
+    {
+      "id": "G-123",
+      "title": "frisfocus://today opens Home",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN the app in any state WHEN frisfocus://today is opened THEN Home shows today"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-123 FrisFocusUITests/DeepLinkUITests/testTodayLink",
+      "owner": "agent",
+      "priority": 123,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-123.log",
+      "requirement": "REQ-049"
     }
   ],
   "vision_sources": [
@@ -2453,9 +2544,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-048 FrisFocusUITests/DeepLinkUITests/testAddFriendLink FrisFocusUITests/DeepLinkUITests/testAddFriendLinkHeldThroughSignIn",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-048.log"
     },
     {
       "id": "REQ-049",
@@ -2467,9 +2558,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-049 FrisFocusUITests/DeepLinkUITests/testTodayLink",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-049.log"
     },
     {
       "id": "REQ-050",
@@ -3015,9 +3106,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-088 FrisFocusTests/BoosterTests/testPaysOnce FrisFocusTests/BoosterTests/testRevokedBelowThreshold",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-088.log"
     },
     {
       "id": "REQ-089",
@@ -3029,9 +3120,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-089 FrisFocusTests/HabitTrainTests/testTrainBonus",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-089.log"
     },
     {
       "id": "REQ-090",
@@ -3043,9 +3134,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-090 FrisFocusTests/GoalTests/testDefaults FrisFocusTests/GoalTests/testProvisionalRecalibrates",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-090.log"
     },
     {
       "id": "REQ-091",
@@ -3057,9 +3148,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-091 FrisFocusTests/GoalTests/testReminderThreshold",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-091.log"
     },
     {
       "id": "REQ-092",
