@@ -609,3 +609,5 @@ Do not stop. Break it into gaps (`python3 .gaps/bin/gaps.py add --requirement RE
 - 2026-12-22T22:40:33+00:00 REQ-176 passed at 44cee6d968 (Create a circle)
 - 2026-12-22T22:45:13+00:00 G-239 passed at 44cee6d968 (Join by invitation)
 - 2026-12-22T22:50:53+00:00 REQ-177 passed at 44cee6d968 (Join by invitation)
+- 2026-12-22T22:55:29+00:00 G-240 passed at 3ab9d3e4ab (Discover public circles)
+- 2026-12-22T22:58:32+00:00 REQ-178 passed at 3ab9d3e4ab (Discover public circles)

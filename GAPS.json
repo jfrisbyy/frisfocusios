@@ -3608,6 +3608,22 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-239.log",
       "requirement": "REQ-177"
+    },
+    {
+      "id": "G-240",
+      "title": "Discover public circles",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN public circles WHEN Discover circles opens THEN open ones offer Join (instant) and approval ones Ask to join → Requested",
+        "GIVEN discover_public_circles WHEN called THEN circles owned by test accounts, already joined, or ended are excluded"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-240 FrisFocusUITests/CirclesUITests/testDiscoverJoin && bash scripts/verify/sql.sh backend/tests/sql/discover_circles.sql",
+      "owner": "agent",
+      "priority": 240,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-240.log",
+      "requirement": "REQ-178"
     }
   ],
   "vision_sources": [
@@ -6116,9 +6132,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-178 FrisFocusUITests/CirclesUITests/testDiscoverJoin && bash scripts/verify/sql.sh backend/tests/sql/discover_circles.sql",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-178.log"
     },
     {
       "id": "REQ-179",
