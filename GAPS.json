@@ -2855,6 +2855,51 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-189.log",
       "requirement": "REQ-137"
+    },
+    {
+      "id": "G-190",
+      "title": "The intention is saved",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN an intention typed at naming WHEN the season locks in THEN Season.intention holds it and it shows on My profile and the season card"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-190 FrisFocusTests/SeasonCommitTests/testIntentionSaved",
+      "owner": "agent",
+      "priority": 190,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-190.log",
+      "requirement": "REQ-138"
+    },
+    {
+      "id": "G-191",
+      "title": "Committing a new season archives the old one",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a current season WHEN a new one is committed THEN the old one is archived restorably, to-dos clear, and logs and notes remain"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-191 FrisFocusTests/SeasonCommitTests/testNewSeasonArchivesOld",
+      "owner": "agent",
+      "priority": 191,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-191.log",
+      "requirement": "REQ-139"
+    },
+    {
+      "id": "G-192",
+      "title": "Committing over a provisional season edits it in place",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a provisional cold-start season WHEN setup commits THEN it keeps id, start date and logs and is no longer provisional"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-192 FrisFocusTests/SeasonCommitTests/testProvisionalEditedInPlace",
+      "owner": "agent",
+      "priority": 192,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-192.log",
+      "requirement": "REQ-140"
     }
   ],
   "vision_sources": [
@@ -4799,9 +4844,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-138 FrisFocusTests/SeasonCommitTests/testIntentionSaved",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-138.log"
     },
     {
       "id": "REQ-139",
@@ -4813,9 +4858,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-139 FrisFocusTests/SeasonCommitTests/testNewSeasonArchivesOld",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-139.log"
     },
     {
       "id": "REQ-140",
@@ -4827,9 +4872,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-140 FrisFocusTests/SeasonCommitTests/testProvisionalEditedInPlace",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-140.log"
     },
     {
       "id": "REQ-141",

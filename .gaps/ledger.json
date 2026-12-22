@@ -1879,5 +1879,55 @@
     "requirement": "REQ-135",
     "title": "Close keeps or discards",
     "verify_command": "bash scripts/verify/ios.sh G-187 FrisFocusUITests/SeasonSetupUITests/testCloseOptions"
+  },
+  "G-188": {
+    "acceptance_criteria": [
+      "GIVEN the review stage WHEN any area, task, behavior, booster, floor or milestone is edited THEN the resume snapshot reflects it immediately"
+    ],
+    "id": "G-188",
+    "owner": "agent",
+    "requirement": "REQ-136",
+    "title": "Review edits are saved",
+    "verify_command": "bash scripts/verify/ios.sh G-188 FrisFocusTests/SeasonSetupResumeTests/testReviewEditsSaved"
+  },
+  "G-189": {
+    "acceptance_criteria": [
+      "GIVEN the shape stage WHEN a fixed block and per-task part of day are set THEN they commit as buckets and placements; skipping it commits defaults"
+    ],
+    "id": "G-189",
+    "owner": "agent",
+    "requirement": "REQ-137",
+    "title": "Shape your week",
+    "verify_command": "bash scripts/verify/ios.sh G-189 FrisFocusUITests/SeasonSetupUITests/testShapeYourWeek"
+  },
+  "G-190": {
+    "acceptance_criteria": [
+      "GIVEN an intention typed at naming WHEN the season locks in THEN Season.intention holds it and it shows on My profile and the season card"
+    ],
+    "id": "G-190",
+    "owner": "agent",
+    "requirement": "REQ-138",
+    "title": "The intention is saved",
+    "verify_command": "bash scripts/verify/ios.sh G-190 FrisFocusTests/SeasonCommitTests/testIntentionSaved"
+  },
+  "G-191": {
+    "acceptance_criteria": [
+      "GIVEN a current season WHEN a new one is committed THEN the old one is archived restorably, to-dos clear, and logs and notes remain"
+    ],
+    "id": "G-191",
+    "owner": "agent",
+    "requirement": "REQ-139",
+    "title": "Committing a new season archives the old one",
+    "verify_command": "bash scripts/verify/ios.sh G-191 FrisFocusTests/SeasonCommitTests/testNewSeasonArchivesOld"
+  },
+  "G-192": {
+    "acceptance_criteria": [
+      "GIVEN a provisional cold-start season WHEN setup commits THEN it keeps id, start date and logs and is no longer provisional"
+    ],
+    "id": "G-192",
+    "owner": "agent",
+    "requirement": "REQ-140",
+    "title": "Committing over a provisional season edits it in place",
+    "verify_command": "bash scripts/verify/ios.sh G-192 FrisFocusTests/SeasonCommitTests/testProvisionalEditedInPlace"
   }
 }

@@ -444,3 +444,10 @@ Do not stop. Break it into gaps (`python3 .gaps/bin/gaps.py add --requirement RE
 - 2026-12-22T15:49:16+00:00 G-048 REGRESSED on re-verify; flipped to todo
 - 2026-12-22T15:51:47+00:00 G-189 passed at 08cc9d800d (Shape your week)
 - 2026-12-22T15:54:11+00:00 REQ-137 passed at 08cc9d800d (Shape your week)
+- 2026-12-22T15:55:24+00:00 G-190 passed at 4696e6a1cf (The intention is saved)
+- 2026-12-22T15:56:33+00:00 REQ-138 passed at 4696e6a1cf (The intention is saved)
+- 2026-12-22T15:58:10+00:00 G-191 passed at 4696e6a1cf (Committing a new season archives the old one)
+- 2026-12-22T15:59:12+00:00 REQ-139 passed at 4696e6a1cf (Committing a new season archives the old one)
+- 2026-12-22T16:00:28+00:00 G-192 passed at 4696e6a1cf (Committing over a provisional season edits it in place)
+- 2026-12-22T16:00:58+00:00 G-048 REGRESSED on re-verify; flipped to todo
+- 2026-12-22T16:02:07+00:00 REQ-140 passed at 4696e6a1cf (Committing over a provisional season edits it in place)

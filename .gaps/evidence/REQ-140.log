@@ -1,0 +1,21 @@
+# finish-gaps evidence
+gap: REQ-140
+command: bash scripts/verify/ios.sh REQ-140 FrisFocusTests/SeasonCommitTests/testProvisionalEditedInPlace
+command_sha256: c5fc36c6bece31bc583c50e7e4721cf0b1a27d0acf65975c9428029a7ac1423b
+commit: 4696e6a1cfd70c45afb949dd658823436f8b378d
+tree: b0dc86a589e82b28bb0098aa285ea07c530bf347
+started: 2026-12-22T16:00:30+00:00
+finished: 2026-12-22T16:02:07+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/REQ-140.xcresult
+
+Testing started
+passed: FrisFocusTests/SeasonCommitTests/testProvisionalEditedInPlace
+
+2026-12-22 11:02:03.561 xcodebuild[64507:5432899] [MT] IDETestOperationsObserverDebug: 66.946 elapsed -- Testing started completed.
+2026-12-22 11:02:03.561 xcodebuild[64507:5432899] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 11:02:03.561 xcodebuild[64507:5432899] [MT] IDETestOperationsObserverDebug: 66.946 sec, +66.946 sec -- end
+
