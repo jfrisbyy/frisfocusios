@@ -43,6 +43,9 @@ struct WorkZoneView: View {
     @State private var showFocusGrove: Bool = false
     @State private var pendingFocusDuration: TimeInterval = 45 * 60
     @State private var pendingFocusLabel: String? = nil
+    /// A focus block on one task (from a Needs You card), presented by
+    /// value so the cover can't open with the previous block's values.
+    @State private var taskFocus: TaskFocusRequest?
     @State private var pendingFocusAttachments: [FocusTaskAttachment] = []
     @State private var pendingGroveFriendIds: [UUID] = []
     /// Confirmation gate for the long-press "clear today's plan" action.
@@ -243,6 +246,23 @@ struct WorkZoneView: View {
                 }
             )
         }
+        .fullScreenCover(item: $taskFocus) { request in
+            FocusModeView(
+                sessionLength: request.duration,
+                label: request.label,
+                attachments: [],
+                onUpgradeToGrove: { friendIds in
+                    pendingFocusDuration = request.duration
+                    pendingFocusLabel = request.label
+                    pendingFocusAttachments = []
+                    pendingGroveFriendIds = friendIds
+                    taskFocus = nil
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) {
+                        showFocusGrove = true
+                    }
+                }
+            )
+        }
         .fullScreenCover(isPresented: $showFocusGrove) {
             SharedFocusModeView(
                 sessionLength: pendingFocusDuration,
@@ -310,11 +330,13 @@ struct WorkZoneView: View {
     /// button uses.
     private func startFocus(on task: FFTask) {
         UIImpactFeedbackGenerator(style: .medium).impactOccurred()
-        pendingFocusDuration = TimeInterval((task.estimatedMinutes ?? 45) * 60)
-        pendingFocusLabel = task.title
-        pendingFocusAttachments = []
-        pendingGroveFriendIds = []
-        showFocusMode = true
+        // Presented by value: setting the pending fields and flipping
+        // `showFocusMode` in one update opened the cover with the
+        // previous (unlabelled, 45-minute) values.
+        taskFocus = TaskFocusRequest(
+            duration: TimeInterval((task.estimatedMinutes ?? 45) * 60),
+            label: task.title
+        )
     }
 
     // MARK: - Swipe shortcut actions
@@ -801,4 +823,11 @@ struct WorkZoneView: View {
         WorkZoneView()
     }
     .environment(Store())
+}
+
+/// One task's focus block, as the cover presents it.
+private struct TaskFocusRequest: Identifiable {
+    let id = UUID()
+    let duration: TimeInterval
+    let label: String
 }
