@@ -1,0 +1,22 @@
+# finish-gaps evidence
+gap: G-142
+command: bash scripts/verify/ios.sh G-142 FrisFocusTests/PermissionCopyTests/testDeniedStates
+command_sha256: 16f8dbff9a68515dd65c38519959bcba39eff0c474463539485d37a422caaaa2
+commit: 550fe02b6073a015fe2e90ffc51b1d7a9d1ea144
+tree: 604cde3a7411429b83d9376e110f61397ee14be0
+started: 2026-12-22T07:02:10+00:00
+finished: 2026-12-22T07:35:36+00:00
+exit_code: 64
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/G-142.xcresult
+
+
+2026-12-22 02:35:34.983 xcodebuild[7631:2490630]  iOSSimulator: 📱<DVTiPhoneSimulator (0x7c73e2c800), iPhone 18 Pro, unknown class, 27.3 (24C64), AE2EE50D-F8E4-40EB-BD33-C55F5443975F> unable to connect to "com.apple.instruments.deviceservice.lockdown" (Error Domain=DVTiPhoneSimulatorErrorDomain Code=-1 "DTServiceHubClient failed to bless service hub for simulator iPhone 18 Pro (AE2EE50D-F8E4-40EB-BD33-C55F5443975F)" UserInfo={NSLocalizedDescription=DTServiceHubClient failed to bless service hub for simulator iPhone 18 Pro (AE2EE50D-F8E4-40EB-BD33-C55F5443975F), NSUnderlyingError=0x7c708e0360 {Error Domain=DTServiceHubClient Code=3 "blessSimulatorHub failed. Simulator service hub (-2147483648) IS NOT still alive." UserInfo={NSLocalizedDescription=blessSimulatorHub failed. Simulator service hub (-2147483648) IS NOT still alive., NSUnderlyingError=0x7c708bde60 {Error Domain=com.apple.DTInstrumentServer Code=-1 "Invalid or privileged uid for analysis task." UserInfo={NSLocalizedDescription=Invalid or privileged uid for analysis task.}}}}})
+** BUILD INTERRUPTED **
+scripts/verify/ios.sh: line 26:  7631 Terminated: 15          xcodebuild test -project ios-frisfocus/FrisFocus.xcodeproj -scheme "$SCHEME" -destination "platform=iOS Simulator,id=$SIM_UDID" "${only[@]}" -resultBundlePath "$bundle" -skipPackagePluginValidation CODE_SIGNING_ALLOWED=NO -quiet
+Error: Failed to create a new result bundle reader, underlying error: Info.plist at /Users/jordanfrisby/frisfocusios/.gaps/evidence/G-142.xcresult/Info.plist does not exist, the result bundle might be corrupted or the provided path is not a result bundle
+Usage: xcresulttool <subcommand>
+  See 'xcresulttool --help' for more information.
+

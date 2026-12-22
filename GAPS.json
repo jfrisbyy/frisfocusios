@@ -2134,6 +2134,21 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-141.log",
       "requirement": "REQ-122"
+    },
+    {
+      "id": "G-142",
+      "title": "Permission denials explain themselves",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN camera, microphone or photo-save permission denied WHEN that feature is used THEN a plain explanation with Open Settings shows"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-142 FrisFocusTests/PermissionCopyTests/testDeniedStates",
+      "owner": "agent",
+      "priority": 142,
+      "status": "todo",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-142.log",
+      "requirement": "REQ-123"
     }
   ],
   "vision_sources": [
@@ -3868,9 +3883,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-123 FrisFocusTests/PermissionCopyTests/testDeniedStates",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-123.log"
     },
     {
       "id": "REQ-124",

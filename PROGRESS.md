@@ -291,3 +291,4 @@ Do not stop. Break it into gaps (`python3 .gaps/bin/gaps.py add --requirement RE
 - 2026-12-22T04:54:28+00:00 REQ-115 passed at db8a62796f (Light formatting)
 - 2026-12-22T04:55:39+00:00 G-140 passed at db8a62796f (Notes sync offline-first)
 - 2026-12-22T04:57:21+00:00 REQ-120 passed at db8a62796f (Notes sync offline-first)
+- 2026-12-22T07:37:18+00:00 REQ-123 passed at 550fe02b60 (Permission denials explain themselves)
