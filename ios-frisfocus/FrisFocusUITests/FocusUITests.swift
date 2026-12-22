@@ -229,6 +229,23 @@ final class FocusUITests: XCTestCase {
         XCTAssertFalse(app.element("screenTimeExplainer").exists, "not shown again after a relaunch")
         XCTAssertEqual(screenTime(app)["authRequests"] as? Int, 1, "Apple asked straight away")
     }
+
+    // MARK: REQ-369 — grove history
+
+    @MainActor
+    func testGroveHistory() throws {
+        let app = launch("focusHistory")
+        openStartSheet(app)
+        scrollTap(app, app.buttons["Past groves"])
+
+        app.staticTexts["70 minutes focused together, all time"].waitToAppear()
+        XCTAssertTrue(app.staticTexts["Morning pages"].exists, "today's grove is listed")
+        XCTAssertTrue(app.staticTexts["Study hall"].exists, "yesterday's grove is listed")
+        XCTAssertEqual(app.staticTexts.matching(NSPredicate(format: "label == %@", "with Maya Reyes")).count, 2)
+        XCTAssertTrue(app.staticTexts["2-day streak"].exists, "two days running with Maya")
+        // Newest first.
+        XCTAssertLessThan(app.staticTexts["Morning pages"].frame.minY, app.staticTexts["Study hall"].frame.minY)
+    }
 }
 
 /// Fixture names shared with the app's harness (Scenarios+Focus.swift).

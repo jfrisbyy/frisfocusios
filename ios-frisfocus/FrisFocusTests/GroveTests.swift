@@ -176,4 +176,57 @@ final class GroveTests: StubTestCase {
         XCTAssertEqual(pushes(to: HarnessFixtures.maya.id).count, before)
         grove.finish()
     }
+
+    // MARK: REQ-369
+
+    /// A thinning friend can be nudged back with a cheer; sessions
+    /// together build the co-focus streak and the grove history.
+    func testCheerStreakHistory() async throws {
+        let (store, social) = await signedInStore()
+        let c = controller(store)
+        c.begin(plannedDuration: 25 * 60, label: "Reading", attachments: [])
+        store.startSharedFocusBlock(friendIds: [maya, jun], plannedDuration: 25 * 60, label: "Reading")
+        await waitFor("participant rows") { self.backend.rows("focus_participants").count == 3 }
+        setPresence(HarnessFixtures.maya.id, state: "steppedAway", tier: "thinning")
+        setPresence(HarnessFixtures.jun.id, state: "inBlock", tier: "full")
+        await social.refreshGrove()
+
+        // Maya's tree thins: she can be nudged back. Jun, full and in, isn't nudged.
+        let roster = store.groveRoster(myFallenLeafIDs: [], friendIds: [maya, jun])
+        let mayaTree = try XCTUnwrap(roster.first { $0.id == maya })
+        let junTree = try XCTUnwrap(roster.first { $0.id == jun })
+        XCTAssertTrue(mayaTree.canNudgeBack)
+        XCTAssertFalse(junTree.canNudgeBack)
+        let mayaFriend = try XCTUnwrap(store.friends.first { $0.id == maya })
+        backend.clearRequests()
+        store.sendCheer(to: mayaFriend, message: "Come back, the grove is still here")
+        await waitFor("cheer sent") { !self.requests(to: "/rest/v1/cheers", method: "POST").isEmpty }
+        let cheer = try XCTUnwrap(requests(to: "/rest/v1/cheers", method: "POST").first?.bodyJSON as? [String: Any])
+        XCTAssertEqual(cheer["recipient_id"] as? String, HarnessFixtures.maya.id)
+        XCTAssertEqual(cheer["message"] as? String, "Come back, the grove is still here")
+        await waitFor("cheer push") { self.pushes(to: HarnessFixtures.maya.id).contains { $0["type"] as? String == "cheer" } }
+
+        // End today's grove; add yesterday's and an older one with Maya.
+        c.finish()
+        XCTAssertNil(store.activeSharedFocusBlock)
+        let cal = Calendar.current
+        let yesterday = cal.date(byAdding: .day, value: -1, to: Date())!
+        let fourDaysAgo = cal.date(byAdding: .day, value: -4, to: Date())!
+        store.sharedFocusBlocks += [
+            SharedFocusBlock(hostId: maya, label: "Study hall", startedAt: yesterday, plannedDuration: 45 * 60,
+                             participantIds: [maya, store.currentUserId], endedAt: yesterday.addingTimeInterval(2700)),
+            SharedFocusBlock(hostId: store.currentUserId, label: "Old one", startedAt: fourDaysAgo, plannedDuration: 30 * 60,
+                             participantIds: [store.currentUserId, maya], endedAt: fourDaysAgo.addingTimeInterval(1800)),
+        ]
+
+        // Streak: today and yesterday in a row (the gap breaks the older one off).
+        XCTAssertEqual(store.coFocusStreak(with: maya), 2)
+        XCTAssertEqual(store.coFocusStreak(with: jun), 1, "Jun only joined today")
+        XCTAssertEqual(store.coFocusStreak(with: ola), 0, "never focused with Ola")
+
+        // History: every grove, newest first, with the minutes summed.
+        XCTAssertEqual(store.recentGroves.map(\.label), ["Reading", "Study hall", "Old one"])
+        XCTAssertEqual(store.totalGroveMinutes, 25 + 45 + 30)
+        XCTAssertEqual(store.mostRecentGroveFriendId(), maya)
+    }
 }
