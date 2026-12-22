@@ -14,7 +14,7 @@ import UIKit
 
 struct SetupNameView: View {
     @Bindable var viewModel: SeasonSetupViewModel
-    let onLockIn: (String, SeasonEndMode, Date?) -> Void
+    let onLockIn: (String, SeasonEndMode, Date?, String?) -> Void
 
     @State private var name: String = ""
     @State private var endMode: SeasonEndMode = .openEnded
@@ -78,6 +78,7 @@ struct SetupNameView: View {
                             .focused($nameFocused)
                             .lineLimit(1...3)
                             .padding(.horizontal, 32)
+                            .accessibilityIdentifier("setup.nameField")
 
                         Rectangle()
                             .fill(Theme.textCream.opacity(0.3))
@@ -119,6 +120,8 @@ struct SetupNameView: View {
                                 .contentShape(Rectangle())
                             }
                             .buttonStyle(.plain)
+                            .accessibilityIdentifier("setup.endMode")
+                            .accessibilityValue(endModeLabel)
 
                             // A real end date — only when "ends on a date".
                             if endMode == .date {
@@ -152,6 +155,7 @@ struct SetupNameView: View {
                                     .multilineTextAlignment(.trailing)
                                     .foregroundStyle(Theme.textPrimary.opacity(0.8))
                                     .frame(maxWidth: 170)
+                                    .accessibilityIdentifier("setup.intention")
                             }
                             .padding(.horizontal, 16)
                             .padding(.vertical, 14)
@@ -172,7 +176,8 @@ struct SetupNameView: View {
                     onLockIn(
                         finalName.isEmpty ? "New Season" : finalName,
                         endMode,
-                        endMode == .date ? endDate : nil
+                        endMode == .date ? endDate : nil,
+                        intention
                     )
                 } label: {
                     Text("Lock it in & start →")
@@ -189,13 +194,13 @@ struct SetupNameView: View {
             }
         }
         .onAppear {
+            // Prefilled either way: the suggestion, or "New Season" —
+            // a name is never a blank to fill before the season can start.
             if name.isEmpty {
-                name = viewModel.suggestedName ?? ""
+                name = viewModel.initialSeasonName
             }
-            applySuggestedEnd()
-            if viewModel.suggestedName == nil {
-                nameFocused = true
-            }
+            endMode = viewModel.initialEndMode
+            endDate = viewModel.initialEndDate
         }
     }
 
@@ -205,20 +210,5 @@ struct SetupNameView: View {
 
     private var endModeLabel: String {
         endOptions.first { $0.mode == endMode }?.label ?? "Open"
-    }
-
-    /// Pre-select the end mode from what the setup guide heard: a named
-    /// date → date-ending with that date; an explicit open-ended intent or
-    /// nothing → open-ended (the calm default).
-    private func applySuggestedEnd() {
-        if let date = viewModel.suggestedEndDate {
-            endMode = .date
-            endDate = date
-        } else {
-            endMode = .openEnded
-            if let days = viewModel.suggestedLengthDays {
-                endDate = Calendar.current.date(byAdding: .day, value: days, to: Date()) ?? endDate
-            }
-        }
     }
 }

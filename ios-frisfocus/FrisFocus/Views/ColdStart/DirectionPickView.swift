@@ -96,6 +96,7 @@ struct DirectionPickView: View {
                     .background(Circle().fill(Color.white.opacity(0.12)))
             }
             .buttonStyle(.plain)
+            .accessibilityLabel("Back")
             Spacer()
         }
     }

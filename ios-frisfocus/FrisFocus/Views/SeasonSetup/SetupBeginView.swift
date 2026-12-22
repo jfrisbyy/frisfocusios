@@ -34,6 +34,7 @@ struct SetupBeginView: View {
                             .clipShape(Circle())
                     }
                     .buttonStyle(.plain)
+                    .accessibilityLabel("Close setup")
                     Spacer()
                 }
                 .padding(.horizontal, 16)
@@ -109,7 +110,7 @@ struct SetupBeginView: View {
                 saved = nil
                 onBegin()
             }
-            Button("Keep my saved conversation", role: .cancel) {}
+            Button("Keep my saved conversation") {}
         } message: {
             Text("This replaces the conversation you saved earlier.")
         }

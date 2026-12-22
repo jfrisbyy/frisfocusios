@@ -59,6 +59,14 @@ private nonisolated struct SetupErrorBody: Decodable, Sendable {
 }
 
 enum SeasonSetupAI {
+    /// What the banner says when the phone can't reach the service. The
+    /// words they were sending are kept for Try again.
+    nonisolated static let offlineMessage = "You're offline right now. What you said is kept — try again when you're back online."
+    private nonisolated static let offlineCodes: Set<URLError.Code> = [
+        .notConnectedToInternet, .networkConnectionLost, .cannotFindHost,
+        .cannotConnectToHost, .timedOut, .dataNotAllowed,
+    ]
+
     private nonisolated static var functionURL: URL {
         URL(string: "\(AppEnv.supabaseURL)/functions/v1/season-setup")!
     }
@@ -89,7 +97,13 @@ enum SeasonSetupAI {
             )
         )
 
-        let (data, response) = try await URLSession.shared.data(for: request)
+        let data: Data
+        let response: URLResponse
+        do {
+            (data, response) = try await URLSession.shared.data(for: request)
+        } catch let error as URLError where Self.offlineCodes.contains(error.code) {
+            throw SeasonSetupAIError.server(Self.offlineMessage)
+        }
         guard let http = response as? HTTPURLResponse else { throw SeasonSetupAIError.badResponse }
         guard (200..<300).contains(http.statusCode) else {
             if let decoded = try? JSONDecoder().decode(SetupErrorBody.self, from: data),

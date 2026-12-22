@@ -94,6 +94,14 @@ struct SetupConversationView: View {
             speech.cancel()
             withAnimation(.easeOut(duration: 0.3)) { revealReady = true }
         }
+        .onAppear {
+            // Words saved from a turn that never went through.
+            if let answer = viewModel.restoredAnswer, !answer.isEmpty {
+                typedText = answer
+                useKeyboard = true
+                viewModel.restoredAnswer = nil
+            }
+        }
         .onDisappear {
             speech.cancel()
             viewModel.stopSpeaking()
@@ -111,7 +119,9 @@ struct SetupConversationView: View {
                 viewModel.discardSavedProgress()
                 onClose()
             }
-            Button("Keep going", role: .cancel) {}
+            // A plain button, not `.cancel`: the system hides a cancel
+            // action on some presentations, and this is a real choice.
+            Button("Keep going") {}
         } message: {
             Text("Save & exit keeps this conversation so you can pick it back up later.")
         }
@@ -126,6 +136,7 @@ struct SetupConversationView: View {
                 confirmExit = true
             } label: {
                 Image(systemName: "xmark")
+                    .accessibilityLabel("Close")
                     .font(.system(size: 13, weight: .medium))
                     .foregroundStyle(Theme.textPrimary.opacity(0.6))
                     .frame(width: 38, height: 38)
@@ -152,6 +163,8 @@ struct SetupConversationView: View {
                         .frame(width: 34, height: 38)
                 }
                 .buttonStyle(.plain)
+                .accessibilityLabel("Spoken replies")
+                .accessibilityValue(viewModel.speakReplies ? "On" : "Off")
 
                 Button("Skip") {
                     speech.cancel()
@@ -216,6 +229,7 @@ struct SetupConversationView: View {
                             alignment: .center,
                             reduceMotion: reduceMotion
                         )
+                        .accessibilityIdentifier("setup.question")
                         .padding(.horizontal, 32)
                     }
 
@@ -280,6 +294,7 @@ struct SetupConversationView: View {
                         lineSpacing: 5,
                         reduceMotion: reduceMotion
                     )
+                    .accessibilityIdentifier("setup.question")
 
                     if let teaching = viewModel.teaching {
                         teachingCard(teaching)
@@ -328,6 +343,8 @@ struct SetupConversationView: View {
         .padding(12)
         .background(Theme.sunWarm.opacity(0.14))
         .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("setup.teaching")
     }
 
     @ViewBuilder
@@ -344,6 +361,7 @@ struct SetupConversationView: View {
                             .padding(.vertical, 6)
                             .background(Color(hex: thread.colorHex).opacity(0.13))
                             .clipShape(Capsule())
+                            .accessibilityIdentifier("setup.thread")
                             .transition(.scale.combined(with: .opacity))
                     }
                 }
@@ -356,6 +374,7 @@ struct SetupConversationView: View {
     private func failureBanner(_ message: String) -> some View {
         VStack(spacing: 10) {
             Text(message)
+                .accessibilityIdentifier("setup.failureMessage")
                 .font(.sans(12.5, weight: .regular))
                 .multilineTextAlignment(.center)
                 .foregroundStyle(Theme.alertRed)
@@ -498,6 +517,7 @@ struct SetupConversationView: View {
                 Button {
                     UIImpactFeedbackGenerator(style: .light).impactOccurred()
                     if speech.isListening { speech.cancel() }
+                    viewModel.personStartedAnswering()
                     viewModel.send(option)
                 } label: {
                     Text(option)
@@ -516,6 +536,7 @@ struct SetupConversationView: View {
                 }
                 .buttonStyle(.plain)
                 .disabled(viewModel.isThinking)
+                .accessibilityIdentifier("setup.answerOption")
             }
         }
         .padding(.horizontal, 20)
@@ -579,6 +600,7 @@ struct SetupConversationView: View {
             // Keyboard fallback — always present, never forced voice.
             Button {
                 if speech.isListening { speech.cancel() }
+                viewModel.personStartedAnswering()
                 useKeyboard = true
                 keyboardFocused = true
             } label: {
@@ -606,6 +628,7 @@ struct SetupConversationView: View {
                 } else {
                     showTranscriptEditor = false
                     transcriptDraft = ""
+                    viewModel.personStartedAnswering()
                     Task { await speech.start() }
                 }
             } label: {
@@ -701,6 +724,10 @@ struct SetupConversationView: View {
             TextField("Type your answer…", text: $typedText, axis: .vertical)
                 .font(.sans(15, weight: .regular))
                 .focused($keyboardFocused)
+                .accessibilityIdentifier("setup.answerField")
+                .onChange(of: typedText) { _, text in
+                    if !text.isEmpty { viewModel.personStartedAnswering() }
+                }
                 .lineLimit(1...5)
                 .padding(.horizontal, 16)
                 .padding(.vertical, 13)
@@ -724,6 +751,7 @@ struct SetupConversationView: View {
             .buttonStyle(.plain)
             .disabled(typedText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || viewModel.isThinking)
             .opacity(typedText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || viewModel.isThinking ? 0.5 : 1)
+            .accessibilityLabel("Send answer")
         }
         .padding(.horizontal, 16)
     }

@@ -53,7 +53,17 @@ struct TypewriterText: View {
             .multilineTextAlignment(alignment)
             .lineSpacing(lineSpacing)
             .accessibilityLabel(fullText)
+            .accessibilityValue(isTyping ? "typing" : "shown")
             .task(id: revealID) { await run() }
+    }
+
+    /// 1 in the app. The UI harness can slow the typing (`-FFSlowTypewriter`)
+    /// so a test can see a reply arrive letter by letter.
+    private static var paceMultiplier: Int {
+        #if DEBUG
+        if TestHarness.isUITest && TestHarness.arguments.contains("-FFSlowTypewriter") { return 4 }
+        #endif
+        return 1
     }
 
     private func run() async {
@@ -90,7 +100,7 @@ struct TypewriterText: View {
             if iteration % 10 == 0 { cursorOn.toggle() }
             // A subtle ease as the line completes.
             let nearEnd = visibleCount > total - step * 4
-            try? await Task.sleep(for: .milliseconds(nearEnd ? 34 : 18))
+            try? await Task.sleep(for: .milliseconds((nearEnd ? 34 : 18) * Self.paceMultiplier))
         }
 
         isTyping = false
