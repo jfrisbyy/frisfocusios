@@ -4957,8 +4957,12 @@ extension Store {
 
     /// End a pact early or after the window closes. Strips no
     /// completion history — ending is a state change, not a wipe.
-    func endPact(_ pactId: UUID) {
-        guard let idx = pacts.firstIndex(where: { $0.id == pactId }) else { return }
+    func endPact(_ pactId: UUID, at now: Date = Date()) {
+        guard let idx = pacts.firstIndex(where: { $0.id == pactId }),
+              pacts[idx].status == .active else { return }
+        // Ended by hand, the window closed today, not on its planned day.
+        let today = Calendar.current.startOfDay(for: now)
+        if let end = pacts[idx].endDate, end > today { pacts[idx].endDate = today }
         pacts[idx].status = .completed
         persistAll()
         social?.pactStatusChanged(pacts[idx])
