@@ -278,3 +278,7 @@ Do not stop. Break it into gaps (`python3 .gaps/bin/gaps.py add --requirement RE
 - Known test bug: QuickPathUITests/testCapstoneCalibrateEnding compares a UTC calendar date from HarnessProbe (fails in the local evening). Fix the probe to format endDate in the local time zone.
 - Blocked on the human: REQ-001 (Rork native Apple endpoint; see GAPS.json blocker).
 - New migration for the human to apply to live Supabase: backend/migrations/20261221163700_age_check_passed_flag.sql (REQ-022).
+- 2026-12-22T01:44:26+00:00 G-084 passed at 74b724e54a (Quick path works offline)
+- 2026-12-22T01:46:25+00:00 REQ-028 passed at 74b724e54a (Quick path works offline)
+- 2026-12-22T01:48:48+00:00 G-085 passed at 74b724e54a (Quick path board editing)
+- 2026-12-22T01:51:34+00:00 REQ-029 passed at 74b724e54a (Quick path board editing)

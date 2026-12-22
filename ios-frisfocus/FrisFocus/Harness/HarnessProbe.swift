@@ -43,6 +43,9 @@ enum HarnessProbe {
         let season = store.currentSeason
         let iso = ISO8601DateFormatter()
         iso.formatOptions = [.withFullDate]
+        // The person's calendar day, not UTC's: a date chosen in the
+        // evening must not read as tomorrow.
+        iso.timeZone = .current
         let endMode: String = season.endMode?.rawValue ?? "none"
         let obj: [String: Any] = [
             "appMode": store.appMode.rawValue,

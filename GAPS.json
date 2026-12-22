@@ -1261,6 +1261,36 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-083.log",
       "requirement": "REQ-027"
+    },
+    {
+      "id": "G-084",
+      "title": "Quick path works offline",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN no network WHEN the quick path is completed THEN it commits without any error"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-084 FrisFocusUITests/QuickPathUITests/testQuickPathOffline",
+      "owner": "agent",
+      "priority": 84,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-084.log",
+      "requirement": "REQ-028"
+    },
+    {
+      "id": "G-085",
+      "title": "Quick path board editing",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a board page WHEN the person adds their own task, edits a card's name and area, removes a card, and browses more THEN each change shows on the board and in the committed season"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-085 FrisFocusUITests/QuickPathUITests/testBoardEditing",
+      "owner": "agent",
+      "priority": 85,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-085.log",
+      "requirement": "REQ-029"
     }
   ],
   "vision_sources": [
@@ -1659,9 +1689,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-028 FrisFocusUITests/QuickPathUITests/testQuickPathOffline",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-028.log"
     },
     {
       "id": "REQ-029",
@@ -1673,9 +1703,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-029 FrisFocusUITests/QuickPathUITests/testBoardEditing",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-029.log"
     },
     {
       "id": "REQ-030",
