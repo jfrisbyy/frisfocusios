@@ -22,7 +22,8 @@ extension Store {
     /// These appear in Today's Plan. Empty unless Cadence is connected.
     var todaysCadenceLinks: [CadenceLink] {
         guard cadenceConnected else { return [] }
-        let today = Date()
+        // The Store's observable day, like the rest of the plan.
+        let today = self.today
         return cadenceLinks.filter { $0.type == .launchRun && $0.recurrence.matches(today) }
     }
 

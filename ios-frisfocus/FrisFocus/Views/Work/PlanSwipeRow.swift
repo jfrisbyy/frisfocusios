@@ -36,6 +36,11 @@ struct PlanSwipeRow<Content: View>: View {
     /// whole drag to the scroll view. Nil until the drag has shown its
     /// direction.
     @State private var horizontalLock: Bool?
+    /// True from the moment a drag is judged sideways until just after
+    /// it ends. The card slides with the finger, so the finger is still
+    /// over the card's own button when it lifts; without this the lift
+    /// also "taps" the card and undoes (or doubles) what the swipe did.
+    @State private var swallowTap = false
 
     /// Distance the drag must pass to fire an action.
     private let threshold: CGFloat = 78
@@ -54,7 +59,14 @@ struct PlanSwipeRow<Content: View>: View {
         ZStack {
             swipeBacking
             content
+                .disabled(swallowTap)
                 .offset(x: offsetX)
+                // The same handlers as the swipes, for VoiceOver and
+                // Switch Control, which can't perform a drag.
+                .accessibilityAction(named: isCompleted && onCaptureProof != nil ? "Add proof" : "Complete") {
+                    if isCompleted, let onCaptureProof { onCaptureProof() } else { onComplete() }
+                }
+                .accessibilityAction(named: "Take off today") { onRemove() }
         }
         .contentShape(Rectangle())
         .animation(.spring(response: 0.32, dampingFraction: 0.8), value: offsetX)
@@ -80,6 +92,7 @@ struct PlanSwipeRow<Content: View>: View {
                     // A clearly sideways start — a real swipe, not a
                     // scroll that happens to wobble.
                     horizontalLock = abs(dx) > abs(dy) * 1.4
+                    if horizontalLock == true { swallowTap = true }
                 }
                 guard horizontalLock == true else { return }
                 offsetX = max(-maxDrag, min(maxDrag, dx))
@@ -102,6 +115,8 @@ struct PlanSwipeRow<Content: View>: View {
                 withAnimation(.spring(response: 0.3, dampingFraction: 0.8)) {
                     offsetX = 0
                 }
+                // Re-enable once the lift's tap has been and gone.
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { swallowTap = false }
             }
     }
 

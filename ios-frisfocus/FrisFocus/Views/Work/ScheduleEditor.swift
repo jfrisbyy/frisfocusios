@@ -16,6 +16,7 @@ import UIKit
 enum TaskScheduleMode: String, CaseIterable, Identifiable {
     case notPinned
     case today
+    case oneDate
     case specificDays
     case everyDay
 
@@ -25,6 +26,7 @@ enum TaskScheduleMode: String, CaseIterable, Identifiable {
         switch self {
         case .notPinned: return "Not pinned"
         case .today: return "Today only"
+        case .oneDate: return "One date"
         case .specificDays: return "Specific days"
         case .everyDay: return "Every day"
         }
@@ -37,6 +39,8 @@ enum TaskScheduleMode: String, CaseIterable, Identifiable {
 struct ScheduleDraft: Equatable {
     var mode: TaskScheduleMode
     var selectedDays: Set<Int>
+    /// The day a "One date" task lands on.
+    var singleDate: Date = Calendar.current.startOfDay(for: Date())
     var hasTimeWindow: Bool
     var startTime: Date
     var endTime: Date
@@ -48,7 +52,8 @@ struct ScheduleDraft: Equatable {
             mode = .today
             selectedDays = []
         case .singleDate(let date):
-            mode = cal.isDateInToday(date) ? .today : .notPinned
+            mode = .oneDate
+            singleDate = cal.startOfDay(for: date)
             selectedDays = []
         case .daysOfWeek(let days):
             mode = .specificDays
@@ -87,6 +92,7 @@ struct ScheduleDraft: Equatable {
         switch mode {
         case .notPinned: return .none
         case .today: return .today
+        case .oneDate: return .singleDate(Calendar.current.startOfDay(for: singleDate))
         case .specificDays: return selectedDays.isEmpty ? .none : .daysOfWeek(selectedDays)
         case .everyDay: return .daily
         }
@@ -127,6 +133,14 @@ struct ScheduleEditorView: View {
                     .transition(.opacity.combined(with: .move(edge: .top)))
             }
 
+            if draft.mode == .oneDate {
+                DatePicker("Date", selection: $draft.singleDate, displayedComponents: [.date])
+                    .font(.sans(14, weight: .medium))
+                    .foregroundStyle(Theme.textPrimary)
+                    .accessibilityIdentifier("schedule.oneDate")
+                    .transition(.opacity.combined(with: .move(edge: .top)))
+            }
+
             if draft.mode != .notPinned {
                 timeWindowControls
                     .transition(.opacity)
@@ -163,6 +177,7 @@ struct ScheduleEditorView: View {
                 )
         }
         .buttonStyle(.plain)
+        .accessibilityIdentifier("schedule.mode.\(mode.rawValue)")
         .accessibilityAddTraits(selected ? .isSelected : [])
     }
 
@@ -229,6 +244,7 @@ struct ScheduleEditorView: View {
                 }
             }
             .tint(Theme.alertGreen)
+            .accessibilityIdentifier("schedule.timeWindow")
 
             if draft.hasTimeWindow {
                 HStack(spacing: 12) {

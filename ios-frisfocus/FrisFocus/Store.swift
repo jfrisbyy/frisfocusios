@@ -1692,8 +1692,13 @@ extension Store {
     var planTasksToday: [FFTask] {
         // Reads the observable `today` (live) or `displayedDay` (past) so
         // the plan re-derives the instant the day rolls over at midnight.
+        planTasks(on: isViewingPast ? displayedDay : today, now: today)
+    }
+
+    /// The tasks on `day`'s plan as seen from `now`: schedule plus
+    /// overrides (`FFTask.isPinnedFor`), plus anything logged that day.
+    func planTasks(on day: Date, now: Date) -> [FFTask] {
         let cal = Calendar.current
-        let day = isViewingPast ? displayedDay : today
         // Anything completed on the displayed day stays on the plan even
         // when it's no longer pinned — so clearing today's plan never
         // erases the record of what you already got done. The repeat
@@ -1703,7 +1708,7 @@ extension Store {
                   cal.isDate(entry.date, inSameDayAs: day) else { return nil }
             return entry.taskId
         })
-        return tasks.filter { $0.isPinnedFor(day) || loggedIds.contains($0.id) }
+        return tasks.filter { $0.isPinnedFor(day, today: now) || loggedIds.contains($0.id) }
     }
 
     /// The flexible blocks (buckets) on the displayed day's plan — the
@@ -1739,21 +1744,11 @@ extension Store {
                 return false
             }
         }
+        // The one to-do rule (TodoDayRule.swift): pointed and due today,
+        // or checked off today. A passed day never lingers here; the
+        // morning carry-forward prompt is its only way back.
         let today = self.today
-        return todos.filter { todo in
-            // A to-do completed today stays on the plan as a checked-off
-            // item even after the plan is cleared, so the record of what
-            // you finished remains visible instead of disappearing.
-            if let done = todo.completedAt, cal.isDate(done, inSameDayAs: today) {
-                return true
-            }
-            guard let due = todo.dueDate, todo.pointValue != nil else { return false }
-            // A to-do belongs to its due day only. Once that day passes it
-            // leaves Today's Plan (the morning carry-forward prompt offers
-            // to bring yesterday's leftovers into today) instead of
-            // lingering forever as a permanent overdue item.
-            return cal.isDate(due, inSameDayAs: today)
-        }
+        return todos.filter { $0.isOnPlan(on: today, calendar: cal) }
     }
 
     /// Today's Plan: every Task whose pin schedule matches today, plus
@@ -3161,13 +3156,11 @@ extension Store {
         persistAll()
     }
 
-    /// True when this To-do already sits on today's plan — dated today
-    /// (or overdue) and pointed. Mirrors `dueTodosToday`'s membership
-    /// test so the quick-add sheet can mark items as already added.
+    /// True when this To-do already sits on today's plan. The same rule
+    /// as `dueTodosToday` (an overdue one is not on today), so the
+    /// quick-add sheet can mark items as already added.
     func isTodoOnToday(_ todo: Todo) -> Bool {
-        guard let due = todo.dueDate, todo.pointValue != nil else { return false }
-        let cal = Calendar.current
-        return cal.isDate(due, inSameDayAs: today) || due < today
+        todo.isOnPlan(on: today)
     }
 
     /// Remove today's pin. Clears the one-off pin and any `.today` /
@@ -3185,6 +3178,12 @@ extension Store {
             tasks[idx].pinSchedule = .none
         case .singleDate(let date) where cal.isDateInToday(date):
             tasks[idx].pinSchedule = .none
+        case .daily, .daysOfWeek:
+            // A recurring task leaves today only: a one-day skip, its
+            // repeat pattern untouched, back tomorrow on schedule.
+            if tasks[idx].isPinnedFor(today, today: today) {
+                tasks[idx].skipDate = today
+            }
         default:
             break
         }
@@ -3232,11 +3231,11 @@ extension Store {
             }
         }
 
-        for idx in todos.indices {
-            guard let due = todos[idx].dueDate, todos[idx].pointValue != nil else { continue }
-            if cal.isDate(due, inSameDayAs: today) || due < today {
-                todos[idx].dueDate = nil
-            }
+        // Only today's open to-dos leave. One whose day already passed
+        // isn't on today, so clearing today leaves it for carry-forward.
+        for idx in todos.indices
+            where todos[idx].pointValue != nil && todos[idx].standing(on: today, calendar: cal) == .dueToday {
+            todos[idx].dueDate = nil
         }
 
         // Flexible blocks sweep off today the same way tasks do — one-off
@@ -3559,23 +3558,22 @@ extension Store {
         // Don't stack on top of an already-open prompt.
         guard !showCarryForwardPrompt else { return }
 
-        guard let yesterday = cal.date(byAdding: .day, value: -1, to: today) else { return }
-        let leftovers = todos.filter { todo in
-            guard !todo.isCompleted, todo.pointValue != nil, let due = todo.dueDate else { return false }
-            // Only yesterday's leftovers — matching the prompt's copy.
-            // Anything older has already expired and won't reappear.
-            return cal.isDate(due, inSameDayAs: yesterday)
-        }
+        // Only yesterday's leftovers — matching the prompt's copy.
+        // Anything older has already expired and won't reappear.
+        let leftovers = todos.filter { $0.isCarryForwardCandidate(on: today, calendar: cal) }
         guard !leftovers.isEmpty else { return }
 
         carryForwardCandidates = leftovers
         showCarryForwardPrompt = true
+        // Offered is handled: a swipe-away, a kill or a foreground later
+        // that morning never brings the same sheet back.
+        userDefaults.set(today, forKey: Keys.lastCarryForwardDay)
     }
 
     /// Re-date the chosen leftovers to today so they drop straight into
     /// Today's Plan, then close the prompt for the rest of the day.
     func carryTodosForward(_ ids: Set<UUID>) {
-        let today = Calendar.current.startOfDay(for: Date())
+        let today = self.today
         for i in todos.indices where ids.contains(todos[i].id) {
             todos[i].dueDate = today
             todos[i].isCompleted = false
@@ -3588,10 +3586,7 @@ extension Store {
     /// Close the carry-forward sheet and mark it handled for today so it
     /// won't reappear until the next day's leftovers.
     func dismissCarryForwardPrompt() {
-        userDefaults.set(
-            Calendar.current.startOfDay(for: Date()),
-            forKey: Keys.lastCarryForwardDay
-        )
+        userDefaults.set(today, forKey: Keys.lastCarryForwardDay)
         showCarryForwardPrompt = false
         carryForwardCandidates = []
     }

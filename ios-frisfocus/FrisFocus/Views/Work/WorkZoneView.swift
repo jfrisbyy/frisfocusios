@@ -21,6 +21,10 @@ struct WorkZoneView: View {
     @Environment(WalkthroughManager.self) private var walkthrough
     /// The finished task whose proof camera is open (swipe-to-capture).
     @State private var proofTask: FFTask?
+    /// The finished to-do whose proof camera is open (swipe-to-capture).
+    @State private var proofTodo: Todo?
+    /// The tiered / quantity task whose amount sheet is open (swipe-right).
+    @State private var amountTask: FFTask?
     @State private var showQuickAdd: Bool = false
     @State private var showAgenda: Bool = false
     /// Whether the Anytime tray is open. Starts closed so a dense day
@@ -157,6 +161,19 @@ struct WorkZoneView: View {
             )
             .environment(store)
         }
+        .fullScreenCover(item: $proofTodo) { todo in
+            CaptureView(
+                mode: .generalPost,
+                initialTaskSticker: TaskStickerBlock(todo: todo)
+            )
+            .environment(store)
+        }
+        .sheet(item: $amountTask) { task in
+            LogQuantitySheet(task: task)
+                .environment(store)
+                .presentationDetents([.medium, .large])
+                .presentationDragIndicator(.visible)
+        }
         .sheet(isPresented: $showQuickAdd) {
             QuickAddToDaySheet()
                 .environment(store)
@@ -248,7 +265,9 @@ struct WorkZoneView: View {
         case .todo(let todo):
             PlanSwipeRow(
                 onComplete: { completeTodoViaSwipe(todo) },
-                onRemove: { removeTodoFromToday(todo) }
+                onRemove: { removeTodoFromToday(todo) },
+                isCompleted: todo.isCompleted,
+                onCaptureProof: { captureProof(for: todo) }
             ) {
                 TodoCardView(todo: todo)
             }
@@ -289,8 +308,21 @@ struct WorkZoneView: View {
         guard !store.isViewingPast else { return }
         markSwipeHintSeen()
         guard !store.hasLogEntryToday(forTaskId: task.id) else { return }
+        // Tiered / quantity tasks need an amount: the sheet prices it live.
+        if task.requiresQuantityLogging {
+            amountTask = task
+            return
+        }
         store.captureUndo("Completed \u{201C}\(task.title)\u{201D}")
         store.completeTask(task)
+    }
+
+    /// Swipe-right on a finished to-do: open the camera to capture proof.
+    private func captureProof(for todo: Todo) {
+        guard !store.isViewingPast else { return }
+        markSwipeHintSeen()
+        UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+        proofTodo = todo
     }
 
     /// Swipe-right on a finished task: open the camera to capture proof.

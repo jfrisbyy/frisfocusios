@@ -241,6 +241,9 @@ struct ScoringConfig: Codable, Equatable {
     func points(forQuantity quantity: Double?, flatValue: Int) -> Int {
         switch type {
         case .flat:
+            // A flat task is normally checked off with no amount; an
+            // explicit 0 logged against it is still "nothing done".
+            if let q = quantity, q <= 0 { return 0 }
             return flatValue
         case .tiered:
             // Logging zero of anything earns nothing — even when a tier
@@ -1487,12 +1490,17 @@ extension FFTask {
     /// True when this Task's schedule pins it to the given calendar day.
     /// A one-off pin (`oneOffPinDate`) layers on top of the schedule so
     /// "pin to today" never erases a recurring weekly pattern.
-    func isPinnedFor(_ date: Date) -> Bool {
+    ///
+    /// `today` is the day the plan is read from: a `.today` pin belongs
+    /// to that day only. Injected so a date's plan can be built
+    /// deterministically; defaults to the clock.
+    func isPinnedFor(_ date: Date, today: Date = Date()) -> Bool {
         let cal = Calendar.current
         // A negotiated pause wins over everything: the person asked for
         // silence until a date, and a plan row during it would be the
-        // app going back on its word.
-        if let paused = pausedUntil, date < paused {
+        // app going back on its word. Whole days: the task is back on
+        // the plan of the day the pause runs out.
+        if let paused = pausedUntil, cal.startOfDay(for: date) < cal.startOfDay(for: paused) {
             return false
         }
         // A per-day skip (from "Clear today's plan") suppresses the task
@@ -1509,9 +1517,9 @@ extension FFTask {
             return false
         case .today:
             // `.today` means "pinned for whatever today is when checked".
-            // Compared against the real today so the flag clears once
-            // the day rolls over (rollover also resets it to `.none`).
-            return cal.isDateInToday(date)
+            // Compared against today so the flag clears once the day
+            // rolls over (rollover also resets it to `.none`).
+            return cal.isDate(date, inSameDayAs: today)
         case .singleDate(let target):
             return cal.isDate(date, inSameDayAs: target)
         case .daysOfWeek(let days):
@@ -1603,18 +1611,23 @@ extension Todo {
     }()
 
     /// Editorial, lowercase phrasing for the metadata row:
-    /// `today`, `tomorrow`, `Thu`, `May 28`, `2d late`, `no rush`.
-    var dueText: String {
+    /// `today`, `tomorrow`, `Thu`, `May 28`, `no rush`. A day that has
+    /// passed reads as where the to-do came from (`from Tue`), never as
+    /// "late": the app witnesses, it doesn't grade.
+    var dueText: String { dueText(now: Date()) }
+
+    func dueText(now: Date) -> String {
         guard let due = dueDate else { return "no rush" }
         let cal = Calendar.current
-        let today = cal.startOfDay(for: Date())
+        let today = cal.startOfDay(for: now)
         let dueDay = cal.startOfDay(for: due)
         let days = cal.dateComponents([.day], from: today, to: dueDay).day ?? 0
 
         if days == 0 { return "today" }
         if days < 0 {
-            let late = -days
-            return late == 1 ? "1d late" : "\(late)d late"
+            return days >= -6
+                ? "from \(Self.weekdayFormatter.string(from: due))"
+                : "from \(Self.monthDayFormatter.string(from: due))"
         }
         if days == 1 { return "tomorrow" }
         if days <= 7 { return Self.weekdayFormatter.string(from: due) }
