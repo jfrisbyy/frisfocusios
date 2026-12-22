@@ -67,6 +67,36 @@ private nonisolated struct RemoteProofMediaPatch: Encodable, Sendable {
     }
 }
 
+// MARK: - Connection cost
+
+/// Reports whether the current connection is cheap enough for media
+/// (satisfied, not expensive, not constrained). The system path monitor
+/// in the app; a test drives the same transitions by hand, because a
+/// simulator cannot be told it is on cellular.
+protocol ConnectionCostMonitoring: AnyObject {
+    func start(_ onChange: @escaping @Sendable (_ unmetered: Bool) -> Void)
+    func cancel()
+}
+
+final class PathConnectionMonitor: ConnectionCostMonitoring {
+    private var monitor: NWPathMonitor?
+
+    func start(_ onChange: @escaping @Sendable (Bool) -> Void) {
+        monitor?.cancel()
+        let monitor = NWPathMonitor()
+        self.monitor = monitor
+        monitor.pathUpdateHandler = { path in
+            onChange(path.status == .satisfied && !path.isExpensive && !path.isConstrained)
+        }
+        monitor.start(queue: DispatchQueue(label: "frisfocus.prooflibrary.path"))
+    }
+
+    func cancel() {
+        monitor?.cancel()
+        monitor = nil
+    }
+}
+
 // MARK: - Service
 
 @Observable
@@ -110,8 +140,13 @@ final class ProofLibrarySyncService {
     @ObservationIgnored private var refusedMedia: Set<UUID> = []
 
     /// Whether the current connection is cheap enough for media.
-    @ObservationIgnored private var pathMonitor: NWPathMonitor?
+    @ObservationIgnored private let makeMonitor: () -> ConnectionCostMonitoring
+    @ObservationIgnored private var pathMonitor: ConnectionCostMonitoring?
     @ObservationIgnored private var unmetered = false
+
+    init(connection: @escaping () -> ConnectionCostMonitoring = { PathConnectionMonitor() }) {
+        self.makeMonitor = connection
+    }
 
     private enum Keys {
         static let pendingRows = "proofLibrarySync.pendingRows"
@@ -178,11 +213,10 @@ final class ProofLibrarySyncService {
 
     private func beginWatchingConnection() {
         pathMonitor?.cancel()
-        let monitor = NWPathMonitor()
+        let monitor = makeMonitor()
         pathMonitor = monitor
         let lifecycle = lifecycleID
-        monitor.pathUpdateHandler = { [weak self] path in
-            let cheap = path.status == .satisfied && !path.isExpensive && !path.isConstrained
+        monitor.start { [weak self] cheap in
             Task { @MainActor [weak self] in
                 guard let self, self.lifecycleID == lifecycle else { return }
                 let wasMetered = !self.unmetered
@@ -195,7 +229,6 @@ final class ProofLibrarySyncService {
                 }
             }
         }
-        monitor.start(queue: DispatchQueue(label: "frisfocus.prooflibrary.path"))
     }
 
     // MARK: Up-sync hooks
@@ -225,27 +258,41 @@ final class ProofLibrarySyncService {
 
     /// A proof was removed locally. Delete the row and its media so a
     /// reinstall doesn't resurrect something the person threw away.
-    nonisolated func proofDeleted(_ itemId: UUID, mediaPath: String?) {
-        Task { @MainActor [weak self] in
-            guard let self, let myUserId = self.myUserId else { return }
-            self.pendingRows.remove(itemId)
-            self.pendingMedia.remove(itemId)
-            self.refusedMedia.remove(itemId)
-            self.persistQueues()
-            do {
-                // `supabase` is the file-scope client every sync service
-                // uses; it is not a member of self.
-                try await supabase.from("proof_library")
-                    .delete()
-                    .eq("id", value: itemId.uuidString)
-                    .eq("user_id", value: myUserId)
-                    .execute()
-                if let mediaPath {
-                    _ = try? await supabase.storage.from("proof-library").remove(paths: [mediaPath])
-                }
-            } catch {
-                Log.proofLibrary.error("delete failed for \(itemId): \(error)")
+    func proofDeleted(_ itemId: UUID, mediaPath: String?) {
+        let previous = deletions
+        deletions = Task { @MainActor [weak self] in
+            await previous?.value
+            await self?.deleteRemote(itemId, mediaPath: mediaPath)
+        }
+    }
+
+    /// The latest remote delete, chained so deletes land in order.
+    @ObservationIgnored private var deletions: Task<Void, Never>?
+
+    /// Waits until every requested remote delete has finished.
+    func deletionsSettled() async {
+        await deletions?.value
+    }
+
+    private func deleteRemote(_ itemId: UUID, mediaPath: String?) async {
+        guard let myUserId else { return }
+        pendingRows.remove(itemId)
+        pendingMedia.remove(itemId)
+        refusedMedia.remove(itemId)
+        persistQueues()
+        do {
+            // `supabase` is the file-scope client every sync service
+            // uses; it is not a member of self.
+            try await supabase.from("proof_library")
+                .delete()
+                .eq("id", value: itemId.uuidString)
+                .eq("user_id", value: myUserId)
+                .execute()
+            if let mediaPath {
+                _ = try? await supabase.storage.from("proof-library").remove(paths: [mediaPath])
             }
+        } catch {
+            Log.proofLibrary.error("delete failed for \(itemId): \(error)")
         }
     }
 
