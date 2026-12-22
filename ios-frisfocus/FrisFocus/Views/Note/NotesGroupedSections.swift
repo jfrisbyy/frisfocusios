@@ -90,6 +90,9 @@ struct NoteDayGroupView: View {
 
             NotesList(notes: notes)
         }
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel("\(headerLabel), \(countLabel)")
+        .accessibilityIdentifier("notes.dayGroup")
     }
 
     private var headerLabel: String {

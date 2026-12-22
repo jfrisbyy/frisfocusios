@@ -147,7 +147,8 @@ struct NoteZoneView: View {
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel(store.isViewingPast ? "Return to today and add a note" : "Add a note today")
+                .accessibilityLabel(store.isViewingPast ? "That day: no notes were written this day" : "Today: the page is blank")
+                .accessibilityHint(store.isViewingPast ? "Returns to today to add a note" : "Adds a note today")
             }
         } else {
             VStack(alignment: .leading, spacing: 22) {

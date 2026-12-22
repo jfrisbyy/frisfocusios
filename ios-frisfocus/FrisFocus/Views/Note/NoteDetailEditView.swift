@@ -110,7 +110,7 @@ struct NoteDetailEditView: View {
                                 .contentShape(Rectangle())
                         }
                         .buttonStyle(.plain)
-                        .accessibilityLabel("Edit tags")
+                        .accessibilityLabel("Edit tags: " + tags.map { "#\($0)" }.joined(separator: ", "))
                     }
 
                     toolStrip
@@ -464,7 +464,7 @@ struct NoteDetailEditView: View {
             }
         }
         .buttonStyle(.plain)
-        .accessibilityLabel("Folder")
+        .accessibilityLabel(currentFolder.map { "Folder: \($0.name)" } ?? "Folder")
     }
 
     @ViewBuilder

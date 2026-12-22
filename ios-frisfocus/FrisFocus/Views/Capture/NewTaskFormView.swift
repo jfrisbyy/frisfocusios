@@ -51,13 +51,17 @@ struct NewTaskFormView: View {
     @State private var penaltyThreshold: Int
     @State private var penaltyPoints: Int
 
-    init(editing: FFTask? = nil, onSave: @escaping () -> Void) {
+    /// `startsOnToday`: a task captured from the + sheet lands on
+    /// today's plan unless the person picks another schedule.
+    init(editing: FFTask? = nil, startsOnToday: Bool = false, onSave: @escaping () -> Void) {
         self.editing = editing
         self.onSave = onSave
         _title = State(initialValue: editing?.title ?? "")
         _category = State(initialValue: editing?.category ?? .work)
         _pointValue = State(initialValue: editing?.pointValue ?? 5)
-        _scheduleDraft = State(initialValue: ScheduleDraft(task: editing))
+        var draft = ScheduleDraft(task: editing)
+        if editing == nil, startsOnToday { draft.mode = .today }
+        _scheduleDraft = State(initialValue: draft)
         _minutes = State(initialValue: editing?.estimatedMinutes ?? 0)
 
         let scoring = editing?.scoring ?? ScoringConfig()

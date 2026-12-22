@@ -319,15 +319,7 @@ struct NewNoteFormView: View {
 
             micTool
 
-            PhotosPicker(
-                selection: $photoItems,
-                maxSelectionCount: 6,
-                matching: .images,
-                photoLibrary: .shared()
-            ) {
-                toolIcon("photo.on.rectangle", active: !photos.isEmpty)
-            }
-            .accessibilityLabel("Attach photos")
+            photoPickerTool
 
             folderTool
 
@@ -362,6 +354,37 @@ struct NewNoteFormView: View {
                 .frame(height: 0.5)
         }
         .animation(.easeInOut(duration: 0.15), value: recorder.isRecording)
+    }
+
+    @ViewBuilder
+    private var photoPickerTool: some View {
+        #if DEBUG
+        if HarnessMedia.stubPhotos {
+            // The system picker runs out of process; under the UI
+            // harness a picked image comes straight into the same import.
+            Button(action: { importImages([HarnessMedia.still(size: CGSize(width: 600, height: 800))]) }) {
+                toolIcon("photo.on.rectangle", active: !photos.isEmpty)
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Attach photos")
+        } else {
+            libraryPicker
+        }
+        #else
+        libraryPicker
+        #endif
+    }
+
+    private var libraryPicker: some View {
+        PhotosPicker(
+            selection: $photoItems,
+            maxSelectionCount: 6,
+            matching: .images,
+            photoLibrary: .shared()
+        ) {
+            toolIcon("photo.on.rectangle", active: !photos.isEmpty)
+        }
+        .accessibilityLabel("Attach photos")
     }
 
     @ViewBuilder
@@ -410,7 +433,7 @@ struct NewNoteFormView: View {
             }
         }
         .buttonStyle(.plain)
-        .accessibilityLabel("Folder")
+        .accessibilityLabel(currentFolder.map { "Folder: \($0.name)" } ?? "Folder")
     }
 
     @ViewBuilder
@@ -501,16 +524,26 @@ struct NewNoteFormView: View {
     }
 
     private func importPhotos(_ items: [PhotosPickerItem]) async {
+        var images: [UIImage] = []
         for item in items {
             if let data = try? await item.loadTransferable(type: Data.self),
-               let image = UIImage(data: data),
-               let photo = NotePhotoStore.save(image) {
+               let image = UIImage(data: data) {
+                images.append(image)
+            }
+        }
+        importImages(images)
+        photoItems = []
+    }
+
+    /// Keep picked images on disk and attach them, in pick order.
+    private func importImages(_ images: [UIImage]) {
+        for image in images {
+            if let photo = NotePhotoStore.save(image) {
                 withAnimation(.easeInOut(duration: 0.18)) {
                     photos.append(photo)
                 }
             }
         }
-        photoItems = []
     }
 
     private func removePhoto(_ photo: NotePhoto) {

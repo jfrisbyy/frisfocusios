@@ -3,9 +3,10 @@
 //  FrisFocus
 //
 //  The partial-height sheet that pops up when the user taps the center
-//  "+" button in the bottom nav. Offers three picker options: a new
-//  repeatable Task, a one-time To-do, or a free-form Note. Each option
-//  opens a corresponding full-height form sheet on top of this one.
+//  "+" button in Home's bottom pill. Offers the camera and the four
+//  kinds (VISION §10): a repeatable Task (on today's plan), a one-time
+//  To-do (due today), a Note and a Voice memo (both on today's page).
+//  Each opens a full-height form sheet on top of this one.
 //
 //  Saving inside a form calls back here so the whole capture flow
 //  collapses — the form dismisses itself, then this sheet dismisses too.
@@ -91,7 +92,7 @@ struct CaptureSheetView: View {
         .sheet(item: $activeForm) { type in
             switch type {
             case .task:
-                NewTaskFormView { dismiss() }
+                NewTaskFormView(startsOnToday: true) { dismiss() }
             case .todo:
                 NewTodoFormView { dismiss() }
             case .note:

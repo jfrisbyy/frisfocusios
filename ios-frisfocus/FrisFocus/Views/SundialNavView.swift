@@ -48,6 +48,8 @@ struct SundialNavView: View {
     var profileInitials: String = ""
     var profilePhotoURL: URL? = nil
     var profileDot: Bool = false
+    /// Home's + (the capture sheet). Shown only where it's passed.
+    var onCaptureTap: (() -> Void)? = nil
 
     // MARK: - Discreet rest / brighten-on-reach state
 
@@ -75,6 +77,18 @@ struct SundialNavView: View {
                     onHomeTap()
                 }
             )
+
+            if let onCaptureTap {
+                navItem(
+                    systemImage: "plus",
+                    label: "Capture",
+                    isActive: active == .capture,
+                    action: {
+                        UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                        onCaptureTap()
+                    }
+                )
+            }
 
             navItem(
                 systemImage: "person.2",

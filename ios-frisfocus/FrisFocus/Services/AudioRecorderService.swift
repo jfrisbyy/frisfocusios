@@ -56,6 +56,10 @@ final class AudioRecorderService: NSObject, AVAudioRecorderDelegate {
     }
 
     private var recorder: AVAudioRecorder?
+    #if DEBUG
+    /// Under -FFStubMicrophone, the file the current take writes on stop.
+    private var stubURL: URL?
+    #endif
     private var timer: Timer?
     private var startedAt: Date?
 
@@ -80,6 +84,21 @@ final class AudioRecorderService: NSObject, AVAudioRecorderDelegate {
     // MARK: - Recording
 
     func start() async throws {
+        #if DEBUG
+        if HarnessMedia.stubMicrophone {
+            // The simulator's microphone belongs to the Mac: record into
+            // a real file written on stop (see HarnessMedia).
+            let url = Self.documentsDirectory.appendingPathComponent("\(UUID().uuidString).m4a")
+            stubURL = url
+            startedAt = Date()
+            elapsed = 0
+            meterLevel = 0
+            isRecording = true
+            lastRecording = Completed(filename: url.lastPathComponent, url: url, duration: 0)
+            startTimer()
+            return
+        }
+        #endif
         let granted = await requestPermission()
         guard granted else { throw RecorderError.permissionDenied }
 
@@ -124,6 +143,19 @@ final class AudioRecorderService: NSObject, AVAudioRecorderDelegate {
     /// in progress.
     @discardableResult
     func stop() -> Completed? {
+        #if DEBUG
+        if let url = stubURL, isRecording {
+            stopTimer()
+            let duration = max(elapsed, 0.5)
+            try? HarnessMedia.writeAudio(to: url, seconds: duration)
+            let completed = Completed(filename: url.lastPathComponent, url: url, duration: duration)
+            isRecording = false
+            lastRecording = completed
+            stubURL = nil
+            startedAt = nil
+            return completed
+        }
+        #endif
         guard let recorder, isRecording else { return nil }
         recorder.stop()
         stopTimer()
@@ -142,6 +174,9 @@ final class AudioRecorderService: NSObject, AVAudioRecorderDelegate {
     /// Stop and discard the current take. Removes the on-disk file so
     /// the Documents directory doesn't accumulate cancelled clips.
     func cancel() {
+        #if DEBUG
+        stubURL = nil
+        #endif
         if let recorder {
             recorder.stop()
             recorder.deleteRecording()

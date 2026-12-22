@@ -47,7 +47,7 @@ enum HarnessProbe {
         // evening must not read as tomorrow.
         iso.timeZone = .current
         let endMode: String = season.endMode?.rawValue ?? "none"
-        let obj: [String: Any] = [
+        var obj: [String: Any] = [
             "appMode": store.appMode.rawValue,
             "season": [
                 "name": season.name,
@@ -97,6 +97,7 @@ enum HarnessProbe {
                 ["name": t.name, "bonus": t.bonusPoints, "steps": t.steps.count]
             },
         ]
+        obj.merge(HarnessNotesProbe.extras(store)) { current, _ in current }
         guard let data = try? JSONSerialization.data(withJSONObject: obj, options: [.sortedKeys]) else { return "{}" }
         return String(decoding: data, as: UTF8.self)
     }

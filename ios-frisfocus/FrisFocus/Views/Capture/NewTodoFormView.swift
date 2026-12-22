@@ -94,6 +94,7 @@ struct NewTodoFormView: View {
                 }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("Save", action: save)
+                        .accessibilityIdentifier("todoForm.save")
                         .font(.sans(15, weight: .semibold))
                         .foregroundStyle(canSave ? Theme.alertGreen : Theme.textPrimary.opacity(0.3))
                         .disabled(!canSave)

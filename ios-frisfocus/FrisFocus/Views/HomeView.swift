@@ -26,6 +26,8 @@ struct HomeView: View {
     @Environment(ProfileStore.self) private var profileStore
     @Environment(WalkthroughManager.self) private var walkthrough
     @State private var locationService = LocationService()
+    /// The + capture sheet (VISION §10): Task, To-do, Note, Voice memo.
+    @State private var showCaptureSheet = false
     /// The location explainer was answered "Not now" (kept for good).
     @State private var locationNotNow = UserDefaults.standard.bool(forKey: LocationExplainerCard.notNowKey)
 
@@ -169,6 +171,12 @@ struct HomeView: View {
             GoldenHourHostView(circleId: target.circleId)
                 .environment(goldenHour)
                 .environment(auth)
+        }
+        .sheet(isPresented: $showCaptureSheet) {
+            CaptureSheetView()
+                .presentationDetents([.fraction(0.62), .large])
+                .presentationDragIndicator(.visible)
+                .presentationCornerRadius(28)
         }
         .sheet(item: $homeEventTarget) { target in
             CircleEventDetailView(eventId: target.eventId)
@@ -413,7 +421,8 @@ struct HomeView: View {
                         },
                         profileInitials: profileStore.myProfile?.initials ?? auth.user?.initials ?? "",
                         profilePhotoURL: profileStore.myProfile?.photoURL ?? auth.user?.photoURL,
-                        profileDot: friendGraph.hasUnseenRequests
+                        profileDot: friendGraph.hasUnseenRequests,
+                        onCaptureTap: { showCaptureSheet = true }
                     )
                     .ignoresSafeArea(edges: .bottom)
                     .transition(.move(edge: .bottom).combined(with: .opacity))
