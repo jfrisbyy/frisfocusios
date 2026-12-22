@@ -152,4 +152,48 @@ final class MilestoneUITests: XCTestCase {
         XCTAssertEqual(state["completed"] as? Bool, true)
         XCTAssertEqual(app.buttons["Master the EP"].value as? String, "Landed")
     }
+
+    // MARK: REQ-336
+
+    func testReorderSteps() {
+        let app = XCUIApplication.harness("milestones")
+        app.launch()
+        openZone(app)
+        app.buttons["Release the single"].waitToAppear().tap()
+        app.buttons["Pitch to radio"].waitToAppear()
+
+        // Drag the last step to the top.
+        app.buttons["Reorder"].waitToAppear().tap()
+        // In edit mode the header reads "Done"; each row grows a reorder handle, in row order.
+        app.buttons["Done"].firstMatch.waitToAppear()
+        let handles = app.buttons.matching(NSPredicate(format: "label BEGINSWITH[c] 'Reorder'"))
+        let end = Date().addingTimeInterval(5)
+        while handles.count < 3, Date() < end { Thread.sleep(forTimeInterval: 0.2) }
+        XCTAssertEqual(handles.count, 3, app.debugDescription)
+        handles.element(boundBy: 2).press(forDuration: 0.6, thenDragTo: handles.element(boundBy: 0))
+        app.buttons["Done"].firstMatch.tap()
+
+        let expected = ["Pitch to radio", "Mix the single", "Shoot the cover"]
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        XCTAssertEqual((app.probe()["milestoneSteps"] as? [String: Any])?["Release the single"] as? [String], expected)
+
+        // Relaunched: the same order — and synced: the account's season
+        // slice on the server holds it too. (The probe reads the server
+        // when Home renders, so each relaunch reads it afresh; the upload
+        // is debounced, so allow a few launches for it to land.)
+        var cloudOrder: [String]?
+        for _ in 0..<4 {
+            Thread.sleep(forTimeInterval: 3)
+            app.relaunchKeepingState()
+            XCTAssertEqual((app.probe()["milestoneSteps"] as? [String: Any])?["Release the single"] as? [String], expected)
+            cloudOrder = (app.probe()["cloudMilestoneSteps"] as? [String: Any])?["Release the single"] as? [String]
+            if cloudOrder == expected { break }
+        }
+        XCTAssertEqual(cloudOrder, expected, "the new order should reach the server")
+        openZone(app)
+        app.buttons["Release the single"].waitToAppear().tap()
+        let rows = expected.map { app.buttons[$0].waitToAppear() }
+        XCTAssertLessThan(rows[0].frame.minY, rows[1].frame.minY)
+        XCTAssertLessThan(rows[1].frame.minY, rows[2].frame.minY)
+    }
 }
