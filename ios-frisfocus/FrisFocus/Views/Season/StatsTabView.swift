@@ -108,10 +108,10 @@ struct StatsTabView: View {
     /// days in the chart underneath the card.
     private func maybeFireWeekLesson() {
         guard lesson == nil,
-              store.currentSeasonDay >= 7,
-              loggedSeasonDays >= 4,
-              walkthrough.claim(.weekShape) else { return }
-        lesson = .weekShape
+              let fired = walkthrough.respond(
+                  to: .statsOpened(seasonDay: store.currentSeasonDay, loggedDays: loggedSeasonDays)
+              ) else { return }
+        lesson = fired
     }
 
     // MARK: - Scope switcher

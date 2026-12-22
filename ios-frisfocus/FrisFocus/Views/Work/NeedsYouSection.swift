@@ -55,8 +55,8 @@ struct NeedsYouSection: View {
     /// teaching, so it must only be asked once everything cheaper has
     /// already said yes.
     private func fireReadLessonIfReady(available: Bool) {
-        guard available, lesson == nil, walkthrough.claim(.theRead) else { return }
-        lesson = .theRead
+        guard available, lesson == nil, let fired = walkthrough.respond(to: .readAvailable) else { return }
+        lesson = fired
     }
 
     // MARK: - Content router

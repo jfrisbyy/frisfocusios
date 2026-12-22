@@ -1290,8 +1290,8 @@ struct SharePreviewView: View {
             // The auto-exit is pushed out rather than cancelled: a
             // lesson that somehow never appears must not be able to
             // strand the editor open.
-            if walkthrough.claim(.whoSeesThis) {
-                destinationLesson = .whoSeesThis
+            if let fired = walkthrough.respond(to: .postDestinationChosen) {
+                destinationLesson = fired
                 scheduleFinish(after: 30)
             } else {
                 scheduleFinish(after: 3.4)

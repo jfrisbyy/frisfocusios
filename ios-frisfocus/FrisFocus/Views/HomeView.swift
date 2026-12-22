@@ -666,9 +666,8 @@ struct HomeView: View {
     /// person sees on day two, and never again on its own.
     private func maybeFireRolloverLesson() {
         guard homeLesson == nil,
-              store.currentSeasonDay >= 2,
-              walkthrough.claim(.tomorrowStartsNew) else { return }
-        homeLesson = .tomorrowStartsNew
+              let fired = walkthrough.respond(to: .seasonDayOpened(store.currentSeasonDay)) else { return }
+        homeLesson = fired
     }
 
     /// Fire the home concept lessons just-in-time: the day-shape lesson a
@@ -682,12 +681,7 @@ struct HomeView: View {
     private func maybeFireHomeLessons(done: Int) {
         guard homeLesson == nil else { return }
         let total = store.coldStartProgress.total
-        guard total > 0 else { return }
-        if done >= total, walkthrough.claim(.fullDay) {
-            homeLesson = .fullDay
-        } else if done >= 2, done < total, walkthrough.claim(.dayShape) {
-            homeLesson = .dayShape
-        }
+        homeLesson = walkthrough.respond(to: .planProgress(done: done, total: total))
     }
 
     // MARK: - Tap handling

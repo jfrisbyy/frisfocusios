@@ -215,8 +215,8 @@ struct ShareCameraView: View {
             Task { @MainActor in
                 try? await Task.sleep(for: .milliseconds(700))
                 guard attributionLesson == nil,
-                      walkthrough.claim(.shareAttribution) else { return }
-                attributionLesson = .shareAttribution
+                      let fired = walkthrough.respond(to: .shareOpened) else { return }
+                attributionLesson = fired
             }
         }
         .walkthroughLessonSheet($attributionLesson) { walkthrough.markSeen($0); walkthrough.release($0) }

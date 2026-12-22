@@ -270,8 +270,8 @@ struct CommentsSheetView: View {
     /// something is wrong. Teaching after the act costs nothing and
     /// still arrives while it matters.
     private func fireSafetyLesson() {
-        guard safetyLesson == nil, walkthrough.claim(.safetyTools) else { return }
-        safetyLesson = .safetyTools
+        guard safetyLesson == nil, let fired = walkthrough.respond(to: .safetyMenuUsed) else { return }
+        safetyLesson = fired
     }
 
     /// Whether a comment author has been blocked — their comments

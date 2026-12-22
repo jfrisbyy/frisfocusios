@@ -85,8 +85,8 @@ struct CircleRoomView: View {
         // never land on the "no longer available" page.
         .onChange(of: circle?.id, initial: true) { _, resolved in
             guard resolved != nil, lesson == nil,
-                  walkthrough.claim(.firstCircle) else { return }
-            lesson = .firstCircle
+                  let fired = walkthrough.respond(to: .circleEntered) else { return }
+            lesson = fired
         }
         .task {
             service.startRealtime(myUserId: myUserId)
