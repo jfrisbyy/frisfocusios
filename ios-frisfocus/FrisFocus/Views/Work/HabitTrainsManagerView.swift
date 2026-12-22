@@ -184,6 +184,7 @@ private struct HabitTrainCard: View {
                         .padding(6)
                         .contentShape(Rectangle())
                 }
+                .accessibilityLabel("Options for \(train.name)")
             }
 
             HStack(spacing: 8) {

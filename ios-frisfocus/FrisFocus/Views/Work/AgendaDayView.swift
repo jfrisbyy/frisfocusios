@@ -367,6 +367,7 @@ struct AgendaDayView: View {
                 VStack(spacing: 8) {
                     ForEach(refs, id: \.self) { ref in
                         bandRow(ref, band: band)
+                            .accessibilityIdentifier("agenda.item.\(itemTitle(ref))")
                             .draggable(ref.transferString)
                             .dropDestination(for: String.self) { items, _ in
                                 handleRowDrop(items, before: ref, in: band)
@@ -388,6 +389,8 @@ struct AgendaDayView: View {
                     lineWidth: dropTarget == band ? 1.2 : 0.5
                 )
         )
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("agenda.band.\(band.rawValue)")
         .dropDestination(for: String.self) { items, _ in
             handleDrop(items, into: band)
         } isTargeted: { targeted in
@@ -426,6 +429,7 @@ struct AgendaDayView: View {
             } else {
                 FlowChips(chips) { task in
                     TrayChip(task: task, interactive: isToday) { complete(task) }
+                        .accessibilityIdentifier("agenda.item.\(task.title)")
                         .contextMenu { taskMenu(task) }
                         .draggable(AgendaElementRef.task(task.id).transferString)
                         .dropDestination(for: String.self) { items, _ in
@@ -447,6 +451,8 @@ struct AgendaDayView: View {
                     lineWidth: dropTarget == .anytime ? 1.2 : 0.6
                 )
         )
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("agenda.band.anytime")
         .dropDestination(for: String.self) { items, _ in
             handleDrop(items, into: .anytime)
         } isTargeted: { targeted in
@@ -476,6 +482,9 @@ struct AgendaDayView: View {
             Button {
                 UIImpactFeedbackGenerator(style: .light).impactOccurred()
                 store.agendaIsDefaultDayView.toggle()
+                // A preference the person just chose must survive a quit.
+                store.persistAll()
+                store.flushPendingSaves()
             } label: {
                 HStack(spacing: 8) {
                     Image(systemName: store.agendaIsDefaultDayView ? "checkmark.circle.fill" : "circle")
@@ -494,6 +503,8 @@ struct AgendaDayView: View {
                 )
             }
             .buttonStyle(.plain)
+            .accessibilityIdentifier("agenda.defaultToggle")
+            .accessibilityValue(store.agendaIsDefaultDayView ? "on" : "off")
         }
     }
 
@@ -597,6 +608,14 @@ struct AgendaDayView: View {
     }
 
     // MARK: - Row rendering
+
+    /// The title an agenda ref shows, for its stable accessibility handle.
+    private func itemTitle(_ ref: AgendaElementRef) -> String {
+        switch ref {
+        case .task(let id): return store.tasks.first { $0.id == id }?.title ?? ""
+        case .bucket(let id): return store.buckets.first { $0.id == id }?.title ?? ""
+        }
+    }
 
     @ViewBuilder
     private func bandRow(_ ref: AgendaElementRef, band: PartOfDay) -> some View {

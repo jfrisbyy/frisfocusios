@@ -165,6 +165,7 @@ private struct BoosterCard: View {
                         .padding(6)
                         .contentShape(Rectangle())
                 }
+                .accessibilityLabel("Options for \(booster.name.isEmpty ? referenceName : booster.name)")
             }
 
             HStack(spacing: 8) {

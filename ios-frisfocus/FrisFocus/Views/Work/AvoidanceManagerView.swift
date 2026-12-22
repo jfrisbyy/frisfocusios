@@ -194,6 +194,7 @@ private struct AvoidanceItemCard: View {
                         .padding(6)
                         .contentShape(Rectangle())
                 }
+                .accessibilityLabel("Options for \(item.name)")
             }
 
             if item.usesFreeAllowance {
