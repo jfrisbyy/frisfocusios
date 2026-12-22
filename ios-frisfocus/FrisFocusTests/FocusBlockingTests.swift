@@ -87,4 +87,72 @@ final class FocusBlockingTests: StubTestCase {
         // The three headlines differ: each state says its own thing.
         XCTAssertEqual(Set([ga.headline, gb.headline, gc.headline]).count, 3)
     }
+
+    /// REQ-108: the shield comes off when a block ends on time, when it is
+    /// cancelled ("End here" / close), and on the next launch after the
+    /// app was killed mid-block.
+    func testShieldLifted() {
+        let screenTime = FakeScreenTime(status: .approved, pickedCount: 3)
+        let defaults = FocusFixture.defaults()
+        func service() -> FocusBlockingService {
+            let s = FocusBlockingService(backend: screenTime, defaults: defaults)
+            s.refreshSelectionCount()
+            return s
+        }
+        func controller(_ store: Store, _ blocking: FocusBlockingService) -> FocusSessionController {
+            FocusSessionController(store: store, blocking: blocking,
+                                   activity: FocusActivityManager(publisher: RecordingActivityPublisher()),
+                                   canopyTotal: 26)
+        }
+
+        // 1. Ends on time.
+        let store = FocusFixture.store()
+        let blocking = service()
+        let t0 = Date()
+        let c1 = controller(store, blocking)
+        c1.begin(plannedDuration: 25 * 60, label: nil, attachments: [], now: t0)
+        XCTAssertTrue(screenTime.shieldApplied, "the chosen apps are silenced during the block")
+        XCTAssertTrue(blocking.isShielding)
+        c1.finish(now: t0 + 25 * 60)
+        XCTAssertFalse(screenTime.shieldApplied, "lifted when the block ends")
+        XCTAssertFalse(blocking.isShielding)
+
+        // 2. Cancelled early, after leaving and coming back ("End here").
+        let c2 = controller(store, blocking)
+        c2.begin(plannedDuration: 25 * 60, label: nil, attachments: [], now: t0)
+        XCTAssertTrue(screenTime.shieldApplied)
+        _ = c2.handleScenePhase(.background, now: t0 + 60)
+        _ = c2.handleScenePhase(.active, now: t0 + 90)
+        c2.finish(now: t0 + 120)
+        XCTAssertFalse(screenTime.shieldApplied, "lifted when the block is cancelled")
+
+        // 3. A grove ended early lifts it too, and ends the grove.
+        let c3 = controller(store, blocking)
+        c3.begin(plannedDuration: 45 * 60, label: nil, attachments: [], now: t0)
+        store.startSharedFocusBlock(friendIds: [], plannedDuration: 45 * 60)
+        XCTAssertTrue(screenTime.shieldApplied)
+        c3.finish(now: t0 + 300)
+        XCTAssertFalse(screenTime.shieldApplied, "lifted when a grove ends")
+        XCTAssertNil(store.activeSharedFocusBlock)
+
+        // 4. Killed mid-block: Apple's shield outlives the process, the
+        //    in-memory session does not. The next launch lifts it.
+        let c4 = controller(store, blocking)
+        c4.begin(plannedDuration: 60 * 60, label: nil, attachments: [], now: Date())
+        XCTAssertTrue(screenTime.shieldApplied, "mid-block")
+        // — the process dies here; nothing is finished —
+        let relaunchedStore = Store()
+        XCTAssertNil(relaunchedStore.activeFocusSession, "no session survives a kill")
+        let relaunchedBlocking = service()
+        relaunchedBlocking.liftLeftoverShield(for: relaunchedStore)
+        XCTAssertFalse(screenTime.shieldApplied, "no shield remains on the next launch")
+
+        // The launch safety net leaves a running block alone.
+        let c5 = controller(relaunchedStore, relaunchedBlocking)
+        c5.begin(plannedDuration: 60 * 60, label: nil, attachments: [], now: Date())
+        relaunchedBlocking.liftLeftoverShield(for: relaunchedStore)
+        XCTAssertTrue(screenTime.shieldApplied, "a block still running keeps its shield")
+        c5.finish()
+        XCTAssertFalse(screenTime.shieldApplied)
+    }
 }
