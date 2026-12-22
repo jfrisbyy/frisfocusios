@@ -342,3 +342,7 @@ Do not stop. Break it into gaps (`python3 .gaps/bin/gaps.py add --requirement RE
 - 2026-12-22T13:07:37+00:00 REQ-118 passed at 6c4aaf015a (Notes library)
 - 2026-12-22T13:12:16+00:00 G-167 passed at 6c4aaf015a (Deleting a folder asks about its notes)
 - 2026-12-22T13:14:30+00:00 REQ-119 passed at 6c4aaf015a (Deleting a folder asks what to do with its notes)
+- 2026-12-22T13:17:22+00:00 G-168 passed at 95e2085453 (Camera editor)
+- 2026-12-22T13:20:07+00:00 REQ-121 passed at 95e2085453 (Camera editor)
+- 2026-12-22T13:23:09+00:00 G-169 passed at 95e2085453 (Capture sheet offers all four kinds)
+- 2026-12-22T13:25:55+00:00 REQ-333 passed at 95e2085453 (Capture sheet offers all four kinds)

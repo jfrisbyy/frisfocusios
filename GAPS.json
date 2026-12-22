@@ -2525,6 +2525,36 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-167.log",
       "requirement": "REQ-119"
+    },
+    {
+      "id": "G-168",
+      "title": "Camera editor",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a captured photo (stub camera source in tests) WHEN filters, a caption, a drawing and a task sticker are added THEN the export includes them and the task is not completed by the sticker"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-168 FrisFocusUITests/CaptureUITests/testEditor",
+      "owner": "agent",
+      "priority": 168,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-168.log",
+      "requirement": "REQ-121"
+    },
+    {
+      "id": "G-169",
+      "title": "Capture sheet offers all four kinds",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN the + capture sheet WHEN Task, To-do, Note and Voice memo are each used THEN each saves the right kind of item to today and the season"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-169 FrisFocusUITests/CaptureUITests/testCaptureSheetFourKinds",
+      "owner": "agent",
+      "priority": 169,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-169.log",
+      "requirement": "REQ-333"
     }
   ],
   "vision_sources": [
@@ -4231,9 +4261,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-121 FrisFocusUITests/CaptureUITests/testEditor",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-121.log"
     },
     {
       "id": "REQ-122",
@@ -7211,9 +7241,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-333 FrisFocusUITests/CaptureUITests/testCaptureSheetFourKinds",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-333.log"
     },
     {
       "id": "REQ-334",
