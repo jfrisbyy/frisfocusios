@@ -215,66 +215,93 @@ extension DiagnosticsService: MXMetricManagerSubscriber {
     nonisolated func didReceive(_ payloads: [MXMetricPayload]) {}
 
     /// iOS delivers the previous run's diagnostics on the next launch.
+    ///
+    /// Each payload is read through its JSON representation — the
+    /// documented, stable form MetricKit gives every payload — so there
+    /// is exactly one reading of a report, whether it came from the OS
+    /// or from Xcode's "Simulate MetricKit Payloads".
     nonisolated func didReceive(_ payloads: [MXDiagnosticPayload]) {
-        // Reduce to plain values before hopping actors — MetricKit's
-        // types are not Sendable, so nothing from `payloads` may escape
-        // this call.
-        var extracted: [(kind: String, name: String, detail: [String: String], at: Date)] = []
-
         for payload in payloads {
-            let at = payload.timeStampEnd
-
-            for crash in payload.crashDiagnostics ?? [] {
-                var detail: [String: String] = [:]
-                if let signal = crash.signal { detail["signal"] = signal.stringValue }
-                if let reason = crash.exceptionReason?.composedMessage { detail["reason"] = reason }
-                if let type = crash.exceptionType { detail["exception_type"] = type.stringValue }
-                if let code = crash.exceptionCode { detail["exception_code"] = code.stringValue }
-                detail["termination_reason"] = crash.terminationReason ?? "unknown"
-                detail["frames"] = Self.topFrames(of: crash.callStackTree)
-                extracted.append((kind: "crash", name: crash.terminationReason ?? "crash", detail: detail, at: at))
-            }
-
-            for hang in payload.hangDiagnostics ?? [] {
-                extracted.append((
-                    kind: "hang",
-                    name: "hang",
-                    detail: [
-                        "duration_s": String(format: "%.1f", hang.hangDuration.value),
-                        "frames": Self.topFrames(of: hang.callStackTree),
-                    ],
-                    at: at
-                ))
-            }
-
-            for write in payload.diskWriteExceptionDiagnostics ?? [] {
-                extracted.append((
-                    kind: "disk_write",
-                    name: "excessive_disk_write",
-                    detail: [
-                        "written_kb": String(format: "%.0f", write.totalWritesCaused.value),
-                        "frames": Self.topFrames(of: write.callStackTree),
-                    ],
-                    at: at
-                ))
-            }
+            ingest(payloadJSON: payload.jsonRepresentation())
         }
+    }
 
+    /// One diagnostic payload, as MetricKit's JSON representation. Each
+    /// crash, hang and disk-write report becomes one anonymous row.
+    ///
+    /// Reduced to plain values before hopping actors — nothing from the
+    /// payload escapes this call except strings.
+    nonisolated func ingest(payloadJSON data: Data) {
+        let extracted = Self.extract(payloadJSON: data)
         guard !extracted.isEmpty else { return }
-        let payloadsToSend = extracted
         Task { @MainActor [weak self] in
             guard let self else { return }
-            for item in payloadsToSend {
+            for item in extracted {
                 self.enqueue(self.row(kind: item.kind, name: item.name, detail: item.detail, at: item.at))
             }
         }
     }
 
+    nonisolated struct ExtractedDiagnostic: Sendable {
+        let kind: String
+        let name: String
+        let detail: [String: String]
+        let at: Date
+    }
+
+    nonisolated static func extract(payloadJSON data: Data) -> [ExtractedDiagnostic] {
+        guard let root = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any] else { return [] }
+        let at = (root["timeStampEnd"] as? String).flatMap(parseStamp) ?? Date()
+        var out: [ExtractedDiagnostic] = []
+
+        func reports(_ key: String) -> [[String: Any]] { root[key] as? [[String: Any]] ?? [] }
+        func meta(_ report: [String: Any]) -> [String: Any] { report["diagnosticMetaData"] as? [String: Any] ?? [:] }
+        func text(_ value: Any?) -> String? {
+            switch value {
+            case let s as String: return s
+            case let n as NSNumber: return n.stringValue
+            default: return nil
+            }
+        }
+
+        for crash in reports("crashDiagnostics") {
+            let m = meta(crash)
+            var detail: [String: String] = [:]
+            if let signal = text(m["signal"]) { detail["signal"] = signal }
+            if let reason = (m["exceptionReason"] as? [String: Any]).flatMap({ text($0["composedMessage"]) }) {
+                detail["reason"] = reason
+            }
+            if let type = text(m["exceptionType"]) { detail["exception_type"] = type }
+            if let code = text(m["exceptionCode"]) { detail["exception_code"] = code }
+            let termination = text(m["terminationReason"])
+            detail["termination_reason"] = termination ?? "unknown"
+            detail["frames"] = topFrames(of: crash["callStackTree"])
+            out.append(ExtractedDiagnostic(kind: "crash", name: termination ?? "crash", detail: detail, at: at))
+        }
+
+        for hang in reports("hangDiagnostics") {
+            var detail: [String: String] = ["frames": topFrames(of: hang["callStackTree"])]
+            if let duration = text(meta(hang)["hangDuration"]) { detail["hang_duration"] = duration }
+            out.append(ExtractedDiagnostic(kind: "hang", name: "hang", detail: detail, at: at))
+        }
+
+        for write in reports("diskWriteExceptionDiagnostics") {
+            var detail: [String: String] = ["frames": topFrames(of: write["callStackTree"])]
+            if let written = text(meta(write)["writesCaused"]) { detail["writes_caused"] = written }
+            out.append(ExtractedDiagnostic(kind: "disk_write", name: "excessive_disk_write", detail: detail, at: at))
+        }
+        return out
+    }
+
+    /// MetricKit stamps its JSON as "2020-06-19 23:59:00 +0000".
+    nonisolated private static func parseStamp(_ raw: String) -> Date? {
+        let f = DateFormatter()
+        f.locale = Locale(identifier: "en_US_POSIX")
+        f.dateFormat = "yyyy-MM-dd HH:mm:ss Z"
+        return f.date(from: raw) ?? ISO8601DateFormatter().date(from: raw)
+    }
+
     /// The call stack as JSON, truncated hard.
-    ///
-    /// `nonisolated` because the enclosing class is `@MainActor` and the
-    /// only caller is the MetricKit callback, which is not. It is a pure
-    /// function of its argument, so there is nothing to isolate.
     ///
     /// A full MetricKit stack tree is tens of kilobytes and every row
     /// here is inserted over the same connection the app uses for real
@@ -282,8 +309,9 @@ extension DiagnosticsService: MXMetricManagerSubscriber {
     /// weight. Symbolication happens in Xcode's Organizer against the
     /// same crash — this row exists to say *how often* and *where*, not
     /// to replace that.
-    nonisolated private static func topFrames(of tree: MXCallStackTree) -> String {
-        let data = tree.jsonRepresentation()
+    nonisolated private static func topFrames(of tree: Any?) -> String {
+        guard let tree, JSONSerialization.isValidJSONObject(tree),
+              let data = try? JSONSerialization.data(withJSONObject: tree, options: [.sortedKeys]) else { return "" }
         let limit = 4_000
         guard data.count > limit else {
             return String(decoding: data, as: UTF8.self)

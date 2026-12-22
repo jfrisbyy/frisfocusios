@@ -106,4 +106,98 @@ final class DiagnosticsTests: StubTestCase {
             assertAnonymous(row)
         }
     }
+
+    // MARK: REQ-320
+
+    /// A diagnostic payload as MetricKit renders it (`jsonRepresentation()`):
+    /// one crash and one hang from the previous run.
+    private let metricKitPayload = """
+    {
+      "timeStampBegin" : "2026-12-20 00:00:00 +0000",
+      "timeStampEnd" : "2026-12-20 23:59:00 +0000",
+      "crashDiagnostics" : [
+        {
+          "version" : "1.0.0",
+          "callStackTree" : {
+            "callStackPerThread" : true,
+            "callStacks" : [
+              {
+                "threadAttributed" : true,
+                "callStackRootFrames" : [
+                  { "binaryUUID" : "70B89F27-1634-3580-A695-57CDB41D7743", "offsetIntoBinaryTextSegment" : 123,
+                    "sampleCount" : 1, "binaryName" : "FrisFocus", "address" : 74565 }
+                ]
+              }
+            ]
+          },
+          "diagnosticMetaData" : {
+            "appBuildVersion" : "41", "appVersion" : "1.0", "regionFormat" : "US",
+            "exceptionType" : 1, "exceptionCode" : 0, "signal" : 11,
+            "osVersion" : "iPhone OS 18.2 (22C152)", "deviceType" : "iPhone17,1",
+            "platformArchitecture" : "arm64",
+            "terminationReason" : "Namespace SIGNAL, Code 0xb",
+            "virtualMemoryRegionInfo" : "0 is not in any region."
+          }
+        }
+      ],
+      "hangDiagnostics" : [
+        {
+          "version" : "1.0.0",
+          "callStackTree" : {
+            "callStackPerThread" : true,
+            "callStacks" : [
+              { "threadAttributed" : true,
+                "callStackRootFrames" : [ { "binaryName" : "FrisFocus", "address" : 74600, "sampleCount" : 20 } ] }
+            ]
+          },
+          "diagnosticMetaData" : {
+            "appBuildVersion" : "41", "appVersion" : "1.0", "hangDuration" : "4 sec",
+            "osVersion" : "iPhone OS 18.2 (22C152)", "deviceType" : "iPhone17,1"
+          }
+        }
+      ]
+    }
+    """
+
+    func testMetricKitPayloadQueuedAnonymously() async throws {
+        signIn()
+        diagnostics.setSignedIn(true)
+
+        // Delivered the way the MetricKit subscriber hands every payload on.
+        diagnostics.ingest(payloadJSON: Data(metricKitPayload.utf8))
+
+        let rows = await waitForRows { rows in
+            Set(rows.compactMap { $0["kind"] as? String }).isSuperset(of: ["crash", "hang"])
+        }
+        let crash = try XCTUnwrap(rows.first { $0["kind"] as? String == "crash" }, "no crash row in \(rows)")
+        let hang = try XCTUnwrap(rows.first { $0["kind"] as? String == "hang" }, "no hang row in \(rows)")
+        XCTAssertEqual(rows.count, 2, "one row per report")
+
+        XCTAssertEqual(crash["name"] as? String, "Namespace SIGNAL, Code 0xb")
+        let crashDetail = try XCTUnwrap(crash["detail"] as? [String: Any])
+        XCTAssertEqual(crashDetail["signal"] as? String, "11")
+        XCTAssertEqual(crashDetail["exception_type"] as? String, "1")
+        XCTAssertTrue((crashDetail["frames"] as? String ?? "").contains("FrisFocus"), "the top frames travel")
+        XCTAssertTrue((crash["occurred_at"] as? String ?? "").hasPrefix("2026-12-20"), "stamped with the report's day")
+
+        let hangDetail = try XCTUnwrap(hang["detail"] as? [String: Any])
+        XCTAssertEqual(hangDetail["hang_duration"] as? String, "4 sec")
+
+        for row in rows { assertAnonymous(row) }
+    }
+
+    /// Signed out, a report waits on the phone and goes up, still
+    /// anonymous, once a session exists.
+    func testMetricKitPayloadWaitsForSession() async throws {
+        diagnostics.setSignedIn(false)
+        diagnostics.ingest(payloadJSON: Data(metricKitPayload.utf8))
+        try? await Task.sleep(for: .milliseconds(500))
+        XCTAssertTrue(sentRows().isEmpty)
+
+        signIn()
+        diagnostics.setSignedIn(true)
+        let rows = await waitForRows { $0.count >= 2 }
+        XCTAssertEqual(Set(rows.compactMap { $0["kind"] as? String }), ["crash", "hang"])
+        for row in rows { assertAnonymous(row) }
+    }
 }
