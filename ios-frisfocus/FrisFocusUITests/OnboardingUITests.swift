@@ -606,4 +606,31 @@ final class OnboardingUITests: XCTestCase {
         XCTAssertFalse(cover.exists, "the restoring cover outlived the restore")
         XCTAssertEqual(ProbeSnapshot(app.probe()).seasonName, "Album Season", "the account's season came back")
     }
+
+    // MARK: REQ-313
+
+    @MainActor
+    func testAccountStepPromiseAndLegal() throws {
+        let app = XCUIApplication.harness("fresh", extra: ["-FFNoAnimations"])
+        app.launch()
+        welcome(app).waitToAppear(20)
+        button(app, "Get started").tap()
+        app.buttons["Skip"].waitToAppear().tap()
+        answerAge(app, year: "1990")
+        app.anyElement(containing: "every season kept.").waitToAppear()
+
+        XCTAssertTrue(app.anyElement(containing: "Nothing you build here is public").exists, "the privacy promise")
+
+        // Each legal link opens its document, and closing it returns here.
+        for (link, heading) in [("Privacy Policy", "The short version"), ("Terms of Use", "The agreement")] {
+            let anchor = app.links[link]
+            XCTAssertTrue(anchor.waitForExistence(timeout: 5), "no \(link) link")
+            anchor.tap()
+            XCTAssertTrue(app.navigationBars[link].waitForExistence(timeout: 5), "\(link) did not open")
+            XCTAssertTrue(app.anyElement(containing: heading).exists, "\(link) shows its text")
+            app.navigationBars[link].buttons["Done"].tap()
+            app.navigationBars[link].waitToVanish()
+            XCTAssertTrue(app.anyElement(containing: "Nothing you build here is public").exists, "back on the account step")
+        }
+    }
 }
