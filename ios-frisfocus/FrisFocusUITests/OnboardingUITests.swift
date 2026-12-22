@@ -666,4 +666,67 @@ final class OnboardingUITests: XCTestCase {
             app.terminate()
         }
     }
+
+    // MARK: REQ-315
+
+    private func coverProbe(_ app: XCUIApplication) -> [String: Any] {
+        let el = app.element("harnessCoverProbe").waitToAppear(10)
+        guard let text = el.value as? String, let data = text.data(using: .utf8),
+              let obj = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else {
+            XCTFail("unreadable cover probe: \(String(describing: el.value))")
+            return [:]
+        }
+        return obj
+    }
+
+    /// The saved row on the server for the signed-in person.
+    private func savedProfile(_ app: XCUIApplication) -> [String: Any] {
+        coverProbe(app)["serverProfile"] as? [String: Any] ?? [:]
+    }
+
+    @MainActor
+    func testClaimNameSuggestionAndPhoto() throws {
+        // Robin Harness, with @robin already someone else's.
+        let app = XCUIApplication.harness("claimNameSuggest", extra: ["-FFNoAnimations"])
+        app.launch()
+        claimName(app).waitToAppear(20)
+
+        // A suggested, available handle is waiting in the field.
+        XCTAssertTrue(waitForStatus(app, containing: "@robin1 is available", timeout: 10),
+                      "the suggestion should walk past the taken @robin: \(handleStatus(app).label)")
+        XCTAssertEqual(handleField(app).value as? String, "robin1")
+        XCTAssertTrue(app.buttons["Continue"].isEnabled)
+
+        // Add a photo from the library. The system picker draws its grid
+        // out of process, so its first photo is tapped by where it sits.
+        app.buttons["Add a photo"].waitToAppear().tap()
+        app.navigationBars["PUPickerUnavailableView"].waitToAppear(10)
+        let loading = app.staticTexts["Loading…"]
+        if loading.exists { loading.waitToVanish(30) }
+        sleep(2)
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.165, dy: 0.42)).tap()
+        XCTAssertTrue(app.buttons["Change photo"].waitForExistence(timeout: 15), "the picked photo did not land")
+
+        // Save: the profile carries the handle and the photo.
+        app.buttons["Continue"].tap()
+        fork(app).waitToAppear(20)
+        let saved = savedProfile(app)
+        XCTAssertEqual(saved["username"] as? String, "robin1")
+        let avatar = saved["avatarUrl"] as? String ?? ""
+        XCTAssertFalse(avatar.isEmpty, "the photo was not saved on the profile: \(saved)")
+        app.terminate()
+
+        // Skipping the photo is fine too: the handle saves, no photo.
+        let skip = XCUIApplication.harness("claimNameSuggest", extra: ["-FFNoAnimations"])
+        skip.launch()
+        claimName(skip).waitToAppear(20)
+        XCTAssertTrue(waitForStatus(skip, containing: "@robin1 is available", timeout: 10))
+        retype(skip, "robin_nophoto")
+        XCTAssertTrue(waitForStatus(skip, containing: "@robin_nophoto is available"))
+        skip.buttons["Continue"].tap()
+        fork(skip).waitToAppear(20)
+        let plain = savedProfile(skip)
+        XCTAssertEqual(plain["username"] as? String, "robin_nophoto")
+        XCTAssertTrue(plain["avatarUrl"] == nil || plain["avatarUrl"] is NSNull, "no photo was chosen: \(plain)")
+    }
 }

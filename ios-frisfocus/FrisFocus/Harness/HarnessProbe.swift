@@ -14,7 +14,10 @@
 import SwiftUI
 
 struct HarnessProbeModifier: ViewModifier {
+    var identifier: String = "harnessProbe"
     @Environment(Store.self) private var store
+    @Environment(AuthManager.self) private var auth
+    @Environment(ProfileStore.self) private var profileStore
 
     func body(content: Content) -> some View {
         if TestHarness.isUITest {
@@ -25,8 +28,8 @@ struct HarnessProbeModifier: ViewModifier {
                     .allowsHitTesting(false)
                     .accessibilityElement()
                     .accessibilityLabel("harness probe")
-                    .accessibilityValue(HarnessProbe.snapshot(store))
-                    .accessibilityIdentifier("harnessProbe")
+                    .accessibilityValue(HarnessProbe.snapshot(store, auth: auth, profileStore: profileStore))
+                    .accessibilityIdentifier(identifier)
             }
         } else {
             content
@@ -36,7 +39,7 @@ struct HarnessProbeModifier: ViewModifier {
 
 enum HarnessProbe {
     @MainActor
-    static func snapshot(_ store: Store) -> String {
+    static func snapshot(_ store: Store, auth: AuthManager? = nil, profileStore: ProfileStore? = nil) -> String {
         let season = store.currentSeason
         let iso = ISO8601DateFormatter()
         iso.formatOptions = [.withFullDate]
@@ -63,13 +66,30 @@ enum HarnessProbe {
                 ]
             },
             "todaysPlanCount": store.todaysPlan.count,
+            // The signed-in person's profile: what the app holds, and the
+            // row the stub server saved (read on every render, and the
+            // app's copy changing after a save is what re-renders it).
+            "profile": profileStore?.myProfile.map { p -> [String: Any] in
+                ["username": p.username ?? NSNull(), "avatarUrl": p.avatarUrl ?? NSNull()]
+            } ?? NSNull(),
+            "serverProfile": serverProfile(auth?.user?.id) ?? NSNull(),
         ]
         guard let data = try? JSONSerialization.data(withJSONObject: obj, options: [.sortedKeys]) else { return "{}" }
         return String(decoding: data, as: UTF8.self)
     }
+
+    private static func serverProfile(_ userId: String?) -> [String: Any]? {
+        guard let userId,
+              let row = StubBackend.shared.rows("profiles").first(where: {
+                  StubBackend.norm(StubBackend.str($0["id"])) == StubBackend.norm(userId)
+              }) else { return nil }
+        return ["username": row["username"] ?? NSNull(), "avatarUrl": row["avatar_url"] ?? NSNull()]
+    }
 }
 
 extension View {
-    func harnessProbe() -> some View { modifier(HarnessProbeModifier()) }
+    func harnessProbe(_ identifier: String = "harnessProbe") -> some View {
+        modifier(HarnessProbeModifier(identifier: identifier))
+    }
 }
 #endif

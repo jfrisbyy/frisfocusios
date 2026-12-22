@@ -187,6 +187,9 @@ struct ContentView: View {
                 }
                 .animation(.easeInOut(duration: 0.3), value: seasonSync.isRestoring)
                 .interactiveDismissDisabled(true)
+                #if DEBUG
+                .harnessProbe("harnessCoverProbe")
+                #endif
             }
             .sheet(isPresented: $store.showCarryForwardPrompt) {
                 CarryForwardPromptView(candidates: store.carryForwardCandidates)
