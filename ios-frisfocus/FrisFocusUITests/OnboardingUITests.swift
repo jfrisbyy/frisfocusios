@@ -370,4 +370,114 @@ final class OnboardingUITests: XCTestCase {
         returning.relaunchKeepingState()
         XCTAssertTrue(fork(returning).waitForExistence(timeout: 20), "the fork should be the landing after a relaunch")
     }
+
+    // MARK: REQ-031
+
+    /// Give the debounced drafts time to land before the force-quit.
+    private func forceQuitAndRelaunch(_ app: XCUIApplication) {
+        sleep(2)
+        app.relaunchKeepingState()
+    }
+
+    @MainActor
+    func testResumeAfterForceQuit() throws {
+        let app = XCUIApplication.harness("fresh", extra: ["-FFNoAnimations"])
+        app.launch()
+
+        // Manifesto.
+        welcome(app).waitToAppear(20)
+        button(app, "Get started").tap()
+        app.anyElement(containing: "FrisFocus. For you.").waitToAppear()
+        forceQuitAndRelaunch(app)
+        XCTAssertTrue(app.anyElement(containing: "FrisFocus. For you.").waitForExistence(timeout: 20), "manifesto did not resume")
+        XCTAssertFalse(welcome(app).exists)
+
+        // Age.
+        app.buttons["Skip"].tap()
+        ageQuestion(app).waitToAppear()
+        forceQuitAndRelaunch(app)
+        XCTAssertTrue(ageQuestion(app).waitForExistence(timeout: 20), "age check did not resume")
+
+        // Account.
+        answerAge(app, year: "1990")
+        let account = app.anyElement(containing: "every season kept.")
+        account.waitToAppear()
+        forceQuitAndRelaunch(app)
+        XCTAssertTrue(account.waitForExistence(timeout: 20), "the account step did not resume")
+        XCTAssertFalse(ageQuestion(app).exists, "a passed age check was asked again")
+
+        // Claim name, with the typed handle kept.
+        app.anyElement(containing: "Continue with Google").waitToAppear().tap()
+        claimName(app).waitToAppear(15)
+        XCTAssertTrue(waitForStatus(app, containing: "available"), "the suggestion settles first")
+        retype(app, "robin_resume")
+        XCTAssertTrue(waitForStatus(app, containing: "@robin_resume is available"))
+        forceQuitAndRelaunch(app)
+        XCTAssertTrue(claimName(app).waitForExistence(timeout: 20), "claim name did not resume")
+        XCTAssertTrue(handleField(app).waitForExistence(timeout: 5))
+        XCTAssertEqual(handleField(app).value as? String, "robin_resume", "the typed handle was lost")
+
+        // Fork.
+        XCTAssertTrue(waitForStatus(app, containing: "@robin_resume is available"))
+        app.buttons["Continue"].tap()
+        fork(app).waitToAppear(15)
+        forceQuitAndRelaunch(app)
+        XCTAssertTrue(fork(app).waitForExistence(timeout: 20), "the fork did not resume")
+
+        // Quick path: the direction picker, with the pick kept.
+        app.openQuickPath()
+        app.pickDirection("Health & Fitness")
+        forceQuitAndRelaunch(app)
+        XCTAssertTrue(app.pickTitle.waitForExistence(timeout: 20), "the direction picker did not resume")
+        XCTAssertEqual(app.button(containing: "Health & Fitness").value as? String, "Selected", "the picked direction was lost")
+
+        // A board page, with a placed card kept.
+        app.continueFromPick()
+        app.place("Water", in: "floor")
+        app.place("Hit your steps", in: "normal")
+        forceQuitAndRelaunch(app)
+        XCTAssertTrue(app.boardCard("Water", in: "floor").waitForExistence(timeout: 20), "the board page did not resume with its cards")
+        XCTAssertTrue(app.boardCard("Hit your steps", in: "normal").exists)
+
+        // Capstone, with the milestone kept.
+        app.nextBoardPage()
+        app.addMilestone("Run the 10K")
+        forceQuitAndRelaunch(app)
+        XCTAssertTrue(app.capstoneTitle.waitForExistence(timeout: 20), "the capstone did not resume")
+        XCTAssertEqual(app.element("capstoneMilestone.0").value as? String, "Run the 10K")
+
+        // Calibrate, with the adjusted target kept.
+        app.leaveCapstone()
+        let suggested = app.calibratedTarget
+        app.buttons["Raise the target"].tap()
+        forceQuitAndRelaunch(app)
+        XCTAssertTrue(app.element("calibrateTarget").waitForExistence(timeout: 20), "calibrate did not resume")
+        XCTAssertEqual(app.calibratedTarget, suggested + 1, "the adjusted target was lost")
+
+        // Naming, with the typed name kept.
+        app.acceptTarget()
+        app.nameSeason("Resume Season")
+        forceQuitAndRelaunch(app)
+        XCTAssertTrue(app.seasonNameTitle.waitForExistence(timeout: 20), "the naming step did not resume")
+        XCTAssertEqual(app.element("seasonNameField").value as? String, "Resume Season")
+
+        // People card.
+        app.beginSeason()
+        forceQuitAndRelaunch(app)
+        XCTAssertTrue(app.anyElement(containing: "or don't.").waitForExistence(timeout: 20), "the people card did not resume")
+
+        // Invites.
+        app.buttons["Bring your people"].firstMatch.tap()
+        app.anyElement(containing: "Find by username").waitToAppear()
+        forceQuitAndRelaunch(app)
+        XCTAssertTrue(app.anyElement(containing: "Find by username").waitForExistence(timeout: 20), "invites did not resume")
+
+        // Done: everything entered on the way made it into the season.
+        app.button(containing: "Start my season").tap()
+        let probe = ProbeSnapshot(app.probe())
+        XCTAssertEqual(probe.seasonName, "Resume Season")
+        XCTAssertEqual(probe.milestones, ["Run the 10K"])
+        XCTAssertEqual(probe.dailyGoal, suggested + 1)
+        XCTAssertEqual(Set(probe.taskTitles), ["Water", "Hit your steps"])
+    }
 }
