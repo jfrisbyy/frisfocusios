@@ -235,6 +235,7 @@ final class ProfileStore {
         isSaving = true
         defer { isSaving = false }
 
+        let previousHeader = myProfile?.headerUrl
         let trimmedName = name.trimmingCharacters(in: .whitespacesAndNewlines)
         let cleanUsername = username.map(Self.sanitizeUsername)
 
@@ -256,6 +257,8 @@ final class ProfileStore {
                 .value
             myProfile = updated
             loadedForUserId = myUserId
+            // A header taken away leaves nothing pointing at its file.
+            if case .remove = header { await retireOldImage(at: previousHeader, myUserId: myUserId) }
             return true
         } catch {
             let text = "\(error)"
