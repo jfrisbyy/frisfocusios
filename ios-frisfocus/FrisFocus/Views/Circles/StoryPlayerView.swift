@@ -153,6 +153,10 @@ struct StoryPlayerView: View {
     /// the calm viewer sheet is up and resumes on dismiss.
     @State private var seenByPost: StoryPost?
 
+    /// The post whose comment thread is open, if any. Pauses playback
+    /// while the sheet is up.
+    @State private var commentsPost: StoryPost?
+
     /// The report flow for the current segment, when open. Pauses
     /// playback while the sheet is up.
     @State private var reportTarget: ReportTarget?
@@ -202,19 +206,7 @@ struct StoryPlayerView: View {
         case .mine:
             return store.activeMyStories
         case .circle(let circle):
-            let cal = Calendar.current
-            let today = Date()
-            return store.storyPosts
-                .filter { post in
-                    guard post.circleId == circle.id else { return false }
-                    switch circleScope {
-                    case .today:
-                        return cal.isDate(post.createdAt, inSameDayAs: today)
-                    case .whole:
-                        return true
-                    }
-                }
-                .sorted { $0.createdAt < $1.createdAt }
+            return store.circleClips(circleId: circle.id, scope: circleScope)
         case .event(let event):
             return store.eventProofs(eventId: event.id)
                 .sorted { $0.createdAt < $1.createdAt }
@@ -344,6 +336,10 @@ struct StoryPlayerView: View {
         }
         .sheet(item: $seenByPost, onDismiss: { isPaused = false }) { post in
             StorySeenByView(post: post)
+                .environment(store)
+        }
+        .sheet(item: $commentsPost, onDismiss: { isPaused = false }) { post in
+            CommentsSheetView(postId: post.id, headline: commentsHeadline(for: post))
                 .environment(store)
         }
         .walkthroughLessonSheet($safetyLesson) { lesson in
@@ -524,6 +520,11 @@ struct StoryPlayerView: View {
                 .transition(.opacity)
         }
         .animation(.easeInOut(duration: 0.22), value: window.ownerKey)
+        // Which moment is playing, for VoiceOver (and the UI tests).
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("Story progress")
+        .accessibilityValue("\(min(window.index + 1, window.count)) of \(window.count)\(isPaused ? ", paused" : "")")
+        .accessibilityIdentifier("story.progress")
     }
 
     // MARK: - Header
@@ -867,8 +868,7 @@ struct StoryPlayerView: View {
     private var earnedBadgeOverlay: some View {
         if case .circle(let circle) = mode,
            let post = currentPost,
-           let taskId = post.attachedCircleTaskId,
-           let task = circle.tasks.first(where: { $0.id == taskId }) {
+           let task = store.earnedTask(for: post, in: circle) {
             HStack(spacing: 6) {
                 Image(systemName: "checkmark.seal.fill")
                     .font(.sans(12, weight: .semibold))
@@ -1134,12 +1134,10 @@ struct StoryPlayerView: View {
             .buttonStyle(.plain)
             .accessibilityLabel("See who viewed this story. Seen by \(store.seenCount(forPost: post.id)).")
 
-            HStack(spacing: 4) {
-                Image(systemName: "heart").font(.sans(13, weight: .regular))
-                Text("\(store.likes(for: post.id).count)")
-                    .font(.sans(13, weight: .medium))
-            }
-            .foregroundStyle(Theme.textCream.opacity(0.9))
+            // Who liked it, as faces — never a bare number.
+            likerFaces(post)
+
+            commentsButton(post)
 
             Spacer()
 
@@ -1216,6 +1214,8 @@ struct StoryPlayerView: View {
                     .accessibilityLabel("Send a cheer")
                 }
 
+                commentsButton(post)
+
                 Button {
                     UIImpactFeedbackGenerator(style: .light).impactOccurred()
                     withAnimation(.easeInOut(duration: 0.18)) {
@@ -1232,6 +1232,64 @@ struct StoryPlayerView: View {
                 .accessibilityLabel(liked ? "Unlike" : "Like")
             }
         }
+    }
+
+    /// The people who liked a post of mine, as a small stack of faces.
+    /// There is deliberately no count beside them (VISION §21): a like
+    /// is a person, not a score.
+    @ViewBuilder
+    private func likerFaces(_ post: StoryPost) -> some View {
+        let likers = likerPeople(for: post)
+        if !likers.isEmpty {
+            HStack(spacing: -8) {
+                Image(systemName: "heart.fill")
+                    .font(.sans(12, weight: .medium))
+                    .foregroundStyle(Color(hex: 0xED93B1))
+                    .padding(.trailing, 12)
+                ForEach(likers.prefix(4)) { person in
+                    FriendAvatarView(friend: person, size: 24)
+                        .overlay(Circle().strokeBorder(Color.black.opacity(0.6), lineWidth: 1.5))
+                }
+            }
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel("Liked by \(ListFormatter.localizedString(byJoining: likers.map(\.displayName)))")
+            .accessibilityIdentifier("story.likers")
+        }
+    }
+
+    /// Everyone who liked a post, resolved to a face: friends, then
+    /// circle mates the sync knows by name.
+    private func likerPeople(for post: StoryPost) -> [Friend] {
+        var seen: Set<UUID> = []
+        return store.likes(for: post.id)
+            .sorted { $0.createdAt < $1.createdAt }
+            .compactMap { like -> Friend? in
+                guard like.fromFriendId != store.currentUserId, seen.insert(like.fromFriendId).inserted else { return nil }
+                return store.friend(by: like.fromFriendId) ?? store.storyPeople[like.fromFriendId]
+            }
+    }
+
+    /// Opens the post's comment thread over the tape.
+    private func commentsButton(_ post: StoryPost) -> some View {
+        Button {
+            UIImpactFeedbackGenerator(style: .light).impactOccurred()
+            isPaused = true
+            commentsPost = post
+        } label: {
+            Image(systemName: "bubble.left")
+                .font(.sans(19, weight: .regular))
+                .foregroundStyle(Theme.textCream)
+                .frame(width: 40, height: 40)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("Comments")
+        .accessibilityIdentifier("story.comments")
+    }
+
+    private func commentsHeadline(for post: StoryPost) -> String {
+        if post.authorId == store.currentUserId { return "Your story" }
+        return "\(authorName(for: post))'s story"
     }
 
     /// Whether this surface offers the amber cheer pill — circle and
