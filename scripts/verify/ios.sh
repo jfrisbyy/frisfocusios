@@ -10,6 +10,10 @@ id="$1"; shift
 [ "$#" -ge 1 ] || { echo "usage: ios.sh <ID> <Target/Class/test>..."; exit 64; }
 command -v xcodebuild >/dev/null || { echo "xcodebuild not found: iOS checks run on macOS with Xcode 26."; exit 2; }
 SCHEME="${SCHEME:-FrisFocus}"
+# Optional machine knobs (where tests run, not what they check): a dedicated
+# simulator and build folder, so two runners on one Mac don't collide.
+SIM_UDID="${FF_SIM_UDID:-${SIM_UDID:-}}"
+dd=(); [ -n "${FF_DERIVED_DATA:-}" ] && dd=(-derivedDataPath "$FF_DERIVED_DATA")
 if [ -z "${SIM_UDID:-}" ]; then
   SIM_UDID=$(xcrun simctl list devices available -j | python3 -c '
 import json,sys
@@ -23,7 +27,7 @@ only=(); for t in "$@"; do only+=("-only-testing:$t"); done
 set +e
 xcodebuild test -project ios-frisfocus/FrisFocus.xcodeproj -scheme "$SCHEME" \
   -destination "platform=iOS Simulator,id=$SIM_UDID" "${only[@]}" \
-  -resultBundlePath "$bundle" -skipPackagePluginValidation CODE_SIGNING_ALLOWED=NO -quiet
+  -resultBundlePath "$bundle" ${dd[@]+"${dd[@]}"} -skipPackagePluginValidation CODE_SIGNING_ALLOWED=NO -quiet
 rc=$?
 set -e
 [ -d "$bundle" ] || { echo "No result bundle; build failed (exit $rc)."; exit 1; }
