@@ -223,8 +223,9 @@ final class NotesSyncService {
     }
 
     /// Fetch the remote journal and merge latest-wins into the Store.
-    /// Remote rows pending a local delete are skipped; local rows with
-    /// newer stamps stay queued for the next flush. Returns whether the
+    /// Remote rows pending a local delete are skipped; a remote row with
+    /// a later stamp replaces the local copy (and drops its queued
+    /// upload); local rows with later stamps stay queued for the flush. Returns whether the
     /// cloud was reached (so the caller can open the upload gate / retry).
     @discardableResult
     func pullRemote() async -> Bool {
@@ -256,8 +257,12 @@ final class NotesSyncService {
                     updatedAt: remoteStamp
                 )
                 if let idx = store.folders.firstIndex(where: { $0.id == row.id }) {
-                    if remoteStamp > store.folders[idx].updatedAt, !pendingFolderIds.contains(row.id) {
+                    // Latest edit wins, queued or not: a later edit from
+                    // another phone replaces an earlier one made here
+                    // offline, which then no longer needs uploading.
+                    if remoteStamp > store.folders[idx].updatedAt {
                         store.folders[idx] = remote
+                        pendingFolderIds.remove(row.id)
                         changed = true
                     }
                 } else {
@@ -270,8 +275,10 @@ final class NotesSyncService {
                 if pendingNoteDeletes[row.id] != nil { continue }
                 let remote = localNote(from: row)
                 if let idx = store.notes.firstIndex(where: { $0.id == row.id }) {
-                    if remote.updatedAt > store.notes[idx].updatedAt, !pendingNoteIds.contains(row.id) {
+                    // Latest edit wins (see folders above).
+                    if remote.updatedAt > store.notes[idx].updatedAt {
                         store.notes[idx] = remote
+                        pendingNoteIds.remove(row.id)
                         changed = true
                     }
                 } else {
