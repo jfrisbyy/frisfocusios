@@ -2615,6 +2615,36 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-173.log",
       "requirement": "REQ-124"
+    },
+    {
+      "id": "G-174",
+      "title": "Milestone zone",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN milestones WHEN Home's Milestone zone shows THEN the next in-motion one glows and '+ New milestone' opens the composer; with none, the empty state teaches"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-174 FrisFocusUITests/MilestoneUITests/testZone",
+      "owner": "agent",
+      "priority": 174,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-174.log",
+      "requirement": "REQ-125"
+    },
+    {
+      "id": "G-175",
+      "title": "Milestone detail",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a milestone WHEN steps are added, a journey photo and voice memo attached, a note linked, and it is marked complete THEN each shows, and the celebration offers Share / Not now"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-175 FrisFocusUITests/MilestoneUITests/testDetailFlow",
+      "owner": "agent",
+      "priority": 175,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-175.log",
+      "requirement": "REQ-126"
     }
   ],
   "vision_sources": [
@@ -4377,9 +4407,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-125 FrisFocusUITests/MilestoneUITests/testZone",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-125.log"
     },
     {
       "id": "REQ-126",
@@ -4391,9 +4421,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-126 FrisFocusUITests/MilestoneUITests/testDetailFlow",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-126.log"
     },
     {
       "id": "REQ-127",

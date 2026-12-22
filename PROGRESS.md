@@ -411,3 +411,7 @@ Do not stop. Break it into gaps (`python3 .gaps/bin/gaps.py add --requirement RE
 - 2026-12-22T14:23:56+00:00 REQ-377 passed at f25aaf1600 (Bundle id is com.frisfocus.app)
 - 2026-12-22T14:24:03+00:00 REQ-385 passed at f25aaf1600 (Grove rows are participant-only)
 - 2026-12-22T14:24:27+00:00 REQ-301 passed at f25aaf1600 (Other dead code retired)
+- 2026-12-22T14:37:19+00:00 G-174 passed at 7d498a8bec (Milestone zone)
+- 2026-12-22T14:40:41+00:00 REQ-125 passed at 7d498a8bec (Milestone zone)
+- 2026-12-22T14:44:26+00:00 G-175 passed at 7d498a8bec (Milestone detail)
+- 2026-12-22T14:47:13+00:00 REQ-126 passed at 7d498a8bec (Milestone detail)

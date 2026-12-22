@@ -1,0 +1,23 @@
+# finish-gaps evidence
+gap: REQ-126
+command: bash scripts/verify/ios.sh REQ-126 FrisFocusUITests/MilestoneUITests/testDetailFlow
+command_sha256: 514b28c28fb445aaf356771790617c3a48e7a634f23dbb7154ba086f62157c87
+commit: 7d498a8becf6db6b8ffae07e6f7f5b8925e1116c
+tree: 1321a4a500ec8153947944d9b6ef978a85c6083a
+started: 2026-12-22T14:44:26+00:00
+finished: 2026-12-22T14:47:13+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/REQ-126.xcresult
+
+Testing started
+passed: FrisFocusUITests/MilestoneUITests/testDetailFlow
+
+2026-12-22 09:45:19.555 xcodebuild[43575:4850547] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-22 09:45:19.555 xcodebuild[43575:4850547] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-22 09:47:10.805 xcodebuild[43575:4850547] [MT] IDETestOperationsObserverDebug: 150.433 elapsed -- Testing started completed.
+2026-12-22 09:47:10.805 xcodebuild[43575:4850547] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 09:47:10.805 xcodebuild[43575:4850547] [MT] IDETestOperationsObserverDebug: 150.433 sec, +150.433 sec -- end
+
