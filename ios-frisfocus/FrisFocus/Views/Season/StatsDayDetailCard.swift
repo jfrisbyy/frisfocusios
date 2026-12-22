@@ -115,9 +115,7 @@ struct StatsDayDetailCard: View {
                         .lineLimit(2)
 
                     if !pins.isEmpty {
-                        Image(systemName: "photo.fill.on.rectangle.fill")
-                            .font(.system(size: 10, weight: .semibold))
-                            .foregroundStyle(Theme.sunWarm.opacity(0.9))
+                        proofThumbnail(pins[0])
                         Image(systemName: "chevron.down")
                             .font(.system(size: 8, weight: .bold))
                             .foregroundStyle(Theme.textCream.opacity(0.5))
@@ -138,7 +136,7 @@ struct StatsDayDetailCard: View {
             }
             .buttonStyle(.plain)
             .disabled(pins.isEmpty)
-            .accessibilityLabel(entryLabel(entry))
+            .accessibilityLabel(pins.isEmpty ? entryLabel(entry) : "\(entryLabel(entry)), with proof")
             .accessibilityHint(pins.isEmpty ? "" : "Shows the proof pinned to this item")
 
             if isExpanded, !pins.isEmpty {
@@ -154,6 +152,27 @@ struct StatsDayDetailCard: View {
         }
         .background(Color.white.opacity(0.06))
         .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+    }
+
+    /// A small thumbnail of the entry's pinned proof (a photo's own
+    /// pixels; a clip or a missing file falls back to the photo mark).
+    @ViewBuilder
+    private func proofThumbnail(_ pin: ProofPin) -> some View {
+        if pin.kind != .video, let url = pin.url, let image = UIImage(contentsOfFile: url.path) {
+            Image(uiImage: image)
+                .resizable()
+                .aspectRatio(contentMode: .fill)
+                .frame(width: 22, height: 22)
+                .clipShape(RoundedRectangle(cornerRadius: 5, style: .continuous))
+                .overlay(
+                    RoundedRectangle(cornerRadius: 5, style: .continuous)
+                        .strokeBorder(Color.white.opacity(0.25), lineWidth: 0.5)
+                )
+        } else {
+            Image(systemName: "photo.fill.on.rectangle.fill")
+                .font(.system(size: 10, weight: .semibold))
+                .foregroundStyle(Theme.sunWarm.opacity(0.9))
+        }
     }
 
     /// Proofs pinned to this entry's task / to-do on this day.
