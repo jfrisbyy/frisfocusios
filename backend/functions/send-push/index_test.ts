@@ -129,6 +129,24 @@ Deno.test("send-push skips with each reason, checked in order self, blocked, mut
   assertEquals(sent.length, 0);
 });
 
+Deno.test("send-push kind_disabled: a switched-off group is skipped kind by kind, other groups still go", async () => {
+  // The app's "Proofs and notes" switch saves both kinds as disabled.
+  const { store, deps } = setup({ env: {} });
+  store.prefs.set(RECIPIENT, ["proof", "note"]);
+  const skipped = async (type: string) => {
+    const res = await handle(post({ recipientId: RECIPIENT, type, preview: "hi" }), deps);
+    assertEquals(res.status, 200);
+    return (await res.json()).skipped;
+  };
+  assertEquals(await skipped("proof"), "kind_disabled");
+  assertEquals(await skipped("note"), "kind_disabled");
+  // A kind from a group that is still on is not skipped for that reason.
+  assertEquals(await skipped("friend_request"), "apns_not_configured");
+  // Switching the group back on lets it through to the next check.
+  store.prefs.clear();
+  assertEquals(await skipped("proof"), "apns_not_configured");
+});
+
 Deno.test("send-push skips when the sender is the one who blocked the recipient", async () => {
   const { store, sent, deps } = setup();
   store.blocks.push({ blocker_id: SENDER, blocked_id: RECIPIENT });
