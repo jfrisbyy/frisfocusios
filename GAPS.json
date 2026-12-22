@@ -2209,6 +2209,21 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-146.log",
       "requirement": "REQ-083"
+    },
+    {
+      "id": "G-147",
+      "title": "Booster and train award toasts",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a booster threshold or a habit train completes WHEN the bonus pays THEN its award toast shows once on Home with the bonus named"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-147 FrisFocusUITests/ScoringUITests/testAwardToasts",
+      "owner": "agent",
+      "priority": 147,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-147.log",
+      "requirement": "REQ-328"
     }
   ],
   "vision_sources": [
@@ -6825,9 +6840,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-328 FrisFocusUITests/ScoringUITests/testAwardToasts",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-328.log"
     },
     {
       "id": "REQ-329",

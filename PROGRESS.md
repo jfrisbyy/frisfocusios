@@ -301,3 +301,5 @@ Do not stop. Break it into gaps (`python3 .gaps/bin/gaps.py add --requirement RE
 - 2026-12-22T08:29:45+00:00 REQ-079 passed at 30a00e6573 (Empty plan invites pinning)
 - 2026-12-22T08:35:03+00:00 G-145 passed at 30a00e6573 (Agenda bands)
 - 2026-12-22T09:13:30+00:00 G-146 passed at 30a00e6573 (Week schedule view)
+- 2026-12-22T09:59:45+00:00 G-147 passed at 8422341912 (Booster and train award toasts)
+- 2026-12-22T10:02:47+00:00 REQ-328 passed at 8422341912 (Booster and train award toasts)
