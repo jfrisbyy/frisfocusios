@@ -11,7 +11,73 @@
 import Foundation
 import UserNotifications
 
+/// Where local reminders are scheduled: the system's notification center
+/// in the app. A unit-test host can't hold pending notifications without
+/// the person's permission, so tests swap in a stand-in for the center.
+protocol NotificationScheduling: AnyObject {
+    func add(_ request: UNNotificationRequest) async throws
+    func removePendingNotificationRequests(withIdentifiers identifiers: [String])
+    func pendingNotificationRequests() async -> [UNNotificationRequest]
+}
+
+extension UNUserNotificationCenter: NotificationScheduling {}
+
+@MainActor
+enum GroveReminders {
+    static var center: NotificationScheduling = UNUserNotificationCenter.current()
+}
+
 extension Store {
+    /// The trees in the running grove: me first (front, centered, my exact
+    /// leaves), then up to three friends fanned out behind. A friend's
+    /// tree is built only from their coarse presence (full / thinning /
+    /// sparse, in / away / waiting) — never from a leaf count.
+    func groveRoster(myFallenLeafIDs: Set<Int>, friendIds: [UUID]) -> [GroveParticipant] {
+        func thinning(_ tier: LeafTier) -> FocusTreeView.ThinningTier {
+            switch tier {
+            case .full: return .full
+            case .thinning: return .thinning
+            case .sparse: return .sparse
+            }
+        }
+        var out: [GroveParticipant] = [
+            GroveParticipant(
+                id: currentUserId,
+                name: "You",
+                isYou: true,
+                tier: thinning(LeafTier.bucket(leavesFallen: myFallenLeafIDs.count)),
+                isSteppedAway: false,
+                depth: 0,
+                xUnit: 0.50,
+                leafSeed: treeSeed(for: currentUserId),
+                fallenLeafIDs: myFallenLeafIDs
+            )
+        ]
+        // Friend slots — a grove is at most four trees.
+        let slots: [(depth: Int, x: CGFloat)] = [(1, 0.18), (1, 0.82), (2, 0.50)]
+        let friendsOnly = friendIds.filter { $0 != currentUserId }
+        for (i, fid) in friendsOnly.prefix(slots.count).enumerated() {
+            guard let friend = friends.first(where: { $0.id == fid }) else { continue }
+            let presence = focusPresences.first(where: { $0.userId == fid })
+            out.append(
+                GroveParticipant(
+                    id: fid,
+                    name: friend.displayName,
+                    isYou: false,
+                    tier: thinning(presence?.leafTier ?? .full),
+                    isSteppedAway: presence?.state == .steppedAway,
+                    // No row yet, or `.invited`, means they haven't joined.
+                    isWaiting: presence == nil || presence?.state == .invited,
+                    depth: slots[i].depth,
+                    xUnit: slots[i].x,
+                    leafSeed: treeSeed(for: fid),
+                    fallenLeafIDs: []
+                )
+            )
+        }
+        return out
+    }
+
     /// Completed grove sessions that included me, newest first.
     var recentGroves: [SharedFocusBlock] {
         sharedFocusBlocks
@@ -102,65 +168,111 @@ extension Store {
     /// The very next scheduled grove, if any.
     var nextScheduledGrove: ScheduledGrove? { upcomingGroves.first }
 
-    /// Add a scheduled grove and arm its reminder + friend invites.
+    /// Add a scheduled grove: arm its reminders, store it on the server
+    /// and send each invitee an invite push.
     @discardableResult
     func addScheduledGrove(
         friendIds: [UUID],
         plannedDuration: TimeInterval,
         startAt: Date,
         recurrence: GroveRecurrence,
+        weekdays: [Int] = [],
         label: String?
     ) -> ScheduledGrove {
         let trimmed = label?.trimmingCharacters(in: .whitespacesAndNewlines)
-        let grove = ScheduledGrove(
+        var grove = ScheduledGrove(
             label: (trimmed?.isEmpty ?? true) ? nil : trimmed,
             friendIds: Array(friendIds.prefix(3)),
             plannedDuration: plannedDuration,
             startAt: startAt,
             recurrence: recurrence
         )
+        if recurrence == .weekly {
+            grove.weekdays = weekdays
+            grove.weekdays = grove.repeatWeekdays
+        }
         scheduledGroves.append(grove)
         persistAll()
-        armReminder(for: grove)
+        let armed = grove
+        Task { await armGroveReminders(for: armed) }
+        social?.scheduledGroveSaved(grove)
         return grove
     }
 
-    /// Remove a scheduled grove and cancel its reminder.
+    /// Remove a scheduled grove and cancel its reminders (and, when I host
+    /// it, the server copy).
     func removeScheduledGrove(_ id: UUID) {
+        let grove = scheduledGroves.first { $0.id == id }
         scheduledGroves.removeAll { $0.id == id }
         persistAll()
-        UNUserNotificationCenter.current()
-            .removePendingNotificationRequests(withIdentifiers: ["grove-\(id.uuidString)"])
+        GroveReminders.center
+            .removePendingNotificationRequests(withIdentifiers: Self.groveReminderIds(id))
+        if let grove, grove.hostId == nil || grove.hostId == currentUserId {
+            social?.scheduledGroveRemoved(id)
+        }
     }
 
-    /// Schedule a local reminder a few minutes before the grove starts.
-    private func armReminder(for grove: ScheduledGrove) {
-        guard let next = grove.nextOccurrence() else { return }
-        let fireAt = next.addingTimeInterval(-5 * 60)
-        guard fireAt > Date() else { return }
+    /// Every identifier a grove's reminders can use.
+    static func groveReminderIds(_ id: UUID) -> [String] {
+        ["grove-\(id.uuidString)"] + (1...7).map { "grove-\(id.uuidString)-\($0)" }
+    }
 
+    /// The local reminders a grove calls for: 5 minutes before each
+    /// start. A one-off gets one dated reminder; a recurring grove gets
+    /// one repeating reminder per chosen weekday, so it fires only on
+    /// those days.
+    func groveReminderRequests(for grove: ScheduledGrove, now: Date = Date()) -> [UNNotificationRequest] {
+        let lead: TimeInterval = 5 * 60
         let content = UNMutableNotificationContent()
         content.title = "Grove starting soon"
         let labelPart = grove.label.map { "\($0) · " } ?? ""
         content.body = "\(labelPart)Your shared focus starts in 5 minutes. Plant your tree."
         content.sound = .default
+        content.userInfo = ["route": "grove"]
+        let cal = Calendar.current
 
-        let comps = Calendar.current.dateComponents(
-            [.year, .month, .day, .hour, .minute],
-            from: fireAt
-        )
-        let repeats = grove.recurrence != .once
-        let trigger = UNCalendarNotificationTrigger(
-            dateMatching: repeats
-                ? Calendar.current.dateComponents([.hour, .minute], from: fireAt)
-                : comps,
-            repeats: repeats
-        )
-        let request = UNNotificationRequest(
-            identifier: "grove-\(grove.id.uuidString)",
-            content: content,
-            trigger: trigger
-        )
-        UNUserNotificationCenter.current().add(request)
+        guard let days = grove.repeatWeekdays else {
+            let fireAt = grove.startAt.addingTimeInterval(-lead)
+            guard fireAt > now else { return [] }
+            let comps = cal.dateComponents([.year, .month, .day, .hour, .minute], from: fireAt)
+            return [UNNotificationRequest(
+                identifier: "grove-\(grove.id.uuidString)",
+                content: content,
+                trigger: UNCalendarNotificationTrigger(dateMatching: comps, repeats: false)
+            )]
+        }
+
+        // 5 minutes before the start's time of day; just after midnight
+        // that falls on the previous weekday.
+        var minuteOfDay = cal.component(.hour, from: grove.startAt) * 60
+            + cal.component(.minute, from: grove.startAt) - Int(lead / 60)
+        var dayShift = 0
+        if minuteOfDay < 0 {
+            minuteOfDay += 24 * 60
+            dayShift = -1
+        }
+        return days.map { day in
+            var weekday = day + dayShift
+            if weekday < 1 { weekday += 7 }
+            let comps = DateComponents(hour: minuteOfDay / 60, minute: minuteOfDay % 60, weekday: weekday)
+            return UNNotificationRequest(
+                identifier: "grove-\(grove.id.uuidString)-\(day)",
+                content: content,
+                trigger: UNCalendarNotificationTrigger(dateMatching: comps, repeats: true)
+            )
+        }
+    }
+
+    /// Replace a grove's pending reminders with the ones it calls for.
+    func armGroveReminders(for grove: ScheduledGrove) async {
+        let center = GroveReminders.center
+        center.removePendingNotificationRequests(withIdentifiers: Self.groveReminderIds(grove.id))
+        for request in groveReminderRequests(for: grove) {
+            do {
+                try await center.add(request)
+            } catch {
+                Log.socialSync.error("grove reminder not armed: \(error)")
+            }
+        }
     }
 }

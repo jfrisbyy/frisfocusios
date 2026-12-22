@@ -37,7 +37,6 @@ struct FocusStartSheet: View {
     @State private var showBlockList = false
     @State private var showSchedule = false
     @State private var showHistory = false
-    @State private var showAuthFailure = false
 
     private let presets: [Int] = [25, 45, 60]
     private let friendCap: Int = 3
@@ -79,14 +78,7 @@ struct FocusStartSheet: View {
                     inviteSection
 
                     sectionHeader("Silence apps")
-                    if blocking.authStatus == .notDetermined {
-                        permissionCard
-                    } else {
-                        silenceRow
-                        if blocking.authStatus == .denied {
-                            deniedNote
-                        }
-                    }
+                    silenceRow
 
                     if !attachableItems.isEmpty {
                         sectionHeader("Attach tasks & to-dos (optional)")
@@ -124,6 +116,7 @@ struct FocusStartSheet: View {
                 .padding(.top, 8)
                 .padding(.bottom, 24)
             }
+            .accessibilityIdentifier("focusStartScroll")
             .navigationTitle("Focus")
             .navigationBarTitleDisplayMode(.inline)
             .sheet(isPresented: $showBlockList) {
@@ -143,33 +136,8 @@ struct FocusStartSheet: View {
                 }
             }
             .onAppear { blocking.refreshAuthStatus() }
-            .alert("Screen Time approval failed", isPresented: $showAuthFailure) {
-                authFailureActions
-            } message: {
-                Text(authFailureText)
-            }
         }
     }
-
-    @ViewBuilder
-    private var authFailureActions: some View {
-        let failure: FocusBlockingService.AuthFailure? = blocking.lastFailure
-        if failure?.canRetry ?? true {
-            Button("Try Again") { allowBlocking() }
-        }
-        if failure?.suggestsSettings ?? false {
-            Button("Open Settings") { openSettings() }
-        }
-        Button("Not Now", role: .cancel) {}
-    }
-
-    private var authFailureText: String {
-        guard let failure = blocking.lastFailure else {
-            return "Apple refused the Screen Time request. Please try again."
-        }
-        return "\(failure.message)\n\nApple's error: \(failure.rawCode)"
-    }
-
     // MARK: - Attachable items
 
     /// A pinned Task or dated To-do offered up to attach.
@@ -262,80 +230,6 @@ struct FocusStartSheet: View {
         }
     }
 
-    // MARK: - Permission card
-
-    @ViewBuilder
-    private var permissionCard: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            HStack(spacing: 10) {
-                Image(systemName: "hand.raised.fill")
-                    .font(.system(size: 16, weight: .medium))
-                    .foregroundStyle(Theme.alertGreen)
-                Text("Silence distracting apps")
-                    .font(.serif(17, weight: .regular))
-                    .foregroundStyle(Theme.textPrimary)
-            }
-            Text("FrisFocus can block the apps that pull you away while a focus block runs. Allow Screen Time access to turn it on.")
-                .font(.serifItalic(14))
-                .foregroundStyle(Theme.textPrimary.opacity(0.65))
-            Button(action: allowBlocking) {
-                Text("Allow app blocking")
-                    .font(.sans(14, weight: .semibold))
-                    .foregroundStyle(Theme.warmWheat)
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 12)
-                    .background(
-                        RoundedRectangle(cornerRadius: 12, style: .continuous)
-                            .fill(Theme.textPrimary)
-                    )
-            }
-            .buttonStyle(.plain)
-        }
-        .padding(16)
-        .background(
-            RoundedRectangle(cornerRadius: 16, style: .continuous)
-                .fill(Theme.alertGreen.opacity(0.08))
-        )
-        .overlay(
-            RoundedRectangle(cornerRadius: 16, style: .continuous)
-                .stroke(Theme.alertGreen.opacity(0.25), lineWidth: 0.6)
-        )
-    }
-
-    @ViewBuilder
-    private var deniedNote: some View {
-        Button(action: openSettings) {
-            HStack(spacing: 8) {
-                Image(systemName: "gearshape.fill")
-                    .font(.system(size: 12, weight: .medium))
-                    .foregroundStyle(Color(hex: 0x9E7E40))
-                Text("Screen Time access is off — turn it on in Settings to silence apps.")
-                    .font(.sans(12))
-                    .foregroundStyle(Theme.textPrimary.opacity(0.65))
-                    .multilineTextAlignment(.leading)
-                Spacer(minLength: 0)
-            }
-        }
-        .buttonStyle(.plain)
-    }
-
-    private func allowBlocking() {
-        UIImpactFeedbackGenerator(style: .medium).impactOccurred()
-        Task {
-            let granted = await blocking.requestAuthorization()
-            // On a real iPhone a refusal raises a clear, retryable alert
-            // instead of silently hiding the card.
-            if !granted && blocking.lastFailure != nil {
-                showAuthFailure = true
-            }
-        }
-    }
-
-    private func openSettings() {
-        guard let url = URL(string: UIApplication.openSettingsURLString) else { return }
-        UIApplication.shared.open(url)
-    }
-
     // MARK: - Silence row
 
     @ViewBuilder
@@ -348,9 +242,16 @@ struct FocusStartSheet: View {
                 Image(systemName: blocking.isEnabled && blocking.hasSelection ? "hand.raised.fill" : "hand.raised")
                     .font(.system(size: 15, weight: .medium))
                     .foregroundStyle(blocking.isEnabled && blocking.hasSelection ? Theme.alertGreen : Theme.textPrimary.opacity(0.45))
-                Text(blocking.isEnabled ? blocking.summaryLine : "Off")
-                    .font(.serif(15, weight: .regular))
-                    .foregroundStyle(Theme.textPrimary)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(blocking.isEnabled ? blocking.summaryLine : "Off")
+                        .font(.serif(15, weight: .regular))
+                        .foregroundStyle(Theme.textPrimary)
+                    if blocking.authStatus != .approved {
+                        Text(blocking.guidance.headline)
+                            .font(.sans(11))
+                            .foregroundStyle(Color(hex: 0x9E7E40))
+                    }
+                }
                 Spacer()
                 Image(systemName: "chevron.right")
                     .font(.system(size: 12, weight: .semibold))
@@ -364,6 +265,7 @@ struct FocusStartSheet: View {
             )
         }
         .buttonStyle(.plain)
+        .accessibilityIdentifier("focusSilenceRow")
     }
 
     // MARK: - Schedule / history row

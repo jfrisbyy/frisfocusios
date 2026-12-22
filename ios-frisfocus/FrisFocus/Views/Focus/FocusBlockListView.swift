@@ -236,6 +236,9 @@ struct ScreenTimeExplainer: View {
         }
         .padding(24)
         .background(Theme.warmWheat.opacity(0.4).ignoresSafeArea())
+        #if DEBUG
+        .focusHarnessProbe()
+        #endif
     }
 
     private func point(_ symbol: String, _ text: String) -> some View {

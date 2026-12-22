@@ -122,6 +122,7 @@ struct HarnessAppPicker: View {
             }
         }
         .padding(30)
+        .focusHarnessProbe()
     }
 }
 

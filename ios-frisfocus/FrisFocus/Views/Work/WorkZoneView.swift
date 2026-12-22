@@ -39,12 +39,11 @@ struct WorkZoneView: View {
     /// as their default day view.
     @State private var didAutoPresentAgenda: Bool = false
     @State private var showFocusStart: Bool = false
-    @State private var showFocusMode: Bool = false
-    @State private var showFocusGrove: Bool = false
-    @State private var pendingFocusDuration: TimeInterval = 45 * 60
-    @State private var pendingFocusLabel: String? = nil
-    @State private var pendingFocusAttachments: [FocusTaskAttachment] = []
-    @State private var pendingGroveFriendIds: [UUID] = []
+    /// The running solo scene / grove. Item-driven so each cover is built
+    /// from exactly the settings chosen (state read only inside a cover's
+    /// closure can reach it stale).
+    @State private var soloFocus: FocusLaunch?
+    @State private var groveFocus: FocusLaunch?
     /// Confirmation gate for the long-press "clear today's plan" action.
     @State private var showClearConfirm: Bool = false
     /// The points-privacy concept lesson, fired once — the first time a
@@ -207,48 +206,48 @@ struct WorkZoneView: View {
         }
         .sheet(isPresented: $showFocusStart) {
             FocusStartSheet { duration, label, friendIds, attachments in
-                pendingFocusDuration = duration
-                pendingFocusLabel = label
-                pendingFocusAttachments = attachments
-                pendingGroveFriendIds = friendIds
+                let launch = FocusLaunch(duration: duration, label: label,
+                                         attachments: attachments, friendIds: friendIds)
                 // Defer the full-screen cover by a tick so the start
                 // sheet finishes dismissing before the focus scene
                 // pushes on top of it. An empty friend list starts a
                 // solo block; any friends route straight to the grove.
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) {
                     if friendIds.isEmpty {
-                        showFocusMode = true
+                        soloFocus = launch
                     } else {
-                        showFocusGrove = true
+                        groveFocus = launch
                     }
                 }
             }
             .presentationDetents([.medium, .large])
             .presentationDragIndicator(.visible)
         }
-        .fullScreenCover(isPresented: $showFocusMode) {
+        .fullScreenCover(item: $soloFocus) { launch in
             FocusModeView(
-                sessionLength: pendingFocusDuration,
-                label: pendingFocusLabel,
-                attachments: pendingFocusAttachments,
+                sessionLength: launch.duration,
+                label: launch.label,
+                attachments: launch.attachments,
                 onUpgradeToGrove: { friendIds in
                     // Mid-session: the solo tree blossoms into a grove.
                     // The active focus session persists, so the grove
                     // resumes the same wall-clock timer.
-                    pendingGroveFriendIds = friendIds
-                    showFocusMode = false
+                    var grove = launch
+                    grove.id = UUID()
+                    grove.friendIds = friendIds
+                    soloFocus = nil
                     DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) {
-                        showFocusGrove = true
+                        groveFocus = grove
                     }
                 }
             )
         }
-        .fullScreenCover(isPresented: $showFocusGrove) {
+        .fullScreenCover(item: $groveFocus) { launch in
             SharedFocusModeView(
-                sessionLength: pendingFocusDuration,
-                label: pendingFocusLabel,
-                participantFriendIds: pendingGroveFriendIds,
-                attachments: pendingFocusAttachments
+                sessionLength: launch.duration,
+                label: launch.label,
+                participantFriendIds: launch.friendIds,
+                attachments: launch.attachments
             )
         }
     }
@@ -310,11 +309,8 @@ struct WorkZoneView: View {
     /// button uses.
     private func startFocus(on task: FFTask) {
         UIImpactFeedbackGenerator(style: .medium).impactOccurred()
-        pendingFocusDuration = TimeInterval((task.estimatedMinutes ?? 45) * 60)
-        pendingFocusLabel = task.title
-        pendingFocusAttachments = []
-        pendingGroveFriendIds = []
-        showFocusMode = true
+        soloFocus = FocusLaunch(duration: TimeInterval((task.estimatedMinutes ?? 45) * 60),
+                                label: task.title, attachments: [], friendIds: [])
     }
 
     // MARK: - Swipe shortcut actions
@@ -801,4 +797,13 @@ struct WorkZoneView: View {
         WorkZoneView()
     }
     .environment(Store())
+}
+
+/// The settings a focus scene opens with.
+struct FocusLaunch: Identifiable {
+    var id = UUID()
+    var duration: TimeInterval
+    var label: String?
+    var attachments: [FocusTaskAttachment]
+    var friendIds: [UUID]
 }
