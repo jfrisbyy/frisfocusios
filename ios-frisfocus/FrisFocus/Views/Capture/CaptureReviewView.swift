@@ -2238,14 +2238,19 @@ struct CaptureReviewView: View {
 
     /// For photos we flatten the filtered image + caption + drawing layers
     /// into a single JPEG so the recipient sees what the user composed.
+    /// `base` / `overlays` exist for the DEBUG export check, which
+    /// renders the same pipeline without the overlays or the filter.
     @MainActor
-    private func flattenedPhoto() -> Data? {
-        let size = canvasSize == .zero ? CGSize(width: filteredImage.size.width, height: filteredImage.size.height) : canvasSize
-        let drawingImg = drawingSnapshot()
+    private func flattenedPhoto(base: UIImage? = nil, overlays: Bool = true) -> Data? {
+        let image = base ?? filteredImage
+        let size = canvasSize == .zero ? CGSize(width: image.size.width, height: image.size.height) : canvasSize
+        let drawingImg = overlays ? drawingSnapshot() : nil
+        let captions = overlays ? self.captions : []
+        let taskStickers = overlays ? self.taskStickers : []
 
         let renderer = ImageRenderer(
             content: ZStack {
-                Image(uiImage: filteredImage)
+                Image(uiImage: image)
                     .resizable()
                     .aspectRatio(contentMode: .fill)
                     .frame(width: size.width, height: size.height)
@@ -2328,6 +2333,10 @@ struct CaptureReviewView: View {
             // to succeed cheerfully, creating a caption-only story with
             // no video in it, skipping the proof library, and showing
             // the success toast anyway — the proof was simply gone.
+            #if DEBUG
+            if mediaType == .photo, let mediaData { recordExportReceipt(mediaData) }
+            #endif
+
             if mediaType == .video, mediaData?.isEmpty != false {
                 postFailure = "That clip couldn't be prepared. Nothing was posted — try again."
                 isPosting = false
@@ -2497,6 +2506,34 @@ struct CaptureReviewView: View {
             onPosted()
         }
     }
+
+    #if DEBUG
+    /// Under the UI harness: check the exported pixels for each layer.
+    @MainActor
+    private func recordExportReceipt(_ exported: Data) {
+        guard TestHarness.isUITest else { return }
+        let size = canvasSize == .zero ? filteredImage.size : canvasSize
+        func box(_ center: CGPoint, _ w: CGFloat, _ h: CGFloat) -> CGRect {
+            CGRect(x: center.x - w / 2, y: center.y - h / 2, width: w, height: h)
+        }
+        var drawing: CaptureExportReceipt.Overlay?
+        let strokes = pkCanvas.drawing.strokes
+        if !strokes.isEmpty, size.width > 0, size.height > 0 {
+            let b = pkCanvas.drawing.bounds
+            drawing = .init(name: "drawing", rect: CGRect(x: b.minX / size.width, y: b.minY / size.height,
+                                                          width: b.width / size.width, height: b.height / size.height))
+        }
+        CaptureExportReceipt.shared.record(
+            exported: exported,
+            plain: flattenedPhoto(overlays: false),
+            unfiltered: flattenedPhoto(base: displayBase ?? sourceImage, overlays: false),
+            filter: selectedFilter.rawValue,
+            captions: captions.map { .init(name: $0.text, rect: box($0.position, 0.3, 0.04)) },
+            stickers: taskStickers.map { .init(name: $0.title, rect: box($0.position, 0.3, 0.04)) },
+            drawing: drawing
+        )
+    }
+    #endif
 
     // MARK: - Save to camera roll
 

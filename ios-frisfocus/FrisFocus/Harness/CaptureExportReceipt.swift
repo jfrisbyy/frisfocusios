@@ -13,11 +13,14 @@
 //
 
 #if DEBUG
+import Observation
 import UIKit
 
 @MainActor
+@Observable
 final class CaptureExportReceipt {
     static let shared = CaptureExportReceipt()
+    /// Observed, so the probe re-renders when an export lands.
     private(set) var last: [String: Any]?
 
     struct Overlay {
