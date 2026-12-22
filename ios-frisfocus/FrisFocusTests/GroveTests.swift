@@ -114,4 +114,66 @@ final class GroveTests: StubTestCase {
         XCTAssertEqual(LeafTier.bucket(leavesFallen: 12, of: 26), .sparse)
         c.finish()
     }
+
+    // MARK: REQ-111
+
+    /// Inviting a friend into a running solo session (it blossoms into a
+    /// grove on the same timer) and into a live grove: the friend gets
+    /// the invite push, shows as invited, then in-block once they join.
+    func testInviteIntoRunningSession() async throws {
+        let (store, social) = await signedInStore()
+        let solo = controller(store, "solo")
+        let t0 = Date()
+        let session = solo.begin(plannedDuration: 45 * 60, label: "Thesis", attachments: [], now: t0)
+
+        // Invite Maya mid-session: the grove picks up the running session.
+        let grove = controller(store, "grove")
+        let resumed = grove.begin(plannedDuration: 25 * 60, label: nil, attachments: [])
+        XCTAssertEqual(resumed.id, session.id, "the same session keeps running")
+        XCTAssertEqual(resumed.startedAt, session.startedAt, "the timer doesn't restart")
+        store.startSharedFocusBlock(friendIds: [maya], plannedDuration: resumed.plannedDuration, label: resumed.label)
+        let block = try XCTUnwrap(store.activeSharedFocusBlock)
+
+        await waitFor("Maya's invite push") { !self.pushes(to: HarnessFixtures.maya.id).isEmpty }
+        let push = try XCTUnwrap(pushes(to: HarnessFixtures.maya.id).first)
+        XCTAssertEqual(push["type"] as? String, "focus_invite")
+        XCTAssertEqual(push["preview"] as? String, "Thesis")
+        let blockRow = try XCTUnwrap(backend.rows("focus_blocks").first)
+        XCTAssertEqual(blockRow["id"] as? String, block.id.uuidString)
+        XCTAssertEqual(blockRow["host_id"] as? String, TestHarness.meId)
+        XCTAssertEqual(blockRow["planned_minutes"] as? Int, 45)
+
+        // Maya shows as invited — a waiting tree.
+        await waitFor("Maya invited") { store.focusPresences.contains { $0.userId == self.maya && $0.state == .invited } }
+        XCTAssertEqual(store.groveRoster(myFallenLeafIDs: [], friendIds: [maya]).last?.isWaiting, true)
+
+        // Maya's device joins.
+        setPresence(HarnessFixtures.maya.id, state: "inBlock", tier: "full")
+        await social.refreshGrove()
+        XCTAssertEqual(store.focusPresences.first { $0.userId == maya }?.state, .inBlock)
+        let joined = try XCTUnwrap(store.groveRoster(myFallenLeafIDs: [], friendIds: [maya]).last)
+        XCTAssertFalse(joined.isWaiting, "in-block once she joins")
+        XCTAssertEqual(joined.stateCaption, "STILL IN")
+
+        // Inviting Jun into the live grove.
+        XCTAssertTrue(store.groveInvitableFriends.contains { $0.id == jun })
+        store.inviteFriendToActiveGrove(jun)
+        XCTAssertEqual(store.activeSharedFocusBlock?.participantIds, [store.currentUserId, maya, jun])
+        XCTAssertEqual(store.focusPresences.first { $0.userId == jun }?.state, .invited, "Jun's waiting tree appears at once")
+        await waitFor("Jun's invite push") { !self.pushes(to: HarnessFixtures.jun.id).isEmpty }
+        XCTAssertEqual(pushes(to: HarnessFixtures.jun.id).first?["type"] as? String, "focus_invite")
+        let junRow = backend.rows("focus_participants").first { $0["user_id"] as? String == HarnessFixtures.jun.id }
+        XCTAssertEqual(junRow?["state"] as? String, "invited")
+        XCTAssertEqual(junRow?["block_id"] as? String, block.id.uuidString)
+        setPresence(HarnessFixtures.jun.id, state: "inBlock", tier: "full")
+        await social.refreshGrove()
+        XCTAssertEqual(store.focusPresences.first { $0.userId == jun }?.state, .inBlock)
+
+        // Already in: no second invite.
+        let before = pushes(to: HarnessFixtures.maya.id).count
+        store.inviteFriendToActiveGrove(maya)
+        try await Task.sleep(for: .milliseconds(300))
+        XCTAssertEqual(pushes(to: HarnessFixtures.maya.id).count, before)
+        grove.finish()
+    }
 }
