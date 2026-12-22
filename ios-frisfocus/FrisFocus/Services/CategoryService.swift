@@ -102,6 +102,23 @@ extension Store {
         return category.hexColor
     }
 
+    /// The stable slot a name refers to under the current season: the
+    /// season's own rename first, then any slot's built-in name. Case and
+    /// surrounding space are ignored. Nil when no slot answers to it.
+    func seasonCategory(named name: String) -> Category? {
+        let wanted = name.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        guard !wanted.isEmpty else { return nil }
+        if let renamed = currentSeason.categories.first(where: {
+            $0.customName?.trimmingCharacters(in: .whitespacesAndNewlines).lowercased() == wanted
+        }) {
+            return renamed.category
+        }
+        // A built-in name only answers while its slot hasn't been renamed
+        // away from it; otherwise "Fitness" would still find an area the
+        // person now calls something else.
+        return Category.allCases.first { categoryDisplayName($0).lowercased() == wanted }
+    }
+
     // MARK: - Editing
 
     /// Rename a category for the current season. Passing `nil` or a blank
@@ -146,6 +163,7 @@ extension Store {
     @discardableResult
     func removeSeasonCategory(_ category: Category) -> Bool {
         guard !tasks.contains(where: { $0.category == category }),
+              !buckets.contains(where: { $0.category == category }),
               !avoidanceItems.contains(where: { $0.category == category }),
               currentSeason.categories.count > 1
         else { return false }
@@ -159,6 +177,7 @@ extension Store {
     /// safe or not.
     func seasonCategoryUsage(_ category: Category) -> Int {
         tasks.filter { $0.category == category }.count
+            + buckets.filter { $0.category == category }.count
             + avoidanceItems.filter { $0.category == category }.count
     }
 
