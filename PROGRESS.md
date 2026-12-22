@@ -419,3 +419,7 @@ Do not stop. Break it into gaps (`python3 .gaps/bin/gaps.py add --requirement RE
 - 2026-12-22T14:55:45+00:00 REQ-127 passed at 3d0412dcc5 (Deleting a milestone)
 - 2026-12-22T15:02:05+00:00 G-177 passed at 3d0412dcc5 (Milestone nudge)
 - 2026-12-22T15:04:32+00:00 REQ-128 passed at 3d0412dcc5 (Milestone nudge)
+- 2026-12-22T15:05:43+00:00 G-178 passed at 55f51b8ecb (Milestone share attribution)
+- 2026-12-22T15:06:31+00:00 REQ-129 passed at 55f51b8ecb (Milestone share attribution)
+- 2026-12-22T15:08:04+00:00 G-179 passed at 55f51b8ecb (Milestone steps can be reordered)
+- 2026-12-22T15:10:35+00:00 REQ-336 passed at 55f51b8ecb (Milestone steps can be reordered)

@@ -2675,6 +2675,36 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-177.log",
       "requirement": "REQ-128"
+    },
+    {
+      "id": "G-178",
+      "title": "Milestone share attribution",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN the milestone share camera WHEN shared outside THEN '@USERNAME · FRISFOCUS' is always present; WHEN shared in-app THEN it is absent"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-178 FrisFocusTests/ShareCardTests/testMilestoneAttribution",
+      "owner": "agent",
+      "priority": 178,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-178.log",
+      "requirement": "REQ-129"
+    },
+    {
+      "id": "G-179",
+      "title": "Milestone steps can be reordered",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a milestone with three steps WHEN a step is dragged to a new position THEN the order persists across relaunch and sync"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-179 FrisFocusUITests/MilestoneUITests/testReorderSteps",
+      "owner": "agent",
+      "priority": 179,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-179.log",
+      "requirement": "REQ-336"
     }
   ],
   "vision_sources": [
@@ -4493,9 +4523,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-129 FrisFocusTests/ShareCardTests/testMilestoneAttribution",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-129.log"
     },
     {
       "id": "REQ-130",
@@ -7403,9 +7433,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-336 FrisFocusUITests/MilestoneUITests/testReorderSteps",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-336.log"
     },
     {
       "id": "REQ-337",

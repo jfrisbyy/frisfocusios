@@ -1,0 +1,21 @@
+# finish-gaps evidence
+gap: G-178
+command: bash scripts/verify/ios.sh G-178 FrisFocusTests/ShareCardTests/testMilestoneAttribution
+command_sha256: 1351ac35f8534fd793c754d103b9250d23da884a1ff0b9e504e777153ba34ff8
+commit: 55f51b8ecb9bdb01be9e17e5e415ef92a172682a
+tree: 570cd1c39870d113002ce2bc45c79ab7c253b7e3
+started: 2026-12-22T15:04:52+00:00
+finished: 2026-12-22T15:05:43+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/G-178.xcresult
+
+Testing started
+passed: FrisFocusTests/ShareCardTests/testMilestoneAttribution
+
+2026-12-22 10:05:39.918 xcodebuild[73325:4979740] [MT] IDETestOperationsObserverDebug: 37.049 elapsed -- Testing started completed.
+2026-12-22 10:05:39.918 xcodebuild[73325:4979740] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 10:05:39.918 xcodebuild[73325:4979740] [MT] IDETestOperationsObserverDebug: 37.049 sec, +37.049 sec -- end
+
