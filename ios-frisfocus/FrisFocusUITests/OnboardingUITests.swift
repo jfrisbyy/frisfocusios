@@ -633,4 +633,37 @@ final class OnboardingUITests: XCTestCase {
             XCTAssertTrue(app.anyElement(containing: "Nothing you build here is public").exists, "back on the account step")
         }
     }
+
+    // MARK: REQ-314
+
+    /// The cloud season answers only after 14 s. Sign-in waits its 8 s,
+    /// then onboarding carries on by the handle rule with the restore
+    /// banner up, which goes when the restore resolves.
+    @MainActor
+    func testSlowRestoreFallsThrough() throws {
+        let cases: [(id: String, landing: (XCUIApplication) -> XCUIElement, name: String)] = [
+            ("00000000-0000-4000-8000-0000000000d2", { self.fork($0) }, "the fork"),        // has a handle
+            ("00000000-0000-4000-8000-0000000000d3", { self.claimName($0) }, "claim name"), // no handle
+        ]
+        for c in cases {
+            let app = XCUIApplication.harness("signInSlowRestore", extra: ["-FFSignInAs", c.id, "-FFNoAnimations"])
+            app.launch()
+            signInFromWelcome(app)
+            let signedInAt = Date()
+
+            let landing = c.landing(app)
+            XCTAssertTrue(landing.waitForExistence(timeout: 20), "a slow restore should fall through to \(c.name)")
+            XCTAssertLessThan(Date().timeIntervalSince(signedInAt), 13, "the flow waited on the restore instead of falling through")
+
+            // The restore is still out: the banner says so, over onboarding.
+            let banner = app.element("cloudRestoreBanner")
+            XCTAssertTrue(banner.waitForExistence(timeout: 3), "no restoring banner on \(c.name)")
+            XCTAssertTrue(banner.label.contains("Restoring"), banner.label)
+
+            // It goes when the restore resolves, and the person is where they were.
+            banner.waitToVanish(25)
+            XCTAssertTrue(landing.exists, "the late restore moved the person off \(c.name)")
+            app.terminate()
+        }
+    }
 }

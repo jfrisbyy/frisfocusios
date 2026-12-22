@@ -121,6 +121,17 @@ final class SeasonSyncService {
     /// Set by the log-entries merge when the union holds content the
     /// cloud copy is missing — the pull loop re-queues the slice.
     @ObservationIgnored private var logEntriesNeedUpsync = false
+    /// Slices the person changed on this phone while the startup restore
+    /// was still out. A slow restore lets onboarding go on without it
+    /// (VISION §2.4), so whatever was built meanwhile is newer than
+    /// anything the late reply can carry, whatever its stamp says: the
+    /// late season never replaces it.
+    @ObservationIgnored private var builtDuringRestore: Set<String> = []
+
+    /// True while the startup restore is out and the person has already
+    /// built something of their own — the restore is still worth saying
+    /// out loud even though a season is on screen.
+    var restoringUnderLocalWork: Bool { isRestoring && !builtDuringRestore.isEmpty }
 
     private enum Keys {
         // Per-account state so two sign-ins on one device never share
@@ -187,9 +198,11 @@ final class SeasonSyncService {
         // backup before we are ever allowed to upload. Retries on
         // failure so a network hiccup never makes us assume there's no
         // data and blank the account out.
+        builtDuringRestore = []
         isRestoring = true
         await restoreFromCloud()
         isRestoring = false
+        builtDuringRestore = []
         hasAttemptedRestore = true
 
         // Last-resort local fallback: if a slice is still empty after the
@@ -251,6 +264,7 @@ final class SeasonSyncService {
     func sliceChanged(_ key: Store.DataKey) {
         guard let slice = Self.slice(for: key) else { return }
         guard !suppressedSlices.contains(slice) else { return }
+        if isRestoring { builtDuringRestore.insert(slice) }
         localStamps[slice] = Date()
         pendingSlices.insert(slice)
         persistState()
@@ -358,7 +372,11 @@ final class SeasonSyncService {
                 // logEntries always merges: the per-entry union with
                 // tombstones is commutative and idempotent, so stamps
                 // can't drop one device's offline entries.
-                let shouldApply = remoteState == .content
+                // Built here while the restore was still out: the late
+                // reply never replaces it (the log still merges by union).
+                let builtMeanwhile = isRestoring && builtDuringRestore.contains(row.sliceKey)
+                    && row.sliceKey != "logEntries"
+                let shouldApply = remoteState == .content && !builtMeanwhile
                     && ((remoteStamp > localStamp) || localEmpty || row.sliceKey == "logEntries")
                 guard shouldApply else { continue }
 
