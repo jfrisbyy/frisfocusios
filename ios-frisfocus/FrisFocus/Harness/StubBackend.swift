@@ -133,13 +133,18 @@ final class StubBackend: @unchecked Sendable {
     func unfail(_ name: String) { lock.withLock { _ = failing.remove(name) } }
     func setOffline(_ value: Bool) { lock.withLock { offline = value } }
     /// Hold replies for `name` (table, rpc or function; "*" for all) so
-    /// in-between states like "Checking…" are observable.
+    /// in-between states like "Checking…" are observable. Storage
+    /// uploads into a bucket are named `"storage:<bucket>"`.
     func delay(_ name: String, seconds: TimeInterval) { lock.withLock { delays[name] = seconds } }
 
     func delay(for request: URLRequest) -> TimeInterval {
         guard let path = request.url?.path else { return 0 }
-        let name = path.split(separator: "/").last.map(String.init) ?? ""
-        return lock.withLock { delays[name] ?? delays["*"] ?? 0 }
+        let parts = path.split(separator: "/").map(String.init)
+        let name = parts.last ?? ""
+        // A Storage object path ends in a file name, so its bucket
+        // ("/storage/v1/object/<bucket>/…") can be delayed by name too.
+        let bucket = path.hasPrefix("/storage/v1/object/") && parts.count > 4 ? parts[3] : nil
+        return lock.withLock { delays[name] ?? bucket.flatMap { delays["storage:\($0)"] } ?? delays["*"] ?? 0 }
     }
     var isOffline: Bool { lock.withLock { offline } }
 

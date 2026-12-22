@@ -522,10 +522,8 @@ private struct ProofConversationRow: View {
     /// "Opened" / "Seen" when my last send has been viewed — the quiet
     /// inbox mirror of the thread's receipt line.
     private var sentReceipt: String? {
-        guard isMine else { return nil }
-        if latest.isProof, latest.watchedAt != nil { return "Opened" }
-        if latest.readAt != nil { return "Seen" }
-        return nil
+        guard isMine, latest.receiptLabel != "Sent" else { return nil }
+        return latest.receiptLabel
     }
 
     var body: some View {
@@ -578,7 +576,11 @@ private struct ProofConversationRow: View {
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(.isButton)
         .accessibilityLabel("Conversation with \(friend.displayName)")
-        .accessibilityValue(previewText + (isUnread ? ". Unread." : ""))
+        .accessibilityValue(
+            [previewText, sentReceipt, DirectShareFormat.elapsed(from: latest.createdAt), isUnread ? "Unread" : nil]
+                .compactMap { $0 }
+                .joined(separator: ". ")
+        )
         .accessibilityHint("Double tap to open.")
         .accessibilityAction(named: "Send a proof") { onLongPress() }
     }

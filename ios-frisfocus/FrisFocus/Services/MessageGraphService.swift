@@ -140,6 +140,31 @@ struct DirectMessage: Identifiable, Hashable {
     /// True once the recipient has watched this proof in the full-screen
     /// player — drives the chat pill's "Tap to view" → "Reply" flip.
     var isWatched: Bool { watchedAt != nil }
+
+    /// The receipt for one of my sends, from the recipient's stamps:
+    /// "Opened" once a proof was watched, "Seen" once read, else "Sent".
+    var receiptLabel: String {
+        if isProof, watchedAt != nil { return "Opened" }
+        return readAt != nil ? "Seen" : "Sent"
+    }
+}
+
+/// Where one of my sends stands, as the thread shows it under the bubble.
+enum DirectMessageSendState: Equatable {
+    case sending
+    case failed
+    case delivered
+
+    /// The quiet line a failed send keeps until it's retried or deleted.
+    static let failedLine = "Not sent \u{00B7} Tap to retry"
+}
+
+/// One live change on `direct_messages`, as the realtime feed delivers
+/// it: the row JSON for an insert or update, the id for a delete.
+enum DirectMessageRealtimeEvent {
+    case inserted(Data)
+    case updated(Data)
+    case deleted(UUID)
 }
 
 /// One row in the Proofs inbox — a person you've privately traded with,
@@ -197,11 +222,14 @@ nonisolated enum FailedSendStore {
 
     static func persist(_ record: PersistedFailedSend, mediaData: Data?) {
         guard let dir = directory else { return }
-        if let data = try? JSONEncoder().encode(record) {
-            try? data.write(to: dir.appendingPathComponent("\(record.id.uuidString).json"), options: .atomic)
-        }
+        // Media first: a description on disk without its bytes reads as a
+        // broken record and is pruned, so an app kill between the two
+        // writes (or a load racing them) would drop the failed proof.
         if let mediaData {
             try? mediaData.write(to: dir.appendingPathComponent("\(record.id.uuidString).media"), options: .atomic)
+        }
+        if let data = try? JSONEncoder().encode(record) {
+            try? data.write(to: dir.appendingPathComponent("\(record.id.uuidString).json"), options: .atomic)
         }
     }
 
@@ -278,9 +306,10 @@ final class MessageGraphService {
     /// How many recent rows the initial load pulls. Conversations stay
     /// fast no matter how much history exists — older pages stream in
     /// per-thread on demand.
-    private static let recentPageSize = 200
+    /// (Tunable so a test world can hold more history than one window.)
+    nonisolated(unsafe) static var recentPageSize = 200
     /// Page size for "load earlier" fetches inside one thread.
-    private static let olderPageSize = 60
+    nonisolated(unsafe) static var olderPageSize = 60
     /// True when the initial window already contains the user's entire
     /// history — no thread has anything older to fetch.
     @ObservationIgnored private var allHistoryLoaded = false
@@ -536,6 +565,13 @@ final class MessageGraphService {
     /// True when a message's send failed and a retry is available.
     func isFailed(_ id: UUID) -> Bool { failedMessageIds.contains(id) }
 
+    /// Sending / failed / delivered, for one message in the window.
+    func sendState(_ id: UUID) -> DirectMessageSendState {
+        if failedMessageIds.contains(id) { return .failed }
+        if pendingMessageIds.contains(id) { return .sending }
+        return .delivered
+    }
+
     /// Total unread across every conversation — drives the persistent
     /// badge on the Home navigation and the Circles paper-plane dot.
     func totalUnread(myUserId: String) -> Int {
@@ -711,6 +747,30 @@ final class MessageGraphService {
             // same proof and invite a duplicate send.
             return true
         }
+    }
+
+    /// Start a proof send from the camera and return as soon as it's
+    /// handed to the thread: the optimistic pill (with upload progress)
+    /// is in the thread when this returns true, and the upload carries on
+    /// there. False means it was refused outright (too large) and nothing
+    /// was left anywhere, so the camera keeps it for another try.
+    func startProofSend(
+        to recipientId: String,
+        data: Data,
+        mediaKind: ProofMediaKind,
+        durationSeconds: Double?,
+        caption: String?,
+        myUserId: String
+    ) -> Bool {
+        guard data.count <= VideoTranscoder.maxUploadBytes else {
+            fail("That clip is too large to send. Try a shorter one.", StorageUploadError.badResponse(status: 413))
+            return false
+        }
+        Task {
+            await sendProof(to: recipientId, data: data, mediaKind: mediaKind,
+                            durationSeconds: durationSeconds, caption: caption, myUserId: myUserId)
+        }
+        return true
     }
 
     /// A stable, per-pair storage path: `{idA}/{idB}/{uuid}.{ext}` with
@@ -895,6 +955,24 @@ final class MessageGraphService {
         }
     }
 
+    // MARK: Player actions
+
+    /// A one-tap reaction from the proof player: lands in the thread as
+    /// a big-glyph note to the proof's sender (and pings them through the
+    /// note push). Only the player bar's five reactions are sent.
+    func sendReaction(_ emoji: String, toProof proof: DirectMessage, myUserId: String) async {
+        guard proof.isProof, !proof.isMine(myUserId),
+              ProofReaction.bar.contains(where: { $0.id == emoji }) else { return }
+        await sendNote(to: proof.senderId, text: emoji, myUserId: myUserId)
+    }
+
+    /// Hide an incoming proof on this account: remembered by moderation
+    /// (so every later sync skips it) and dropped from the thread now.
+    func hideProof(_ proof: DirectMessage, moderation: ModerationService) {
+        moderation.hideProof(proof.id)
+        removeLocally(proof.id)
+    }
+
     // MARK: Media
 
     /// A signed URL for a proof's private media, or nil on failure.
@@ -980,12 +1058,39 @@ final class MessageGraphService {
         }
     }
 
-    /// Fold one realtime event into local state. A decode failure falls
-    /// back to a full reload — correctness over cleverness.
+    /// Translate one SDK realtime event into a `DirectMessageRealtimeEvent`
+    /// and fold it in. A record that can't be re-encoded falls back to a
+    /// full reload — correctness over cleverness.
     private func apply(_ change: AnyAction, myUserId: String) async {
         switch change {
         case .insert(let action):
-            guard let row = try? action.decodeRecord(as: DirectMessageRow.self, decoder: JSONDecoder()) else {
+            guard let data = try? JSONEncoder().encode(action.record) else {
+                await load(myUserId: myUserId)
+                return
+            }
+            await receiveRealtime(.inserted(data), myUserId: myUserId)
+        case .update(let action):
+            guard let data = try? JSONEncoder().encode(action.record) else {
+                await load(myUserId: myUserId)
+                return
+            }
+            await receiveRealtime(.updated(data), myUserId: myUserId)
+        case .delete(let action):
+            if let raw = action.oldRecord["id"]?.stringValue, let id = UUID(uuidString: raw) {
+                await receiveRealtime(.deleted(id), myUserId: myUserId)
+            }
+        default:
+            break
+        }
+    }
+
+    /// Fold one live change into local state — the single handler the
+    /// realtime feed calls for every insert, update and delete. A row
+    /// that fails to decode falls back to a full reload.
+    func receiveRealtime(_ event: DirectMessageRealtimeEvent, myUserId: String) async {
+        switch event {
+        case .inserted(let data):
+            guard let row = try? JSONDecoder().decode(DirectMessageRow.self, from: data) else {
                 await load(myUserId: myUserId)
                 return
             }
@@ -1017,8 +1122,8 @@ final class MessageGraphService {
                     await ProofMediaCache.download(from: url, forMediaPath: path, kind: kind)
                 }
             }
-        case .update(let action):
-            guard let row = try? action.decodeRecord(as: DirectMessageRow.self, decoder: JSONDecoder()) else {
+        case .updated(let data):
+            guard let row = try? JSONDecoder().decode(DirectMessageRow.self, from: data) else {
                 await load(myUserId: myUserId)
                 return
             }
@@ -1029,12 +1134,9 @@ final class MessageGraphService {
                 appendIfNew(row)
             }
             syncBadge(myUserId: myUserId)
-        case .delete(let action):
-            if let raw = action.oldRecord["id"]?.stringValue, let id = UUID(uuidString: raw) {
-                messages.removeAll { $0.id == id }
-            }
-        default:
-            break
+        case .deleted(let id):
+            messages.removeAll { $0.id == id }
+            syncBadge(myUserId: myUserId)
         }
     }
 

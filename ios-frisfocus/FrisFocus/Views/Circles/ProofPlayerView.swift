@@ -175,7 +175,7 @@ struct ProofPlayerView: View {
         didReact = true
         // Give the moment a beat — pause briefly so the burst is seen.
         clock.progress = min(clock.progress, 0.85)
-        Task { await message.sendNote(to: friend.id, text: emoji, myUserId: myUserId) }
+        Task { await message.sendReaction(emoji, toProof: proof, myUserId: myUserId) }
     }
 
     // MARK: - Media
@@ -398,8 +398,7 @@ struct ProofPlayerView: View {
     /// sender; the player simply closes over the removed proof.
     private func hideThisProof() {
         UIImpactFeedbackGenerator(style: .light).impactOccurred()
-        moderation.hideProof(proof.id)
-        message.removeLocally(proof.id)
+        message.hideProof(proof, moderation: moderation)
         dismiss()
     }
 

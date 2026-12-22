@@ -67,12 +67,7 @@ struct ProofThreadView: View {
     /// the receipt carrier.
     private func receipt(for item: DirectMessage) -> String? {
         guard item.id == receiptMessageId else { return nil }
-        if item.isProof {
-            if item.watchedAt != nil { return "Opened" }
-            if item.readAt != nil { return "Seen" }
-            return "Sent"
-        }
-        return item.readAt != nil ? "Seen" : "Sent"
+        return item.receiptLabel
     }
 
     var body: some View {
@@ -101,7 +96,9 @@ struct ProofThreadView: View {
                 mode: .generalPost,
                 liveProofRecipientName: friend.displayName,
                 onSendLiveProof: { data, isVideo, duration, caption in
-                    return await message.sendProof(
+                    // Hand off as soon as the pill is in the thread, so
+                    // the upload's progress shows there, not behind the camera.
+                    return message.startProofSend(
                         to: friend.id,
                         data: data,
                         mediaKind: isVideo ? .video : .photo,
@@ -262,14 +259,7 @@ struct ProofThreadView: View {
 
     /// The eyebrow doubles as a live presence line — the quiet cue
     /// that someone is on the other end right now.
-    private var presenceEyebrow: String {
-        switch presence.friendStatus {
-        case .typing: return "TYPING\u{2026}"
-        case .watching: return "WATCHING YOUR PROOF"
-        case .here: return "HERE NOW"
-        case nil: return "PRIVATELY"
-        }
-    }
+    private var presenceEyebrow: String { presence.friendLine }
 
     private var presenceEyebrowColor: Color {
         presence.friendIsHere ? Theme.alertGreen : Theme.textPrimary.opacity(0.5)
@@ -607,7 +597,7 @@ private struct ProofThreadBubble: View {
                         HStack(spacing: 5) {
                             Image(systemName: "exclamationmark.circle.fill")
                                 .font(.sans(11, weight: .semibold))
-                            Text("Not sent · Tap to retry")
+                            Text(DirectMessageSendState.failedLine)
                                 .font(.sans(11, weight: .semibold))
                         }
                         .foregroundStyle(Theme.alertRed)
@@ -634,6 +624,10 @@ private struct ProofThreadBubble: View {
                             .monospacedDigit()
                     }
                     .padding(.horizontal, 4)
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel("Uploading")
+                    .accessibilityValue("\(Int(min(1, max(0, uploadProgress)) * 100))%")
+                    .accessibilityIdentifier("proof.uploadProgress")
                 } else if isPending {
                     Text("sending\u{2026}")
                         .font(.sans(10, weight: .regular))
