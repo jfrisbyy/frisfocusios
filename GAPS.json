@@ -3246,6 +3246,21 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-215.log",
       "requirement": "REQ-170"
+    },
+    {
+      "id": "G-216",
+      "title": "People you may know card",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN suggestions exist WHEN the card shows THEN each person has Add and can be dismissed; blocked and test accounts never appear; with none the card is hidden"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-216 FrisFocusUITests/DiscoverUITests/testPeopleYouMayKnow",
+      "owner": "agent",
+      "priority": 216,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-216.log",
+      "requirement": "REQ-351"
     }
   ],
   "vision_sources": [
@@ -8184,9 +8199,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-351 FrisFocusUITests/DiscoverUITests/testPeopleYouMayKnow",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-351.log"
     },
     {
       "id": "REQ-352",
