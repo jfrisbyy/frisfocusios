@@ -184,7 +184,8 @@ struct StatsDayDetailCard: View {
         case .completed: return Theme.sunWarm
         case .boosterBonus, .trainBonus, .milestone, .milestoneStep: return Theme.sunWarm.opacity(0.85)
         case .skipped: return Theme.textCream.opacity(0.4)
-        case .penalty: return Theme.alertRed
+        // Witness, not judge: a charge reads as quietly as a skip.
+        case .penalty: return Theme.textCream.opacity(0.4)
         }
     }
 
