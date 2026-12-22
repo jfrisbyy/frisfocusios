@@ -2329,6 +2329,36 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-154.log",
       "requirement": "REQ-102"
+    },
+    {
+      "id": "G-155",
+      "title": "Start a focus session",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN Start focus WHEN 25/45/60/custom, a label, friends, apps to silence and tasks are chosen THEN the session starts with those settings"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-155 FrisFocusUITests/FocusUITests/testStartSheet",
+      "owner": "agent",
+      "priority": 155,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-155.log",
+      "requirement": "REQ-103"
+    },
+    {
+      "id": "G-156",
+      "title": "Welcome back",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN leaves fell while away WHEN the person returns THEN 'Welcome back · N leaves fell' offers Back to it and End here"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-156 FrisFocusUITests/FocusUITests/testWelcomeBack",
+      "owner": "agent",
+      "priority": 156,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-156.log",
+      "requirement": "REQ-105"
     }
   ],
   "vision_sources": [
@@ -3782,9 +3812,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-103 FrisFocusUITests/FocusUITests/testStartSheet",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-103.log"
     },
     {
       "id": "REQ-104",
@@ -3810,9 +3840,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-105 FrisFocusUITests/FocusUITests/testWelcomeBack",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-105.log"
     },
     {
       "id": "REQ-106",

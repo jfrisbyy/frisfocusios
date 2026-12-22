@@ -316,3 +316,7 @@ Do not stop. Break it into gaps (`python3 .gaps/bin/gaps.py add --requirement RE
 - 2026-12-22T11:15:43+00:00 REQ-102 passed at bfab1ac383 (Task Tune errors show inline)
 - 2026-12-22T11:25:26+00:00 REQ-080 passed at 523043ee5a (Agenda bands)
 - 2026-12-22T11:30:45+00:00 REQ-083 passed at 523043ee5a (Week schedule view)
+- 2026-12-22T12:12:30+00:00 G-155 passed at 96c250ed10 (Start a focus session)
+- 2026-12-22T12:14:48+00:00 REQ-103 passed at 96c250ed10 (Start a focus session)
+- 2026-12-22T12:16:40+00:00 G-156 passed at 96c250ed10 (Welcome back)
+- 2026-12-22T12:18:21+00:00 REQ-105 passed at 96c250ed10 (Welcome back)

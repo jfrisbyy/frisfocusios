@@ -1,0 +1,23 @@
+# finish-gaps evidence
+gap: REQ-103
+command: bash scripts/verify/ios.sh REQ-103 FrisFocusUITests/FocusUITests/testStartSheet
+command_sha256: 69e11f95601ff491566f36837d56f9cf1952f6768abb83cef8bc3466d0471a25
+commit: 96c250ed102b462ad60623111371cba63a017447
+tree: a4d2f7a801f4923ffcdcc18c1bed45b35ebaa224
+started: 2026-12-22T12:12:30+00:00
+finished: 2026-12-22T12:14:48+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/REQ-103.xcresult
+
+Testing started
+passed: FrisFocusUITests/FocusUITests/testStartSheet
+
+2026-12-22 07:13:20.085 xcodebuild[21563:3883403] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-22 07:13:20.085 xcodebuild[21563:3883403] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-22 07:14:40.172 xcodebuild[21563:3883403] [MT] IDETestOperationsObserverDebug: 119.160 elapsed -- Testing started completed.
+2026-12-22 07:14:40.172 xcodebuild[21563:3883403] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 07:14:40.172 xcodebuild[21563:3883403] [MT] IDETestOperationsObserverDebug: 119.160 sec, +119.160 sec -- end
+
