@@ -479,6 +479,7 @@ struct EditProfileView: View {
         }
         .buttonStyle(.plain)
         .accessibilityLabel("Accent color")
+        .accessibilityIdentifier("accent.\(hex)")
         .accessibilityAddTraits(isSelected ? [.isSelected] : [])
     }
 

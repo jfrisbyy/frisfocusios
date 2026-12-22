@@ -19,7 +19,7 @@ extension Store {
         guard appMode == .clean, currentSeason.isProvisional else { return nil }
         // Retire after a sustained stretch — a few quiets or ~30 days.
         guard dismissed.count < SeasonInvitationStore.retireAfterDismissals else { return nil }
-        guard currentSeasonDay < SeasonInvitationStore.retireAfterDays else { return nil }
+        guard currentSeasonDay <= SeasonInvitationStore.retireAfterDays else { return nil }
 
         // North star wins ties; the data-driven observations outrank the
         // always-available custom-heavy fallback so copy sharpens over time.

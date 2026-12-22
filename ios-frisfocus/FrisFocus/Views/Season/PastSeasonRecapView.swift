@@ -19,6 +19,10 @@ struct PastSeasonRecapView: View {
 
     let chapter: PastSeasonSummary
 
+    /// What a summary-only (legacy) chapter says instead of offering to
+    /// reopen it.
+    static let summaryOnlyNote = "This season was archived before full copies were kept, so only its summary remains — it can’t be reopened in full."
+
     @State private var showReactivateConfirm: Bool = false
     @State private var didReactivate: Bool = false
 
@@ -102,6 +106,9 @@ struct PastSeasonRecapView: View {
                 }
             }
             .frame(height: 220)
+            .accessibilityElement()
+            .accessibilityLabel(cover.map { "\($0.displayName) cover" } ?? "Season colour cover")
+            .accessibilityIdentifier("recap.cover")
 
             LinearGradient(
                 colors: [.clear, Color.black.opacity(0.5)],
@@ -198,6 +205,8 @@ struct PastSeasonRecapView: View {
                             .lineLimit(2)
                         Spacer(minLength: 0)
                     }
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel("\(milestone.title), \(milestone.isCompleted ? "landed" : "not landed")")
                 }
             }
         }
@@ -240,7 +249,7 @@ struct PastSeasonRecapView: View {
                     Image(systemName: "clock.arrow.circlepath")
                         .font(.sans(14, weight: .regular))
                         .foregroundStyle(Theme.textPrimary.opacity(0.4))
-                    Text("This season was archived before full copies were kept, so only its summary remains — it can’t be reopened in full.")
+                    Text(Self.summaryOnlyNote)
                         .font(.sans(12.5, weight: .regular))
                         .foregroundStyle(Theme.textPrimary.opacity(0.6))
                         .fixedSize(horizontal: false, vertical: true)

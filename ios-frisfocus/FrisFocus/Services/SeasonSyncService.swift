@@ -82,10 +82,14 @@ final class SeasonSyncService {
     /// current sign-in — lets the shell distinguish "no season exists"
     /// from "the season simply hasn't come down yet".
     private(set) var hasAttemptedRestore: Bool = false
+    /// When the season card last reached `season_cards`.
+    private(set) var lastCardPublishedAt: Date?
 
     @ObservationIgnored weak var store: Store?
     @ObservationIgnored private var flushDebounce: Task<Void, Never>?
     @ObservationIgnored private var isFlushing = false
+    /// A flush was asked for while one was already out.
+    @ObservationIgnored private var flushAgain = false
     /// Slices whose hooks should be ignored because we're writing
     /// remote data into the Store right now (prevents echo loops).
     @ObservationIgnored private var suppressedSlices: Set<String> = []
@@ -619,7 +623,14 @@ final class SeasonSyncService {
     /// Push every queued slice now. Failed slices stay queued so the
     /// next launch / foreground retries them — offline edits survive.
     func flushNow() async {
-        guard let myUserId, store != nil, !isFlushing else { return }
+        guard let myUserId, store != nil else { return }
+        // A change that lands while a flush is out (a mood line saved
+        // right after an accent) must not wait for the next launch: ask
+        // for one more pass once this one finishes.
+        guard !isFlushing else {
+            flushAgain = true
+            return
+        }
         // Hard gate: never upload until the cloud restore is confirmed,
         // so a fresh install / rebuild can't clobber the backup.
         guard restoreConfirmed else {
@@ -673,6 +684,11 @@ final class SeasonSyncService {
         if touchesSeasonCard {
             await pushSeasonCard()
         }
+
+        if flushAgain {
+            flushAgain = false
+            if !pendingSlices.isEmpty { scheduleFlush() }
+        }
     }
 
     // MARK: Season card (friend-gated)
@@ -704,6 +720,14 @@ final class SeasonSyncService {
     /// retries naturally.
     func pushSeasonCard() async {
         guard let myUserId, let store else { return }
+        // Same startup gate as the slices: a card built from a phone
+        // whose cloud copy isn't confirmed yet (a damaged store running
+        // on its snapshot, a fresh install) never goes out. The flush
+        // after the restore publishes it.
+        guard restoreConfirmed else {
+            Log.seasonSync.debug("season card push skipped — cloud restore not yet confirmed")
+            return
+        }
         // Content-aware guard: never publish an empty card over a
         // friend-visible one that still has content. Only overwrite with
         // an empty card once we've confirmed the cloud card is also empty.
@@ -723,6 +747,7 @@ final class SeasonSyncService {
                     updatedAt: SyncDates.iso(Date())
                 ), onConflict: "user_id")
                 .execute()
+            lastCardPublishedAt = Date()
         } catch {
             Log.seasonSync.error("season card push failed: \(error)")
         }

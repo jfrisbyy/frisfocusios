@@ -210,6 +210,10 @@ private struct CategoriesEditorView: View {
                                     .foregroundStyle(Theme.textPrimary)
                                 Spacer()
                             }
+                            // The whole row adds the area, not just its
+                            // icon and name (a plain button ignores taps
+                            // on the empty spacer otherwise).
+                            .contentShape(Rectangle())
                         }
                         .buttonStyle(.plain)
                         .listRowBackground(Color.white)
@@ -257,6 +261,7 @@ private struct CategoryEditView: View {
             Section {
                 TextField(category.displayName, text: $name)
                     .font(.sans(16, weight: .regular))
+                    .accessibilityIdentifier("category.nameField")
             } header: {
                 Text("Name")
             } footer: {
@@ -278,6 +283,8 @@ private struct CategoryEditView: View {
                                 )
                         }
                         .buttonStyle(.plain)
+                        .accessibilityLabel("Color \(hex)")
+                        .accessibilityAddTraits(currentHex.caseInsensitiveCompare(hex) == .orderedSame ? [.isSelected] : [])
                     }
                 }
                 .padding(.vertical, 6)

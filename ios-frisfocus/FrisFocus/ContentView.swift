@@ -222,13 +222,13 @@ struct ContentView: View {
                     .presentationDetents([.medium, .large])
                     .presentationDragIndicator(.hidden)
             }
-            .alert("Every milestone landed", isPresented: $store.showSeasonCompletePrompt) {
+            .alert(store.seasonCompleteReason.title, isPresented: $store.showSeasonCompletePrompt) {
                 Button("Start the next season") {
                     showSeasonSetupFromComplete = true
                 }
                 Button("Keep going", role: .cancel) {}
             } message: {
-                Text("You’ve reached every milestone of \(store.currentSeason.name). Start a fresh season whenever you’re ready — nothing changes until you do.")
+                Text(store.seasonCompleteReason.message(seasonName: store.currentSeason.name))
             }
             .fullScreenCover(isPresented: $showSeasonSetupFromComplete) {
                 SeasonSetupFlowView()
@@ -387,6 +387,7 @@ struct ContentView: View {
                 // leftover shield): once per local day, whichever of
                 // launch / foreground / midnight comes first.
                 store.runDayRollover()
+                store.checkSeasonEndDate()
                 if closingPact == nil { closingPact = store.pactAwaitingClosing }
                 // Safety net: if no focus block is running, make sure no
                 // app shield was left applied by a previous crash/kill.
@@ -396,12 +397,14 @@ struct ContentView: View {
                 // With the app open overnight the day rolls on the spot
                 // instead of waiting for a background/foreground hop.
                 dayWatcher.start(store: store) { _ in
+                    store.checkSeasonEndDate()
                     if closingPact == nil { closingPact = store.pactAwaitingClosing }
                 }
             }
             .onChange(of: scenePhase) { _, newPhase in
                 if newPhase == .active {
                     store.runDayRollover()
+                    store.checkSeasonEndDate()
                     if closingPact == nil { closingPact = store.pactAwaitingClosing }
                     // A network hiccup at launch may have left the app
                     // signed out with valid tokens still stored — retry
