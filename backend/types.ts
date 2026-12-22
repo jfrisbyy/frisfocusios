@@ -2155,6 +2155,7 @@ export type Database = {
         Returns: undefined
       }
       are_friends: { Args: { other_id: string }; Returns: boolean }
+      block_severs_friendship: { Args: never; Returns: unknown }
       can_see_scheduled_grove: {
         Args: { p_grove_id: string }
         Returns: boolean

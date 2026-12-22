@@ -63,8 +63,13 @@ private nonisolated struct ReportInsert: Encodable, Sendable {
     let messageId: String?
     let storyPostId: String?
     let storyCommentId: String?
+    let goldenHourPostId: String?
+    let circleId: String?
     let reason: String
     let details: String?
+    /// Every report starts in the moderator queue; the database refuses
+    /// anything else from a reporter.
+    let status = "open"
 
     enum CodingKeys: String, CodingKey {
         case reporterId = "reporter_id"
@@ -72,8 +77,11 @@ private nonisolated struct ReportInsert: Encodable, Sendable {
         case messageId = "message_id"
         case storyPostId = "story_post_id"
         case storyCommentId = "story_comment_id"
+        case goldenHourPostId = "golden_hour_post_id"
+        case circleId = "circle_id"
         case reason
         case details
+        case status
     }
 }
 
@@ -364,13 +372,17 @@ final class ModerationService {
     // MARK: Report
 
     /// File a report against a person and/or a specific piece of
-    /// content — a proof message, a story post, or a story comment.
+    /// content — a proof message, a story post, a story comment, or a
+    /// Golden Hour capture. (A cheer has no column of its own; its text
+    /// travels in `details`.)
     @discardableResult
     func report(
         reportedUserId: String?,
         messageId: UUID?,
         storyPostId: UUID? = nil,
         storyCommentId: UUID? = nil,
+        goldenHourPostId: UUID? = nil,
+        circleId: UUID? = nil,
         reason: String,
         details: String?,
         myUserId: String
@@ -387,6 +399,8 @@ final class ModerationService {
                     messageId: messageId?.uuidString,
                     storyPostId: storyPostId?.uuidString,
                     storyCommentId: storyCommentId?.uuidString,
+                    goldenHourPostId: goldenHourPostId?.uuidString.lowercased(),
+                    circleId: circleId?.uuidString.lowercased(),
                     reason: reason,
                     details: (trimmedDetails?.isEmpty == false) ? trimmedDetails : nil
                 ))

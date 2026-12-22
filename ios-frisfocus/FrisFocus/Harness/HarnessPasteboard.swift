@@ -78,6 +78,13 @@ struct HarnessServerProbe: ViewModifier {
             "blocked": ids("blocks", mine: "blocker_id", other: "blocked_id"),
             "muted": ids("mutes", mine: "muter_id", other: "muted_id"),
             "friends": friends,
+            // Each report I filed, as "reported|story|goldenHourPost|status|reason|note".
+            "reportRows": b.rows("reports")
+                .filter { (StubBackend.norm(StubBackend.str($0["reporter_id"])) ?? "") == me }
+                .map { r in
+                    ["reported_user_id", "story_post_id", "golden_hour_post_id", "status", "reason", "details"]
+                        .map { StubBackend.str(r[$0]) ?? "-" }.joined(separator: "|")
+                }.sorted(),
             "cheered": ids("cheers", mine: "sender_id", other: "recipient_id"),
             "tiers": b.rows("share_tiers")
                 .filter { (StubBackend.norm(StubBackend.str($0["owner_id"])) ?? "") == me }

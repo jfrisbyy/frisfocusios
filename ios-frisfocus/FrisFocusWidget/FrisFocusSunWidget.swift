@@ -6,61 +6,28 @@
 //  The app writes a `WidgetSnapshot` into the shared App Group on every
 //  plan change; this extension just draws the latest copy and refreshes
 //  on a gentle 30-minute cadence between pushes. Tapping opens the app
-//  on today's plan.
+//  on today's plan (frisfocus://today).
 //
 
 import SwiftUI
 import WidgetKit
 
-// MARK: - Shared snapshot (app-side twin lives in WidgetBridge.swift)
-
-private nonisolated struct WidgetSnapshot: Codable, Equatable, Sendable {
-    var dayKey: String
-    var doneCount: Int
-    var totalCount: Int
-    var sunRatio: Double
-    var seasonName: String
-    var nextTitle: String?
-    var nextDetail: String?
-    var updatedAt: Date
-}
-
-private nonisolated enum SunWidgetStore {
-    static let appGroupId = "group.com.frisfocus.app"
-    static let snapshotKey = "widgetSnapshot.v1"
-
-    static let dayFormatter: DateFormatter = {
-        let f = DateFormatter()
-        f.locale = Locale(identifier: "en_US_POSIX")
-        f.dateFormat = "yyyy-MM-dd"
-        return f
-    }()
-
-    static func load() -> WidgetSnapshot? {
-        guard let defaults = UserDefaults(suiteName: appGroupId),
-              let data = defaults.data(forKey: snapshotKey) else { return nil }
-        return try? JSONDecoder().decode(WidgetSnapshot.self, from: data)
-    }
-}
-
 // MARK: - Timeline
-
-private nonisolated struct SunEntry: TimelineEntry {
-    let date: Date
-    let snapshot: WidgetSnapshot?
-}
+// The snapshot, the content rules and the timeline live in
+// SunWidgetModel.swift, one file compiled into the app and this extension.
 
 private nonisolated struct SunProvider: TimelineProvider {
     func placeholder(in context: Context) -> SunEntry {
-        SunEntry(date: Date(), snapshot: WidgetSnapshot(
-            dayKey: SunWidgetStore.dayFormatter.string(from: Date()),
+        let now = Date()
+        return SunEntry(date: now, snapshot: WidgetSnapshot(
+            dayKey: SunWidgetShared.dayKey(for: now),
             doneCount: 2,
             totalCount: 5,
             sunRatio: 0.4,
             seasonName: "Season",
             nextTitle: "Morning run",
             nextDetail: "7:00–8:00 AM",
-            updatedAt: Date()
+            updatedAt: now
         ))
     }
 
@@ -68,21 +35,12 @@ private nonisolated struct SunProvider: TimelineProvider {
         if context.isPreview {
             completion(placeholder(in: context))
         } else {
-            completion(SunEntry(date: Date(), snapshot: SunWidgetStore.load()))
+            completion(SunEntry(date: Date(), snapshot: SunWidgetShared.load()))
         }
     }
 
     func getTimeline(in context: Context, completion: @escaping (Timeline<SunEntry>) -> Void) {
-        let snapshot = SunWidgetStore.load()
-        let now = Date()
-        // One entry every 30 minutes for the next 6 hours; the app also
-        // pushes an immediate reload after every recorded change.
-        var entries: [SunEntry] = []
-        for step in 0..<12 {
-            let date = now.addingTimeInterval(Double(step) * 30 * 60)
-            entries.append(SunEntry(date: date, snapshot: snapshot))
-        }
-        completion(Timeline(entries: entries, policy: .atEnd))
+        completion(SunTimeline.timeline(snapshot: SunWidgetShared.load(), now: Date()))
     }
 }
 
@@ -109,7 +67,7 @@ struct FrisFocusSunWidget: Widget {
                         endPoint: .bottom
                     )
                 }
-                .widgetURL(URL(string: "frisfocus://today"))
+                .widgetURL(SunWidgetShared.tapURL)
         }
         .configurationDisplayName("Today's sun")
         .description("Your plan's progress, painted on the sun's arc.")
@@ -123,46 +81,11 @@ private struct SunWidgetEntryView: View {
     @Environment(\.widgetFamily) private var family
     let entry: SunEntry
 
-    /// Snapshot is only meaningful for the day it was written.
-    private var isFreshDay: Bool {
-        guard let snapshot = entry.snapshot else { return false }
-        return snapshot.dayKey != SunWidgetStore.dayFormatter.string(from: entry.date)
-    }
-
-    private var snapshot: WidgetSnapshot? { entry.snapshot }
-
-    private var ratio: Double {
-        guard let snapshot, !isFreshDay else { return 0 }
-        return min(1, max(0, snapshot.sunRatio))
-    }
-
-    private var headline: String {
-        guard let snapshot, snapshot.totalCount > 0 else {
-            return "No plan yet"
-        }
-        if isFreshDay { return "A new day is waiting" }
-        let remaining = snapshot.totalCount - snapshot.doneCount
-        if remaining <= 0 { return "All \(snapshot.totalCount) done" }
-        if snapshot.doneCount == 0 {
-            return remaining == 1 ? "1 thing today" : "\(remaining) things today"
-        }
-        return "\(snapshot.doneCount) done · \(remaining) to go"
-    }
-
-    private var subline: String {
-        guard let snapshot, snapshot.totalCount > 0 else {
-            return "Open FrisFocus to shape today"
-        }
-        if isFreshDay { return "Open the app to light it" }
-        let remaining = snapshot.totalCount - snapshot.doneCount
-        if remaining <= 0 { return "Golden hour" }
-        return "The sun is waiting"
-    }
-
-    private var eyebrow: String {
-        let name = snapshot?.seasonName ?? ""
-        return name.isEmpty ? "FRISFOCUS" : name.uppercased()
-    }
+    private var content: SunWidgetContent { SunWidgetContent(snapshot: entry.snapshot, at: entry.date) }
+    private var ratio: Double { content.ratio }
+    private var headline: String { content.headline }
+    private var subline: String { content.subline }
+    private var eyebrow: String { content.eyebrow }
 
     var body: some View {
         switch family {
@@ -218,9 +141,7 @@ private struct SunWidgetEntryView: View {
                     .foregroundStyle(SunTheme.charcoal.opacity(0.55))
                     .lineLimit(1)
 
-                if let snapshot, !isFreshDay,
-                   snapshot.totalCount > snapshot.doneCount,
-                   let next = snapshot.nextTitle {
+                if content.phase == .inProgress, let next = content.nextTitle {
                     HStack(spacing: 5) {
                         Circle()
                             .strokeBorder(SunTheme.charcoal.opacity(0.35), lineWidth: 1.4)
@@ -230,7 +151,7 @@ private struct SunWidgetEntryView: View {
                                 .font(.system(size: 11.5, weight: .semibold))
                                 .foregroundStyle(SunTheme.charcoal.opacity(0.85))
                                 .lineLimit(1)
-                            if let detail = snapshot.nextDetail {
+                            if let detail = content.nextDetail {
                                 Text(detail)
                                     .font(.system(size: 9, weight: .medium))
                                     .foregroundStyle(SunTheme.charcoal.opacity(0.45))
@@ -335,7 +256,7 @@ private struct SunArcView: View {
     FrisFocusSunWidget()
 } timeline: {
     SunEntry(date: .now, snapshot: WidgetSnapshot(
-        dayKey: SunWidgetStore.dayFormatter.string(from: .now),
+        dayKey: SunWidgetShared.dayKey(for: .now),
         doneCount: 2, totalCount: 5, sunRatio: 0.4,
         seasonName: "Rebuild", nextTitle: "Morning run",
         nextDetail: "7:00–8:00 AM", updatedAt: .now
@@ -347,7 +268,7 @@ private struct SunArcView: View {
     FrisFocusSunWidget()
 } timeline: {
     SunEntry(date: .now, snapshot: WidgetSnapshot(
-        dayKey: SunWidgetStore.dayFormatter.string(from: .now),
+        dayKey: SunWidgetShared.dayKey(for: .now),
         doneCount: 4, totalCount: 4, sunRatio: 1.0,
         seasonName: "Rebuild", nextTitle: nil,
         nextDetail: nil, updatedAt: .now

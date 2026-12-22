@@ -314,7 +314,10 @@ final class GoldenHourService {
             }
             picks = pickMap
 
-            posts = postRows.compactMap(Self.mapPost)
+            // Captures this account chose to hide never re-enter from the
+            // server, so no refresh or realtime reload can resurrect one.
+            let hidden = ModerationService.persistedHiddenGoldenHour(userId: myUserId)
+            posts = postRows.compactMap(Self.mapPost).filter { !hidden.contains($0.id) }
 
             rescheduleFireNotifications()
             sweepIfNeeded()
