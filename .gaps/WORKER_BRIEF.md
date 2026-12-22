@@ -62,6 +62,8 @@ The orchestrator merges your branch and runs `gaps.py verify` itself.
 - **Edge functions**: `bash scripts/verify/deno.sh <function> '<test name filter>'`.
 
 ## Rules (hard)
+- Never write into the shared /private/tmp/claude-501/... scratchpad folder; keep scratch files in your
+  worktree (gitignored) or under $TMPDIR with unique names.
 - Test first: write the named test, run it, see it fail for the right reason, then implement.
 - Real behavior only. Never mock the thing under test, never skip/disable/delete tests, never weaken
   an assertion to pass, never assert something vacuous. Never edit `GAPS.json`, `.gaps/bin`, the
