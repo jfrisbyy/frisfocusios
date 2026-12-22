@@ -1,0 +1,28 @@
+# finish-gaps evidence
+gap: REQ-143
+command: bash scripts/verify/ios.sh REQ-143 FrisFocusUITests/SeasonSetupUITests/testFailureInline FrisFocusUITests/SeasonSetupUITests/testFailureSheet
+command_sha256: fa996f69d823700d04a45fe4f4fcf6a7c141ea0b7504996daf6b778f850c1829
+commit: 285c63d4330deddb6917e4a25ac8b11b8267b72d
+tree: b0dc86a589e82b28bb0098aa285ea07c530bf347
+started: 2026-12-22T16:19:29+00:00
+finished: 2026-12-22T16:23:04+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/REQ-143.xcresult
+
+Testing started
+passed: FrisFocusUITests/SeasonSetupUITests/testFailureInline
+passed: FrisFocusUITests/SeasonSetupUITests/testFailureSheet
+
+2026-12-22 11:20:25.014 xcodebuild[97585:5590049] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-22 11:20:25.014 xcodebuild[97585:5590049] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-22 11:20:57.412 xcodebuild[97585:5590049] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-22 11:20:57.412 xcodebuild[97585:5590049] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-22 11:21:18.378 xcodebuild[97585:5590049] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-22 11:21:18.378 xcodebuild[97585:5590049] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-22 11:23:00.061 xcodebuild[97585:5590049] [MT] IDETestOperationsObserverDebug: 187.038 elapsed -- Testing started completed.
+2026-12-22 11:23:00.062 xcodebuild[97585:5590049] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 11:23:00.062 xcodebuild[97585:5590049] [MT] IDETestOperationsObserverDebug: 187.038 sec, +187.038 sec -- end
+

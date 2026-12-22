@@ -2930,6 +2930,21 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-194.log",
       "requirement": "REQ-142"
+    },
+    {
+      "id": "G-195",
+      "title": "Setup failures recover",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN the service returns offline, 429, 503 or 502 WHEN a turn fails THEN the banner shows the message and Try again resends; inline from the fork it offers 'Build it in about a minute', as a sheet 'Start from a simple board'"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-195 FrisFocusUITests/SeasonSetupUITests/testFailureInline FrisFocusUITests/SeasonSetupUITests/testFailureSheet",
+      "owner": "agent",
+      "priority": 195,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-195.log",
+      "requirement": "REQ-143"
     }
   ],
   "vision_sources": [
@@ -4944,9 +4959,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-143 FrisFocusUITests/SeasonSetupUITests/testFailureInline FrisFocusUITests/SeasonSetupUITests/testFailureSheet",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-143.log"
     },
     {
       "id": "REQ-144",
