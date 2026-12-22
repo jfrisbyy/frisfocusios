@@ -150,6 +150,42 @@ final class FocusUITests: XCTestCase {
         app.buttons["Done"].waitToAppear().tap()
         app.buttons["nav.home"].waitToAppear()
     }
+
+    // MARK: REQ-105 — welcome back
+
+    @MainActor
+    func testWelcomeBack() throws {
+        let app = launch("focus")
+        openStartSheet(app)
+        app.buttons["25m"].tap()
+        scrollTap(app, app.buttons["Start focus"])
+        app.staticTexts["of 25 minutes"].waitToAppear(10)
+        XCTAssertFalse(app.element("focusWelcomeBack").exists, "nothing to say before leaving")
+
+        // Leave for the home screen and come back.
+        leaveAndReturn(app)
+        let welcome = app.element("focusWelcomeBack").waitToAppear(10)
+        XCTAssertEqual(welcome.label, "Welcome back · 1 leaf fell")
+        XCTAssertTrue(app.buttons["Back to it"].exists)
+        XCTAssertTrue(app.buttons["End here"].exists)
+
+        // Back to it: the block keeps running.
+        app.buttons["Back to it"].tap()
+        welcome.waitToVanish()
+        XCTAssertTrue(app.staticTexts["of 25 minutes"].exists)
+        XCTAssertEqual((focusProbe(app)["session"] as? [String: Any])?["leaves"] as? Int, 1)
+
+        // Leave again: the count grows.
+        leaveAndReturn(app)
+        XCTAssertEqual(app.element("focusWelcomeBack").waitToAppear(10).label, "Welcome back · 2 leaves fell")
+
+        // End here closes the block, calmly.
+        app.buttons["End here"].tap()
+        app.staticTexts["You showed up."].waitToAppear()
+        XCTAssertNil(focusProbe(app)["session"], "the block has ended")
+        app.buttons["Done"].tap()
+        app.buttons["nav.home"].waitToAppear()
+    }
 }
 
 /// Fixture names shared with the app's harness (Scenarios+Focus.swift).
