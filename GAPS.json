@@ -3731,6 +3731,51 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-247.log",
       "requirement": "REQ-188"
+    },
+    {
+      "id": "G-248",
+      "title": "Circle states",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN no circles / a deleted circle / a failed action WHEN shown THEN 'No circles yet — start one with a friend', 'This circle is no longer available' with Back to circles, or 'Something went wrong'"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-248 FrisFocusUITests/CirclesUITests/testStates",
+      "owner": "agent",
+      "priority": 248,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-248.log",
+      "requirement": "REQ-189"
+    },
+    {
+      "id": "G-249",
+      "title": "Our story timeline",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a circle's history WHEN Our story opens THEN chapters show completed / set aside / returned and nothing is deleted"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-249 FrisFocusUITests/CircleDetailUITests/testOurStory",
+      "owner": "agent",
+      "priority": 249,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-249.log",
+      "requirement": "REQ-190"
+    },
+    {
+      "id": "G-250",
+      "title": "Blocking inside a shared circle",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN two members who block each other WHEN either views the circle THEN neither sees the other's posts, clips, presence or progress, and both stay members"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-250 FrisFocusTests/CircleBlockTests/testBlockedHiddenInCircle && bash scripts/verify/sql.sh backend/tests/sql/circle_block_visibility.sql",
+      "owner": "agent",
+      "priority": 250,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-250.log",
+      "requirement": "REQ-191"
     }
   ],
   "vision_sources": [
@@ -6395,9 +6440,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-189 FrisFocusUITests/CirclesUITests/testStates",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-189.log"
     },
     {
       "id": "REQ-190",
@@ -6409,9 +6454,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-190 FrisFocusUITests/CircleDetailUITests/testOurStory",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-190.log"
     },
     {
       "id": "REQ-191",
@@ -6423,9 +6468,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-191 FrisFocusTests/CircleBlockTests/testBlockedHiddenInCircle && bash scripts/verify/sql.sh backend/tests/sql/circle_block_visibility.sql",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-191.log"
     },
     {
       "id": "REQ-192",
