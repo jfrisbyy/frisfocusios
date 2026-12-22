@@ -49,6 +49,9 @@ struct TaskTalkSheet: View {
     @State private var appliedIds: Set<String> = []
     @State private var isThinking: Bool = false
     @State private var errorText: String?
+    /// The last round trip failed: its message (already in the history)
+    /// can be sent again from the inline note.
+    @State private var canResend: Bool = false
     @State private var input: String = ""
     @State private var conversationDone: Bool = false
     @FocusState private var inputFocused: Bool
@@ -95,10 +98,7 @@ struct TaskTalkSheet: View {
                                 }
 
                                 if let errorText {
-                                    Text(errorText)
-                                        .font(.sans(12.5, weight: .regular))
-                                        .foregroundStyle(Theme.alertRed)
-                                        .padding(.horizontal, 4)
+                                    errorNote(errorText)
                                 }
 
                                 Color.clear.frame(height: 1).id("tail")
@@ -203,6 +203,35 @@ struct TaskTalkSheet: View {
         }
     }
 
+    /// The inline, calm note for a failed turn, with a resend when the
+    /// person's words never got an answer.
+    private func errorNote(_ text: String) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: 10) {
+            Text(text)
+                .font(.sans(12.5, weight: .regular))
+                .foregroundStyle(Theme.textPrimary.opacity(0.6))
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityIdentifier("taskTune.error")
+            if canResend {
+                Button {
+                    UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                    resend()
+                } label: {
+                    Text(history.last?.role == "user" ? "Send again" : "Try again")
+                        .font(.sans(12.5, weight: .semibold))
+                        .foregroundStyle(Theme.textPrimary)
+                        .padding(.horizontal, 11)
+                        .padding(.vertical, 6)
+                        .background(Capsule().fill(Theme.textPrimary.opacity(0.07)))
+                }
+                .buttonStyle(.plain)
+                .disabled(isThinking)
+                .accessibilityIdentifier("taskTune.resend")
+            }
+        }
+        .padding(.horizontal, 4)
+    }
+
     private var thinkingRow: some View {
         HStack(spacing: 8) {
             ProgressView().tint(Theme.textPrimary.opacity(0.5))
@@ -278,6 +307,7 @@ struct TaskTalkSheet: View {
                 .foregroundStyle(Theme.textPrimary)
                 .lineLimit(1...3)
                 .focused($inputFocused)
+                .accessibilityIdentifier("taskTune.input")
                 .padding(.horizontal, 13)
                 .padding(.vertical, 10)
                 .background(
@@ -296,6 +326,7 @@ struct TaskTalkSheet: View {
             .buttonStyle(.plain)
             .disabled(input.trimmingCharacters(in: .whitespaces).isEmpty || isThinking)
             .opacity(input.trimmingCharacters(in: .whitespaces).isEmpty || isThinking ? 0.4 : 1)
+            .accessibilityIdentifier("taskTune.send")
         }
         .padding(.horizontal, Theme.pageHorizontalPadding)
         .padding(.vertical, 10)
@@ -336,6 +367,13 @@ struct TaskTalkSheet: View {
         await exchange(item: item, sending: nil)
     }
 
+    /// Send the failed turn again: the person's words are already in the
+    /// history and on screen, so only the call repeats.
+    private func resend() {
+        guard canResend, !isThinking, let item = currentItem else { return }
+        Task { await exchange(item: item, sending: nil) }
+    }
+
     private func sendCurrentInput() {
         let text = input.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !text.isEmpty, let item = currentItem else { return }
@@ -352,6 +390,7 @@ struct TaskTalkSheet: View {
         }
         isThinking = true
         errorText = nil
+        canResend = false
         defer { isThinking = false }
         do {
             let reply = try await TaskTuneAI.send(item: item, history: history)
@@ -360,8 +399,14 @@ struct TaskTalkSheet: View {
             proposals = reply.actionable
             appliedIds.removeAll()
             if reply.done { conversationDone = true }
+        } catch TaskTuneAIError.notSignedIn {
+            errorText = TaskTuneAIError.notSignedIn.errorDescription
         } catch {
-            errorText = error.localizedDescription
+            // Calm and in place: nothing was lost, it can go again.
+            errorText = text != nil || history.last?.role == "user"
+                ? "That didn\u{2019}t go through. Your message is still here."
+                : "The coach didn\u{2019}t answer just then."
+            canResend = true
         }
     }
 
@@ -380,6 +425,7 @@ struct TaskTalkSheet: View {
 
         guard let confirmation else {
             errorText = "That change couldn't be applied."
+            canResend = false
             return
         }
 
