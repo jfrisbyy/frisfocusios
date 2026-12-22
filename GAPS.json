@@ -2480,6 +2480,51 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-164.log",
       "requirement": "REQ-116"
+    },
+    {
+      "id": "G-165",
+      "title": "Journal zone",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN Home's Note zone WHEN a quick note is written THEN it appears for that day; a day with none shows 'the page is blank' (today) or 'no notes were written this day' (past)"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-165 FrisFocusUITests/NotesUITests/testJournalZone",
+      "owner": "agent",
+      "priority": 165,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-165.log",
+      "requirement": "REQ-117"
+    },
+    {
+      "id": "G-166",
+      "title": "Notes library",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN notes in folders WHEN the library opens THEN search, folder chips, Unfiled, Pinned and day groups work; an empty search shows its empty state"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-166 FrisFocusUITests/NotesUITests/testLibrary",
+      "owner": "agent",
+      "priority": 166,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-166.log",
+      "requirement": "REQ-118"
+    },
+    {
+      "id": "G-167",
+      "title": "Deleting a folder asks about its notes",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a folder with notes WHEN deleted THEN the person chooses to move notes out or delete them too, and that happens"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-167 FrisFocusUITests/NotesUITests/testDeleteFolderChoice",
+      "owner": "agent",
+      "priority": 167,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-167.log",
+      "requirement": "REQ-119"
     }
   ],
   "vision_sources": [
@@ -4130,9 +4175,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-117 FrisFocusUITests/NotesUITests/testJournalZone",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-117.log"
     },
     {
       "id": "REQ-118",
@@ -4144,9 +4189,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-118 FrisFocusUITests/NotesUITests/testLibrary",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-118.log"
     },
     {
       "id": "REQ-119",
@@ -4158,9 +4203,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-119 FrisFocusUITests/NotesUITests/testDeleteFolderChoice",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-119.log"
     },
     {
       "id": "REQ-120",
