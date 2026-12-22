@@ -79,6 +79,7 @@ private nonisolated struct CircleRow: Codable, Sendable {
     let joinRule: String?
     let description: String?
     let headerUrl: String?
+    var membersCanPropose: Bool? = nil
 
     enum CodingKeys: String, CodingKey {
         case id, name, type, visibility, description
@@ -90,6 +91,7 @@ private nonisolated struct CircleRow: Codable, Sendable {
         case createdAt = "created_at"
         case joinRule = "join_rule"
         case headerUrl = "header_url"
+        case membersCanPropose = "members_can_propose"
     }
 }
 
@@ -381,6 +383,15 @@ struct SharedCircle: Identifiable {
     var descriptionText: String?
     /// Shared header photo set by an owner/admin, shown behind the hero.
     var headerUrl: String? = nil
+    /// "Members can propose tasks" (synced, owner/admin set it).
+    var membersCanPropose: Bool = false
+    /// Pending task proposals waiting on an owner or admin.
+    var taskRequests: [SharedTaskRequest] = []
+    /// The "Our story" timeline, oldest first (synced).
+    var chapters: [SharedCircleChapter] = []
+    /// Members on the other side of a block from me: they stay in the
+    /// circle, but their presence and progress aren't shown (VISION §15).
+    var hiddenMemberIds: Set<String> = []
     let members: [RemoteProfile]
     let roles: [String: String]
     var tasks: [CircleTaskRow]
@@ -492,6 +503,8 @@ final class CircleGraphService {
     var joinRequests: [CircleJoinRequest] = []
     var isLoading = false
     var isWorking = false
+    /// The circle the last successful `createCircle` made.
+    var lastCreatedCircleId: UUID?
     var errorMessage: String?
     var showError = false
 
@@ -514,9 +527,9 @@ final class CircleGraphService {
         return f
     }()
 
-    private static func isoString(_ date: Date) -> String { isoFormatter.string(from: date) }
+    static func isoString(_ date: Date) -> String { isoFormatter.string(from: date) }
 
-    private static func parseDate(_ raw: String?) -> Date? {
+    static func parseDate(_ raw: String?) -> Date? {
         guard let raw else { return nil }
         if let d = isoFormatter.date(from: raw) { return d }
         let plain = ISO8601DateFormatter()
@@ -545,7 +558,7 @@ final class CircleGraphService {
 
             async let circleRowsReq: [CircleRow] = supabase
                 .from("circles")
-                .select("id, owner_id, name, type, timeframe_kind, end_date, collective_unit, collective_target, created_at, visibility, join_rule, description, header_url")
+                .select("id, owner_id, name, type, timeframe_kind, end_date, collective_unit, collective_target, created_at, visibility, join_rule, description, header_url, members_can_propose")
                 .in("id", values: circleIds)
                 .execute().value
             async let memberRowsReq: [CircleMemberRow] = supabase
@@ -599,6 +612,7 @@ final class CircleGraphService {
                     joinRule: row.joinRule ?? "open",
                     descriptionText: row.description,
                     headerUrl: row.headerUrl,
+                    membersCanPropose: row.membersCanPropose ?? false,
                     members: memberProfiles.sorted {
                         $0.displayName.localizedCaseInsensitiveCompare($1.displayName) == .orderedAscending
                     },
@@ -609,6 +623,7 @@ final class CircleGraphService {
                 )
             }
             .sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
+            circles = try await withGovernance(circles, circleIds: circleIds, myUserId: myUserId)
         } catch {
             fail("Couldn't load your circles.", error)
         }
@@ -645,8 +660,8 @@ final class CircleGraphService {
                     type: kind.rawValue,
                     timeframeKind: isOngoing ? "ongoing" : "time_boxed",
                     endDate: isOngoing ? nil : endDate.map(Self.isoString),
-                    collectiveUnit: kind == .collective ? collectiveUnit?.trimmedNonEmpty : nil,
-                    collectiveTarget: kind == .collective ? collectiveTarget : nil,
+                    collectiveUnit: kind.hasSharedNumber ? collectiveUnit?.trimmedNonEmpty : nil,
+                    collectiveTarget: kind.hasSharedNumber ? collectiveTarget : nil,
                     visibility: visibility,
                     joinRule: joinRule,
                     description: description?.trimmedNonEmpty
@@ -657,6 +672,7 @@ final class CircleGraphService {
                 .value
 
             let cid = created.id.uuidString
+            lastCreatedCircleId = created.id
 
             try await supabase
                 .from("circle_members")
@@ -675,7 +691,10 @@ final class CircleGraphService {
                 }
             }
 
-            if kind == .parallel {
+            try await recordFoundingChapter(circleId: created.id, kind: kind, taskTitles: taskTitles,
+                                            unit: collectiveUnit, target: collectiveTarget, myUserId: myUserId)
+
+            if kind.hasSharedList {
                 let titles = taskTitles
                     .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
                     .filter { !$0.isEmpty }
@@ -716,6 +735,7 @@ final class CircleGraphService {
     /// Toggle the current user's completion of a task for today. Applies an
     /// optimistic local edit, then writes through; a failure reloads to undo.
     func setCompletion(circleId: UUID, taskId: UUID, completed: Bool, myUserId: String) async {
+        if refuseIfClosed(circleId) { return }
         let dayKey = Self.dayKey()
         applyOptimisticCompletion(circleId: circleId, taskId: taskId, userId: myUserId, dayKey: dayKey, completed: completed)
         do {
@@ -760,6 +780,7 @@ final class CircleGraphService {
     /// Log a contribution toward a collective circle's target.
     func addContribution(circleId: UUID, amount: Double, myUserId: String) async {
         guard amount > 0 else { return }
+        if refuseIfClosed(circleId) { return }
         if let idx = circles.firstIndex(where: { $0.id == circleId }) {
             circles[idx].contributions.append(CircleContributionRow(id: UUID(), userId: myUserId, amount: amount))
         }
@@ -810,6 +831,9 @@ final class CircleGraphService {
                     .update(CircleTypeUpdate(type: kind.rawValue))
                     .eq("id", value: circleId.uuidString)
                     .execute()
+            }
+            if let before = circles.first(where: { $0.id == circleId }) {
+                try await recordLayerChapter(before: before, to: kind, unit: unit, target: target, myUserId: myUserId)
             }
             notifyCircleMembers(circleId: circleId, kind: .circleMode, preview: nil, myUserId: myUserId)
             await load(myUserId: myUserId)
@@ -1209,14 +1233,11 @@ final class CircleGraphService {
         isWorking = true
         defer { isWorking = false }
         do {
+            // The requester asked (their accept); the server stamps the
+            // request and seats them in one step. Nobody writes another
+            // person's membership row directly (invite-and-accept).
             try await supabase
-                .from("circle_members")
-                .insert(CircleMemberInsert(circleId: request.circleId.uuidString, userId: request.requester.id, role: "member"))
-                .execute()
-            try await supabase
-                .from("circle_join_requests")
-                .update(InvitationStatusUpdate(status: "approved", respondedAt: Self.isoString(Date())))
-                .eq("id", value: request.id.uuidString)
+                .rpc("approve_circle_join_request", params: ["p_request_id": request.id.uuidString])
                 .execute()
             joinRequests.removeAll { $0.id == request.id }
             await load(myUserId: myUserId)
@@ -1276,7 +1297,7 @@ final class CircleGraphService {
     func startRealtime(myUserId: String) {
         guard channel == nil else { return }
         let ch = supabase.channel("circles-\(myUserId)")
-        let tables = ["circles", "circle_members", "circle_tasks", "circle_task_completions", "circle_contributions", "circle_invitations"]
+        let tables = ["circles", "circle_members", "circle_tasks", "circle_task_completions", "circle_contributions", "circle_invitations", "circle_task_requests", "circle_chapters"]
         let streams = tables.map { ch.postgresChange(AnyAction.self, schema: "public", table: $0) }
         channel = ch
         realtimeTask = Task { [weak self] in
@@ -1314,14 +1335,14 @@ final class CircleGraphService {
     /// live co-op nudges (a check-off, a logged contribution). Copy is
     /// built server-side; we supply the kind, the circle, and an optional
     /// preview (e.g. the task title).
-    private func notifyCircleMembers(circleId: UUID, kind: PushKind, preview: String?, myUserId: String) {
+    func notifyCircleMembers(circleId: UUID, kind: PushKind, preview: String?, myUserId: String) {
         guard let circle = circles.first(where: { $0.id == circleId }) else { return }
         for recipientId in circle.members.map(\.id) where recipientId != myUserId {
             PushService.send(to: recipientId, kind: kind, circleId: circleId.uuidString, preview: preview)
         }
     }
 
-    private func fetchProfiles(ids: [String]) async throws -> [String: RemoteProfile] {
+    func fetchProfiles(ids: [String]) async throws -> [String: RemoteProfile] {
         guard !ids.isEmpty else { return [:] }
         let rows: [RemoteProfile] = try await supabase
             .from("profiles")
@@ -1332,7 +1353,7 @@ final class CircleGraphService {
         return Dictionary(rows.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
     }
 
-    private func fail(_ message: String, _ error: Error) {
+    func fail(_ message: String, _ error: Error) {
         Log.circleGraph.error("\(message) \(error)")
         errorMessage = message
         showError = true
