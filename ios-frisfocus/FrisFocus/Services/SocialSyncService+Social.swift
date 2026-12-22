@@ -292,6 +292,19 @@ private nonisolated struct CircleMemberInsertS: Encodable, Sendable {
     }
 }
 
+private nonisolated struct CircleInvitationInsertS: Encodable, Sendable {
+    let circleId: String
+    let inviterId: String
+    let inviteeId: String
+    let status: String
+    enum CodingKeys: String, CodingKey {
+        case status
+        case circleId = "circle_id"
+        case inviterId = "inviter_id"
+        case inviteeId = "invitee_id"
+    }
+}
+
 private nonisolated struct CircleTaskUpsertS: Encodable, Sendable {
     let id: String
     let circleId: String
@@ -805,7 +818,7 @@ extension SocialSyncService {
                     ownerId: myUserId,
                     name: circle.name,
                     type: circle.type.rawValue,
-                    timeframeKind: endDate == nil ? "ongoing" : "ends",
+                    timeframeKind: endDate == nil ? "ongoing" : "time_boxed",
                     endDate: endDate,
                     collectiveUnit: circle.collectiveUnit,
                     collectiveTarget: circle.collectiveTarget,
@@ -813,18 +826,26 @@ extension SocialSyncService {
                     joinRule: "open"
                 ), onConflict: "id").execute()
 
-                var members: [CircleMemberInsertS] = [
-                    CircleMemberInsertS(circleId: circle.id.uuidString, userId: myUserId, role: "owner")
-                ]
-                for localMember in circle.memberIds where localMember != self.store?.currentUserId {
-                    if let remote = self.remoteId(forLocal: localMember) {
-                        members.append(CircleMemberInsertS(circleId: circle.id.uuidString, userId: remote, role: "member"))
+                // Only the creator is seated. Friends are invited and
+                // join when they accept (invite-and-accept everywhere).
+                try await supabase.from("circle_members")
+                    .upsert([CircleMemberInsertS(circleId: circle.id.uuidString, userId: myUserId, role: "owner")],
+                            onConflict: "circle_id,user_id")
+                    .execute()
+                let invitees = circle.memberIds
+                    .filter { $0 != self.store?.currentUserId }
+                    .compactMap { self.remoteId(forLocal: $0) }
+                    .filter { $0 != myUserId }
+                if !invitees.isEmpty {
+                    try await supabase.from("circle_invitations")
+                        .upsert(invitees.map {
+                            CircleInvitationInsertS(circleId: circle.id.uuidString, inviterId: myUserId, inviteeId: $0, status: "pending")
+                        }, onConflict: "circle_id,invitee_id")
+                        .execute()
+                    for remote in invitees {
                         PushService.send(to: remote, kind: .circleInvite, circleId: circle.id.uuidString)
                     }
                 }
-                try await supabase.from("circle_members")
-                    .upsert(members, onConflict: "circle_id,user_id")
-                    .execute()
 
                 let tasks = circle.tasks.enumerated().map { idx, t in
                     CircleTaskUpsertS(

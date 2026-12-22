@@ -408,7 +408,9 @@ enum HarnessServerEvents {
         }
     }
 
-    static let all: [String: (StubBackend) -> Void] = [
+    static let all: [String: (StubBackend) -> Void] = friendsEvents.merging(HarnessCircleHandlers.serverEvents) { a, _ in a }
+
+    private static let friendsEvents: [String: (StubBackend) -> Void] = [
         // Lee sends me a friend request.
         "leeAsks": { b in
             b.insert("friend_requests", [[

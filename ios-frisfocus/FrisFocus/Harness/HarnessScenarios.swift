@@ -101,7 +101,7 @@ enum HarnessScenarios {
 /// Scenarios added by individual features live in extensions of this
 /// type (one file per feature is fine) and are appended here.
 enum HarnessExtraScenarios {
-    static var list: [HarnessScenario] { [] + onboarding + sun + navigation + quickPath + plan + firstRun + routing + focus + agenda + needsYou + notes + milestones + seasonSetup + friends }
+    static var list: [HarnessScenario] { [] + onboarding + sun + navigation + quickPath + plan + firstRun + routing + focus + agenda + needsYou + notes + milestones + seasonSetup + friends + circles }
 }
 
 enum HarnessFixtures {
@@ -155,6 +155,7 @@ enum HarnessFixtures {
         b.onRPC("search_people") { _, _, _ in .json([]) }
         b.onRPC("match_contact_keys") { _, _, _ in .json([]) }
         b.onRPC("esengo_has_product") { _, _, _ in .json(false) }
+        HarnessCircleHandlers.install(b)
         installAgeCheckFlag(b)
         installAuthServer(b)
     }

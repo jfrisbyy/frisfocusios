@@ -49,6 +49,8 @@ struct CirclesView: View {
     @State private var showDirect: Bool = false
     @State private var threadFriend: Friend?
     @State private var route: CirclesRoute?
+    /// Backs the one create flow (the synced circle stack).
+    @State private var createService = CircleGraphService()
 
     /// The app-wide messaging backend — drives the paper-plane's unread
     /// dot and the sundial badge. Realtime is owned at the app root, so
@@ -264,14 +266,20 @@ struct CirclesView: View {
                     ProposePactView()
                         .environment(store)
                 case .circle:
-                    CreateCircleView(onCreated: { created in
-                        // Drop the user straight into the new circle
-                        // once the create cover has closed.
-                        DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) {
-                            route = .circleDetail(created.id)
+                    CreateSharedCircleView(
+                        service: createService,
+                        friends: friendGraph.friends,
+                        myUserId: auth.user?.id ?? "",
+                        onCreated: { createdId in
+                            // Mirror it into the page's list, then drop the
+                            // user straight into the new circle once the
+                            // create cover has closed.
+                            Task { await socialSync.refreshCircles() }
+                            DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) {
+                                route = .circleDetail(createdId)
+                            }
                         }
-                    })
-                    .environment(store)
+                    )
                 }
             }
             .navigationDestination(item: $route) { route in
