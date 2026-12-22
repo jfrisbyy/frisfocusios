@@ -169,6 +169,7 @@ struct FriendsView: View {
             ScrollView(.vertical, showsIndicators: false) {
                 VStack(alignment: .leading, spacing: 26) {
                     inviteRow
+                    pactsRow
                     if hasNoFriends, showDiscover { discoverSection }
                     addSection
                     if !service.incoming.isEmpty { incomingSection }
@@ -216,6 +217,47 @@ struct FriendsView: View {
             .clipShape(RoundedRectangle(cornerRadius: 16))
         }
         .buttonStyle(.plain)
+    }
+
+    // MARK: - Pacts
+
+    /// The way into the person's pacts from inside the app (VISION §18:
+    /// before this, the list was only reachable from a push).
+    private var pactsRow: some View {
+        NavigationLink {
+            PactsListView()
+        } label: {
+            HStack(spacing: 12) {
+                ZStack {
+                    Circle().fill(Theme.paperCream)
+                    Image(systemName: "person.2.fill")
+                        .font(.system(size: 15, weight: .semibold))
+                        .foregroundStyle(Theme.textPrimary)
+                }
+                .frame(width: 44, height: 44)
+                .overlay(Circle().strokeBorder(Theme.textPrimary.opacity(0.12), lineWidth: 0.5))
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Your pacts")
+                        .font(.sans(16, weight: .semibold))
+                        .foregroundStyle(Theme.textPrimary)
+                    Text("Two people, one window")
+                        .font(.sans(12, weight: .regular))
+                        .foregroundStyle(Theme.textSecondary)
+                }
+                Spacer()
+                Image(systemName: "chevron.right")
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundStyle(Theme.textTertiary)
+            }
+            .padding(14)
+            .background(Theme.paperCream.opacity(0.55))
+            .clipShape(RoundedRectangle(cornerRadius: 16))
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("Your pacts")
+        .accessibilityIdentifier("friends.pacts")
     }
 
     // MARK: - Add by username, name, or email

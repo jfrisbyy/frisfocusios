@@ -19,6 +19,8 @@ struct PactsListView: View {
     /// Set when the list is opened on its own (a tapped push) rather than
     /// pushed from Friends: the way out is then a plain close.
     var closeTitle: String? = nil
+    /// A push that named its pact opens straight into it.
+    var openPactId: UUID? = nil
 
     @State private var showPropose: Bool = false
     @State private var selectedPactId: UUID?
@@ -93,6 +95,14 @@ struct PactsListView: View {
                 PactDetailView(pact: pact)
             }
         }
+        .onAppear {
+            if let openPactId, selectedPactId == nil, store.pact(by: openPactId) != nil {
+                selectedPactId = openPactId
+            }
+        }
+        #if DEBUG
+        .harnessServerProbe()
+        #endif
     }
 
     // MARK: - Hero
@@ -212,6 +222,7 @@ struct PactsListView: View {
         }
         .buttonStyle(.plain)
         .accessibilityLabel("Propose a pact with a friend")
+        .accessibilityIdentifier("pacts.propose")
     }
 
     @ViewBuilder
