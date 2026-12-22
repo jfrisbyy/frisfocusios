@@ -75,7 +75,7 @@ extension Store {
     /// hours, and no read generated yet today.
     var canShowReadPrompt: Bool {
         guard needsYouSectionVisible, !needsYouTargetHit else { return false }
-        guard needsYou.read() == nil else { return false }
+        guard needsYou.read(for: needsYouNow) == nil else { return false }
         return !rankedNeedsYou.isEmpty
     }
 
@@ -83,10 +83,11 @@ extension Store {
     /// call when this differs from the cached read's hash — new completions,
     /// a crossed time bucket, or the target newly hit.
     var todaysReadStateHash: String {
-        let dayKey = NeedsYouState.dayKey()
+        let now = needsYouNow
+        let dayKey = NeedsYouState.dayKey(for: now)
         let done = completedTaskCountToday
         let bucket: String = {
-            switch needsYouTimeBucket() {
+            switch needsYouTimeBucket(now: now) {
             case .morning: return "m"
             case .afternoon: return "a"
             case .evening: return "e"
@@ -97,11 +98,15 @@ extension Store {
         return "\(dayKey)|done:\(done)|b:\(bucket)|hit:\(hit)|open:\(openCount)"
     }
 
+    /// How many times a day "Think again" may re-read, after the first read.
+    static let thinkAgainDailyCap = 2
+
     /// "Think again" is allowed only when a read exists, the day has
     /// materially changed since it was made, and we're under the daily cap.
     var canThinkAgain: Bool {
-        guard let read = needsYou.read() else { return false }
-        guard read.recallCount < 2 else { return false }
+        guard let read = needsYou.read(for: needsYouNow) else { return false }
+        // `recallCount` counts every read today: the first plus re-reads.
+        guard read.recallCount - 1 < Self.thinkAgainDailyCap else { return false }
         return read.stateHash != todaysReadStateHash
     }
 
@@ -121,8 +126,12 @@ extension Store {
     func generateTodaysRead() async {
         // Guard against double-fire while one is already in flight.
         if case .thinking = needsYou.phase { return }
+        let now = needsYouNow
+        // Once a day: a cached read is only re-made through a valid
+        // "Think again" (the day changed, under the cap).
+        if needsYou.read(for: now) != nil, !canThinkAgain { return }
 
-        let priorRecalls = needsYou.read()?.recallCount ?? 0
+        let priorRecalls = needsYou.read(for: now)?.recallCount ?? 0
         let stateHash = todaysReadStateHash
         let input = assembleReadInput()
         needsYou.phase = .thinking
@@ -132,22 +141,27 @@ extension Store {
             let payload = try await TodaysReadService.fetch(snapshot: snapshot)
             let read = TodaysRead(
                 payload: payload,
-                dayKey: NeedsYouState.dayKey(),
+                dayKey: NeedsYouState.dayKey(for: now),
                 stateHash: stateHash,
                 recallCount: priorRecalls + 1,
-                generatedAt: Date()
+                generatedAt: now
             )
             needsYou.storeRead(read)
+        } catch TodaysReadServiceError.notSignedIn {
+            needsYou.phase = .failed(TodaysReadServiceError.notSignedIn.errorDescription ?? "")
         } catch {
-            let message = (error as? LocalizedError)?.errorDescription ?? "The read didn\u{2019}t come through."
-            needsYou.phase = .failed(message)
+            // Calm, whatever went wrong: no codes, no alarm, nothing lost.
+            needsYou.phase = .failed(Self.readFailureNote)
         }
     }
+
+    /// The quiet line shown when a read couldn't be made.
+    static let readFailureNote = "The read didn\u{2019}t come through. Try again in a little while."
 
     // MARK: - Input assembly
 
     private func assembleReadInput() -> ReadInput {
-        let now = Date()
+        let now = needsYouNow
         let cal = Calendar.current
         let ranked = rankedNeedsYou
 

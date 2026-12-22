@@ -70,6 +70,14 @@ enum HarnessProbe {
                 ]
             },
             "todaysPlanCount": store.todaysPlan.count,
+            // Needs You as the Store ranks it, what's been logged today,
+            // and what the cards handed to other apps.
+            "needsYou": [
+                "cards": store.rankedNeedsYou.map(\.title),
+                "loggedToday": store.tasks.filter { store.hasLogEntryToday(forTaskId: $0.id) }.map(\.title),
+                "openedURLs": HarnessRecorder.shared.openedURLs,
+                "readRecalls": store.needsYou.read(for: store.needsYouNow)?.recallCount ?? 0,
+            ] as [String: Any],
             // The signed-in person's profile: what the app holds, and the
             // row the stub server saved (read on every render, and the
             // app's copy changing after a save is what re-renders it).

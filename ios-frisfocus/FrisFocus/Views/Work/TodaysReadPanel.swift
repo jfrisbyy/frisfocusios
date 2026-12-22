@@ -59,6 +59,8 @@ private struct ReadSun: View {
 /// Shown only when a read could plausibly help. Its mere presence is a soft
 /// signal worth noticing.
 struct RestingReadPrompt: View {
+    /// Signed out, the read can't be made: the prompt asks to sign in.
+    var signedIn: Bool = true
     let onTap: () -> Void
 
     var body: some View {
@@ -72,7 +74,7 @@ struct RestingReadPrompt: View {
                     Text("Feeling scattered?")
                         .font(.sans(13.5, weight: .semibold))
                         .foregroundStyle(Theme.textPrimary)
-                    Text("Get a read on today \u{2192}")
+                    Text(signedIn ? "Get a read on today \u{2192}" : "Sign in to get a read on today \u{2192}")
                         .font(.sans(11.5, weight: .regular))
                         .foregroundStyle(Theme.textPrimary.opacity(0.6))
                 }
@@ -94,6 +96,7 @@ struct RestingReadPrompt: View {
             )
         }
         .buttonStyle(.plain)
+        .accessibilityIdentifier(signedIn ? "todaysRead.prompt" : "todaysRead.signIn")
     }
 }
 
@@ -107,6 +110,7 @@ struct ThinkingReadPanel: View {
             Text("Reading your day\u{2026}")
                 .font(.serifItalic(13))
                 .foregroundStyle(Theme.textPrimary.opacity(0.6))
+                .accessibilityIdentifier("todaysRead.thinking")
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 30)
@@ -162,6 +166,7 @@ struct TodaysReadPanelView: View {
             }
 
             Text(read.payload.read)
+                .accessibilityIdentifier("todaysRead.text")
                 .font(.serif(15.5, weight: .regular))
                 .foregroundStyle(Theme.textPrimary.opacity(0.9))
                 .lineSpacing(4)
@@ -225,6 +230,7 @@ struct TodaysReadPanelView: View {
                 )
         }
         .buttonStyle(.plain)
+        .accessibilityIdentifier("todaysRead.cta")
     }
 
     private var quickAddButton: some View {
