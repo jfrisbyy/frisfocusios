@@ -2160,5 +2160,35 @@
     "requirement": "REQ-170",
     "title": "See your page as friends do",
     "verify_command": "bash scripts/verify/ios.sh G-215 FrisFocusUITests/ProfileUITests/testPreviewTiers"
+  },
+  "G-216": {
+    "acceptance_criteria": [
+      "GIVEN suggestions exist WHEN the card shows THEN each person has Add and can be dismissed; blocked and test accounts never appear; with none the card is hidden"
+    ],
+    "id": "G-216",
+    "owner": "agent",
+    "requirement": "REQ-351",
+    "title": "People you may know card",
+    "verify_command": "bash scripts/verify/ios.sh G-216 FrisFocusUITests/DiscoverUITests/testPeopleYouMayKnow"
+  },
+  "G-217": {
+    "acceptance_criteria": [
+      "GIVEN a Discover result WHEN tapped THEN a preview shows header, current season, 'N in common' and Add, and Add sends a request"
+    ],
+    "id": "G-217",
+    "owner": "agent",
+    "requirement": "REQ-352",
+    "title": "Discover profile preview",
+    "verify_command": "bash scripts/verify/ios.sh G-217 FrisFocusUITests/DiscoverUITests/testProfilePreview"
+  },
+  "G-218": {
+    "acceptance_criteria": [
+      "GIVEN a row on the Friends list WHEN its menu offers Report, Remove friend and Block THEN each takes effect (remove and block after confirmation)"
+    ],
+    "id": "G-218",
+    "owner": "agent",
+    "requirement": "REQ-353",
+    "title": "Friend row menu",
+    "verify_command": "bash scripts/verify/ios.sh G-218 FrisFocusUITests/FriendsUITests/testRowMenu"
   }
 }

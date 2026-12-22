@@ -3261,6 +3261,51 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-216.log",
       "requirement": "REQ-351"
+    },
+    {
+      "id": "G-217",
+      "title": "Discover profile preview",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a Discover result WHEN tapped THEN a preview shows header, current season, 'N in common' and Add, and Add sends a request"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-217 FrisFocusUITests/DiscoverUITests/testProfilePreview",
+      "owner": "agent",
+      "priority": 217,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-217.log",
+      "requirement": "REQ-352"
+    },
+    {
+      "id": "G-218",
+      "title": "Friend row menu",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a row on the Friends list WHEN its menu offers Report, Remove friend and Block THEN each takes effect (remove and block after confirmation)"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-218 FrisFocusUITests/FriendsUITests/testRowMenu",
+      "owner": "agent",
+      "priority": 218,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-218.log",
+      "requirement": "REQ-353"
+    },
+    {
+      "id": "G-219",
+      "title": "Near you is opt-in and coarse",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN Near you off (default) WHEN Discover loads THEN no location is read or sent; GIVEN it on THEN only a coarse area (~50 km) is stored and matched, never coordinates"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-219 FrisFocusTests/DiscoverTests/testNearYouOptInCoarse",
+      "owner": "agent",
+      "priority": 219,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-219.log",
+      "requirement": "REQ-355"
     }
   ],
   "vision_sources": [
@@ -8213,9 +8258,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-352 FrisFocusUITests/DiscoverUITests/testProfilePreview",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-352.log"
     },
     {
       "id": "REQ-353",
@@ -8227,9 +8272,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-353 FrisFocusUITests/FriendsUITests/testRowMenu",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-353.log"
     },
     {
       "id": "REQ-354",
@@ -8255,9 +8300,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-355 FrisFocusTests/DiscoverTests/testNearYouOptInCoarse",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-355.log"
     },
     {
       "id": "REQ-356",

@@ -2,16 +2,16 @@
 gap: G-024
 command: bash scripts/verify/deno.sh todays-read 'cors'
 command_sha256: 8e6140f52c606bcb9afa0010127c552b466f8fdfda5e05d47b9a019847a29e6b
-commit: 101e1b7d08a1b7c9a7eb1c86c905a109a8de0714
-tree: e0ab52a2c0296928937cb15caa0486bc6b287469
-started: 2026-12-22T19:15:19+00:00
-finished: 2026-12-22T19:15:20+00:00
+commit: 262344684c6de39bc77e89b62667478bf9ff7554
+tree: ea4a6b012bf85544b6dbf813506b7805b272d0fc
+started: 2026-12-22T20:49:51+00:00
+finished: 2026-12-22T20:49:51+00:00
 exit_code: 0
 timed_out: false
 --- output ---
 running 2 tests from ./backend/functions/todays-read/index_test.ts
-cors: OPTIONS with no JWT returns 2xx with allow-origin, -headers and -methods ... ok (17ms)
-cors: a POST without a valid JWT gets 401 with CORS headers ... ok (4ms)
+cors: OPTIONS with no JWT returns 2xx with allow-origin, -headers and -methods ... ok (4ms)
+cors: a POST without a valid JWT gets 401 with CORS headers ... ok (413µs)
 
-ok | 2 passed | 0 failed | 9 filtered out (29ms)
+ok | 2 passed | 0 failed | 9 filtered out (6ms)
 

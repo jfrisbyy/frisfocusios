@@ -1,0 +1,21 @@
+# finish-gaps evidence
+gap: G-219
+command: bash scripts/verify/ios.sh G-219 FrisFocusTests/DiscoverTests/testNearYouOptInCoarse
+command_sha256: a5edefffd7f817a9d23c1d97cbe03f5c3cebdcd6a0b3ee522b016f95a12833b2
+commit: 262344684c6de39bc77e89b62667478bf9ff7554
+tree: ea4a6b012bf85544b6dbf813506b7805b272d0fc
+started: 2026-12-22T20:51:14+00:00
+finished: 2026-12-22T20:52:03+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/G-219.xcresult
+
+Testing started
+passed: FrisFocusTests/DiscoverTests/testNearYouOptInCoarse
+
+2026-12-22 15:52:00.112 xcodebuild[38416:7168920] [MT] IDETestOperationsObserverDebug: 35.356 elapsed -- Testing started completed.
+2026-12-22 15:52:00.112 xcodebuild[38416:7168920] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 15:52:00.112 xcodebuild[38416:7168920] [MT] IDETestOperationsObserverDebug: 35.356 sec, +35.356 sec -- end
+
