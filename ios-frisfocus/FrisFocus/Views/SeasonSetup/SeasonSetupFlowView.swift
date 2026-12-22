@@ -24,6 +24,10 @@ struct SeasonSetupFlowView: View {
     /// returns to the fork instead of dismissing a sheet that isn't there.
     /// The conversation saves itself, so leaving is always safe.
     var onExit: (() -> Void)? = nil
+    /// Called by "Build it in about a minute" when the conversation can't
+    /// run, so the parent opens the quick path itself. Falls back to
+    /// `onExit` (the fork, where that door also waits).
+    var onQuickPath: (() -> Void)? = nil
 
     @Environment(Store.self) private var store
     @Environment(\.dismiss) private var dismiss
@@ -61,9 +65,13 @@ struct SeasonSetupFlowView: View {
                     .transition(stageTransition)
 
             case .naming:
-                SetupNameView(viewModel: viewModel) { name, endMode, endDate in
+                SetupNameView(viewModel: viewModel) { name, endMode, endDate, intention in
                     frozenName = name
-                    viewModel.lockIn(store: store, name: name, endMode: endMode, endDate: endDate)
+                    // Hosted inside onboarding, the cover drops the moment
+                    // a season exists — which used to skip the closing
+                    // screen entirely. Hold it until `onFinished` moves on.
+                    if onFinished != nil { store.accountSeamActive = true }
+                    viewModel.lockIn(store: store, name: name, endMode: endMode, endDate: endDate, intention: intention)
                 }
                 .transition(stageTransition)
 
@@ -104,9 +112,10 @@ struct SeasonSetupFlowView: View {
     /// the fork then offers to pick the conversation back up.
     private var quickPathEscape: (() -> Void)? {
         guard let onExit else { return nil }
+        let leave = onQuickPath ?? onExit
         return {
             viewModel.saveProgress()
-            onExit()
+            leave()
         }
     }
 

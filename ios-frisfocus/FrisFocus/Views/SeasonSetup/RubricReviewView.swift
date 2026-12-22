@@ -309,10 +309,11 @@ struct RubricReviewView: View {
                     .foregroundStyle(Theme.textPrimary)
                     .contentTransition(.numericText(value: Double(value)))
                     .animation(.easeOut(duration: 0.25), value: value)
+                    .accessibilityIdentifier("review.\(label.lowercased())Target")
                 Spacer()
                 HStack(spacing: 0) {
-                    stepButton("minus") { onChange(value - step) }
-                    stepButton("plus") { onChange(value + step) }
+                    stepButton("minus", label: "Lower \(label.lowercased()) target") { onChange(value - step) }
+                    stepButton("plus", label: "Raise \(label.lowercased()) target") { onChange(value + step) }
                 }
             }
         }
@@ -326,7 +327,7 @@ struct RubricReviewView: View {
         )
     }
 
-    private func stepButton(_ symbol: String, action: @escaping () -> Void) -> some View {
+    private func stepButton(_ symbol: String, label: String, action: @escaping () -> Void) -> some View {
         Button {
             UIImpactFeedbackGenerator(style: .light).impactOccurred()
             action()
@@ -337,6 +338,7 @@ struct RubricReviewView: View {
                 .frame(width: 32, height: 32)
         }
         .buttonStyle(.plain)
+        .accessibilityLabel(label)
     }
 
     private var calibrationBanner: some View {
