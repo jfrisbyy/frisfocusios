@@ -1929,5 +1929,25 @@
     "requirement": "REQ-140",
     "title": "Committing over a provisional season edits it in place",
     "verify_command": "bash scripts/verify/ios.sh G-192 FrisFocusTests/SeasonCommitTests/testProvisionalEditedInPlace"
+  },
+  "G-193": {
+    "acceptance_criteria": [
+      "GIVEN a rubric WHEN committed THEN the daily target ≤ everything possible in a day and the weekly ≤ 7×daily plus booster headroom"
+    ],
+    "id": "G-193",
+    "owner": "agent",
+    "requirement": "REQ-141",
+    "title": "Targets are achievable",
+    "verify_command": "bash scripts/verify/ios.sh G-193 FrisFocusTests/SeasonCommitTests/testTargetsCapped"
+  },
+  "G-194": {
+    "acceptance_criteria": [
+      "GIVEN a snapshot at each stage WHEN setup reopens THEN it returns to that stage with its draft; a corrupt snapshot is dropped; days paused are sent once"
+    ],
+    "id": "G-194",
+    "owner": "agent",
+    "requirement": "REQ-142",
+    "title": "Setup resumes exactly",
+    "verify_command": "bash scripts/verify/ios.sh G-194 FrisFocusTests/SeasonSetupResumeTests/testResumeEachStage FrisFocusTests/SeasonSetupResumeTests/testCorruptDropped FrisFocusTests/SeasonSetupResumeTests/testPausedDaysSentOnce"
   }
 }

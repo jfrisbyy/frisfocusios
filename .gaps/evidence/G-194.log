@@ -1,0 +1,23 @@
+# finish-gaps evidence
+gap: G-194
+command: bash scripts/verify/ios.sh G-194 FrisFocusTests/SeasonSetupResumeTests/testResumeEachStage FrisFocusTests/SeasonSetupResumeTests/testCorruptDropped FrisFocusTests/SeasonSetupResumeTests/testPausedDaysSentOnce
+command_sha256: f93976bd53ae1506ae6e5d092d21463cf1695bb1682148bf14c960f7d6e20817
+commit: 6fd1d4f7b074fbe7cbf16ebd9e2ab9fc6a1f050e
+tree: b0dc86a589e82b28bb0098aa285ea07c530bf347
+started: 2026-12-22T16:12:50+00:00
+finished: 2026-12-22T16:13:44+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/G-194.xcresult
+
+Testing started
+passed: FrisFocusTests/SeasonSetupResumeTests/testResumeEachStage
+passed: FrisFocusTests/SeasonSetupResumeTests/testCorruptDropped
+passed: FrisFocusTests/SeasonSetupResumeTests/testPausedDaysSentOnce
+
+2026-12-22 11:13:40.424 xcodebuild[86800:5535725] [MT] IDETestOperationsObserverDebug: 39.692 elapsed -- Testing started completed.
+2026-12-22 11:13:40.424 xcodebuild[86800:5535725] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 11:13:40.424 xcodebuild[86800:5535725] [MT] IDETestOperationsObserverDebug: 39.692 sec, +39.692 sec -- end
+

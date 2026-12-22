@@ -2900,6 +2900,36 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-192.log",
       "requirement": "REQ-140"
+    },
+    {
+      "id": "G-193",
+      "title": "Targets are achievable",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a rubric WHEN committed THEN the daily target ≤ everything possible in a day and the weekly ≤ 7×daily plus booster headroom"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-193 FrisFocusTests/SeasonCommitTests/testTargetsCapped",
+      "owner": "agent",
+      "priority": 193,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-193.log",
+      "requirement": "REQ-141"
+    },
+    {
+      "id": "G-194",
+      "title": "Setup resumes exactly",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a snapshot at each stage WHEN setup reopens THEN it returns to that stage with its draft; a corrupt snapshot is dropped; days paused are sent once"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-194 FrisFocusTests/SeasonSetupResumeTests/testResumeEachStage FrisFocusTests/SeasonSetupResumeTests/testCorruptDropped FrisFocusTests/SeasonSetupResumeTests/testPausedDaysSentOnce",
+      "owner": "agent",
+      "priority": 194,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-194.log",
+      "requirement": "REQ-142"
     }
   ],
   "vision_sources": [
@@ -4886,9 +4916,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-141 FrisFocusTests/SeasonCommitTests/testTargetsCapped",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-141.log"
     },
     {
       "id": "REQ-142",
@@ -4900,9 +4930,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-142 FrisFocusTests/SeasonSetupResumeTests/testResumeEachStage FrisFocusTests/SeasonSetupResumeTests/testCorruptDropped FrisFocusTests/SeasonSetupResumeTests/testPausedDaysSentOnce",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-142.log"
     },
     {
       "id": "REQ-143",

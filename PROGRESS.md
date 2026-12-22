@@ -451,3 +451,8 @@ Do not stop. Break it into gaps (`python3 .gaps/bin/gaps.py add --requirement RE
 - 2026-12-22T16:00:28+00:00 G-192 passed at 4696e6a1cf (Committing over a provisional season edits it in place)
 - 2026-12-22T16:00:58+00:00 G-048 REGRESSED on re-verify; flipped to todo
 - 2026-12-22T16:02:07+00:00 REQ-140 passed at 4696e6a1cf (Committing over a provisional season edits it in place)
+- 2026-12-22T16:03:45+00:00 G-055 REGRESSED on re-verify; flipped to todo
+- 2026-12-22T16:05:21+00:00 G-193 passed at 6fd1d4f7b0 (Targets are achievable)
+- 2026-12-22T16:07:04+00:00 REQ-141 passed at 6fd1d4f7b0 (Targets are achievable)
+- 2026-12-22T16:13:44+00:00 G-194 passed at 6fd1d4f7b0 (Setup resumes exactly)
+- 2026-12-22T16:14:52+00:00 REQ-142 passed at 6fd1d4f7b0 (Setup resumes exactly)
