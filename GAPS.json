@@ -1004,6 +1004,67 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-066.log",
       "requirement": "REQ-043"
+    },
+    {
+      "id": "G-067",
+      "title": "Shake to undo through the real motion handler",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a plan action was just taken WHEN the device is shaken THEN it is undone and an 'Undone — …' pill shows"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-067 FrisFocusUITests/NavigationUITests/testShakeToUndo",
+      "owner": "agent",
+      "priority": 67,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-067.log",
+      "requirement": "REQ-044"
+    },
+    {
+      "id": "G-068",
+      "title": "Profile quick card",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN the avatar is tapped WHEN the quick card shows THEN its header opens My profile, tiles open My profile, Friends, Proofs and Help, the row opens Account & settings, and tapping the backdrop dismisses it"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-068 FrisFocusUITests/NavigationUITests/testQuickCard",
+      "owner": "agent",
+      "priority": 68,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-068.log",
+      "requirement": "REQ-045"
+    },
+    {
+      "id": "G-069",
+      "title": "Help explains every move",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN Help WHEN it opens THEN 'How FrisFocus moves' lists every gesture and concept card, each with a looping demo"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-069 FrisFocusUITests/NavigationUITests/testHelpCards",
+      "owner": "agent",
+      "priority": 69,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-069.log",
+      "requirement": "REQ-046"
+    },
+    {
+      "id": "G-070",
+      "title": "Concept lessons fire once and merge by union",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a lesson's trigger WHEN it happens the first time THEN its sheet shows; the second time it does not",
+        "GIVEN lessons seen on two devices WHEN progress syncs THEN walkthrough_progress holds the union"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-070 FrisFocusTests/WalkthroughTests/testLessonFiresOnce FrisFocusTests/WalkthroughTests/testProgressMergesByUnion",
+      "owner": "agent",
+      "priority": 70,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-070.log",
+      "requirement": "REQ-047"
     }
   ],
   "vision_sources": [
@@ -1627,9 +1688,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-044 FrisFocusUITests/NavigationUITests/testShakeToUndo",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-044.log"
     },
     {
       "id": "REQ-045",
@@ -1641,9 +1702,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-045 FrisFocusUITests/NavigationUITests/testQuickCard",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-045.log"
     },
     {
       "id": "REQ-046",
@@ -1655,9 +1716,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-046 FrisFocusUITests/NavigationUITests/testHelpCards",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-046.log"
     },
     {
       "id": "REQ-047",
@@ -1670,9 +1731,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-047 FrisFocusTests/WalkthroughTests/testLessonFiresOnce FrisFocusTests/WalkthroughTests/testProgressMergesByUnion",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-047.log"
     },
     {
       "id": "REQ-048",

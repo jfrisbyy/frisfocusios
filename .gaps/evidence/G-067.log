@@ -1,0 +1,289 @@
+# finish-gaps evidence
+gap: G-067
+command: bash scripts/verify/ios.sh G-067 FrisFocusUITests/NavigationUITests/testShakeToUndo
+command_sha256: 51c768506fa0434124821780d9bcadc6e1f2ab630c4cf564ca09280618abafb4
+commit: a3fe600b8cc428eee1e75dd731fb7625b1c72366
+tree: f7d38afea8637526f4be5360ccc6934b1c32390e
+started: 2026-12-22T00:47:31+00:00
+finished: 2026-12-22T00:50:06+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/G-067.xcresult
+
+error: the following command failed with exit code 0 but produced no further output
+SwiftCompile normal arm64 (in target 'FrisFocus' from project 'FrisFocus')
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Views/Capture/CaptureView.swift:1620:1: warning: '@preconcurrency' on conformance to 'AVCapturePhotoCaptureDelegate' has no effect
+1618 | // MARK: - Photo capture delegate
+1619 | 
+1620 | extension CameraService: @preconcurrency AVCapturePhotoCaptureDelegate {
+     | `- warning: '@preconcurrency' on conformance to 'AVCapturePhotoCaptureDelegate' has no effect
+1621 |     nonisolated func photoOutput(
+1622 |         _ output: AVCapturePhotoOutput,
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Views/Capture/CaptureView.swift:1641:1: warning: '@preconcurrency' on conformance to 'AVCaptureFileOutputRecordingDelegate' has no effect
+1639 | // MARK: - Movie file output delegate
+1640 | 
+1641 | extension CameraService: @preconcurrency AVCaptureFileOutputRecordingDelegate {
+     | `- warning: '@preconcurrency' on conformance to 'AVCaptureFileOutputRecordingDelegate' has no effect
+1642 |     nonisolated func fileOutput(
+1643 |         _ output: AVCaptureFileOutput,
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Store+Rollover.swift:106:41: warning: main actor-isolated static property 'live' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 40 |     var liftLeftoverShield: @MainActor (Store) -> Void
+ 41 | 
+ 42 |     @MainActor static let live = DayRolloverEffects(
+    |                           `- note: static property declared here
+ 43 |         refreshReminders: { $0.schedulePlanReminderRefresh() },
+ 44 |         publishWidget: { WidgetBridge.publish(from: $0) },
+    :
+104 |     init(center: NotificationCenter = .default,
+105 |          clock: @escaping () -> Date = Date.init,
+106 |          effects: DayRolloverEffects = .live) {
+    |                                         `- warning: main actor-isolated static property 'live' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+107 |         self.center = center
+108 |         self.clock = clock
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocus/Store+Rollover.swift:62:76: warning: main actor-isolated static property 'live' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 40 |     var liftLeftoverShield: @MainActor (Store) -> Void
+ 41 | 
+ 42 |     @MainActor static let live = DayRolloverEffects(
+    |                           `- note: static property declared here
+ 43 |         refreshReminders: { $0.schedulePlanReminderRefresh() },
+ 44 |         publishWidget: { WidgetBridge.publish(from: $0) },
+    :
+ 60 |     /// first is a no-op).
+ 61 |     @discardableResult
+ 62 |     func runDayRollover(now: Date = Date(), effects: DayRolloverEffects = .live) -> DayRolloverReport? {
+    |                                                                            `- warning: main actor-isolated static property 'live' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 63 |         let isFirst = UserDefaults.standard.object(forKey: Self.lastRolloverKey) == nil
+ 64 |         let weekMarkerBefore = UserDefaults.standard.object(forKey: Self.weekSweepKey) as? Date
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocusTests/AuthManagerTests.swift:220:41: warning: instance method 'makeIterator' is unavailable from asynchronous contexts; this is an error in the Swift 6 language mode
+218 |         for root in [library, documents] {
+219 |             guard let walker = fm.enumerator(at: root, includingPropertiesForKeys: [.isRegularFileKey]) else { continue }
+220 |             for case let file as URL in walker {
+    |                                         `- warning: instance method 'makeIterator' is unavailable from asynchronous contexts; this is an error in the Swift 6 language mode
+221 |                 guard (try? file.resourceValues(forKeys: [.isRegularFileKey]).isRegularFile) == true else { continue }
+222 |                 if file.lastPathComponent == "frisfocus.harness.keychain.plist" { continue }
+error: the following command failed with exit code 0 but produced no further output
+SwiftCompile normal arm64 (in target 'FrisFocusTests' from project 'FrisFocus')
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocusTests/HarnessTests.swift:90:31: warning: main actor-isolated property 'requests' can not be referenced from a nonisolated autoclosure
+88 |         let rows: [P] = try await supabase.from("profiles").select("id, name").in("id", values: ["b"]).execute().value
+89 |         XCTAssertEqual(rows.map(\.name), ["Ben"])
+90 |         XCTAssertTrue(backend.requests.contains { $0.path == "/rest/v1/profiles" })
+   |                               `- warning: main actor-isolated property 'requests' can not be referenced from a nonisolated autoclosure
+91 |     }
+92 | }
+
+FrisFocus.StubBackend.requests:2:25: note: property declared here
+1 | class StubBackend {
+2 | @MainActor internal var requests: [FrisFocus.StubRequestRecord] { get }}
+  |                         `- note: property declared here
+3 | 
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocusTests/HarnessTests.swift:90:54: warning: main actor-isolated property 'path' can not be referenced from a nonisolated context
+88 |         let rows: [P] = try await supabase.from("profiles").select("id, name").in("id", values: ["b"]).execute().value
+89 |         XCTAssertEqual(rows.map(\.name), ["Ben"])
+90 |         XCTAssertTrue(backend.requests.contains { $0.path == "/rest/v1/profiles" })
+   |                                                      `- warning: main actor-isolated property 'path' can not be referenced from a nonisolated context
+91 |     }
+92 | }
+
+FrisFocus.StubRequestRecord.path:2:25: note: property declared here
+1 | struct StubRequestRecord {
+2 | @MainActor internal let path: String}
+  |                         `- note: property declared here
+3 | 
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocusTests/HarnessTests.swift:82:35: warning: main actor-isolated class property 'shared' cannot be accessed from outside of the actor; this is an error in the Swift 6 language mode
+80 |     /// A Supabase query is answered by the stub, with PostgREST filters applied.
+81 |     func testSupabaseQueriesHitTheStub() async throws {
+82 |         let backend = StubBackend.shared
+   |                                   `- warning: main actor-isolated class property 'shared' cannot be accessed from outside of the actor; this is an error in the Swift 6 language mode
+83 |         backend.setRows("profiles", [
+84 |             ["id": "a", "name": "Ana", "username": "ana"],
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocusTests/HarnessTests.swift:83:17: warning: main actor-isolated instance method 'setRows' cannot be called from outside of the actor; this is an error in the Swift 6 language mode
+81 |     func testSupabaseQueriesHitTheStub() async throws {
+82 |         let backend = StubBackend.shared
+83 |         backend.setRows("profiles", [
+   |                 `- warning: main actor-isolated instance method 'setRows' cannot be called from outside of the actor; this is an error in the Swift 6 language mode
+84 |             ["id": "a", "name": "Ana", "username": "ana"],
+85 |             ["id": "b", "name": "Ben", "username": "ben"],
+error: the following command failed with exit code 0 but produced no further output
+SwiftCompile normal arm64 /Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocusTests/FrisFocusTests.swift (in target 'FrisFocusTests' from project 'FrisFocus')
+error: the following command failed with exit code 0 but produced no further output
+SwiftCompile normal arm64 /Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocusTests/HarnessTests.swift (in target 'FrisFocusTests' from project 'FrisFocus')
+macro expansion #expect:1:55: warning: main actor-isolated conformance of 'BoosterReference' to 'Equatable' cannot be used in nonisolated context; this is an error in the Swift 6 language mode [#IsolatedConformances]
+`- /Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocusTests/FrisFocusTests.swift:645:46: note: expanded code originates here
+643 |     func manualWatchesNothing() {
+644 |         let booster = WeeklyBooster(name: "Apartment clean", reference: .manual, bonusPoints: 30)
+645 |         #expect(booster.reference == .manual)
+    |         `- note: in expansion of macro 'expect' here
+    +--- macro expansion #expect ---------------------------------------
+    |1 | Testing.__checkBinaryOperation(booster.reference,{ $0 == $1() },.manual,expression: .__fromBinaryOperation(.__fromSyntaxNode("booster.reference"),"==",.__fromSyntaxNode(".manual")),comments: [],isRequired: false,sourceLocation: Testing.SourceLocation.__here()).__expected()
+    |  |                                                       `- warning: main actor-isolated conformance of 'BoosterReference' to 'Equatable' cannot be used in nonisolated context; this is an error in the Swift 6 language mode [#IsolatedConformances]
+    +-------------------------------------------------------------------
+646 |         #expect(booster.bonusPoints == 30)
+647 |     }
+
+macro expansion #expect:1:63: warning: main actor-isolated conformance of 'BoosterReference' to 'Equatable' cannot be used in nonisolated context; this is an error in the Swift 6 language mode [#IsolatedConformances]
+`- /Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocusTests/FrisFocusTests.swift:652:70: note: expanded code originates here
+650 |     func referencesAreDistinct() {
+651 |         let id = UUID()
+652 |         #expect(BoosterReference.task(id) != BoosterReference.manual)
+    |         `- note: in expansion of macro 'expect' here
+    +--- macro expansion #expect ---------------------------------------
+    |1 | Testing.__checkBinaryOperation(BoosterReference.task(id),{ $0 != $1() },BoosterReference.manual,expression: .__fromBinaryOperation(.__fromSyntaxNode("BoosterReference.task(id)"),"!=",.__fromSyntaxNode("BoosterReference.manual")),comments: [],isRequired: false,sourceLocation: Testing.SourceLocation.__here()).__expected()
+    |  |                                                               `- warning: main actor-isolated conformance of 'BoosterReference' to 'Equatable' cannot be used in nonisolated context; this is an error in the Swift 6 language mode [#IsolatedConformances]
+    +-------------------------------------------------------------------
+653 |         #expect(BoosterReference.category(.fitness) != BoosterReference.manual)
+654 |         #expect(BoosterReference.task(id) != BoosterReference.task(UUID()))
+
+macro expansion #expect:1:73: warning: main actor-isolated conformance of 'BoosterReference' to 'Equatable' cannot be used in nonisolated context; this is an error in the Swift 6 language mode [#IsolatedConformances]
+`- /Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocusTests/FrisFocusTests.swift:653:80: note: expanded code originates here
+651 |         let id = UUID()
+652 |         #expect(BoosterReference.task(id) != BoosterReference.manual)
+653 |         #expect(BoosterReference.category(.fitness) != BoosterReference.manual)
+    |         `- note: in expansion of macro 'expect' here
+    +--- macro expansion #expect ---------------------------------------
+    |1 | Testing.__checkBinaryOperation(BoosterReference.category(.fitness),{ $0 != $1() },BoosterReference.manual,expression: .__fromBinaryOperation(.__fromSyntaxNode("BoosterReference.category(.fitness)"),"!=",.__fromSyntaxNode("BoosterReference.manual")),comments: [],isRequired: false,sourceLocation: Testing.SourceLocation.__here()).__expected()
+    |  |                                                                         `- warning: main actor-isolated conformance of 'BoosterReference' to 'Equatable' cannot be used in nonisolated context; this is an error in the Swift 6 language mode [#IsolatedConformances]
+    +-------------------------------------------------------------------
+654 |         #expect(BoosterReference.task(id) != BoosterReference.task(UUID()))
+655 |         #expect(BoosterReference.category(.fitness) != BoosterReference.category(.learning))
+
+macro expansion #expect:1:63: warning: main actor-isolated conformance of 'BoosterReference' to 'Equatable' cannot be used in nonisolated context; this is an error in the Swift 6 language mode [#IsolatedConformances]
+`- /Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocusTests/FrisFocusTests.swift:654:76: note: expanded code originates here
+652 |         #expect(BoosterReference.task(id) != BoosterReference.manual)
+653 |         #expect(BoosterReference.category(.fitness) != BoosterReference.manual)
+654 |         #expect(BoosterReference.task(id) != BoosterReference.task(UUID()))
+    |         `- note: in expansion of macro 'expect' here
+    +--- macro expansion #expect ---------------------------------------
+    |1 | Testing.__checkBinaryOperation(BoosterReference.task(id),{ $0 != $1() },BoosterReference.task(UUID()),expression: .__fromBinaryOperation(.__fromSyntaxNode("BoosterReference.task(id)"),"!=",.__fromSyntaxNode("BoosterReference.task(UUID())")),comments: [],isRequired: false,sourceLocation: Testing.SourceLocation.__here()).__expected()
+    |  |                                                               `- warning: main actor-isolated conformance of 'BoosterReference' to 'Equatable' cannot be used in nonisolated context; this is an error in the Swift 6 language mode [#IsolatedConformances]
+    +-------------------------------------------------------------------
+655 |         #expect(BoosterReference.category(.fitness) != BoosterReference.category(.learning))
+656 |     }
+
+macro expansion #expect:1:73: warning: main actor-isolated conformance of 'BoosterReference' to 'Equatable' cannot be used in nonisolated context; this is an error in the Swift 6 language mode [#IsolatedConformances]
+`- /Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocusTests/FrisFocusTests.swift:655:93: note: expanded code originates here
+653 |         #expect(BoosterReference.category(.fitness) != BoosterReference.manual)
+654 |         #expect(BoosterReference.task(id) != BoosterReference.task(UUID()))
+655 |         #expect(BoosterReference.category(.fitness) != BoosterReference.category(.learning))
+    |         `- note: in expansion of macro 'expect' here
+    +--- macro expansion #expect ---------------------------------------
+    |1 | Testing.__checkBinaryOperation(BoosterReference.category(.fitness),{ $0 != $1() },BoosterReference.category(.learning),expression: .__fromBinaryOperation(.__fromSyntaxNode("BoosterReference.category(.fitness)"),"!=",.__fromSyntaxNode("BoosterReference.category(.learning)")),comments: [],isRequired: false,sourceLocation: Testing.SourceLocation.__here()).__expected()
+    |  |                                                                         `- warning: main actor-isolated conformance of 'BoosterReference' to 'Equatable' cannot be used in nonisolated context; this is an error in the Swift 6 language mode [#IsolatedConformances]
+    +-------------------------------------------------------------------
+656 |     }
+657 | 
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocusTests/FrisFocusTests.swift:661:42: warning: main actor-isolated conformance of 'BoosterReference' to 'Encodable' cannot be used in nonisolated context; this is an error in the Swift 6 language mode [#IsolatedConformances]
+659 |     func referenceRoundTrips() throws {
+660 |         for reference in [BoosterReference.manual, .category(.people), .task(UUID())] {
+661 |             let data = try JSONEncoder().encode(reference)
+    |                                          `- warning: main actor-isolated conformance of 'BoosterReference' to 'Encodable' cannot be used in nonisolated context; this is an error in the Swift 6 language mode [#IsolatedConformances]
+662 |             #expect(try JSONDecoder().decode(BoosterReference.self, from: data) == reference)
+663 |         }
+
+macro expansion #expect:1:82: warning: main actor-isolated conformance of 'BoosterReference' to 'Equatable' cannot be used in nonisolated context; this is an error in the Swift 6 language mode [#IsolatedConformances]
+`- /Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocusTests/FrisFocusTests.swift:662:94: note: expanded code originates here
+660 |         for reference in [BoosterReference.manual, .category(.people), .task(UUID())] {
+661 |             let data = try JSONEncoder().encode(reference)
+662 |             #expect(try JSONDecoder().decode(BoosterReference.self, from: data) == reference)
+    |             `- note: in expansion of macro 'expect' here
+    +--- macro expansion #expect ---------------------------------------
+    |1 | Testing.__checkValue(try JSONDecoder().decode(BoosterReference.self, from: data) == reference,expression: .__fromSyntaxNode("try JSONDecoder().decode(BoosterReference.self, from: data) == reference"),comments: [],isRequired: false,sourceLocation: Testing.SourceLocation.__here()).__expected()
+    |  |                                                                                  `- warning: main actor-isolated conformance of 'BoosterReference' to 'Equatable' cannot be used in nonisolated context; this is an error in the Swift 6 language mode [#IsolatedConformances]
+    +-------------------------------------------------------------------
+663 |         }
+664 |     }
+
+macro expansion #expect:1:40: warning: main actor-isolated conformance of 'BoosterReference' to 'Decodable' cannot be used in nonisolated context; this is an error in the Swift 6 language mode [#IsolatedConformances]
+`- /Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocusTests/FrisFocusTests.swift:662:94: note: expanded code originates here
+660 |         for reference in [BoosterReference.manual, .category(.people), .task(UUID())] {
+661 |             let data = try JSONEncoder().encode(reference)
+662 |             #expect(try JSONDecoder().decode(BoosterReference.self, from: data) == reference)
+    |             `- note: in expansion of macro 'expect' here
+    +--- macro expansion #expect ---------------------------------------
+    |1 | Testing.__checkValue(try JSONDecoder().decode(BoosterReference.self, from: data) == reference,expression: .__fromSyntaxNode("try JSONDecoder().decode(BoosterReference.self, from: data) == reference"),comments: [],isRequired: false,sourceLocation: Testing.SourceLocation.__here()).__expected()
+    |  |                                        `- warning: main actor-isolated conformance of 'BoosterReference' to 'Decodable' cannot be used in nonisolated context; this is an error in the Swift 6 language mode [#IsolatedConformances]
+    +-------------------------------------------------------------------
+663 |         }
+664 |     }
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocusTests/HarnessTests.swift:90:31: warning: main actor-isolated property 'requests' can not be referenced from a nonisolated autoclosure
+88 |         let rows: [P] = try await supabase.from("profiles").select("id, name").in("id", values: ["b"]).execute().value
+89 |         XCTAssertEqual(rows.map(\.name), ["Ben"])
+90 |         XCTAssertTrue(backend.requests.contains { $0.path == "/rest/v1/profiles" })
+   |                               `- warning: main actor-isolated property 'requests' can not be referenced from a nonisolated autoclosure
+91 |     }
+92 | }
+
+FrisFocus.StubBackend.requests:2:25: note: property declared here
+1 | class StubBackend {
+2 | @MainActor internal var requests: [FrisFocus.StubRequestRecord] { get }}
+  |                         `- note: property declared here
+3 | 
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocusTests/HarnessTests.swift:90:54: warning: main actor-isolated property 'path' can not be referenced from a nonisolated context
+88 |         let rows: [P] = try await supabase.from("profiles").select("id, name").in("id", values: ["b"]).execute().value
+89 |         XCTAssertEqual(rows.map(\.name), ["Ben"])
+90 |         XCTAssertTrue(backend.requests.contains { $0.path == "/rest/v1/profiles" })
+   |                                                      `- warning: main actor-isolated property 'path' can not be referenced from a nonisolated context
+91 |     }
+92 | }
+
+FrisFocus.StubRequestRecord.path:2:25: note: property declared here
+1 | struct StubRequestRecord {
+2 | @MainActor internal let path: String}
+  |                         `- note: property declared here
+3 | 
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocusTests/HarnessTests.swift:82:35: warning: main actor-isolated class property 'shared' cannot be accessed from outside of the actor; this is an error in the Swift 6 language mode
+80 |     /// A Supabase query is answered by the stub, with PostgREST filters applied.
+81 |     func testSupabaseQueriesHitTheStub() async throws {
+82 |         let backend = StubBackend.shared
+   |                                   `- warning: main actor-isolated class property 'shared' cannot be accessed from outside of the actor; this is an error in the Swift 6 language mode
+83 |         backend.setRows("profiles", [
+84 |             ["id": "a", "name": "Ana", "username": "ana"],
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocusTests/HarnessTests.swift:83:17: warning: main actor-isolated instance method 'setRows' cannot be called from outside of the actor; this is an error in the Swift 6 language mode
+81 |     func testSupabaseQueriesHitTheStub() async throws {
+82 |         let backend = StubBackend.shared
+83 |         backend.setRows("profiles", [
+   |                 `- warning: main actor-isolated instance method 'setRows' cannot be called from outside of the actor; this is an error in the Swift 6 language mode
+84 |             ["id": "a", "name": "Ana", "username": "ana"],
+85 |             ["id": "b", "name": "Ben", "username": "ben"],
+
+[#IsolatedConformances]: <https://docs.swift.org/compiler/documentation/diagnostics/isolated-conformances>
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocusTests/RolloverTests.swift:179:21: warning: 'expectation' mutated after capture by sendable closure
+158 | 
+159 |         var reports: [DayRolloverReport] = []
+160 |         var expectation = XCTestExpectation(description: "rollover at midnight")
+    |             `- note: variable defined here
+161 |         watcher.start(store: store) { report in
+    |                                     `- note: variable captured by sendable closure
+162 |             reports.append(report)
+163 |             expectation.fulfill()
+    |             `- note: capturing use
+164 |         }
+165 | 
+    :
+177 | 
+178 |         // A second day-change notice for the same day (time zone, DST) does nothing.
+179 |         expectation = XCTestExpectation(description: "no second rollover")
+    |                     `- warning: 'expectation' mutated after capture by sendable closure
+180 |         expectation.isInverted = true
+181 |         center.post(name: .NSCalendarDayChanged, object: nil)
+Testing started
+passed: FrisFocusUITests/NavigationUITests/testShakeToUndo
+
+2026-12-21 19:49:36.699 xcodebuild[86917:1198843] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-21 19:49:36.699 xcodebuild[86917:1198843] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-21 19:50:03.441 xcodebuild[86917:1198843] [MT] IDETestOperationsObserverDebug: 65.452 elapsed -- Testing started completed.
+2026-12-21 19:50:03.441 xcodebuild[86917:1198843] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-21 19:50:03.441 xcodebuild[86917:1198843] [MT] IDETestOperationsObserverDebug: 65.452 sec, +65.452 sec -- end
+

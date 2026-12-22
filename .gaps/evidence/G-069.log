@@ -1,0 +1,23 @@
+# finish-gaps evidence
+gap: G-069
+command: bash scripts/verify/ios.sh G-069 FrisFocusUITests/NavigationUITests/testHelpCards
+command_sha256: ed309ee612163facd582ba53b8c7adccbb2e2a0b3523c99ec1dc31e29b39a824
+commit: a3fe600b8cc428eee1e75dd731fb7625b1c72366
+tree: f7d38afea8637526f4be5360ccc6934b1c32390e
+started: 2026-12-22T00:55:25+00:00
+finished: 2026-12-22T00:58:01+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/G-069.xcresult
+
+Testing started
+passed: FrisFocusUITests/NavigationUITests/testHelpCards
+
+2026-12-21 19:56:21.015 xcodebuild[90333:1245854] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-21 19:56:21.016 xcodebuild[90333:1245854] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-21 19:57:55.122 xcodebuild[90333:1245854] [MT] IDETestOperationsObserverDebug: 136.298 elapsed -- Testing started completed.
+2026-12-21 19:57:55.122 xcodebuild[90333:1245854] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-21 19:57:55.122 xcodebuild[90333:1245854] [MT] IDETestOperationsObserverDebug: 136.298 sec, +136.298 sec -- end
+
