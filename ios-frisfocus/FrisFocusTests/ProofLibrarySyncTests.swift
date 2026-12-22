@@ -28,6 +28,7 @@ final class ProofLibrarySyncTests: StubTestCase {
     func testMediaWaitsForUnmetered() async throws {
         signIn()
         let store = Store()
+        store.appMode = .clean
         store.proofLibrary = []
         UserDefaults.standard.removeObject(forKey: "proofLibrarySync.pendingRows")
         UserDefaults.standard.removeObject(forKey: "proofLibrarySync.pendingMedia")

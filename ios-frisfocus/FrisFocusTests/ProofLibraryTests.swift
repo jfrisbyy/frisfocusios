@@ -22,6 +22,7 @@ final class ProofLibraryTests: StubTestCase {
             UserDefaults.standard.removeObject(forKey: key)
         }
         let store = Store()
+        store.appMode = .clean
         store.proofLibrary = []
         store.directShares = []
         store.storyPosts = []
