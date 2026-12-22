@@ -574,3 +574,8 @@ Do not stop. Break it into gaps (`python3 .gaps/bin/gaps.py add --requirement RE
 - 2026-12-22T21:32:13+00:00 REQ-148 passed at 2302d5214b (Milestone-ending season completes)
 - 2026-12-22T21:34:34+00:00 G-223 passed at 2302d5214b (Date-ending season completes)
 - 2026-12-22T21:37:03+00:00 REQ-149 passed at 2302d5214b (Date-ending season completes)
+- 2026-12-22T21:38:57+00:00 G-058 REGRESSED on re-verify; flipped to todo
+- 2026-12-22T21:39:20+00:00 G-224 passed at d6f4dc723f (Past seasons)
+- 2026-12-22T21:40:53+00:00 REQ-150 passed at d6f4dc723f (Past seasons)
+- 2026-12-22T21:42:22+00:00 G-225 passed at d6f4dc723f (Season invitation card)
+- 2026-12-22T21:43:44+00:00 REQ-151 passed at d6f4dc723f (Season invitation card)

@@ -1,0 +1,21 @@
+# finish-gaps evidence
+gap: REQ-151
+command: bash scripts/verify/ios.sh REQ-151 FrisFocusTests/SeasonInvitationTests/testRules
+command_sha256: 2bd52d39d3e9c800aeb738d9c6d52e2bed6378e134813bdc16f0994da4668f9d
+commit: d6f4dc723f2c113f717f5a5394057f9b6b860c28
+tree: ea4a6b012bf85544b6dbf813506b7805b272d0fc
+started: 2026-12-22T21:42:22+00:00
+finished: 2026-12-22T21:43:44+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/REQ-151.xcresult
+
+Testing started
+passed: FrisFocusTests/SeasonInvitationTests/testRules
+
+2026-12-22 16:43:40.631 xcodebuild[84304:7470048] [MT] IDETestOperationsObserverDebug: 53.814 elapsed -- Testing started completed.
+2026-12-22 16:43:40.631 xcodebuild[84304:7470048] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 16:43:40.631 xcodebuild[84304:7470048] [MT] IDETestOperationsObserverDebug: 53.814 sec, +53.814 sec -- end
+

@@ -3366,6 +3366,36 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-223.log",
       "requirement": "REQ-149"
+    },
+    {
+      "id": "G-224",
+      "title": "Past seasons",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN an archived season WHEN 'Make this my season again' is confirmed THEN the current one is archived and the old one restored in full; summary-only seasons say they can't be reopened"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-224 FrisFocusTests/SeasonArchiveTests/testRestore FrisFocusTests/SeasonArchiveTests/testSummaryOnly",
+      "owner": "agent",
+      "priority": 224,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-224.log",
+      "requirement": "REQ-150"
+    },
+    {
+      "id": "G-225",
+      "title": "Season invitation card",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a provisional season with a qualifying observation WHEN Home shows THEN the card appears; 'Not now' quiets that observation for good; the card retires after 3 dismissals or 30 days"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-225 FrisFocusTests/SeasonInvitationTests/testRules",
+      "owner": "agent",
+      "priority": 225,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-225.log",
+      "requirement": "REQ-151"
     }
   ],
   "vision_sources": [
@@ -5478,9 +5508,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-150 FrisFocusTests/SeasonArchiveTests/testRestore FrisFocusTests/SeasonArchiveTests/testSummaryOnly",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-150.log"
     },
     {
       "id": "REQ-151",
@@ -5492,9 +5522,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-151 FrisFocusTests/SeasonInvitationTests/testRules",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-151.log"
     },
     {
       "id": "REQ-152",
