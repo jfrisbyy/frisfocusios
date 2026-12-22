@@ -82,6 +82,28 @@ extension Store {
         }
     }
 
+    // MARK: - Reprice bounds
+
+    /// The editor's ranges: a task is worth 1–100, a milestone 5–500.
+    static let taskValueRange = 1...100
+    static let milestoneValueRange = 5...500
+    /// One reprice moves the value by at most this share of its current value.
+    static let repriceMaxSwing = 0.5
+
+    /// A proposed value held to the editor range and to within ±50% of
+    /// the current value (always at least one point of movement), the
+    /// same rule `task-tune` applies before it proposes. Nil when no
+    /// value in range is reachable.
+    static func boundedReprice(_ proposed: Int, current: Int, range: ClosedRange<Int>) -> Int? {
+        let clamped = min(range.upperBound, max(range.lowerBound, proposed))
+        guard current > 0 else { return clamped }
+        let swing = max(1, Int((Double(current) * repriceMaxSwing).rounded(.down)))
+        let lo = max(range.lowerBound, current - swing)
+        let hi = min(range.upperBound, current + swing)
+        guard lo <= hi else { return nil }
+        return min(hi, max(lo, clamped))
+    }
+
     // MARK: - Applying
 
     /// Apply one accepted proposal to a task. Returns the past-tense
@@ -113,7 +135,8 @@ extension Store {
             return "Shrunk to about \(estMinutes) minutes."
 
         case .reprice(let value):
-            tasks[idx].pointValue = max(1, min(10, value))
+            guard let bounded = Self.boundedReprice(value, current: tasks[idx].pointValue, range: Self.taskValueRange) else { return nil }
+            tasks[idx].pointValue = bounded
             recalibrateDailyGoalIfProvisional()
             persistAll()
             return "Now worth \(tasks[idx].pointValue) points."
@@ -150,7 +173,8 @@ extension Store {
             return "Added the step: \(title)."
 
         case .reprice(let value):
-            milestone.pointValue = max(5, min(500, value))
+            guard let bounded = Self.boundedReprice(value, current: milestone.pointValue, range: Self.milestoneValueRange) else { return nil }
+            milestone.pointValue = bounded
             updateMilestone(milestone)
             return "Now worth \(milestone.pointValue) points."
 
