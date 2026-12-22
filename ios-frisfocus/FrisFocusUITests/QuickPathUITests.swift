@@ -167,4 +167,32 @@ final class QuickPathUITests: XCTestCase {
         XCTAssertNil(probe.task("Real meals"))
         XCTAssertNil(probe.task("Water"))
     }
+
+    // MARK: REQ-030
+
+    @MainActor
+    func testSkipNameGivesSeasonOne() throws {
+        let app = launch()
+        app.openQuickPath()
+        app.pickDirection("Home & Order")
+        app.continueFromPick()
+        app.place("Make the bed", in: "floor")
+        app.nextBoardPage()
+        app.addMilestone("Clear the garage")
+        app.leaveCapstone()
+        app.acceptTarget()
+
+        // Something typed and a different ending chosen, then Skip.
+        app.nameSeason("Half a name")
+        app.element("seasonEnd.milestones").waitToAppear().tap()
+        app.buttons["Skip"].firstMatch.tap()
+        app.anyElement(containing: "Bring your people").waitToAppear(10)
+        app.notNowToHome()
+
+        let probe = ProbeSnapshot(app.probe())
+        XCTAssertEqual(probe.seasonName, "Season One")
+        XCTAssertEqual(probe.endMode, "openEnded", "a skipped name is an open-ended season")
+        XCTAssertTrue(probe.endDate == nil, "an open-ended season has no end date")
+        XCTAssertEqual(probe.taskTitles, ["Make the bed"])
+    }
 }
