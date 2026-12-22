@@ -2299,6 +2299,36 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-152.log",
       "requirement": "REQ-097"
+    },
+    {
+      "id": "G-153",
+      "title": "Task Tune reprice range",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a reprice proposal WHEN applied THEN the value stays within 1–100 and moves at most ±50% of the current value, enforced both by task-tune and the app"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-153 FrisFocusTests/TaskTuneTests/testRepriceBounds && bash scripts/verify/deno.sh task-tune 'reprice'",
+      "owner": "agent",
+      "priority": 153,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-153.log",
+      "requirement": "REQ-100"
+    },
+    {
+      "id": "G-154",
+      "title": "Task Tune errors show inline",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN the service fails WHEN the person sends a message THEN the error shows inline and the message can be resent"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-154 FrisFocusUITests/TaskTuneUITests/testErrorInline",
+      "owner": "agent",
+      "priority": 154,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-154.log",
+      "requirement": "REQ-102"
     }
   ],
   "vision_sources": [
@@ -3710,9 +3740,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-100 FrisFocusTests/TaskTuneTests/testRepriceBounds && bash scripts/verify/deno.sh task-tune 'reprice'",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-100.log"
     },
     {
       "id": "REQ-101",
@@ -3738,9 +3768,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-102 FrisFocusUITests/TaskTuneUITests/testErrorInline",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-102.log"
     },
     {
       "id": "REQ-103",

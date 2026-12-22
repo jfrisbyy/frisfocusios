@@ -1,0 +1,23 @@
+# finish-gaps evidence
+gap: G-154
+command: bash scripts/verify/ios.sh G-154 FrisFocusUITests/TaskTuneUITests/testErrorInline
+command_sha256: dc5971a8756b61abe9cd55c98ddfdd99b5e704027de60ee8ea5fb43e30751337
+commit: bfab1ac38362934c00ad2046d2e5cbf49aa3d9a4
+tree: 9bd61f9d1c5034e64968c1126a9aabbac87e61b1
+started: 2026-12-22T11:12:13+00:00
+finished: 2026-12-22T11:14:01+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/G-154.xcresult
+
+Testing started
+passed: FrisFocusUITests/TaskTuneUITests/testErrorInline
+
+2026-12-22 06:13:26.426 xcodebuild[45373:3529611] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-22 06:13:26.426 xcodebuild[45373:3529611] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-22 06:13:57.234 xcodebuild[45373:3529611] [MT] IDETestOperationsObserverDebug: 82.932 elapsed -- Testing started completed.
+2026-12-22 06:13:57.234 xcodebuild[45373:3529611] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 06:13:57.234 xcodebuild[45373:3529611] [MT] IDETestOperationsObserverDebug: 82.932 sec, +82.932 sec -- end
+

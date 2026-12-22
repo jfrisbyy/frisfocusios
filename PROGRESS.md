@@ -310,3 +310,7 @@ Do not stop. Break it into gaps (`python3 .gaps/bin/gaps.py add --requirement RE
 - 2026-12-22T10:57:35+00:00 REQ-096 passed at 894c67d102 (Today's Read: once a day, think again sparingly)
 - 2026-12-22T11:01:17+00:00 G-152 passed at 894c67d102 (Today's Read states)
 - 2026-12-22T11:09:27+00:00 REQ-097 passed at 894c67d102 (Today's Read states)
+- 2026-12-22T11:11:06+00:00 G-153 passed at bfab1ac383 (Task Tune reprice range)
+- 2026-12-22T11:12:12+00:00 REQ-100 passed at bfab1ac383 (Task Tune reprice range)
+- 2026-12-22T11:14:01+00:00 G-154 passed at bfab1ac383 (Task Tune errors show inline)
+- 2026-12-22T11:15:43+00:00 REQ-102 passed at bfab1ac383 (Task Tune errors show inline)

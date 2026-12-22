@@ -1,0 +1,26 @@
+# finish-gaps evidence
+gap: G-153
+command: bash scripts/verify/ios.sh G-153 FrisFocusTests/TaskTuneTests/testRepriceBounds && bash scripts/verify/deno.sh task-tune 'reprice'
+command_sha256: 039467c238ed12edd537fc73ba30521489cf8c97d3c1d8fb76a082015b758721
+commit: bfab1ac38362934c00ad2046d2e5cbf49aa3d9a4
+tree: 9bd61f9d1c5034e64968c1126a9aabbac87e61b1
+started: 2026-12-22T11:09:51+00:00
+finished: 2026-12-22T11:11:06+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/G-153.xcresult
+
+Testing started
+passed: FrisFocusTests/TaskTuneTests/testRepriceBounds
+running 2 tests from ./backend/functions/task-tune/sanitize_test.ts
+sanitizeChange: task reprice is 1-100 and within +-50% of the current value ... ok (1ms)
+sanitizeChange: milestone reprice clamps to +-50% within 5-500 ... ok (308µs)
+
+ok | 2 passed | 0 failed | 12 filtered out (319ms)
+
+2026-12-22 06:11:01.600 xcodebuild[41823:3511676] [MT] IDETestOperationsObserverDebug: 49.067 elapsed -- Testing started completed.
+2026-12-22 06:11:01.600 xcodebuild[41823:3511676] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 06:11:01.600 xcodebuild[41823:3511676] [MT] IDETestOperationsObserverDebug: 49.067 sec, +49.067 sec -- end
+
