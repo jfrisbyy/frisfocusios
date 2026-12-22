@@ -14,42 +14,22 @@
 import Foundation
 import WidgetKit
 
-/// The wire payload shared with the widget extension. The extension
-/// keeps its own identical copy of this struct (targets don't share
-/// files) — keep the coding keys in lockstep.
-nonisolated struct WidgetSnapshot: Codable, Equatable, Sendable {
-    /// Local calendar day this snapshot describes ("yyyy-MM-dd") — the
-    /// widget treats a stale key as "a new day is waiting".
-    var dayKey: String
-    var doneCount: Int
-    var totalCount: Int
-    /// Today's sun ratio (points ÷ daily goal), clamped 0...1 — the
-    /// same number that drives the home sun.
-    var sunRatio: Double
-    var seasonName: String
-    var nextTitle: String?
-    var nextDetail: String?
-    var updatedAt: Date
-}
-
 enum WidgetBridge {
-    static let appGroupId = "group.com.frisfocus.app"
-    static let snapshotKey = "widgetSnapshot.v1"
-    static let widgetKind = "FrisFocusSunWidget"
-
-    private nonisolated static let dayFormatter: DateFormatter = {
-        let f = DateFormatter()
-        f.locale = Locale(identifier: "en_US_POSIX")
-        f.dateFormat = "yyyy-MM-dd"
-        return f
-    }()
+    static let appGroupId = SunWidgetShared.appGroupId
+    static let snapshotKey = SunWidgetShared.snapshotKey
+    static let widgetKind = SunWidgetShared.widgetKind
 
     /// Publish the current plan state to the widget. Cheap: encodes,
     /// compares against the stored copy, and only writes + reloads on a
     /// real change.
-    static func publish(from store: Store) {
-        guard let defaults = UserDefaults(suiteName: appGroupId) else { return }
-        var snapshot = makeSnapshot(from: store)
+    static func publish(
+        from store: Store,
+        defaults: UserDefaults? = UserDefaults(suiteName: appGroupId),
+        now: Date = Date(),
+        reload: () -> Void = { WidgetCenter.shared.reloadTimelines(ofKind: widgetKind) }
+    ) {
+        guard let defaults else { return }
+        var snapshot = makeSnapshot(from: store, now: now)
 
         // Content-compare with the stored snapshot, ignoring the
         // volatile timestamp.
@@ -61,14 +41,14 @@ enum WidgetBridge {
             if previous == current { return }
         }
 
-        snapshot.updatedAt = Date()
+        snapshot.updatedAt = now
         guard let encoded = try? JSONEncoder().encode(snapshot) else { return }
         defaults.set(encoded, forKey: snapshotKey)
-        WidgetCenter.shared.reloadTimelines(ofKind: widgetKind)
+        reload()
     }
 
-    private static func makeSnapshot(from store: Store) -> WidgetSnapshot {
-        let dayKey = dayFormatter.string(from: Date())
+    static func makeSnapshot(from store: Store, now: Date = Date()) -> WidgetSnapshot {
+        let dayKey = SunWidgetShared.dayKey(for: now)
 
         // Demo / uninitialized installs publish an empty snapshot so the
         // widget shows its calm placeholder, never sample data.
@@ -81,7 +61,7 @@ enum WidgetBridge {
                 seasonName: "",
                 nextTitle: nil,
                 nextDetail: nil,
-                updatedAt: Date()
+                updatedAt: now
             )
         }
 
@@ -92,14 +72,13 @@ enum WidgetBridge {
         // The next thing to do: soonest unfinished timed task whose
         // window hasn't fully passed, else the first floating one.
         let cal = Calendar.current
-        let today = cal.startOfDay(for: Date())
+        let today = cal.startOfDay(for: now)
         let doneIds = Set(store.logEntries.compactMap { entry -> UUID? in
             guard entry.entryType == .completed,
                   cal.isDate(entry.date, inSameDayAs: today) else { return nil }
             return entry.taskId
         })
         let unfinished = store.tasksPinned(on: today).filter { !doneIds.contains($0.id) }
-        let now = Date()
         let timed = unfinished
             .filter { task in
                 guard let window = task.timeWindow else { return false }
@@ -125,7 +104,7 @@ enum WidgetBridge {
             seasonName: store.currentSeason.name,
             nextTitle: next?.title,
             nextDetail: nextDetail,
-            updatedAt: Date()
+            updatedAt: now
         )
     }
 }
