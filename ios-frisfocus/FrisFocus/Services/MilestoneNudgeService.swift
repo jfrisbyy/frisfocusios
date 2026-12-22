@@ -16,7 +16,20 @@ import Foundation
 import UserNotifications
 
 enum MilestoneNudgeService {
-    private static func identifier(for milestoneId: UUID) -> String {
+    /// Where nudges are kept — the system center in the app; a unit-test
+    /// host (no notification permission) swaps in a stand-in.
+    static var center: NotificationScheduling = UNUserNotificationCenter.current()
+
+    /// The refresh in flight. Refreshes run one after another so two
+    /// quick mutations can never interleave and leave a stale nudge.
+    private static var inFlight: Task<Void, Never>?
+
+    /// Waits until every requested refresh has been applied.
+    static func settled() async {
+        await inFlight?.value
+    }
+
+    static func identifier(for milestoneId: UUID) -> String {
         "milestone-nudge-\(milestoneId.uuidString)"
     }
 
@@ -33,10 +46,12 @@ enum MilestoneNudgeService {
     /// milestones. Completed milestones, past target dates, and deleted
     /// milestones all lose their pending nudge. Safe to call often.
     static func refresh(for season: Season) {
-        let center = UNUserNotificationCenter.current()
+        let center = self.center
         let validIds = Set(season.milestones.map { identifier(for: $0.id) })
+        let previous = inFlight
 
-        Task {
+        inFlight = Task {
+            await previous?.value
             // Drop nudges for milestones that no longer exist.
             let pending = await center.pendingNotificationRequests()
             let stale = pending
@@ -58,7 +73,7 @@ enum MilestoneNudgeService {
 
                 let content = UNMutableNotificationContent()
                 content.title = "Milestone day"
-                content.body = "“\(milestone.title)” is aimed at today — \(milestone.pointValue) pts when you land it."
+                content.body = "“\(milestone.title)” is aimed at today. Still in motion — land it when you're ready."
                 content.sound = .default
                 content.userInfo = [
                     "route": "milestone",
