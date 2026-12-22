@@ -3156,6 +3156,21 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-209.log",
       "requirement": "REQ-163"
+    },
+    {
+      "id": "G-210",
+      "title": "Friend hub",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a friend WHEN their profile opens THEN the day at the tier they chose, areas, shared circles and pacts, mutual friends, and Cheer / send proof / thread / propose pact / stories all work"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-210 FrisFocusUITests/FriendHubUITests/testHub",
+      "owner": "agent",
+      "priority": 210,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-210.log",
+      "requirement": "REQ-164"
     }
   ],
   "vision_sources": [
@@ -5465,9 +5480,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-164 FrisFocusUITests/FriendHubUITests/testHub",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-164.log"
     },
     {
       "id": "REQ-165",

@@ -2,10 +2,10 @@
 gap: G-074
 command: bash scripts/verify/ios.sh G-074 FrisFocusTests/SolarCalculatorTests/testKnownLocations FrisFocusTests/SolarCalculatorTests/testFallbackTimes
 command_sha256: e7f9773e56418d8a0ec7b510c2d881458a63837bcc375553c8fa1a0d908d031e
-commit: eb0445eb26e9ca767a8951ebb92be4dade39e879
-tree: b0dc86a589e82b28bb0098aa285ea07c530bf347
-started: 2026-12-22T16:53:52+00:00
-finished: 2026-12-22T16:54:46+00:00
+commit: ee3e5316a67ee67bca7e69865e74c517b9c51256
+tree: 9d123fca58fdaf851d4a6a277e250f3e2d3aa911
+started: 2026-12-22T18:27:58+00:00
+finished: 2026-12-22T18:28:56+00:00
 exit_code: 0
 timed_out: false
 --- output ---
@@ -16,7 +16,7 @@ Testing started
 passed: FrisFocusTests/SolarCalculatorTests/testKnownLocations
 passed: FrisFocusTests/SolarCalculatorTests/testFallbackTimes
 
-2026-12-22 11:54:42.442 xcodebuild[49638:5872210] [MT] IDETestOperationsObserverDebug: 34.223 elapsed -- Testing started completed.
-2026-12-22 11:54:42.442 xcodebuild[49638:5872210] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
-2026-12-22 11:54:42.442 xcodebuild[49638:5872210] [MT] IDETestOperationsObserverDebug: 34.223 sec, +34.223 sec -- end
+2026-12-22 13:28:51.620 xcodebuild[17015:6620299] [MT] IDETestOperationsObserverDebug: 45.839 elapsed -- Testing started completed.
+2026-12-22 13:28:51.620 xcodebuild[17015:6620299] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 13:28:51.620 xcodebuild[17015:6620299] [MT] IDETestOperationsObserverDebug: 45.839 sec, +45.839 sec -- end
 

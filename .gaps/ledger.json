@@ -2089,5 +2089,26 @@
     "requirement": "REQ-162",
     "title": "Discover queries work under the profiles lockdown",
     "verify_command": "bash scripts/verify/ios.sh G-208 FrisFocusTests/DiscoverServiceTests/testQueriesUseReadableColumnsOnly && ! grep -n '\"is_test\"' ios-frisfocus/FrisFocus/Services/DiscoverService.swift && bash scripts/verify/sql.sh backend/tests/sql/discover_queries.sql"
+  },
+  "G-209": {
+    "acceptance_criteria": [
+      "GIVEN incoming and sent requests WHEN accepted, declined or cancelled THEN friendships update on both sides and the Home banner shows on arrival and on acceptance",
+      "GIVEN two users WHEN a request is accepted, declined or cancelled THEN the database rows are correct for both and only the right party may perform each action"
+    ],
+    "id": "G-209",
+    "owner": "agent",
+    "requirement": "REQ-163",
+    "title": "Friend requests",
+    "verify_command": "bash scripts/verify/ios.sh G-209 FrisFocusUITests/FriendsUITests/testRequests && bash scripts/verify/sql.sh backend/tests/sql/friend_requests.sql"
+  },
+  "G-210": {
+    "acceptance_criteria": [
+      "GIVEN a friend WHEN their profile opens THEN the day at the tier they chose, areas, shared circles and pacts, mutual friends, and Cheer / send proof / thread / propose pact / stories all work"
+    ],
+    "id": "G-210",
+    "owner": "agent",
+    "requirement": "REQ-164",
+    "title": "Friend hub",
+    "verify_command": "bash scripts/verify/ios.sh G-210 FrisFocusUITests/FriendHubUITests/testHub"
   }
 }
