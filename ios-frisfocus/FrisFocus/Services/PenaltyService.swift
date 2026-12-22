@@ -102,15 +102,14 @@ extension Store {
             }
 
             let hasEntry = logEntries.contains(where: matches)
-            // Each pass owns exactly one condition. Mid-week a neglect
-            // floor may only let go, never bite; at week close only the
-            // neglect floor is judged, because an over-limit rule was
-            // already charged live inside that week and re-deciding it
-            // against a legacy entry the rule-id marker cannot claim
-            // would charge the same week twice.
-            let mayCharge = pass == .weekClose
-                ? rule.condition == .lessThan
-                : rule.condition == .moreThan
+            // Mid-week a neglect floor may only let go, never bite; an
+            // over-limit rule may charge the moment it is crossed. At week
+            // close every rule is judged: a limit crossed by entries the
+            // live pass never saw (an edit, a sync, a logged-for-yesterday)
+            // would otherwise go unjudged. A limit already charged live
+            // carries its rule id (or is the legacy primary entry), so
+            // `hasEntry` keeps it to one charge for the week.
+            let mayCharge = pass == .weekClose || rule.condition == .moreThan
             if breached && !hasEntry && mayCharge {
                 logEntries.append(
                     LogEntry(

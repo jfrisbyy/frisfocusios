@@ -58,19 +58,25 @@ extension Store {
     /// Capping to the top few is the view's job (it keeps the overflow for
     /// the "+N more" expander).
     var rankedNeedsYou: [NeedsYouItem] {
-        guard needsYouSectionVisible else { return [] }
+        rankNeedsYou(now: Date())
+    }
+
+    /// The ranked list as it stands at `now` (injected so the hours
+    /// window and drift ages can be read deterministically).
+    func rankNeedsYou(now: Date) -> [NeedsYouItem] {
+        guard !isViewingPast,
+              needsYouActiveHours.contains(Calendar.current.component(.hour, from: now)) else { return [] }
         // Going quiet when you're winning: nothing to push once the day's
         // target is met.
         guard !needsYouTargetHit else { return [] }
 
-        let now = Date()
         let bucket = needsYouTimeBucket(now: now)
         let hoursLeft = needsYouHoursLeft(now: now)
         var items: [NeedsYouItem] = []
 
         // 1. High-value open tasks pinned to today, not yet logged.
         let openTasks = tasks.filter {
-            $0.isPinnedToday
+            $0.isPinnedFor(now)
                 && $0.nominalValue >= reminderValueThreshold
                 && !hasLogEntryToday(forTaskId: $0.id)
         }

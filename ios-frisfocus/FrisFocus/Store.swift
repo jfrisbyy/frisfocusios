@@ -3434,6 +3434,15 @@ extension Store {
 
         let isFirstRollover = (lastRollover == nil)
 
+        // What was on yesterday's plan, read BEFORE the pin sweep below
+        // clears yesterday's today-pins and one-off pins. A skip penalty
+        // is for a pinned task left undone, never for a library task that
+        // simply wasn't planned that day.
+        let pinnedYesterday: Set<UUID> = {
+            guard let yesterday = cal.date(byAdding: .day, value: -1, to: today) else { return [] }
+            return Set(tasks.filter { $0.isPinnedFor(yesterday, today: yesterday) }.map(\.id))
+        }()
+
         // 1. Sweep stale pins. `.today` always clears; past-dated
         //    `.singleDate` pins are tidied to `.none` so they don't
         //    accumulate forever. Recurring schedules are left alone.
@@ -3479,8 +3488,10 @@ extension Store {
         if !isFirstRollover, let yesterday = cal.date(byAdding: .day, value: -1, to: today) {
             // Skip penalties apply to ANY task that opts into one (no
             // longer gated by the retired Must-Do tier).
-            for task in tasks {
-                guard let penalty = task.skipPenalty, penalty < 0 else { continue }
+            for task in tasks where pinnedYesterday.contains(task.id) {
+                guard let raw = task.skipPenalty, raw < 0 else { continue }
+                // A skip penalty is −1…−20, however it was stored.
+                let penalty = max(-20, raw)
 
                 let completedYesterday = logEntries.contains { entry in
                     entry.taskId == task.id

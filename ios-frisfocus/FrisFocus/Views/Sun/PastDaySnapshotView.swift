@@ -518,7 +518,8 @@ struct PastEntryRow: View {
         case .completed: return Theme.alertGreen
         case .boosterBonus, .trainBonus, .milestone, .milestoneStep: return Theme.alertGreen.opacity(0.85)
         case .skipped: return Theme.textPrimary.opacity(0.45)
-        case .penalty: return Theme.alertRed
+        // Witness, not judge: a charge reads as quietly as a skip.
+        case .penalty: return Theme.textPrimary.opacity(0.45)
         }
     }
 
