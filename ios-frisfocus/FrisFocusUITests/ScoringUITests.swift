@@ -43,19 +43,37 @@ final class ScoringUITests: XCTestCase {
         XCTAssertTrue(element.isHittable, "\(element) can be reached")
     }
 
-    /// Complete a plan row with a real swipe right.
+    /// Complete a plan row: a real swipe right, or, for a row the list
+    /// can't lift clear of the bottom pill (where a drag belongs to the
+    /// system), the row's own tap.
     private func complete(_ app: XCUIApplication, _ title: String) {
         let r = row(app, title)
         reveal(r, in: app)
-        let start = r.coordinate(withNormalizedOffset: CGVector(dx: 0.25, dy: 0.5))
-        start.press(forDuration: 0.05, thenDragTo: start.withOffset(CGVector(dx: 170, dy: 0)),
-                    withVelocity: .default, thenHoldForDuration: 0.05)
-        let done = XCTNSPredicateExpectation(predicate: NSPredicate(format: "label BEGINSWITH 'Mark '"), object: r)
-        XCTAssertEqual(XCTWaiter().wait(for: [done], timeout: 5), .completed, "\(title) completed")
+        Thread.sleep(forTimeInterval: 0.5)
+        let done = { () -> Bool in
+            let e = XCTNSPredicateExpectation(predicate: NSPredicate(format: "label BEGINSWITH 'Mark '"), object: r)
+            return XCTWaiter().wait(for: [e], timeout: 5) == .completed
+        }
+        if r.frame.maxY < app.frame.height * 0.7 {
+            let start = r.coordinate(withNormalizedOffset: CGVector(dx: 0.25, dy: 0.5))
+            start.press(forDuration: 0.05, thenDragTo: start.withOffset(CGVector(dx: 170, dy: 0)),
+                        withVelocity: .default, thenHoldForDuration: 0.05)
+        } else {
+            r.tap()
+        }
+        XCTAssertTrue(done(), "\(title) completed")
     }
 
     private func toast(_ app: XCUIApplication, _ id: String) -> XCUIElement {
         app.descendants(matching: .any)[id].firstMatch
+    }
+
+    /// The toast, matched together with the words it must carry: one
+    /// query, so a toast that leaves between two reads can't fail it.
+    private func toast(_ app: XCUIApplication, _ id: String, saying parts: [String]) -> XCUIElement {
+        let words = parts.map { NSPredicate(format: "label CONTAINS %@", $0) }
+        return app.descendants(matching: .any).matching(identifier: id)
+            .matching(NSCompoundPredicate(andPredicateWithSubpredicates: words)).firstMatch
     }
 
     private func probe(_ app: XCUIApplication) -> [String: Any] {
@@ -141,9 +159,8 @@ final class ScoringUITests: XCTestCase {
 
         // The second meets the threshold: the toast names the booster and its bonus.
         complete(app, "Run")
-        XCTAssertTrue(booster.waitForExistence(timeout: 3), "the booster award shows")
-        XCTAssertTrue(booster.label.contains("Strong week"), booster.label)
-        XCTAssertTrue(booster.label.contains("+12"), booster.label)
+        XCTAssertTrue(toast(app, "award.booster", saying: ["Strong week", "+12"]).waitForExistence(timeout: 3),
+                      "the booster award shows, naming the booster and its bonus")
         booster.waitToVanish(8)
 
         // A third completion in the same week pays nothing more and shows nothing.
@@ -155,9 +172,8 @@ final class ScoringUITests: XCTestCase {
         XCTAssertFalse(train.waitForExistence(timeout: 2))
         // …the last task step does, and the toast names the train.
         complete(app, "Stretch")
-        XCTAssertTrue(train.waitForExistence(timeout: 3), "the train award shows")
-        XCTAssertTrue(train.label.contains("Morning train"), train.label)
-        XCTAssertTrue(train.label.contains("+9"), train.label)
+        XCTAssertTrue(toast(app, "award.train", saying: ["Morning train", "+9"]).waitForExistence(timeout: 3),
+                      "the train award shows, naming the train and its bonus")
         train.waitToVanish(8)
 
         // 5 + 5 + 5 + 2 + 3, + 12 + 9.
@@ -231,7 +247,7 @@ final class ScoringUITests: XCTestCase {
         reveal(addStep, in: app)
         addStep.tap()
         app.navigationBars["Add a task"].waitToAppear()
-        let liftChoices = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Lift"))
+        let liftChoices = app.staticTexts.matching(NSPredicate(format: "label == %@", "Lift"))
         let liftChoice = (0..<liftChoices.count).map { liftChoices.element(boundBy: $0) }.last { $0.isHittable }
         XCTAssertNotNil(liftChoice, "Lift is offered as a step")
         liftChoice?.tap()
@@ -264,14 +280,10 @@ final class ScoringUITests: XCTestCase {
         // …and each scores by its rule.
         let start = todayScore(app)
         complete(app, "Swim")
-        let boosterToast = toast(app, "award.booster")
-        XCTAssertTrue(boosterToast.waitForExistence(timeout: 3))
-        XCTAssertTrue(boosterToast.label.contains("Swim club"), boosterToast.label)
+        XCTAssertTrue(toast(app, "award.booster", saying: ["Swim club"]).waitForExistence(timeout: 3))
         XCTAssertEqual(todayScore(app), start + 5 + 11, "Swim plus the once-a-week booster")
         complete(app, "Lift")
-        let trainToast = toast(app, "award.train")
-        XCTAssertTrue(trainToast.waitForExistence(timeout: 3))
-        XCTAssertTrue(trainToast.label.contains("Gym train"), trainToast.label)
+        XCTAssertTrue(toast(app, "award.train", saying: ["Gym train"]).waitForExistence(timeout: 3))
         // Lift + the train's 7 + "Strong week" (Swim and Lift are two fitness completions).
         XCTAssertEqual(todayScore(app), start + 5 + 11 + 5 + 7 + 12)
         let afterTasks = todayScore(app)
