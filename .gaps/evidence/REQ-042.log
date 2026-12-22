@@ -1,0 +1,23 @@
+# finish-gaps evidence
+gap: REQ-042
+command: bash scripts/verify/ios.sh REQ-042 FrisFocusUITests/NavigationUITests/testSideRail
+command_sha256: a2fd98a43c2df5857996355e59dd5b53cec417f63de22739a048d3646e0d7c9c
+commit: c957631e9855226b3f345181a03f5b9c56f70d7b
+tree: af743a7f2dcfd761f6a874fea0ab8d7d8d23edec
+started: 2026-12-22T00:35:12+00:00
+finished: 2026-12-22T00:36:37+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/REQ-042.xcresult
+
+Testing started
+passed: FrisFocusUITests/NavigationUITests/testSideRail
+
+2026-12-21 19:36:04.128 xcodebuild[82930:1137059] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-21 19:36:04.128 xcodebuild[82930:1137059] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-21 19:36:33.600 xcodebuild[82930:1137059] [MT] IDETestOperationsObserverDebug: 70.667 elapsed -- Testing started completed.
+2026-12-21 19:36:33.600 xcodebuild[82930:1137059] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-21 19:36:33.600 xcodebuild[82930:1137059] [MT] IDETestOperationsObserverDebug: 70.667 sec, +70.667 sec -- end
+

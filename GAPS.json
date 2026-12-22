@@ -929,6 +929,81 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-061.log",
       "requirement": "REQ-038"
+    },
+    {
+      "id": "G-062",
+      "title": "Leaving the demo wipes it",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN demo mode WHEN Exit is tapped and 'Leave the demo?' confirmed THEN all sample data is gone and onboarding resumes at the account step"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-062 FrisFocusUITests/DemoUITests/testExitDemoWipes",
+      "owner": "agent",
+      "priority": 62,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-062.log",
+      "requirement": "REQ-039"
+    },
+    {
+      "id": "G-063",
+      "title": "Demo never syncs, reminds or feeds the widget",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN demo mode WHEN data changes THEN no sync request is made, no plan reminder is scheduled, and the widget shows its placeholder"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-063 FrisFocusTests/DemoModeTests/testDemoIsLocalOnly",
+      "owner": "agent",
+      "priority": 63,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-063.log",
+      "requirement": "REQ-040"
+    },
+    {
+      "id": "G-064",
+      "title": "Bottom pill navigates and badges",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN Home WHEN the pill is used THEN Home scrolls to top, Friends opens the Friends page with an unread-DM badge, and the avatar opens the profile quick card with a dot for unseen requests; the pill hides while typing"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-064 FrisFocusUITests/NavigationUITests/testBottomPill",
+      "owner": "agent",
+      "priority": 64,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-064.log",
+      "requirement": "REQ-041"
+    },
+    {
+      "id": "G-065",
+      "title": "Home zones and the side rail",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN Home WHEN the side rail is tapped or dragged THEN the page jumps or scrubs between Sun, Work, Note and Milestones and the rail shows the current zone"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-065 FrisFocusUITests/NavigationUITests/testSideRail",
+      "owner": "agent",
+      "priority": 65,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-065.log",
+      "requirement": "REQ-042"
+    },
+    {
+      "id": "G-066",
+      "title": "Edge swipe opens the camera",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN Home or the Friends page WHEN the person swipes in from either edge THEN the proof camera opens; on a deep page the same swipe goes back"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-066 FrisFocusUITests/NavigationUITests/testEdgeSwipeCamera",
+      "owner": "agent",
+      "priority": 66,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-066.log",
+      "requirement": "REQ-043"
     }
   ],
   "vision_sources": [
@@ -1482,9 +1557,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-039 FrisFocusUITests/DemoUITests/testExitDemoWipes",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-039.log"
     },
     {
       "id": "REQ-040",
@@ -1496,9 +1571,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-040 FrisFocusTests/DemoModeTests/testDemoIsLocalOnly",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-040.log"
     },
     {
       "id": "REQ-041",
@@ -1510,9 +1585,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-041 FrisFocusUITests/NavigationUITests/testBottomPill",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-041.log"
     },
     {
       "id": "REQ-042",
@@ -1524,9 +1599,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-042 FrisFocusUITests/NavigationUITests/testSideRail",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-042.log"
     },
     {
       "id": "REQ-043",
@@ -1538,9 +1613,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-043 FrisFocusUITests/NavigationUITests/testEdgeSwipeCamera",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-043.log"
     },
     {
       "id": "REQ-044",
