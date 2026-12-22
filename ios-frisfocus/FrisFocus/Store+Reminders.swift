@@ -48,6 +48,19 @@ nonisolated struct PlanReminderPrefs: Codable, Equatable, Sendable {
     }
 }
 
+/// Where plan reminders are scheduled, and how the OS permission is
+/// read. The system center and settings in the app; a unit-test host
+/// (no permission, no pending queue) swaps in stand-ins.
+@MainActor
+enum PlanReminders {
+    static var center: NotificationScheduling = UNUserNotificationCenter.current()
+    static var authorization: () async -> UNAuthorizationStatus = {
+        await UNUserNotificationCenter.current().notificationSettings().authorizationStatus
+    }
+    /// Plan's share of the app's 64 pending notifications.
+    static let maxScheduled = 24
+}
+
 /// Debounce handle for reminder rebuilds — a burst of check-offs costs
 /// one reschedule. File-scope because extensions can't add storage.
 private var planReminderRefreshTask: Task<Void, Never>?
@@ -85,8 +98,8 @@ extension Store {
     /// Rebuild every pending plan reminder from the current state.
     /// Clears first, so demo mode / sign-out / an emptied plan always
     /// converge on "no reminders".
-    func reschedulePlanReminders() async {
-        let center = UNUserNotificationCenter.current()
+    func reschedulePlanReminders(now: Date = Date()) async {
+        let center = PlanReminders.center
 
         // Sweep everything we own (identifiers are namespaced "plan-").
         let pending = await center.pendingNotificationRequests()
@@ -98,13 +111,12 @@ extension Store {
         // Only a real (non-demo, initialized) install gets reminders.
         guard appMode == .clean else { return }
 
-        let settings = await center.notificationSettings()
-        guard settings.authorizationStatus == .authorized
-            || settings.authorizationStatus == .provisional else { return }
+        let status = await PlanReminders.authorization()
+        guard status == .authorized || status == .provisional else { return }
 
         let cal = Calendar.current
-        for reminder in plannedPlanReminders(now: Date()) {
-            schedule(
+        for reminder in plannedPlanReminders(now: now) {
+            await schedule(
                 center: center,
                 id: reminder.id,
                 title: reminder.title,
@@ -113,6 +125,7 @@ extension Store {
                 cal: cal
             )
         }
+        await NotificationBudget.trim(center)
     }
 
     /// Every plan reminder the current state calls for, today and
@@ -216,7 +229,8 @@ extension Store {
                 }
             }
         }
-        return planned
+        // Plan's share of the shared 64: the soonest 24 win.
+        return Array(planned.sorted { $0.fireDate < $1.fireDate }.prefix(PlanReminders.maxScheduled))
     }
 
     // MARK: Helpers
@@ -238,13 +252,13 @@ extension Store {
     }
 
     private func schedule(
-        center: UNUserNotificationCenter,
+        center: NotificationScheduling,
         id: String,
         title: String,
         body: String,
         fireDate: Date,
         cal: Calendar
-    ) {
+    ) async {
         let content = UNMutableNotificationContent()
         content.title = title
         content.body = body
@@ -254,8 +268,8 @@ extension Store {
         let components = cal.dateComponents([.year, .month, .day, .hour, .minute], from: fireDate)
         let trigger = UNCalendarNotificationTrigger(dateMatching: components, repeats: false)
         let request = UNNotificationRequest(identifier: id, content: content, trigger: trigger)
-        center.add(request) { error in
-            if let error { Log.reminders.error("schedule failed for \(id): \(error)") }
+        do { try await center.add(request) } catch {
+            Log.reminders.error("schedule failed for \(id): \(error)")
         }
     }
 }

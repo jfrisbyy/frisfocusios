@@ -25,6 +25,12 @@ import UIKit
 /// note ids rather than display names: "show me every proof for this
 /// milestone" is a question the old name-matching library could not
 /// answer, and renaming a task silently orphaned its proofs.
+enum ProofLibraryCopy {
+    /// What the confirm says: the library copy goes; what was sent stays.
+    static let deleteConfirmMessage =
+        "This removes only your library copy. Proofs you already sent stay with the people who got them."
+}
+
 enum ProofLibraryFilter: Identifiable, Equatable {
     case all
     /// Never went anywhere — the clearest reading of "just for me".
@@ -325,6 +331,7 @@ struct ProofLibraryView: View {
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(selected ? [.isSelected] : [])
+        .accessibilityIdentifier("proof.filter.\(label)")
     }
 
     private var noMatchesState: some View {
@@ -444,7 +451,7 @@ struct ProofLibraryView: View {
             }
             Button("Cancel", role: .cancel) { pendingDelete = nil }
         } message: {
-            Text("Pins and posts made from it are not affected.")
+            Text(ProofLibraryCopy.deleteConfirmMessage)
         }
     }
 
@@ -501,6 +508,7 @@ struct ProofLibraryView: View {
             }
         }
         .accessibilityLabel("Proof from \(shortDate(item.createdAt))")
+        .accessibilityIdentifier("proof.tile")
     }
 
     /// Quiet marker while archive media this device doesn't have yet is

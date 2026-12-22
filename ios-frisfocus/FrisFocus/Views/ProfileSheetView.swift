@@ -23,6 +23,7 @@ struct ProfileSheetView: View {
     @Environment(ProofLibrarySyncService.self) private var proofLibrarySync
     @Environment(SocialSyncService.self) private var socialSync
     @Environment(WalkthroughManager.self) private var walkthrough
+    @Environment(NotificationManager.self) private var notifications
 
     /// Presents the real Proofs inbox over the hub (a self-contained
     /// surface with its own header), reached from the "Proofs" row.
@@ -32,7 +33,8 @@ struct ProfileSheetView: View {
 
     private var lifecycleServices: AccountLifecycle.Services {
         .init(auth: auth, store: store, seasonSync: seasonSync, notesSync: notesSync,
-              proofLibrarySync: proofLibrarySync, socialSync: socialSync, walkthrough: walkthrough)
+              proofLibrarySync: proofLibrarySync, socialSync: socialSync, walkthrough: walkthrough,
+              notifications: notifications)
     }
     @State private var isDeleting: Bool = false
 

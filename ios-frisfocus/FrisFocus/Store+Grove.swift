@@ -274,5 +274,6 @@ extension Store {
                 Log.socialSync.error("grove reminder not armed: \(error)")
             }
         }
+        await NotificationBudget.trim(center)
     }
 }
