@@ -593,3 +593,7 @@ Do not stop. Break it into gaps (`python3 .gaps/bin/gaps.py add --requirement RE
 - 2026-12-22T22:16:56+00:00 REQ-345 passed at 4b8d346928 (Season Tasks tab)
 - 2026-12-22T22:20:16+00:00 G-231 passed at c85a20b7fe (Week stats day breakdown and share)
 - 2026-12-22T22:23:25+00:00 REQ-346 passed at c85a20b7fe (Week stats day breakdown and share)
+- 2026-12-22T22:26:42+00:00 G-232 passed at ff245df84f (Past season recap)
+- 2026-12-22T22:28:33+00:00 REQ-347 passed at ff245df84f (Past season recap)
+- 2026-12-22T22:29:29+00:00 G-233 passed at ff245df84f (Season card can be customised)
+- 2026-12-22T22:30:30+00:00 REQ-348 passed at ff245df84f (Season card can be customised)

@@ -3486,6 +3486,36 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-231.log",
       "requirement": "REQ-346"
+    },
+    {
+      "id": "G-232",
+      "title": "Past season recap",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN an archived season WHEN its recap opens THEN cover, intention, length and each milestone's result show"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-232 FrisFocusUITests/SeasonUITests/testPastSeasonRecap",
+      "owner": "agent",
+      "priority": 232,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-232.log",
+      "requirement": "REQ-347"
+    },
+    {
+      "id": "G-233",
+      "title": "Season card can be customised",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN My profile WHEN the cover (one of 7 skies, a photo or a colour), accent and mood line are changed THEN the card updates and is republished for friends"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-233 FrisFocusUITests/ProfileUITests/testCustomiseSeasonCard",
+      "owner": "agent",
+      "priority": 233,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-233.log",
+      "requirement": "REQ-348"
     }
   ],
   "vision_sources": [
@@ -8368,9 +8398,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-347 FrisFocusUITests/SeasonUITests/testPastSeasonRecap",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-347.log"
     },
     {
       "id": "REQ-348",
@@ -8382,9 +8412,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-348 FrisFocusUITests/ProfileUITests/testCustomiseSeasonCard",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-348.log"
     },
     {
       "id": "REQ-349",
