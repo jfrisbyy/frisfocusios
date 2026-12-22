@@ -527,3 +527,5 @@ Do not stop. Break it into gaps (`python3 .gaps/bin/gaps.py add --requirement RE
 - 2026-12-22T17:11:58+00:00 REQ-376 passed at 8b21402fc5 (Privacy manifest declares what the app collects)
 - 2026-12-22T17:11:59+00:00 REQ-377 passed at 8b21402fc5 (Bundle id is com.frisfocus.app)
 - 2026-12-22T17:12:03+00:00 REQ-385 passed at 8b21402fc5 (Grove rows are participant-only)
+- 2026-12-22T17:36:56+00:00 G-202 passed at b07f9fb0f3 (Find and add by username)
+- 2026-12-22T17:39:38+00:00 REQ-155 passed at b07f9fb0f3 (Find and add by username)

@@ -3035,6 +3035,21 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-201.log",
       "requirement": "REQ-343"
+    },
+    {
+      "id": "G-202",
+      "title": "Find and add by username",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN Friends WHEN a @username, name or email is searched THEN matches show with Add; none shows 'No one found…'"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-202 FrisFocusUITests/FriendsUITests/testSearchAdd",
+      "owner": "agent",
+      "priority": 202,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-202.log",
+      "requirement": "REQ-155"
     }
   ],
   "vision_sources": [
@@ -5217,9 +5232,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-155 FrisFocusUITests/FriendsUITests/testSearchAdd",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-155.log"
     },
     {
       "id": "REQ-156",
