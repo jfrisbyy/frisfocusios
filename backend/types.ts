@@ -2296,6 +2296,7 @@ export type Database = {
         }[]
       }
       shares_circle_with: { Args: { other_id: string }; Returns: boolean }
+      thread_channel_allowed: { Args: { topic: string }; Returns: boolean }
       touch_focus_participant_for_shared_tasks: {
         Args: never
         Returns: unknown

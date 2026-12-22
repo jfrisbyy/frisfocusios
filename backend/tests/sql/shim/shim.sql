@@ -73,6 +73,19 @@ create view vault.decrypted_secrets as
 
 -- realtime
 create publication supabase_realtime;
+-- Realtime authorization: joining a private channel (broadcast/presence)
+-- is an RLS check on realtime.messages, with realtime.topic() naming the
+-- channel being joined. Same shape as a Supabase project.
+create schema realtime;
+grant usage on schema realtime to anon, authenticated, service_role;
+create table realtime.messages (
+  id uuid primary key default gen_random_uuid(), topic text not null, extension text not null,
+  payload jsonb, event text, private boolean default false,
+  updated_at timestamp not null default now(), inserted_at timestamp not null default now());
+alter table realtime.messages enable row level security;
+grant select, insert, update on realtime.messages to anon, authenticated, service_role;
+create function realtime.topic() returns text language sql stable as $$
+  select nullif(current_setting('realtime.topic', true), '')::text $$;
 
 -- Test helper: act as a signed-in user (or anon when sub is null) for the
 -- rest of the transaction.

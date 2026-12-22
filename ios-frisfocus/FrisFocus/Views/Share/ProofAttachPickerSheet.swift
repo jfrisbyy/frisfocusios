@@ -31,7 +31,7 @@ struct ProofAttachPickerSheet: View {
     let onSave: (Set<ProofAttachTarget>) -> Void
 
     @State private var search: String = ""
-    @State private var selected: Set<ProofAttachTarget> = []
+    @State private var selection = ProofAttachSelection()
     @State private var didSeed: Bool = false
 
     private static let dateFormatter: DateFormatter = {
@@ -85,7 +85,7 @@ struct ProofAttachPickerSheet: View {
         return planTodos.filter { $0.title.localizedStandardContains(trimmedSearch) }
     }
 
-    private var newCount: Int { selected.subtracting(alreadyAttached).count }
+    private var newCount: Int { selection.newTargets.count }
 
     var body: some View {
         ZStack(alignment: .bottom) {
@@ -151,7 +151,7 @@ struct ProofAttachPickerSheet: View {
         }
         .onAppear {
             guard !didSeed else { return }
-            selected = alreadyAttached
+            selection = ProofAttachSelection(alreadyAttached: alreadyAttached)
             didSeed = true
         }
     }
@@ -194,12 +194,12 @@ struct ProofAttachPickerSheet: View {
         @ViewBuilder leading: () -> some View,
         trailingBadge: String? = nil
     ) -> some View {
-        let isLocked = alreadyAttached.contains(target)
-        let isOn = selected.contains(target)
+        let isLocked = selection.isLocked(target)
+        let isOn = selection.isSelected(target)
         return Button {
             guard !isLocked else { return }
             UISelectionFeedbackGenerator().selectionChanged()
-            if isOn { selected.remove(target) } else { selected.insert(target) }
+            selection.toggle(target)
         } label: {
             HStack(spacing: 12) {
                 leading()
@@ -424,7 +424,7 @@ struct ProofAttachPickerSheet: View {
         VStack(spacing: 0) {
             Button {
                 UIImpactFeedbackGenerator(style: .medium).impactOccurred()
-                onSave(selected)
+                onSave(selection.selected)
             } label: {
                 Text(saveLabel)
                     .font(.sans(15, weight: .semibold))

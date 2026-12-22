@@ -138,6 +138,22 @@ extension Store {
         }
     }
 
+    // MARK: - Any destination
+
+    /// Write a composed proof to one picked destination. The camera roll
+    /// is the Photos library's job, not the record's, so it writes nothing
+    /// here and returns false.
+    @discardableResult
+    func attachProof(_ media: ComposedProofMedia, to target: ProofAttachTarget, on day: Date = Date()) -> Bool {
+        switch target {
+        case .milestone(let id): return attachProof(media, toMilestone: id)
+        case .note(let id): return attachProof(media, toNote: id)
+        case .task(let id): return attachProof(media, toTaskId: id, on: day)
+        case .todo(let id): return attachProof(media, toTodoId: id, on: day)
+        case .cameraRoll: return false
+        }
+    }
+
     // MARK: - Picker data
 
     /// Milestones for the attach picker — in-motion first (week order),
