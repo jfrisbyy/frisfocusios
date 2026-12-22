@@ -1744,21 +1744,11 @@ extension Store {
                 return false
             }
         }
+        // The one to-do rule (TodoDayRule.swift): pointed and due today,
+        // or checked off today. A passed day never lingers here; the
+        // morning carry-forward prompt is its only way back.
         let today = self.today
-        return todos.filter { todo in
-            // A to-do completed today stays on the plan as a checked-off
-            // item even after the plan is cleared, so the record of what
-            // you finished remains visible instead of disappearing.
-            if let done = todo.completedAt, cal.isDate(done, inSameDayAs: today) {
-                return true
-            }
-            guard let due = todo.dueDate, todo.pointValue != nil else { return false }
-            // A to-do belongs to its due day only. Once that day passes it
-            // leaves Today's Plan (the morning carry-forward prompt offers
-            // to bring yesterday's leftovers into today) instead of
-            // lingering forever as a permanent overdue item.
-            return cal.isDate(due, inSameDayAs: today)
-        }
+        return todos.filter { $0.isOnPlan(on: today, calendar: cal) }
     }
 
     /// Today's Plan: every Task whose pin schedule matches today, plus
