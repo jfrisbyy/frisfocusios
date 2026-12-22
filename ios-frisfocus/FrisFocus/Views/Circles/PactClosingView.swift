@@ -156,7 +156,12 @@ struct PactClosingView: View {
     /// numbers above it — no branch congratulates a pact nobody kept.
     private var closingLine: String {
         let s = summary
-        let name = partner?.displayName ?? "They"
+        return Self.closingLine(mine: s.mine, theirs: s.theirs, window: s.window,
+                                partnerName: partner?.displayName ?? "They")
+    }
+
+    static func closingLine(mine: Int, theirs: Int, window: Int, partnerName name: String) -> String {
+        let s = (mine: mine, theirs: theirs, window: window)
         let both = min(s.mine, s.theirs)
 
         if s.mine == 0 && s.theirs == 0 {
