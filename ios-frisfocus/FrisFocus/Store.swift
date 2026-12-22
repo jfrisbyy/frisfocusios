@@ -4115,11 +4115,12 @@ extension Store {
         // auto-assigned to today. A quiet keyword/category match tags a
         // task toward a milestone it plausibly builds toward — no tray
         // reshaping, no task derivation.
+        let ownAreas = Store.coldStartOwnAreas(for: board)
         var built: [FFTask] = []
         for item in board {
             var task = FFTask(
                 title: item.label,
-                category: item.lifeArea.appCategory,
+                category: item.ownDirection.flatMap { ownAreas[$0] } ?? item.lifeArea.appCategory,
                 pointValue: max(1, item.value),
                 tier: .should,
                 pinSchedule: .none,
@@ -4132,11 +4133,17 @@ extension Store {
         // Season categories from the board, first appearance = primary.
         var categories: [SeasonCategory] = []
         var seenCats = Set<Category>()
-        for item in board where !seenCats.contains(item.lifeArea.appCategory) {
-            seenCats.insert(item.lifeArea.appCategory)
+        for item in board {
+            let own = item.ownDirection.flatMap { ownAreas[$0] }
+            let category = own ?? item.lifeArea.appCategory
+            guard !seenCats.contains(category) else { continue }
+            seenCats.insert(category)
             categories.append(SeasonCategory(
-                category: item.lifeArea.appCategory,
-                tier: categories.isEmpty ? .primary : .support
+                category: category,
+                tier: categories.isEmpty ? .primary : .support,
+                // A direction the person named becomes an area under
+                // their own words.
+                customName: own != nil ? item.ownDirection : nil
             ))
         }
 

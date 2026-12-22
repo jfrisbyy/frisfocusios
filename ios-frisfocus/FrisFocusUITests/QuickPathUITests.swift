@@ -195,4 +195,46 @@ final class QuickPathUITests: XCTestCase {
         XCTAssertTrue(probe.endDate == nil, "an open-ended season has no end date")
         XCTAssertEqual(probe.taskTitles, ["Make the bed"])
     }
+
+    // MARK: REQ-317
+
+    @MainActor
+    func testSomethingElseDirection() throws {
+        let app = launch()
+        app.openQuickPath()
+        app.pickDirection("Health & Fitness")
+        app.pickSomethingElse("Beekeeping")
+        XCTAssertTrue(app.anyElement(containing: "1 added").exists, "the tile counts the person's own direction")
+        app.continueFromPick()
+
+        app.place("Strength session", in: "normal")
+        app.nextBoardPage()
+
+        // Its own board page, titled in their words, with starter cards
+        // and room for their own.
+        app.anyElement(containing: "DIRECTION 2 OF 2").waitToAppear()
+        XCTAssertTrue(app.staticTexts["Beekeeping"].exists, "a board page for the free-text direction")
+        app.place("Get outside", in: "floor")
+        app.element("coldStartAddOwnChip").waitToAppear().tap()
+        let field = app.element("coldStartAddOwnField").waitToAppear()
+        field.tap()
+        field.typeText("Check the hives")
+        app.element("coldStartAddOwnButton").tap()
+        app.place("Check the hives", in: "ideal")
+        app.nextBoardPage()
+
+        app.leaveCapstone()
+        app.acceptTarget()
+        app.beginSeason()
+        app.notNowToHome()
+
+        let probe = ProbeSnapshot(app.probe())
+        let area = try XCTUnwrap(probe.categories.first { $0["name"] as? String == "Beekeeping" },
+                                 "the direction became a season area: \(probe.categories)")
+        let areaCategory = try XCTUnwrap(area["category"] as? String)
+        XCTAssertEqual(probe.task("Get outside")?["category"] as? String, areaCategory)
+        XCTAssertEqual(probe.task("Check the hives")?["category"] as? String, areaCategory)
+        XCTAssertNotEqual(probe.task("Strength session")?["category"] as? String, areaCategory,
+                          "the library direction keeps its own area")
+    }
 }
