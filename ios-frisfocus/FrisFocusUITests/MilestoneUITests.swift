@@ -81,4 +81,75 @@ final class MilestoneUITests: XCTestCase {
         empty.buttons["Add a new milestone"].tap()
         empty.navigationBars["New milestone"].waitToAppear()
     }
+
+    // MARK: REQ-126
+
+    func testDetailFlow() {
+        let app = XCUIApplication.harness("milestones", extra: ["-FFStubPhotos", "-FFStubMicrophone"])
+        app.launch()
+        openZone(app)
+        app.buttons["Master the EP"].waitToAppear().tap()
+
+        // Steps.
+        let stepField = app.textFields["Break it into a smaller goal…"].waitToAppear()
+        stepField.tap()
+        stepField.typeText("Book the mastering engineer\n")
+        app.buttons["Book the mastering engineer"].waitToAppear()
+        app.textFields["Break it into a smaller goal…"].typeText("Send the final mixes\n")
+        app.buttons["Send the final mixes"].waitToAppear()
+
+        // A journey photo.
+        let addPhoto = app.buttons["Add a photo"]
+        scrollTo(addPhoto, in: app)
+        addPhoto.tap()
+        app.buttons["Open photo full screen"].waitToAppear()
+
+        // A voice memo.
+        let addMemo = app.buttons["Record a voice memo"]
+        scrollTo(addMemo, in: app)
+        addMemo.tap()
+        app.buttons["Start recording"].waitToAppear().tap()
+        Thread.sleep(forTimeInterval: 1.5)
+        app.buttons["Stop recording"].waitToAppear().tap()
+        app.buttons["Use"].waitToAppear().tap()
+        app.buttons["Play voice memo"].waitToAppear()
+
+        // A linked note.
+        let linkNote = app.buttons["Link a note"]
+        scrollTo(linkNote, in: app)
+        linkNote.tap()
+        let noteRow = app.buttons.matching(NSPredicate(format: "label == 'Link note' AND value CONTAINS 'Studio notes'")).firstMatch
+        noteRow.waitToAppear().tap()
+        app.buttons.matching(NSPredicate(format: "label == 'Unlink note' AND value CONTAINS 'Studio notes'")).firstMatch.waitToAppear()
+        app.buttons["Done"].tap()
+        app.anyElement(containing: "Studio notes: the low end needs room.").waitToAppear()
+
+        // Marked complete: the celebration offers Share / Not now.
+        let complete = app.buttons["Mark milestone complete"]
+        scrollTo(complete, in: app)
+        complete.tap()
+        app.anyElement(containing: "Milestone landed").waitToAppear()
+        XCTAssertTrue(app.anyElement(containing: "Capture the moment").exists)
+        XCTAssertTrue(app.buttons["Share this milestone"].exists)
+        let notNow = app.buttons["Not now"]
+        XCTAssertTrue(notNow.exists)
+        notNow.tap()
+        notNow.waitToVanish()
+        app.buttons["Mark as not done"].waitToAppear()
+
+        // Each one shows, and is what the Store now holds.
+        XCTAssertTrue(app.buttons["Play voice memo"].exists)
+        for _ in 0..<6 where !app.buttons["Book the mastering engineer"].exists { app.swipeDown() }
+        XCTAssertTrue(app.buttons["Book the mastering engineer"].exists)
+        XCTAssertTrue(app.buttons["Send the final mixes"].exists)
+        XCTAssertTrue(app.buttons["Open photo full screen"].exists)
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        let state = journey(app, "Master the EP")
+        XCTAssertEqual(state["steps"] as? Int, 2)
+        XCTAssertEqual(state["photos"] as? Int, 1)
+        XCTAssertEqual(state["voiceMemos"] as? Int, 1)
+        XCTAssertEqual(state["notes"] as? [String], ["Studio notes: the low end needs room."])
+        XCTAssertEqual(state["completed"] as? Bool, true)
+        XCTAssertEqual(app.buttons["Master the EP"].value as? String, "Landed")
+    }
 }
