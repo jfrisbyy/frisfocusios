@@ -1,0 +1,21 @@
+# finish-gaps evidence
+gap: G-090
+command: bash scripts/verify/ios.sh G-090 FrisFocusTests/ColdStartTests/testRankSetsValue
+command_sha256: a251763a563b71375f13d4c10507badfa137356087bf27f28c561e538952a42c
+commit: d7d4f5b103e8169b1390a0b96acfa71292c26697
+tree: 389fb6f64fd270db62bc68d0075f24e6e018a421
+started: 2026-12-22T02:10:03+00:00
+finished: 2026-12-22T02:10:45+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/G-090.xcresult
+
+Testing started
+passed: FrisFocusTests/ColdStartTests/testRankSetsValue
+
+2026-12-21 21:10:42.207 xcodebuild[22756:1637174] [MT] IDETestOperationsObserverDebug: 33.792 elapsed -- Testing started completed.
+2026-12-21 21:10:42.207 xcodebuild[22756:1637174] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-21 21:10:42.207 xcodebuild[22756:1637174] [MT] IDETestOperationsObserverDebug: 33.792 sec, +33.792 sec -- end
+

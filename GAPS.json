@@ -1321,6 +1321,81 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-087.log",
       "requirement": "REQ-031"
+    },
+    {
+      "id": "G-088",
+      "title": "People card and invites finish onboarding",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a committed season WHEN the people card shows THEN 'Bring your people' opens invites (share link, find by username, connect contacts) and both 'Not now' and 'Start my season' land on Home"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-088 FrisFocusUITests/OnboardingUITests/testPeopleCardAndInvites",
+      "owner": "agent",
+      "priority": 88,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-088.log",
+      "requirement": "REQ-032"
+    },
+    {
+      "id": "G-089",
+      "title": "Invite copy matches what links do",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN onboarding and invite copy WHEN it describes a shared link THEN it says the link opens an add-friend prompt after sign-in, and never claims auto-friending on signup"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-089 FrisFocusTests/CopyTests/testInviteCopyHasNoAutoFriendClaim",
+      "owner": "agent",
+      "priority": 89,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-089.log",
+      "requirement": "REQ-033"
+    },
+    {
+      "id": "G-090",
+      "title": "Card rank sets its hidden value",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN cards ranked within a band on a board page WHEN the season commits THEN higher-ranked cards and higher bands carry higher point values, without the values being shown during the quick path"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-090 FrisFocusTests/ColdStartTests/testRankSetsValue",
+      "owner": "agent",
+      "priority": 90,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-090.log",
+      "requirement": "REQ-316"
+    },
+    {
+      "id": "G-091",
+      "title": "Something else becomes its own direction",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN the direction picker WHEN 'Something else' is chosen with free text THEN a board page for that direction appears and its tasks commit under a season area"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-091 FrisFocusUITests/QuickPathUITests/testSomethingElseDirection",
+      "owner": "agent",
+      "priority": 91,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-091.log",
+      "requirement": "REQ-317"
+    },
+    {
+      "id": "G-092",
+      "title": "Capstone, calibrate and season ending",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN the capstone, calibrate and naming steps WHEN the capstone is skipped, the suggested target is changed, and 'set date' or 'when milestones land' is chosen THEN the season commits with no milestones, the adjusted daily goal, and that ending"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-092 FrisFocusUITests/QuickPathUITests/testCapstoneCalibrateEnding",
+      "owner": "agent",
+      "priority": 92,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-092.log",
+      "requirement": "REQ-318"
     }
   ],
   "vision_sources": [
@@ -1775,9 +1850,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-032 FrisFocusUITests/OnboardingUITests/testPeopleCardAndInvites",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-032.log"
     },
     {
       "id": "REQ-033",
@@ -1789,9 +1864,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-033 FrisFocusTests/CopyTests/testInviteCopyHasNoAutoFriendClaim",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-033.log"
     },
     {
       "id": "REQ-034",
@@ -5769,9 +5844,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-316 FrisFocusTests/ColdStartTests/testRankSetsValue",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-316.log"
     },
     {
       "id": "REQ-317",
@@ -5783,9 +5858,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-317 FrisFocusUITests/QuickPathUITests/testSomethingElseDirection",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-317.log"
     },
     {
       "id": "REQ-318",
@@ -5797,9 +5872,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-318 FrisFocusUITests/QuickPathUITests/testCapstoneCalibrateEnding",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-318.log"
     },
     {
       "id": "REQ-319",

@@ -1,0 +1,21 @@
+# finish-gaps evidence
+gap: REQ-316
+command: bash scripts/verify/ios.sh REQ-316 FrisFocusTests/ColdStartTests/testRankSetsValue
+command_sha256: cd941ce27676e054900484d5dfc42bbff1f2dcff7199c2c8837d0d06ed7b7b77
+commit: d7d4f5b103e8169b1390a0b96acfa71292c26697
+tree: 389fb6f64fd270db62bc68d0075f24e6e018a421
+started: 2026-12-22T02:10:46+00:00
+finished: 2026-12-22T02:11:30+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/REQ-316.xcresult
+
+Testing started
+passed: FrisFocusTests/ColdStartTests/testRankSetsValue
+
+2026-12-21 21:11:26.809 xcodebuild[23323:1643380] [MT] IDETestOperationsObserverDebug: 25.934 elapsed -- Testing started completed.
+2026-12-21 21:11:26.809 xcodebuild[23323:1643380] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-21 21:11:26.809 xcodebuild[23323:1643380] [MT] IDETestOperationsObserverDebug: 25.934 sec, +25.934 sec -- end
+
