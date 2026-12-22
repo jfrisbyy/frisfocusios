@@ -2290,5 +2290,15 @@
     "requirement": "REQ-154",
     "title": "Scoring settings",
     "verify_command": "bash scripts/verify/ios.sh G-228 FrisFocusUITests/SeasonUITests/testScoringSettings"
+  },
+  "G-229": {
+    "acceptance_criteria": [
+      "GIVEN a committed season WHEN tasks are completed and the day scores THEN no AI function is called and scoring works with the network off"
+    ],
+    "id": "G-229",
+    "owner": "agent",
+    "requirement": "REQ-344",
+    "title": "Scoring after lock-in makes no network or AI call",
+    "verify_command": "bash scripts/verify/ios.sh G-229 FrisFocusTests/ScoringTests/testScoringIsLocal"
   }
 }

@@ -3441,6 +3441,36 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-228.log",
       "requirement": "REQ-154"
+    },
+    {
+      "id": "G-229",
+      "title": "Scoring after lock-in makes no network or AI call",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a committed season WHEN tasks are completed and the day scores THEN no AI function is called and scoring works with the network off"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-229 FrisFocusTests/ScoringTests/testScoringIsLocal",
+      "owner": "agent",
+      "priority": 229,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-229.log",
+      "requirement": "REQ-344"
+    },
+    {
+      "id": "G-230",
+      "title": "Season Tasks tab",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN the inline season view WHEN the Tasks tab opens THEN tasks are grouped by area, mode filters narrow them, to-dos are listed, and Cadence credits show under 'Earned from Cadence'"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-230 FrisFocusUITests/SeasonUITests/testTasksTab",
+      "owner": "agent",
+      "priority": 230,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-230.log",
+      "requirement": "REQ-345"
     }
   ],
   "vision_sources": [
@@ -8281,9 +8311,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-344 FrisFocusTests/ScoringTests/testScoringIsLocal",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-344.log"
     },
     {
       "id": "REQ-345",
@@ -8295,9 +8325,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-345 FrisFocusUITests/SeasonUITests/testTasksTab",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-345.log"
     },
     {
       "id": "REQ-346",

@@ -1,0 +1,21 @@
+# finish-gaps evidence
+gap: G-229
+command: bash scripts/verify/ios.sh G-229 FrisFocusTests/ScoringTests/testScoringIsLocal
+command_sha256: bf77976a4292b99fa7adbca6799451beb469a8a7c971fc1df1c09158164d73da
+commit: 4b8d3469288b377d50c0adbc062bc874ae7e6c1c
+tree: ea4a6b012bf85544b6dbf813506b7805b272d0fc
+started: 2026-12-22T22:04:00+00:00
+finished: 2026-12-22T22:05:46+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/G-229.xcresult
+
+Testing started
+passed: FrisFocusTests/ScoringTests/testScoringIsLocal
+
+2026-12-22 17:05:42.308 xcodebuild[99326:7592691] [MT] IDETestOperationsObserverDebug: 85.410 elapsed -- Testing started completed.
+2026-12-22 17:05:42.308 xcodebuild[99326:7592691] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 17:05:42.308 xcodebuild[99326:7592691] [MT] IDETestOperationsObserverDebug: 85.410 sec, +85.410 sec -- end
+
