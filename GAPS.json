@@ -2359,6 +2359,97 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-156.log",
       "requirement": "REQ-105"
+    },
+    {
+      "id": "G-157",
+      "title": "Grove shows coarse presence only",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a grove of up to 4 WHEN a friend's tree renders THEN it shows full / thinning / sparse, never a leaf count"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-157 FrisFocusTests/GroveTests/testCoarseTierOnly",
+      "owner": "agent",
+      "priority": 157,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-157.log",
+      "requirement": "REQ-110"
+    },
+    {
+      "id": "G-158",
+      "title": "Grove invites",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a running solo session or live grove WHEN a friend is invited THEN they receive the invite and appear as invited, then in-block when they join"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-158 FrisFocusTests/GroveTests/testInviteIntoRunningSession",
+      "owner": "agent",
+      "priority": 158,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-158.log",
+      "requirement": "REQ-111"
+    },
+    {
+      "id": "G-159",
+      "title": "Scheduled grove reminders on chosen days",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a grove scheduled weekly on Mon/Wed WHEN reminders are armed THEN pending notifications exist only for Mondays and Wednesdays, 5 minutes before"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-159 FrisFocusTests/ScheduledGroveTests/testRemindersOnChosenDaysOnly",
+      "owner": "agent",
+      "priority": 159,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-159.log",
+      "requirement": "REQ-112"
+    },
+    {
+      "id": "G-160",
+      "title": "Scheduled grove invitees get a push",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a scheduled grove with invitees WHEN it is saved THEN each invitee is sent a send-push invite and it syncs so they see it",
+        "GIVEN scheduled groves WHEN saved THEN they are stored server-side, readable by host and invitees only"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-160 FrisFocusTests/ScheduledGroveTests/testInviteesNotified && bash scripts/verify/sql.sh backend/tests/sql/scheduled_groves.sql",
+      "owner": "agent",
+      "priority": 160,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-160.log",
+      "requirement": "REQ-113"
+    },
+    {
+      "id": "G-161",
+      "title": "Grove cheers, streak and history",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a grove WHEN a friend's tree thins THEN a nudge-back cheer can be sent; after sessions together the co-focus streak counts and the grove history lists past sessions"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-161 FrisFocusTests/GroveTests/testCheerStreakHistory FrisFocusUITests/FocusUITests/testGroveHistory",
+      "owner": "agent",
+      "priority": 161,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-161.log",
+      "requirement": "REQ-369"
+    },
+    {
+      "id": "G-162",
+      "title": "Screen Time explainer before the picker",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN app blocking never used WHEN the person chooses apps to silence THEN a first-run explainer shows before Apple's authorization and picker, and only once"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-162 FrisFocusUITests/FocusUITests/testScreenTimeExplainerOnce",
+      "owner": "agent",
+      "priority": 162,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-162.log",
+      "requirement": "REQ-370"
     }
   ],
   "vision_sources": [
@@ -3910,9 +4001,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-110 FrisFocusTests/GroveTests/testCoarseTierOnly",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-110.log"
     },
     {
       "id": "REQ-111",
@@ -3924,9 +4015,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-111 FrisFocusTests/GroveTests/testInviteIntoRunningSession",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-111.log"
     },
     {
       "id": "REQ-112",
@@ -3938,9 +4029,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-112 FrisFocusTests/ScheduledGroveTests/testRemindersOnChosenDaysOnly",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-112.log"
     },
     {
       "id": "REQ-113",
@@ -3953,9 +4044,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-113 FrisFocusTests/ScheduledGroveTests/testInviteesNotified && bash scripts/verify/sql.sh backend/tests/sql/scheduled_groves.sql",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-113.log"
     },
     {
       "id": "REQ-114",
@@ -7549,9 +7640,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-369 FrisFocusTests/GroveTests/testCheerStreakHistory FrisFocusUITests/FocusUITests/testGroveHistory",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-369.log"
     },
     {
       "id": "REQ-370",
@@ -7563,9 +7654,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-370 FrisFocusUITests/FocusUITests/testScreenTimeExplainerOnce",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-370.log"
     },
     {
       "id": "REQ-371",

@@ -1,0 +1,21 @@
+# finish-gaps evidence
+gap: REQ-110
+command: bash scripts/verify/ios.sh REQ-110 FrisFocusTests/GroveTests/testCoarseTierOnly
+command_sha256: 670038f876588cac908f7c4638b1ab3c484f8ad7149e7fc590e4782309c5083a
+commit: a88426dd8c160001807ed274f6f710c64c148d0c
+tree: a4d2f7a801f4923ffcdcc18c1bed45b35ebaa224
+started: 2026-12-22T12:19:53+00:00
+finished: 2026-12-22T12:20:44+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/REQ-110.xcresult
+
+Testing started
+passed: FrisFocusTests/GroveTests/testCoarseTierOnly
+
+2026-12-22 07:20:41.089 xcodebuild[33871:3937049] [MT] IDETestOperationsObserverDebug: 36.638 elapsed -- Testing started completed.
+2026-12-22 07:20:41.089 xcodebuild[33871:3937049] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 07:20:41.089 xcodebuild[33871:3937049] [MT] IDETestOperationsObserverDebug: 36.638 sec, +36.638 sec -- end
+

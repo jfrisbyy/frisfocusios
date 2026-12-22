@@ -1,0 +1,21 @@
+# finish-gaps evidence
+gap: G-158
+command: bash scripts/verify/ios.sh G-158 FrisFocusTests/GroveTests/testInviteIntoRunningSession
+command_sha256: bd7d6acf5768eef9859232847f73316095cd14c8bb9bd91c11416f92047c189f
+commit: a88426dd8c160001807ed274f6f710c64c148d0c
+tree: a4d2f7a801f4923ffcdcc18c1bed45b35ebaa224
+started: 2026-12-22T12:20:45+00:00
+finished: 2026-12-22T12:21:59+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/G-158.xcresult
+
+Testing started
+passed: FrisFocusTests/GroveTests/testInviteIntoRunningSession
+
+2026-12-22 07:21:53.814 xcodebuild[36094:3945401] [MT] IDETestOperationsObserverDebug: 51.792 elapsed -- Testing started completed.
+2026-12-22 07:21:53.814 xcodebuild[36094:3945401] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 07:21:53.814 xcodebuild[36094:3945401] [MT] IDETestOperationsObserverDebug: 51.792 sec, +51.792 sec -- end
+

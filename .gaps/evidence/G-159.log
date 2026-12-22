@@ -1,0 +1,21 @@
+# finish-gaps evidence
+gap: G-159
+command: bash scripts/verify/ios.sh G-159 FrisFocusTests/ScheduledGroveTests/testRemindersOnChosenDaysOnly
+command_sha256: c8100d2ce9d4504421258d483342bc26422d3b5716f18f9e0aa62ce3c6a0a194
+commit: a88426dd8c160001807ed274f6f710c64c148d0c
+tree: a4d2f7a801f4923ffcdcc18c1bed45b35ebaa224
+started: 2026-12-22T12:23:03+00:00
+finished: 2026-12-22T12:23:57+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/G-159.xcresult
+
+Testing started
+passed: FrisFocusTests/ScheduledGroveTests/testRemindersOnChosenDaysOnly
+
+2026-12-22 07:23:53.705 xcodebuild[39791:3963041] [MT] IDETestOperationsObserverDebug: 34.590 elapsed -- Testing started completed.
+2026-12-22 07:23:53.705 xcodebuild[39791:3963041] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 07:23:53.705 xcodebuild[39791:3963041] [MT] IDETestOperationsObserverDebug: 34.591 sec, +34.591 sec -- end
+
