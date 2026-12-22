@@ -57,11 +57,8 @@ struct FocusModeView: View {
     @State private var leaves: [CanopyLeaf] = buildCanopyLeaves()
     @State private var fallenLeafIDs: Set<Int> = []
 
-    /// True while the device is locking — set by the
-    /// `protectedDataWillBecomeUnavailable` notification, cleared on
-    /// return to `.active`. While true, a `.background` transition is
-    /// classified as a lock, not a real leave.
-    @State private var isLocking: Bool = false
+    /// The session's behavior (leave vs. lock, Live Activity, shield).
+    @State private var controller: FocusSessionController?
     /// True when the most recent return needs the "while you were
     /// gone" overlay (i.e. came from a real leave, not a lock).
     @State private var showReturnOverlay: Bool = false
@@ -161,6 +158,12 @@ struct FocusModeView: View {
                     Text("of \(Int(sessionLength / 60)) minutes")
                         .font(.serifItalic(13))
                         .foregroundStyle(Theme.textPrimary.opacity(0.55))
+                    if blocking.isShielding {
+                        Label(blocking.summaryLine, systemImage: "hand.raised.fill")
+                            .font(.sans(11, weight: .medium))
+                            .foregroundStyle(Theme.textPrimary.opacity(0.6))
+                            .accessibilityIdentifier("focusSilencedChip")
+                    }
 
                     if !attachments.isEmpty {
                         FocusTaskTrayView(attachments: attachments, friendTasks: [])
@@ -194,11 +197,13 @@ struct FocusModeView: View {
                 for: UIApplication.protectedDataWillBecomeUnavailableNotification
             )
         ) { _ in
-            // A pending lock — flag it so the upcoming `.background`
-            // transition (if it arrives) is classified as a lock,
-            // not a leave.
-            isLocking = true
+            // A pending lock — the upcoming `.background` transition
+            // (if it arrives) is a lock, not a leave.
+            controller?.deviceWillLock()
         }
+        #if DEBUG
+        .focusHarnessProbe()
+        #endif
     }
 
     // MARK: - State chip
@@ -265,9 +270,10 @@ struct FocusModeView: View {
                 Spacer()
                 VStack(alignment: .leading, spacing: 16) {
                     VStack(alignment: .leading, spacing: 4) {
-                        Text("Welcome back")
-                            .font(.serif(26, weight: .regular))
+                        Text(FocusSessionController.welcomeBackTitle(leavesFell: returnLeaveCount))
+                            .font(.serif(24, weight: .regular))
                             .foregroundStyle(Theme.textPrimary)
+                            .accessibilityIdentifier("focusWelcomeBack")
                         Text("\(minutesLeftDisplay) left")
                             .font(.serifItalic(15))
                             .foregroundStyle(Theme.textPrimary.opacity(0.65))
@@ -279,17 +285,6 @@ struct FocusModeView: View {
                             .tracking(1.8)
                             .foregroundStyle(Color(hex: 0x9E7E40))
                         HStack(spacing: 14) {
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text("\(returnLeaveCount)")
-                                    .font(.serif(22, weight: .regular))
-                                    .foregroundStyle(Theme.textPrimary)
-                                Text(returnLeaveCount == 1 ? "leaf fell" : "leaves fell")
-                                    .font(.sans(11))
-                                    .foregroundStyle(Theme.textPrimary.opacity(0.6))
-                            }
-                            Rectangle()
-                                .fill(Theme.textPrimary.opacity(0.12))
-                                .frame(width: 0.5, height: 36)
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(awayString(returnAwaySeconds))
                                     .font(.serif(22, weight: .regular))
@@ -415,97 +410,36 @@ struct FocusModeView: View {
     private func beginIfNeeded() {
         // Grow my own recognizable tree — same seed every session.
         leaves = buildCanopyLeaves(seed: treeSeed(for: store.currentUserId))
-        // Reuse an existing active session if one is already running
-        // (e.g. the user re-entered the screen after a brief detour);
-        // otherwise start a fresh one.
-        if let active = store.activeFocusSession,
-           active.endedAt == nil,
-           active.startedAt.addingTimeInterval(active.plannedDuration) > Date() {
-            startedAt = active.startedAt
-            // Resync visual fallen leaves with the recorded leaf
-            // count so a relaunch mid-session lands on the right
-            // canopy state.
-            let count = min(active.leaves.count, leaves.count)
-            fallenLeafIDs = Set(leaves.prefix(count).map(\.id))
-            // Re-publish the activity in case it was torn down with
-            // the app; ActivityKit ignores starts when one is already
-            // running, so this is safe.
-            FocusActivityManager.shared.start(
-                startedAt: active.startedAt,
-                plannedDuration: active.plannedDuration,
-                label: active.label,
-                canopyTotal: leaves.count
-            )
-            FocusActivityManager.shared.update(
-                startedAt: active.startedAt,
-                plannedDuration: active.plannedDuration,
-                leavesFallen: active.leaves.count,
-                canopyTotal: leaves.count
-            )
-        } else {
-            let started = store.startFocusSession(
-                plannedDuration: sessionLength,
-                label: label,
-                attachments: attachments
-            )
-            startedAt = started.startedAt
-            FocusActivityManager.shared.start(
-                startedAt: started.startedAt,
-                plannedDuration: started.plannedDuration,
-                label: started.label,
-                canopyTotal: leaves.count
-            )
-        }
-        // Shield the chosen apps for the duration of the block.
-        blocking.beginShielding()
+        guard controller == nil else { return }
+        let controller = FocusSessionController(store: store, blocking: blocking, canopyTotal: leaves.count)
+        self.controller = controller
+        // Reuses a running session (a brief detour, a relaunch) or starts
+        // a fresh one; starts the Live Activity and the shield.
+        let session = controller.begin(plannedDuration: sessionLength, label: label, attachments: attachments)
+        startedAt = session.startedAt
+        // Resync visual fallen leaves with the recorded leaf count so a
+        // return mid-session lands on the right canopy state.
+        let count = min(session.leaves.count, leaves.count)
+        fallenLeafIDs = Set(leaves.prefix(count).map(\.id))
     }
 
     private func handleScenePhase(_ old: ScenePhase, _ new: ScenePhase) {
-        guard !sessionEnded else { return }
-
-        switch new {
-        case .background:
-            // A `.background` transition with the lock flag set is a
-            // screen lock, not a leave. Without the lock flag, it's
-            // a real leave: drop a leaf and record it.
-            if isLocking { return }
-            recordLeave()
-        case .active:
-            // Return path: clear the lock flag, close any open leave,
-            // and — if there was a real leave — surface the return
-            // overlay. Returning from a lock skips the overlay.
-            let hadOpenLeave = store.activeFocusSession?.leaves.last?.awaySeconds == nil
-            store.closeOpenFocusLeave()
-            if isLocking {
-                isLocking = false
-            } else if hadOpenLeave, let last = store.activeFocusSession?.leaves.last {
-                returnLeaveCount = store.activeFocusSession?.leaves.count ?? 0
-                returnAwaySeconds = last.awaySeconds ?? 0
-                withAnimation(.easeOut(duration: 0.25)) {
-                    showReturnOverlay = true
-                }
+        guard !sessionEnded, let controller else { return }
+        switch controller.handleScenePhase(new) {
+        case .leafFell:
+            dropLeaf()
+        case .welcomeBack(let leavesFell, let away):
+            returnLeaveCount = leavesFell
+            returnAwaySeconds = away
+            withAnimation(.easeOut(duration: 0.25)) {
+                showReturnOverlay = true
             }
-        case .inactive:
-            // Don't classify yet — `protectedDataWillBecomeUnavailable`
-            // may arrive after `.inactive` but before `.background`.
-            break
-        @unknown default:
+        case .none, .returnedFromLock:
             break
         }
     }
 
-    private func recordLeave() {
-        store.recordFocusLeave()
-        // Push the new leaf count to the Live Activity so the lock-
-        // screen tree thins in sync with the in-app one.
-        if let active = store.activeFocusSession {
-            FocusActivityManager.shared.update(
-                startedAt: active.startedAt,
-                plannedDuration: active.plannedDuration,
-                leavesFallen: active.leaves.count,
-                canopyTotal: leaves.count
-            )
-        }
+    private func dropLeaf() {
         guard let next = leaves.first(where: { !fallenLeafIDs.contains($0.id) }) else { return }
         withAnimation(.timingCurve(0.22, 0.72, 0.30, 1.0, duration: 2.1)) {
             _ = fallenLeafIDs.insert(next.id)
@@ -520,11 +454,8 @@ struct FocusModeView: View {
     private func finish() {
         guard !sessionEnded else { return }
         sessionEnded = true
-        let leafCount = store.activeFocusSession?.leaves.count ?? 0
+        let leafCount = controller?.finish() ?? 0
         let clean = leafCount == 0
-        store.endFocusSession()
-        FocusActivityManager.shared.end()
-        blocking.endShielding()
         completedLeafCount = leafCount
         completedClean = clean
         UIImpactFeedbackGenerator(style: .soft).impactOccurred()
