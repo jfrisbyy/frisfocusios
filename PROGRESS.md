@@ -583,3 +583,6 @@ Do not stop. Break it into gaps (`python3 .gaps/bin/gaps.py add --requirement RE
 - 2026-12-22T21:46:38+00:00 REQ-152 passed at 5555988f4b (Season card is published on change)
 - 2026-12-22T21:48:27+00:00 G-227 passed at 5555988f4b (Season sync)
 - 2026-12-22T21:49:46+00:00 REQ-153 passed at 5555988f4b (Season sync)
+- 2026-12-22T21:59:06+00:00 G-228 passed at 82656b8736 (Scoring settings)
+- 2026-12-22T22:03:54+00:00 G-064 REGRESSED on re-verify; flipped to todo
+- 2026-12-22T22:03:58+00:00 REQ-154 passed at 82656b8736 (Scoring settings)

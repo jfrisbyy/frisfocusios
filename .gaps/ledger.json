@@ -2240,5 +2240,55 @@
     "requirement": "REQ-149",
     "title": "Date-ending season completes",
     "verify_command": "bash scripts/verify/ios.sh G-223 FrisFocusTests/SeasonEndTests/testDateEndingMoment FrisFocusUITests/SeasonUITests/testDateEnding"
+  },
+  "G-224": {
+    "acceptance_criteria": [
+      "GIVEN an archived season WHEN 'Make this my season again' is confirmed THEN the current one is archived and the old one restored in full; summary-only seasons say they can't be reopened"
+    ],
+    "id": "G-224",
+    "owner": "agent",
+    "requirement": "REQ-150",
+    "title": "Past seasons",
+    "verify_command": "bash scripts/verify/ios.sh G-224 FrisFocusTests/SeasonArchiveTests/testRestore FrisFocusTests/SeasonArchiveTests/testSummaryOnly"
+  },
+  "G-225": {
+    "acceptance_criteria": [
+      "GIVEN a provisional season with a qualifying observation WHEN Home shows THEN the card appears; 'Not now' quiets that observation for good; the card retires after 3 dismissals or 30 days"
+    ],
+    "id": "G-225",
+    "owner": "agent",
+    "requirement": "REQ-151",
+    "title": "Season invitation card",
+    "verify_command": "bash scripts/verify/ios.sh G-225 FrisFocusTests/SeasonInvitationTests/testRules"
+  },
+  "G-226": {
+    "acceptance_criteria": [
+      "GIVEN a season change (commit, rename, cover, intention, milestone) WHEN saved THEN the season card is republished to season_cards"
+    ],
+    "id": "G-226",
+    "owner": "agent",
+    "requirement": "REQ-152",
+    "title": "Season card is published on change",
+    "verify_command": "bash scripts/verify/ios.sh G-226 FrisFocusTests/SeasonCardTests/testPublishedOnChange"
+  },
+  "G-227": {
+    "acceptance_criteria": [
+      "GIVEN season slices edited offline WHEN back online THEN pending slices upload, deleted entries leave tombstones, and nothing flushes before the cloud restore is confirmed"
+    ],
+    "id": "G-227",
+    "owner": "agent",
+    "requirement": "REQ-153",
+    "title": "Season sync",
+    "verify_command": "bash scripts/verify/ios.sh G-227 FrisFocusTests/SeasonSyncTests/testPendingSlices FrisFocusTests/SeasonSyncTests/testTombstones FrisFocusTests/SeasonSyncTests/testFlushWaitsForRestore"
+  },
+  "G-228": {
+    "acceptance_criteria": [
+      "GIVEN Scoring settings WHEN an area is renamed, recolored, reset or added THEN the season reflects it"
+    ],
+    "id": "G-228",
+    "owner": "agent",
+    "requirement": "REQ-154",
+    "title": "Scoring settings",
+    "verify_command": "bash scripts/verify/ios.sh G-228 FrisFocusUITests/SeasonUITests/testScoringSettings"
   }
 }

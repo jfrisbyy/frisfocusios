@@ -3426,6 +3426,21 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-227.log",
       "requirement": "REQ-153"
+    },
+    {
+      "id": "G-228",
+      "title": "Scoring settings",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN Scoring settings WHEN an area is renamed, recolored, reset or added THEN the season reflects it"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-228 FrisFocusUITests/SeasonUITests/testScoringSettings",
+      "owner": "agent",
+      "priority": 228,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-228.log",
+      "requirement": "REQ-154"
     }
   ],
   "vision_sources": [
@@ -5594,9 +5609,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-154 FrisFocusUITests/SeasonUITests/testScoringSettings",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-154.log"
     },
     {
       "id": "REQ-155",
