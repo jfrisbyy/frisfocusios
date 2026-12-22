@@ -849,9 +849,10 @@ private struct ActivityGlanceChip: View {
         .animation(.spring(response: 0.35, dampingFraction: 0.8), value: hasNew)
         .accessibilityLabel(
             hasNew
-                ? "\(count) new likes, comments, or cheers. Tap to view."
+                ? "\(label). Likes, comments, or cheers. Tap to view."
                 : "Recent activity. Tap to view."
         )
+        .accessibilityIdentifier("home.activityGlance")
     }
 
     private var label: String {
