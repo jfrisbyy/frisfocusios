@@ -1,0 +1,21 @@
+# finish-gaps evidence
+gap: G-172
+command: bash scripts/verify/ios.sh G-172 FrisFocusTests/TaskTuneTests/testApplyOnlyOnTap
+command_sha256: 7f3af1b2893c912fcdc9b9dc01809eec1aef326f549b3266e2e20b5940d92139
+commit: 0d957ce942623cdf486373a7c0054e335e5bee3b
+tree: a4d2f7a801f4923ffcdcc18c1bed45b35ebaa224
+started: 2026-12-22T13:45:45+00:00
+finished: 2026-12-22T13:47:14+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/G-172.xcresult
+
+Testing started
+passed: FrisFocusTests/TaskTuneTests/testApplyOnlyOnTap
+
+2026-12-22 08:47:10.594 xcodebuild[54358:4486412] [MT] IDETestOperationsObserverDebug: 55.634 elapsed -- Testing started completed.
+2026-12-22 08:47:10.594 xcodebuild[54358:4486412] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 08:47:10.594 xcodebuild[54358:4486412] [MT] IDETestOperationsObserverDebug: 55.634 sec, +55.633 sec -- end
+

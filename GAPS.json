@@ -2555,6 +2555,51 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-169.log",
       "requirement": "REQ-333"
+    },
+    {
+      "id": "G-170",
+      "title": "Needs You keeps its hours",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN times before 10 AM, after 10 PM, or a day already at target WHEN Needs You builds THEN it is hidden"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-170 FrisFocusTests/NeedsYouTests/testHoursAndTargetHide",
+      "owner": "agent",
+      "priority": 170,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-170.log",
+      "requirement": "REQ-093"
+    },
+    {
+      "id": "G-171",
+      "title": "Needs You empty state",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN nothing needs attention during hours WHEN shown THEN 'You're where you need to be today.' appears"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-171 FrisFocusUITests/NeedsYouUITests/testEmptyState",
+      "owner": "agent",
+      "priority": 171,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-171.log",
+      "requirement": "REQ-095"
+    },
+    {
+      "id": "G-172",
+      "title": "Task Tune proposals apply only on tap",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a Task Tune reply with proposals WHEN nothing is tapped THEN nothing changes; WHEN one is tapped THEN exactly that change is applied"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-172 FrisFocusTests/TaskTuneTests/testApplyOnlyOnTap",
+      "owner": "agent",
+      "priority": 172,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-172.log",
+      "requirement": "REQ-099"
     }
   ],
   "vision_sources": [
@@ -3868,9 +3913,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-093 FrisFocusTests/NeedsYouTests/testHoursAndTargetHide",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-093.log"
     },
     {
       "id": "REQ-094",
@@ -3896,9 +3941,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-095 FrisFocusUITests/NeedsYouUITests/testEmptyState",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-095.log"
     },
     {
       "id": "REQ-096",
@@ -3952,9 +3997,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-099 FrisFocusTests/TaskTuneTests/testApplyOnlyOnTap",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-099.log"
     },
     {
       "id": "REQ-100",

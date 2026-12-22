@@ -1,0 +1,21 @@
+# finish-gaps evidence
+gap: REQ-099
+command: bash scripts/verify/ios.sh REQ-099 FrisFocusTests/TaskTuneTests/testApplyOnlyOnTap
+command_sha256: 6373f8310768da357edd64de31661ed4626de0b3e6f6eeccaf41b45c1c3a9148
+commit: 0d957ce942623cdf486373a7c0054e335e5bee3b
+tree: a4d2f7a801f4923ffcdcc18c1bed45b35ebaa224
+started: 2026-12-22T13:47:14+00:00
+finished: 2026-12-22T13:48:33+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/REQ-099.xcresult
+
+Testing started
+passed: FrisFocusTests/TaskTuneTests/testApplyOnlyOnTap
+
+2026-12-22 08:48:28.675 xcodebuild[56466:4496441] [MT] IDETestOperationsObserverDebug: 54.259 elapsed -- Testing started completed.
+2026-12-22 08:48:28.675 xcodebuild[56466:4496441] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 08:48:28.675 xcodebuild[56466:4496441] [MT] IDETestOperationsObserverDebug: 54.259 sec, +54.259 sec -- end
+
