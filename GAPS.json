@@ -1863,6 +1863,97 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-123.log",
       "requirement": "REQ-049"
+    },
+    {
+      "id": "G-124",
+      "title": "Push taps route to the right screen",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a push of each kind (thread, friends, circles, circle, golden, milestone, stories, pacts, home, grove) WHEN tapped from cold launch and from foreground THEN the matching screen opens"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-124 FrisFocusUITests/PushRoutingUITests/testEveryRouteFromColdLaunch FrisFocusUITests/PushRoutingUITests/testEveryRouteFromForeground",
+      "owner": "agent",
+      "priority": 124,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-124.log",
+      "requirement": "REQ-050"
+    },
+    {
+      "id": "G-125",
+      "title": "Every pushed screen can be closed",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a screen opened from a push WHEN it shows THEN it has a visible way to close that returns to where the person was"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-125 FrisFocusUITests/PushRoutingUITests/testPushedScreensClosable",
+      "owner": "agent",
+      "priority": 125,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-125.log",
+      "requirement": "REQ-051"
+    },
+    {
+      "id": "G-126",
+      "title": "Invalid push targets fall back calmly",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a push for a deleted circle, thread or milestone WHEN tapped THEN a fallback such as 'This circle link is no longer valid.' shows with a way back"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-126 FrisFocusUITests/PushRoutingUITests/testInvalidTargetFallback",
+      "owner": "agent",
+      "priority": 126,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-126.log",
+      "requirement": "REQ-052"
+    },
+    {
+      "id": "G-127",
+      "title": "Home banners stack in priority order",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN several banner conditions at once WHEN Home renders THEN they appear in the order: session expired, past day, coach, friend request, activity, upcoming event, Golden Hour, award toasts, undo, season invitation"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-127 FrisFocusTests/BannerOrderTests/testBannerPriority",
+      "owner": "agent",
+      "priority": 127,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-127.log",
+      "requirement": "REQ-053"
+    },
+    {
+      "id": "G-128",
+      "title": "Notification prime card",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN permission undetermined and nothing deliverable yet WHEN Home shows THEN no prime card; GIVEN a cheer, friend, like, comment or request exists THEN it shows",
+        "GIVEN 'No thanks' WHEN later conditions recur THEN it never shows again"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-128 FrisFocusTests/NotificationPrimeTests/testPrimeEligibility FrisFocusTests/NotificationPrimeTests/testNoThanksIsPermanent",
+      "owner": "agent",
+      "priority": 128,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-128.log",
+      "requirement": "REQ-054"
+    },
+    {
+      "id": "G-129",
+      "title": "Settings can ask for notifications again",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN Settings → Notifications WHEN the 'Allow notifications' toggle is used THEN it shows the OS prompt while undetermined, and opens iOS Settings once denied"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-129 FrisFocusUITests/NotificationsUITests/testAllowToggle",
+      "owner": "agent",
+      "priority": 129,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-129.log",
+      "requirement": "REQ-055"
     }
   ],
   "vision_sources": [
@@ -2572,9 +2663,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-050 FrisFocusUITests/PushRoutingUITests/testEveryRouteFromColdLaunch FrisFocusUITests/PushRoutingUITests/testEveryRouteFromForeground",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-050.log"
     },
     {
       "id": "REQ-051",
@@ -2586,9 +2677,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-051 FrisFocusUITests/PushRoutingUITests/testPushedScreensClosable",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-051.log"
     },
     {
       "id": "REQ-052",
@@ -2600,9 +2691,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-052 FrisFocusUITests/PushRoutingUITests/testInvalidTargetFallback",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-052.log"
     },
     {
       "id": "REQ-053",
@@ -2614,9 +2705,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-053 FrisFocusTests/BannerOrderTests/testBannerPriority",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-053.log"
     },
     {
       "id": "REQ-054",
@@ -2629,9 +2720,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-054 FrisFocusTests/NotificationPrimeTests/testPrimeEligibility FrisFocusTests/NotificationPrimeTests/testNoThanksIsPermanent",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-054.log"
     },
     {
       "id": "REQ-055",
@@ -2643,9 +2734,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-055 FrisFocusUITests/NotificationsUITests/testAllowToggle",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-055.log"
     },
     {
       "id": "REQ-056",

@@ -1,0 +1,21 @@
+# finish-gaps evidence
+gap: G-127
+command: bash scripts/verify/ios.sh G-127 FrisFocusTests/BannerOrderTests/testBannerPriority
+command_sha256: a29506d0e24e78422d95da1621cea2e85b97affd9b77729a418c67027270c0ab
+commit: 5b2b84e3b00b1dc04d8a630cdabf32bd5032e93b
+tree: 67cb5aea4f4ef38a64c3720e0de1dbcff8c29100
+started: 2026-12-22T03:49:28+00:00
+finished: 2026-12-22T03:49:50+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/G-127.xcresult
+
+Testing started
+passed: FrisFocusTests/BannerOrderTests/testBannerPriority
+
+2026-12-21 22:49:46.886 xcodebuild[56314:2013063] [MT] IDETestOperationsObserverDebug: 14.217 elapsed -- Testing started completed.
+2026-12-21 22:49:46.886 xcodebuild[56314:2013063] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-21 22:49:46.886 xcodebuild[56314:2013063] [MT] IDETestOperationsObserverDebug: 14.217 sec, +14.217 sec -- end
+

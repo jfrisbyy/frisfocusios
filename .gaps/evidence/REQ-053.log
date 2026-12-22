@@ -1,0 +1,21 @@
+# finish-gaps evidence
+gap: REQ-053
+command: bash scripts/verify/ios.sh REQ-053 FrisFocusTests/BannerOrderTests/testBannerPriority
+command_sha256: 8f2f1fb8bf1e893b72af872225f16b44cf40b7d409d43b9f5cd3b8fbea740fd6
+commit: 5b2b84e3b00b1dc04d8a630cdabf32bd5032e93b
+tree: 67cb5aea4f4ef38a64c3720e0de1dbcff8c29100
+started: 2026-12-22T03:49:50+00:00
+finished: 2026-12-22T03:50:11+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/REQ-053.xcresult
+
+Testing started
+passed: FrisFocusTests/BannerOrderTests/testBannerPriority
+
+2026-12-21 22:50:07.906 xcodebuild[56648:2016480] [MT] IDETestOperationsObserverDebug: 13.605 elapsed -- Testing started completed.
+2026-12-21 22:50:07.906 xcodebuild[56648:2016480] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-21 22:50:07.906 xcodebuild[56648:2016480] [MT] IDETestOperationsObserverDebug: 13.605 sec, +13.605 sec -- end
+

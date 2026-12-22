@@ -1,0 +1,22 @@
+# finish-gaps evidence
+gap: REQ-054
+command: bash scripts/verify/ios.sh REQ-054 FrisFocusTests/NotificationPrimeTests/testPrimeEligibility FrisFocusTests/NotificationPrimeTests/testNoThanksIsPermanent
+command_sha256: 41e5e9420cb7cfc1265d75b45787d29b164aeb1c841145b62f6c1a23584ffb2b
+commit: 5b2b84e3b00b1dc04d8a630cdabf32bd5032e93b
+tree: 67cb5aea4f4ef38a64c3720e0de1dbcff8c29100
+started: 2026-12-22T03:50:32+00:00
+finished: 2026-12-22T03:50:53+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/REQ-054.xcresult
+
+Testing started
+passed: FrisFocusTests/NotificationPrimeTests/testPrimeEligibility
+passed: FrisFocusTests/NotificationPrimeTests/testNoThanksIsPermanent
+
+2026-12-21 22:50:50.236 xcodebuild[57329:2022991] [MT] IDETestOperationsObserverDebug: 13.687 elapsed -- Testing started completed.
+2026-12-21 22:50:50.236 xcodebuild[57329:2022991] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-21 22:50:50.236 xcodebuild[57329:2022991] [MT] IDETestOperationsObserverDebug: 13.687 sec, +13.687 sec -- end
+

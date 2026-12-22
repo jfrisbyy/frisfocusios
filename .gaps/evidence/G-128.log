@@ -1,0 +1,22 @@
+# finish-gaps evidence
+gap: G-128
+command: bash scripts/verify/ios.sh G-128 FrisFocusTests/NotificationPrimeTests/testPrimeEligibility FrisFocusTests/NotificationPrimeTests/testNoThanksIsPermanent
+command_sha256: b9520fe0838f9dd5bdfece17c8871238aa3d47b25e60c9a6acdb237cc9fe11b0
+commit: 5b2b84e3b00b1dc04d8a630cdabf32bd5032e93b
+tree: 67cb5aea4f4ef38a64c3720e0de1dbcff8c29100
+started: 2026-12-22T03:50:11+00:00
+finished: 2026-12-22T03:50:32+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/G-128.xcresult
+
+Testing started
+passed: FrisFocusTests/NotificationPrimeTests/testPrimeEligibility
+passed: FrisFocusTests/NotificationPrimeTests/testNoThanksIsPermanent
+
+2026-12-21 22:50:28.933 xcodebuild[57001:2019846] [MT] IDETestOperationsObserverDebug: 13.327 elapsed -- Testing started completed.
+2026-12-21 22:50:28.933 xcodebuild[57001:2019846] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-21 22:50:28.933 xcodebuild[57001:2019846] [MT] IDETestOperationsObserverDebug: 13.327 sec, +13.327 sec -- end
+

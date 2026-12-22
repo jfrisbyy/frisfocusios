@@ -1,0 +1,25 @@
+# finish-gaps evidence
+gap: REQ-055
+command: bash scripts/verify/ios.sh REQ-055 FrisFocusUITests/NotificationsUITests/testAllowToggle
+command_sha256: 570aee880809e909c8aab1c4fbe630f2eba10d0416490295dc9a79cc78ba5af9
+commit: 5b2b84e3b00b1dc04d8a630cdabf32bd5032e93b
+tree: 67cb5aea4f4ef38a64c3720e0de1dbcff8c29100
+started: 2026-12-22T03:51:50+00:00
+finished: 2026-12-22T03:52:47+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/REQ-055.xcresult
+
+Testing started
+passed: FrisFocusUITests/NotificationsUITests/testAllowToggle
+
+2026-12-21 22:52:08.677 xcodebuild[58097:2031002] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-21 22:52:08.677 xcodebuild[58097:2031002] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-21 22:52:28.579 xcodebuild[58097:2031002] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-21 22:52:28.579 xcodebuild[58097:2031002] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-21 22:52:44.358 xcodebuild[58097:2031002] [MT] IDETestOperationsObserverDebug: 49.671 elapsed -- Testing started completed.
+2026-12-21 22:52:44.358 xcodebuild[58097:2031002] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-21 22:52:44.358 xcodebuild[58097:2031002] [MT] IDETestOperationsObserverDebug: 49.671 sec, +49.671 sec -- end
+
