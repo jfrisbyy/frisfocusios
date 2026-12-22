@@ -152,6 +152,9 @@ struct ContentView: View {
                 if store.coldStartCoaching {
                     startMechanicsTourIfFresh()
                 }
+                // The cover is fully gone: an invite that waited behind it
+                // opens now.
+                retryHeldInvite(after: .milliseconds(1200))
             }) {
                 // A cold launch with restorable credentials: hold a calm
                 // "restoring" cover instead of flashing the welcome
@@ -164,6 +167,11 @@ struct ContentView: View {
                     }
                 }
                 .interactiveDismissDisabled(true)
+                // A link opened while onboarding is up is held here (the
+                // cover is what is on screen to receive it).
+                .onOpenURL { url in
+                    if let link = IncomingLink(url: url), case .addFriend = link { handleIncomingURL(url) }
+                }
             }
             .sheet(isPresented: $store.showCarryForwardPrompt) {
                 CarryForwardPromptView(candidates: store.carryForwardCandidates)
@@ -184,22 +192,43 @@ struct ContentView: View {
             }
             .environment(store)
             .onOpenURL { url in
-                // A shared invite link (or scanned QR) opens us straight
-                // to the inviter's profile with an Add control. Arriving
-                // signed out, the invite is also remembered so it replays
-                // right after sign-in — the link never has to be re-tapped.
-                if let userId = InviteLink.userId(from: url) {
-                    if auth.user == nil {
-                        UserDefaults.standard.set(userId, forKey: "pendingInviteUserId")
-                    } else {
-                        UserDefaults.standard.removeObject(forKey: "pendingInviteUserId")
-                    }
-                    pendingInvite = InviteTarget(id: userId)
+                #if DEBUG
+                // UI tests only: a tapped push's payload, or a hosted link
+                // iOS would hand over as a universal link, delivered to the
+                // same handlers a real tap or link uses.
+                if let payload = HarnessLinks.pushPayload(from: url) {
+                    notifications.handleTap(userInfo: payload)
+                    return
                 }
+                if let forwarded = HarnessLinks.forwardedURL(from: url) {
+                    handleIncomingURL(forwarded)
+                    return
+                }
+                #endif
+                handleIncomingURL(url)
+            }
+            // The cover came down (a season landed after sign-in): an
+            // invite that waited behind it can open now. A beat later, so
+            // it doesn't race the cover's own exit.
+            .onChange(of: introActive) { _, active in
+                guard !active else { return }
+                retryHeldInvite(after: .milliseconds(700))
+            }
+            // A concept lesson may hold the floor when the invite is ready
+            // (one sheet at a time); the invite follows once it closes.
+            .onChange(of: walkthrough.presenting) { _, now in
+                if now == nil { retryHeldInvite(after: .milliseconds(600)) }
             }
             .sheet(item: $pendingInvite) { target in
                 AddFriendLinkView(userId: target.id)
                     .environment(auth)
+                    // Shown to a signed-in person: the invite is spent.
+                    .onAppear {
+                        if auth.user != nil { UserDefaults.standard.removeObject(forKey: Self.heldInviteKey) }
+                    }
+                    .onDisappear {
+                        if auth.user != nil { UserDefaults.standard.removeObject(forKey: Self.heldInviteKey) }
+                    }
             }
             // A pact's window closing is the one moment in this app with
             // a real ending, and it used to pass in silence. Raised here
@@ -238,12 +267,7 @@ struct ContentView: View {
                     walkthrough.setUserId(myId)
                     // Replay an invite link that arrived before sign-in —
                     // the inviter's profile reopens with a live Add control.
-                    if let storedInvite = UserDefaults.standard.string(forKey: "pendingInviteUserId") {
-                        UserDefaults.standard.removeObject(forKey: "pendingInviteUserId")
-                        if storedInvite != myId {
-                            pendingInvite = InviteTarget(id: storedInvite)
-                        }
-                    }
+                    releaseHeldInvite()
                     // Independent service loads run concurrently — the
                     // app reaches first interactivity in one round-trip
                     // instead of six stacked ones. Realtime subscriptions
@@ -384,6 +408,82 @@ struct ContentView: View {
                 }
             }
     }
+}
+
+// MARK: - Incoming links
+
+extension ContentView {
+    /// Where an invite waits until it can be shown: signed out, or while
+    /// the onboarding cover is up. Survives a relaunch.
+    fileprivate static let heldInviteKey = "pendingInviteUserId"
+
+    /// True while the onboarding cover is up (nothing can present over it).
+    fileprivate var introActive: Bool { introBinding.wrappedValue }
+
+    /// A URL the app was opened with (VISION §4 deep links).
+    fileprivate func handleIncomingURL(_ url: URL) {
+        guard let link = IncomingLink(url: url) else { return }
+        switch link {
+        case .addFriend(let userId):
+            // Self-invites are ignored outright.
+            if let me = auth.user?.id, AccountIds.same(me, userId) { return }
+            UserDefaults.standard.set(userId, forKey: Self.heldInviteKey)
+            releaseHeldInvite()
+        case .today:
+            notifications.pendingRoute = nil
+            pendingInvite = nil
+            showProfileSheet = false
+            store.viewingDay = nil
+            NotificationCenter.default.post(name: .frisFocusReturnToToday, object: nil)
+        }
+    }
+
+    /// A sheet asked for while the cover was up never presented; ask
+    /// again once there is room for it. (Cleared on its own turn first, or
+    /// SwiftUI sees no change.)
+    fileprivate func retryHeldInvite(after delay: Duration = .milliseconds(250)) {
+        guard UserDefaults.standard.string(forKey: Self.heldInviteKey) != nil else { return }
+        Task {
+            try? await Task.sleep(for: delay)
+            // The cover's own exit can still be settling when it reports
+            // gone, and a presentation asked for then is silently
+            // dropped. The key clears the moment the sheet really
+            // appears, so keep asking until it does (briefly).
+            for _ in 0..<10 {
+                guard auth.user != nil, !introActive,
+                      UserDefaults.standard.string(forKey: Self.heldInviteKey) != nil else { return }
+                pendingInvite = nil
+                try? await Task.sleep(for: .milliseconds(150))
+                releaseHeldInvite()
+                try? await Task.sleep(for: .seconds(1))
+            }
+        }
+    }
+
+    /// Open a held invite once there is a home to open it over. Signed
+    /// out, the sheet itself offers sign-in, and the invite stays held so
+    /// it still opens after a sign-in that happens elsewhere.
+    fileprivate func releaseHeldInvite() {
+        guard !introActive,
+              let held = UserDefaults.standard.string(forKey: Self.heldInviteKey) else { return }
+        if let me = auth.user?.id, AccountIds.same(me, held) {
+            UserDefaults.standard.removeObject(forKey: Self.heldInviteKey)
+            return
+        }
+        // The key is only cleared once the sheet has actually appeared,
+        // so a presentation that couldn't happen yet is retried.
+        if pendingInvite?.id != held { pendingInvite = InviteTarget(id: held) }
+    }
+}
+
+/// Account ids arrive in whatever case the link was written in.
+private enum AccountIds {
+    static func same(_ a: String, _ b: String) -> Bool { a.lowercased() == b.lowercased() }
+}
+
+extension Notification.Name {
+    /// `frisfocus://today`: Home closes what it has open and shows today.
+    static let frisFocusReturnToToday = Notification.Name("frisFocusReturnToToday")
 }
 
 // MARK: - Mechanics tour kickoff
