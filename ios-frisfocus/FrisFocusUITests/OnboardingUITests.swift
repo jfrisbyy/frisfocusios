@@ -578,4 +578,32 @@ final class OnboardingUITests: XCTestCase {
         assertNoSystemAlert("after Home settled")
         XCTAssertTrue(app.element("harnessProbe").exists, "still on Home")
     }
+
+    // MARK: REQ-036
+
+    /// A reinstall with the refresh token still in the keychain: the
+    /// cold launch holds "Restoring your account…" while the silent
+    /// refresh is out, never the welcome, then lands on the account's home.
+    @MainActor
+    func testRestoringCover() throws {
+        let app = XCUIApplication.harness("restoringAccount")
+        app.launch()
+
+        let cover = app.anyElement(containing: "Restoring your account…")
+        XCTAssertTrue(cover.waitForExistence(timeout: 15), "no restoring cover on a cold launch with restorable credentials")
+        XCTAssertFalse(welcome(app).exists, "the welcome showed with the restoring cover")
+        XCTAssertFalse(button(app, "Get started").exists)
+
+        // Until the restore resolves the welcome never flashes.
+        var landed = false
+        let end = Date().addingTimeInterval(40)
+        while Date() < end {
+            XCTAssertFalse(welcome(app).exists || button(app, "Get started").exists, "the welcome flashed during the restore")
+            if app.element("harnessProbe").exists, !cover.exists { landed = true; break }
+            usleep(150_000)
+        }
+        XCTAssertTrue(landed, "the restore never resolved to Home")
+        XCTAssertFalse(cover.exists, "the restoring cover outlived the restore")
+        XCTAssertEqual(ProbeSnapshot(app.probe()).seasonName, "Album Season", "the account's season came back")
+    }
 }
