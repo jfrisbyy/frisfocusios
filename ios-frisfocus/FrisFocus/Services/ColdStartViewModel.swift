@@ -62,6 +62,9 @@ struct ColdStartFinalTask: Equatable {
     let value: Int
     let isCustom: Bool
     let subDirection: String?
+    /// The person's own words when the card came from a "Something else"
+    /// direction — that direction commits as its own season area.
+    var ownDirection: String? = nil
 }
 
 @Observable
@@ -162,6 +165,8 @@ final class ColdStartViewModel {
         var seasonEndMode: SeasonEndMode
         var seasonEndDate: Date
         var savedPhase: String
+        /// The calibrate beat's own answer (nil = the suggestion).
+        var chosenDailyTarget: Int?
     }
 
     private static let draftKey = "coldStart.draft.v1"
@@ -211,7 +216,8 @@ final class ColdStartViewModel {
             seasonName: seasonName,
             seasonEndMode: seasonEndMode,
             seasonEndDate: seasonEndDate,
-            savedPhase: savedPhase
+            savedPhase: savedPhase,
+            chosenDailyTarget: chosenDailyTarget
         )
         if let data = try? JSONEncoder().encode(draft) {
             UserDefaults.standard.set(data, forKey: Self.draftKey)
@@ -251,6 +257,7 @@ final class ColdStartViewModel {
         seasonEndMode = draft.seasonEndMode
         seasonEndDate = draft.seasonEndDate
         savedPhase = draft.savedPhase
+        chosenDailyTarget = draft.chosenDailyTarget
     }
 
     /// The board was committed (or deliberately abandoned) — the draft
@@ -508,12 +515,30 @@ final class ColdStartViewModel {
     // MARK: Pricing
 
     /// Value for a card at band-local rank `index` inside a band of `count`
-    /// cards. Top of the band (index 0) earns the high end.
-    static func value(band: ColdStartBand, count: Int, index: Int) -> Int {
+    /// cards. Top of the band (index 0) earns the high end. `scale`
+    /// stretches every band's range by the same factor so a crowded band
+    /// still gives each rank its own value (see `valueScale`); bands never
+    /// overlap, so a higher band always outweighs a lower one.
+    static func value(band: ColdStartBand, count: Int, index: Int, scale: Int = 1) -> Int {
         let (lo, hi) = band.range
-        guard count > 1 else { return Int((Double(lo + hi) / 2.0).rounded()) }
-        let v = Double(lo) + Double(hi - lo) * Double(count - 1 - index) / Double(count - 1)
+        let s = Double(max(1, scale))
+        guard count > 1 else { return Int((Double(lo + hi) / 2.0 * s).rounded()) }
+        let v = (Double(lo) + Double(hi - lo) * Double(count - 1 - index) / Double(count - 1)) * s
         return Int(v.rounded())
+    }
+
+    /// The common stretch for every band on the board: large enough that
+    /// the narrowest band (one point wide) still steps at least one whole
+    /// point between neighbouring ranks. GCD normalization later shrinks
+    /// the numbers back down; only their order matters.
+    var valueScale: Int {
+        var widest = 1
+        for dir in directions {
+            for band in ColdStartBand.allCases {
+                widest = max(widest, dir.items.filter { $0.band == band }.count)
+            }
+        }
+        return max(1, widest - 1)
     }
 
     // MARK: - The day's target
@@ -540,7 +565,7 @@ final class ColdStartViewModel {
 
     /// The person's own answer, when they adjusted it on the calibrate
     /// beat. `nil` means they accepted the suggestion.
-    var chosenDailyTarget: Int?
+    var chosenDailyTarget: Int? { didSet { scheduleDraftSave() } }
 
     /// The target actually committed with the season.
     var resolvedDailyTarget: Int {
@@ -554,7 +579,7 @@ final class ColdStartViewModel {
             for band in ColdStartBand.allCases {
                 let group = dir.items.filter { $0.band == band }
                 for i in group.indices {
-                    total += Self.value(band: band, count: group.count, index: i)
+                    total += Self.value(band: band, count: group.count, index: i, scale: valueScale)
                 }
             }
         }
@@ -574,13 +599,14 @@ final class ColdStartViewModel {
     func finalBoard() -> [ColdStartFinalTask] {
         var seen = Set<String>()
         var result: [ColdStartFinalTask] = []
+        let scale = valueScale
         for direction in directions {
             for band in ColdStartBand.allCases {
                 let group = direction.items.filter { $0.band == band }
                 for (rank, item) in group.enumerated() {
                     let key = item.label.lowercased()
                     guard seen.insert(key).inserted else { continue }
-                    let value = Self.value(band: band, count: group.count, index: rank)
+                    let value = Self.value(band: band, count: group.count, index: rank, scale: scale)
                     result.append(ColdStartFinalTask(
                         label: item.label,
                         blurb: item.blurb,
@@ -589,7 +615,8 @@ final class ColdStartViewModel {
                         bandRank: rank,
                         value: value,
                         isCustom: item.isCustom,
-                        subDirection: item.subDirection
+                        subDirection: item.subDirection,
+                        ownDirection: direction.area == nil ? direction.title : nil
                     ))
                 }
             }
@@ -606,7 +633,8 @@ final class ColdStartViewModel {
                 bandRank: task.bandRank,
                 value: max(1, task.value / divisor),
                 isCustom: task.isCustom,
-                subDirection: task.subDirection
+                subDirection: task.subDirection,
+                ownDirection: task.ownDirection
             )
         }
     }
