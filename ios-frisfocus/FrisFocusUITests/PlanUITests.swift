@@ -99,4 +99,58 @@ final class PlanUITests: XCTestCase {
         prompt.waitToVanish()
         reveal(row(third, "Return the library book"), in: third)
     }
+
+    // MARK: REQ-076
+
+    func testRowGestures() {
+        let app = XCUIApplication.harness("plan")
+        app.launch()
+        app.buttons["sun.scoreBand"].firstMatch.waitToAppear(15)
+        let scoreBefore = score(app)
+
+        // Swipe right completes.
+        let stretch = row(app, "Stretch for ten")
+        reveal(stretch, in: app)
+        XCTAssertFalse(isDone(stretch))
+        swipe(stretch, right: true)
+        XCTAssertTrue(waitFor("label BEGINSWITH 'Mark '", stretch), "swipe right completes: \(stretch.label)")
+        XCTAssertNotEqual(score(app), scoreBefore, "the points landed")
+
+        // On a done row, swipe right opens the proof camera instead.
+        swipe(stretch, right: true)
+        // The simulator asks for the camera the first time; decline.
+        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        let deny = springboard.alerts.buttons
+            .matching(NSPredicate(format: "identifier ENDSWITH %@", "-deny-button")).firstMatch
+        for _ in 0..<3 where deny.waitForExistence(timeout: 5) {
+            deny.tap()
+            Thread.sleep(forTimeInterval: 0.8)
+        }
+        let closeCamera = app.buttons["Close capture"]
+        XCTAssertTrue(closeCamera.waitForExistence(timeout: 8), "swipe right on a done row opens the proof camera")
+        closeCamera.tap()
+        closeCamera.waitToVanish()
+        XCTAssertTrue(isDone(row(app, "Stretch for ten")), "still done, not toggled back")
+
+        // Swipe left takes a recurring task off today only.
+        let inbox = row(app, "Inbox to zero")
+        reveal(inbox, in: app)
+        swipe(inbox, right: false)
+        inbox.waitToVanish()
+        XCTAssertTrue(row(app, "Stretch for ten").exists, "only that row left")
+
+        // Off today only: still in the season library, its daily schedule untouched.
+        let band = app.buttons["sun.scoreBand"].firstMatch
+        for _ in 0..<8 where !band.isHittable { app.swipeDown() }
+        band.tap()
+        let detail = app.otherElements["season.inlineDetail"].waitToAppear()
+        XCTAssertTrue(app.anyElement(containing: "4 tasks · 3 on today").waitForExistence(timeout: 5),
+                      "four in the library, three on today")
+        let card = detail.buttons["Complete Inbox to zero"].firstMatch
+        reveal(card, in: app)
+        card.press(forDuration: 1.0)
+        app.buttons["Edit task"].waitToAppear().tap()
+        XCTAssertTrue(app.descendants(matching: .any)["schedule.mode.everyDay"].firstMatch.waitToAppear().isSelected,
+                      "still every day, so it is back tomorrow")
+    }
 }

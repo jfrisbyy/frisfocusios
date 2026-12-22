@@ -3178,6 +3178,12 @@ extension Store {
             tasks[idx].pinSchedule = .none
         case .singleDate(let date) where cal.isDateInToday(date):
             tasks[idx].pinSchedule = .none
+        case .daily, .daysOfWeek:
+            // A recurring task leaves today only: a one-day skip, its
+            // repeat pattern untouched, back tomorrow on schedule.
+            if tasks[idx].isPinnedFor(today, today: today) {
+                tasks[idx].skipDate = today
+            }
         default:
             break
         }
