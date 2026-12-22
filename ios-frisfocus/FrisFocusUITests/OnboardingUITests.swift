@@ -539,4 +539,43 @@ final class OnboardingUITests: XCTestCase {
         XCTAssertTrue(skip.element("harnessProbe").waitForExistence(timeout: 20))
         XCTAssertFalse(skip.anyElement(containing: "or don't.").exists)
     }
+
+    // MARK: REQ-035
+
+    /// From a brand-new install through every onboarding step to Home,
+    /// with every permission undecided: iOS never asks anything.
+    @MainActor
+    func testNoSystemAlertAtStartup() throws {
+        let app = XCUIApplication.harness("fresh", extra: ["-FFNoAnimations"])
+        for resource: XCUIProtectedResource in [.location, .contacts, .camera, .microphone, .photos, .calendar, .reminders] {
+            app.resetAuthorizationStatus(for: resource)
+        }
+        let springboard = XCUIApplication.springboard
+        func assertNoSystemAlert(_ moment: String, file: StaticString = #filePath, line: UInt = #line) {
+            let alerts = springboard.alerts
+            XCTAssertEqual(alerts.count, 0, "a system alert showed \(moment): \(alerts.firstMatch.label)", file: file, line: line)
+        }
+
+        app.launch()
+        welcome(app).waitToAppear(20)
+        assertNoSystemAlert("on the welcome")
+        button(app, "Get started").tap()
+        app.buttons["Skip"].waitToAppear().tap()
+        answerAge(app, year: "1990")
+        app.anyElement(containing: "every season kept.").waitToAppear()
+        assertNoSystemAlert("on the account step")
+
+        app.anyElement(containing: "Continue with Google").waitToAppear().tap()
+        claimName(app).waitToAppear(15)
+        XCTAssertTrue(waitForStatus(app, containing: "is available"), "the suggested handle settles")
+        assertNoSystemAlert("on claim name")
+        app.buttons["Continue"].tap()
+
+        app.buildQuickSeasonToHome()
+        assertNoSystemAlert("as Home first appears")
+        // Home's first-appear work (sun, location, sync, prime card) has run.
+        sleep(5)
+        assertNoSystemAlert("after Home settled")
+        XCTAssertTrue(app.element("harnessProbe").exists, "still on Home")
+    }
 }
