@@ -26,6 +26,7 @@ struct NotesSearchField: View {
 
             TextField("search notes, folders, tags…", text: $query)
                 .focused($isFocused)
+                .accessibilityIdentifier("Search notes")
                 .font(.serifItalic(14, weight: .regular))
                 .foregroundStyle(Theme.textPrimary)
                 .textInputAutocapitalization(.never)
