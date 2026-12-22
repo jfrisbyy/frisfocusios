@@ -152,6 +152,10 @@ struct CoachmarkCard<Hint: View>: View {
     /// text link beside it when it does.
     var continueTitle: String? = nil
     var onContinue: (() -> Void)? = nil
+    /// The second stuck fallback: performs the step for the person on
+    /// the real UI. Appears with `continueTitle`, after the same idle.
+    var doItTitle: String? = nil
+    var onDoIt: (() -> Void)? = nil
     /// The step's always-visible primary doing-button (e.g. "Set a
     /// rhythm") — used when the real action can't be a page gesture.
     var actionTitle: String? = nil
@@ -175,7 +179,7 @@ struct CoachmarkCard<Hint: View>: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
 
-            if onSkip != nil || onContinue != nil || onAction != nil {
+            if onSkip != nil || onContinue != nil || onAction != nil || onDoIt != nil {
                 HStack(spacing: 12) {
                     if let onSkip {
                         Button(action: onSkip) {
@@ -187,16 +191,22 @@ struct CoachmarkCard<Hint: View>: View {
                     }
                     Spacer(minLength: 0)
                     if let continueTitle, let onContinue {
-                        if onAction != nil {
+                        if onAction != nil || onDoIt != nil {
                             // Quiet link beside the filled primary.
-                            Button(action: onContinue) {
-                                Text(continueTitle)
-                                    .font(.sans(13, weight: .semibold))
-                                    .foregroundStyle(Theme.textCream.opacity(0.75))
-                            }
-                            .buttonStyle(.plain)
+                            quietLink(continueTitle, action: onContinue)
+                                .accessibilityIdentifier("tour.next")
                         } else {
                             filledCapsule(continueTitle, action: onContinue)
+                                .accessibilityIdentifier("tour.next")
+                        }
+                    }
+                    if let doItTitle, let onDoIt {
+                        if onAction != nil {
+                            quietLink(doItTitle, action: onDoIt)
+                                .accessibilityIdentifier("tour.doItForMe")
+                        } else {
+                            filledCapsule(doItTitle, action: onDoIt)
+                                .accessibilityIdentifier("tour.doItForMe")
                         }
                     }
                     if let actionTitle, let onAction {
@@ -217,6 +227,17 @@ struct CoachmarkCard<Hint: View>: View {
                 .strokeBorder(Theme.sunWarm.opacity(0.4), lineWidth: 1)
         )
         .shadow(color: .black.opacity(0.28), radius: 20, y: 10)
+    }
+
+    private func quietLink(_ title: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Text(title)
+                .font(.sans(13, weight: .semibold))
+                .foregroundStyle(Theme.textCream.opacity(0.75))
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
+        }
+        .buttonStyle(.plain)
     }
 
     /// The warm filled capsule shared by the primary action and the
