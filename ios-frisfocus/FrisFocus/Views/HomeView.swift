@@ -408,10 +408,6 @@ struct HomeView: View {
                 handleTourCheck(old: old, new: new, proxy: scrollProxy)
                 maybeFireHomeLessons(done: new)
             }
-            // Retiring the tour clears the parallel first-check banner.
-            .onChange(of: walkthrough.tourActive) { _, active in
-                if !active { store.coldStartCoaching = false }
-            }
             .overlay { MechanicsTourOverlay() }
             .walkthroughLessonSheet($homeLesson) { walkthrough.markSeen($0); walkthrough.release($0) }
             .overlay(alignment: .top) {
@@ -430,13 +426,12 @@ struct HomeView: View {
                         }
                     }
 
-                    // First-check coaching, only in the session right
-                    // after the cold-start board lands here. Suppressed
-                    // while the interactive mechanics tour is running so
-                    // the two never coach at once.
-                    if !walkthrough.tourActive {
-                        ColdStartCoachBanner()
-                    }
+                    // First-check coaching, from the moment the cold-start
+                    // board lands here until the first check (VISION §2.10).
+                    // It rides alongside the tour: the tour's card sits at
+                    // the bottom, this line at the top, and both point at
+                    // the same first check.
+                    ColdStartCoachBanner()
 
                     // Live friend-graph moments — a request just arrived,
                     // or someone accepted yours. Tap opens Friends.

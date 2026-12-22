@@ -5,8 +5,8 @@
 //  Screen 3's quiet coaching — shown only in the session right after the
 //  cold-start board lands on home. Before the first check it nudges the
 //  person to begin; the instant they check a task the sun rises (handled
-//  by the live SunView) and this line celebrates it: "The sun's rising."
-//  Clears itself once the day's board is complete, or on tap.
+//  by the live SunView) and this line celebrates it for a beat ("The
+//  sun's rising."), then retires for good.
 //
 
 import SwiftUI
@@ -20,8 +20,9 @@ struct ColdStartCoachBanner: View {
             let progress = store.coldStartProgress
             let started = progress.done > 0
             // Every setup page was skipped — there is no task to check,
-            // so the coaching points at planting one instead.
-            let emptyBoard = progress.total == 0
+            // so the coaching points at planting one instead. (A fresh
+            // board with nothing pinned yet still has tasks to check.)
+            let emptyBoard = progress.total == 0 && store.tasks.isEmpty
 
             Button {
                 if emptyBoard {
@@ -78,10 +79,14 @@ struct ColdStartCoachBanner: View {
             .padding(.horizontal, Theme.pageHorizontalPadding)
             .transition(.move(edge: .top).combined(with: .opacity))
             .animation(reduceMotion ? nil : .spring(response: 0.45, dampingFraction: 0.82), value: started)
-            .onChange(of: progress.done) { _, done in
-                // Once the whole board is done, retire the coaching gently.
-                if progress.total > 0 && done >= progress.total {
-                    DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) { dismiss() }
+            .accessibilityIdentifier("coldStartCoachBanner")
+            .onChange(of: progress.done) { old, done in
+                // The first check is what this coached: say so for a
+                // beat, then retire for good. Retired on disk at once, so
+                // a relaunch inside the beat doesn't bring it back.
+                if old == 0 && done > 0 {
+                    UserDefaults.standard.set(false, forKey: Store.coldStartCoachingKey)
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { dismiss() }
                 }
             }
         }
@@ -89,7 +94,9 @@ struct ColdStartCoachBanner: View {
 
     private func subtitle(started: Bool, progress: (done: Int, total: Int)) -> String {
         if !started {
-            return "Watch the sun rise as your day fills."
+            return progress.total == 0
+                ? "Pin one from your season to today, then check it off."
+                : "Watch the sun rise as your day fills."
         }
         if progress.total > 0 {
             return "\(progress.done) of \(progress.total) today · keep going"

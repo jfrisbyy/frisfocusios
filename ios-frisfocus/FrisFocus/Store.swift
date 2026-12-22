@@ -63,11 +63,15 @@ final class Store {
     /// the welcome intro is shown over the home while this holds.
     var needsFirstRunIntro: Bool { appMode == .uninitialized }
 
-    /// True for the session right after the cold-start board lands on
-    /// home — drives the gentle first-check coaching ("the sun's
-    /// rising"). Transient: never persisted, so it only ever shows once,
-    /// right after onboarding, and is gone on the next launch.
-    var coldStartCoaching: Bool = false
+    /// True from the moment the cold-start board lands on home until the
+    /// first task is checked — drives the gentle first-check coaching.
+    /// Persisted, so a force-quit on the people card (or before the first
+    /// check) still lands on a coached home; once retired it never
+    /// returns.
+    var coldStartCoaching: Bool = UserDefaults.standard.bool(forKey: Store.coldStartCoachingKey) {
+        didSet { UserDefaults.standard.set(coldStartCoaching, forKey: Store.coldStartCoachingKey) }
+    }
+    static let coldStartCoachingKey = "onboarding.coldStartCoaching.v1"
 
     /// True while the post-board account seam (sign-in → claim name →
     /// invite) is being shown over the home. Keeps the first-run cover
@@ -4054,6 +4058,7 @@ extension Store {
         pastSeasons = []
         currentSeason = Store.emptySeason()
         appMode = .uninitialized
+        coldStartCoaching = false
         if let domain = Bundle.main.bundleIdentifier {
             defaults.removePersistentDomain(forName: domain)
         }

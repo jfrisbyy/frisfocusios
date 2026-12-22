@@ -729,4 +729,37 @@ final class OnboardingUITests: XCTestCase {
         XCTAssertEqual(plain["username"] as? String, "robin_nophoto")
         XCTAssertTrue(plain["avatarUrl"] == nil || plain["avatarUrl"] is NSNull, "no photo was chosen: \(plain)")
     }
+
+    // MARK: REQ-319
+
+    @MainActor
+    func testFirstCheckCoachBanner() throws {
+        let app = XCUIApplication.harness("tourFirstRun", extra: ["-FFNoAnimations"])
+        app.launch()
+        app.buildQuickSeasonToHome()
+
+        // Home after onboarding: the coaching banner.
+        XCTAssertTrue(app.coachBanner.waitForExistence(timeout: 10), "no coaching banner after onboarding")
+        XCTAssertTrue(app.coachBanner.label.contains("Check your first task"), app.coachBanner.label)
+
+        // Pin the card (the tour's "Do it for me"), then leave and come back
+        // before checking anything: the coaching waits for the first check.
+        app.buttons["Do it for me"].waitToAppear(12).tap()
+        app.buttons["Complete Water"].waitToAppear()
+        sleep(2)
+        app.relaunchKeepingState()
+        app.element("harnessProbe").waitToAppear(25)
+        XCTAssertTrue(app.coachBanner.waitForExistence(timeout: 10), "the coaching went before the first check")
+
+        // The first check retires it.
+        app.buttons["Complete Water"].waitToAppear().tap()
+        XCTAssertTrue(app.buttons["Mark Water incomplete"].waitForExistence(timeout: 5))
+        app.coachBanner.waitToVanish(8)
+
+        // For good.
+        sleep(2)
+        app.relaunchKeepingState()
+        app.element("harnessProbe").waitToAppear(25)
+        XCTAssertFalse(app.coachBanner.waitForExistence(timeout: 4), "the coaching came back after the first check")
+    }
 }
