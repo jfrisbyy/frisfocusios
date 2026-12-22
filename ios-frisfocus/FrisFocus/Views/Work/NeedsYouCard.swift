@@ -17,6 +17,7 @@ struct NeedsYouCard: View {
     let onAction: (NeedsYouAction) -> Void
 
     @State private var expanded: Bool = false
+    @State private var showLater: Bool = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -29,11 +30,17 @@ struct NeedsYouCard: View {
                 header
             }
             .buttonStyle(.plain)
+            .accessibilityIdentifier("needsYou.card.\(item.title)")
 
             if expanded {
                 actionRow
                     .padding(.top, 12)
                     .transition(.opacity.combined(with: .move(edge: .top)))
+                if showLater {
+                    laterRow
+                        .padding(.top, 8)
+                        .transition(.opacity.combined(with: .move(edge: .top)))
+                }
             }
         }
         .padding(.horizontal, 14)
@@ -90,38 +97,34 @@ struct NeedsYouCard: View {
                 actionPill("Start focus", system: "leaf.fill", tint: Theme.alertGreen) {
                     onAction(.startFocus)
                 }
+                .accessibilityIdentifier("needsYou.startFocus.\(item.title)")
             }
             if item.canLog && item.kind != .routine {
                 actionPill("Log it", system: "checkmark", tint: Theme.alertGreen) {
                     UINotificationFeedbackGenerator().notificationOccurred(.success)
                     onAction(.log)
                 }
+                .accessibilityIdentifier("needsYou.log.\(item.title)")
             }
             if item.kind == .routine {
                 actionPill("Open", system: "arrow.up.forward", tint: Theme.cadenceLavenderDark) {
                     onAction(.open)
                 }
+                .accessibilityIdentifier("needsYou.open.\(item.title)")
             }
             Spacer(minLength: 0)
             overflowMenu
         }
     }
 
-    /// "Not today" + "Snooze" tucked into a quiet ellipsis so the row stays
-    /// uncluttered — both are soft, low-stakes choices.
+    /// "Not today" + "Snooze" tucked behind a quiet "Later" so the row
+    /// stays uncluttered — both are soft, low-stakes choices. Inline
+    /// rather than a pop-up menu, so they are one plain tap away.
     private var overflowMenu: some View {
-        Menu {
-            Button {
-                UIImpactFeedbackGenerator(style: .soft).impactOccurred()
-                onAction(.snoozeTilEvening)
-            } label: {
-                Label("Snooze til evening", systemImage: "moon")
-            }
-            Button {
-                UIImpactFeedbackGenerator(style: .soft).impactOccurred()
-                onAction(.notToday)
-            } label: {
-                Label("Not today", systemImage: "xmark")
+        Button {
+            UIImpactFeedbackGenerator(style: .soft).impactOccurred()
+            withAnimation(.spring(response: 0.3, dampingFraction: 0.85)) {
+                showLater.toggle()
             }
         } label: {
             HStack(spacing: 5) {
@@ -133,7 +136,26 @@ struct NeedsYouCard: View {
             .foregroundStyle(Theme.textPrimary.opacity(0.5))
             .padding(.horizontal, 11)
             .padding(.vertical, 7)
-            .background(Capsule().fill(Theme.textPrimary.opacity(0.05)))
+            .background(Capsule().fill(Theme.textPrimary.opacity(showLater ? 0.1 : 0.05)))
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("needsYou.later.\(item.title)")
+    }
+
+    /// The two soft declines, revealed by "Later".
+    private var laterRow: some View {
+        HStack(spacing: 8) {
+            Spacer(minLength: 0)
+            actionPill("Snooze til evening", system: "moon", tint: Theme.textPrimary.opacity(0.6)) {
+                UIImpactFeedbackGenerator(style: .soft).impactOccurred()
+                onAction(.snoozeTilEvening)
+            }
+            .accessibilityIdentifier("needsYou.snooze.\(item.title)")
+            actionPill("Not today", system: "xmark", tint: Theme.textPrimary.opacity(0.6)) {
+                UIImpactFeedbackGenerator(style: .soft).impactOccurred()
+                onAction(.notToday)
+            }
+            .accessibilityIdentifier("needsYou.notToday.\(item.title)")
         }
     }
 
