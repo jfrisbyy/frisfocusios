@@ -41,9 +41,25 @@ extension Store {
     /// When true but the ranked list is empty, the calm "all caught up"
     /// line takes the section's place instead of vanishing.
     var needsYouSectionVisible: Bool {
+        isNeedsYouVisible(now: needsYouNow)
+    }
+
+    /// The section shows only on the live day, between 10 AM and 10 PM,
+    /// and goes quiet once the day's target is met.
+    func isNeedsYouVisible(now: Date) -> Bool {
         guard !isViewingPast else { return false }
-        let hour = Calendar.current.component(.hour, from: Date())
+        guard !needsYouTargetHit else { return false }
+        let hour = Calendar.current.component(.hour, from: now)
         return needsYouActiveHours.contains(hour)
+    }
+
+    /// The wall clock Needs You and Today's Read read. A fixed clock
+    /// under the DEBUG harness so the hours rules are testable.
+    var needsYouNow: Date {
+        #if DEBUG
+        if let fixed = HarnessClock.now { return fixed }
+        #endif
+        return Date()
     }
 
     /// The day's target is already met — suppress the urgency cards.
@@ -58,7 +74,7 @@ extension Store {
     /// Capping to the top few is the view's job (it keeps the overflow for
     /// the "+N more" expander).
     var rankedNeedsYou: [NeedsYouItem] {
-        rankNeedsYou(now: Date())
+        rankNeedsYou(now: needsYouNow)
     }
 
     /// The ranked list as it stands at `now` (injected so the hours
@@ -146,14 +162,17 @@ extension Store {
             && task.nominalValue >= reminderValueThreshold {
             guard !coveredCategories.contains(task.category) else { continue }
 
+            // Idle is about the AREA: any completed task in it counts.
+            let areaTaskIds = Set(tasks.filter { $0.category == task.category }.map(\.id))
             let mostRecent = logEntries
-                .filter { $0.taskId == task.id && $0.entryType == .completed }
+                .filter { $0.entryType == .completed && $0.taskId.map(areaTaskIds.contains) == true }
                 .map(\.date)
                 .max()
-            let daysSince: Int = {
-                guard let mostRecent else { return Int.max }
-                return cal.dateComponents([.day], from: mostRecent, to: now).day ?? Int.max
-            }()
+            // Never touched: idle since the season began, so a new
+            // season's areas aren't "drifting" on day one.
+            let idleSince = mostRecent ?? (currentSeason.startedAt ?? currentSeason.startDate)
+            let daysSince = cal.dateComponents([.day], from: cal.startOfDay(for: idleSince),
+                                               to: cal.startOfDay(for: now)).day ?? 0
             guard daysSince >= 7 else { continue }
             coveredCategories.insert(task.category)
 
@@ -279,13 +298,14 @@ extension Store {
     /// Free, guilt-free decline — hide the card for the rest of today. No
     /// penalty, no confirm, no warning. The penalty (if any) was already
     /// shown in the subtitle; dismissing just stops surfacing it.
-    func needsYouNotToday(_ item: NeedsYouItem) {
-        needsYou.dismiss(key: item.key)
+    func needsYouNotToday(_ item: NeedsYouItem, now: Date? = nil) {
+        needsYou.dismiss(key: item.key, now: now ?? needsYouNow)
     }
 
     /// Re-surface the card after 5 PM (or, if it's already evening, two
     /// hours from now so it can still return tonight).
-    func needsYouSnoozeTilEvening(_ item: NeedsYouItem, now: Date = Date()) {
+    func needsYouSnoozeTilEvening(_ item: NeedsYouItem, now: Date? = nil) {
+        let now = now ?? needsYouNow
         let cal = Calendar.current
         let fivePM = cal.date(bySettingHour: 17, minute: 0, second: 0, of: now) ?? now
         let target = fivePM > now ? fivePM : now.addingTimeInterval(2 * 3600)
