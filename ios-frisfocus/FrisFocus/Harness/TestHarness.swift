@@ -97,6 +97,7 @@ nonisolated enum TestHarness {
         if isUITest, shouldReset { UIPasteboard.general.items = [] }
         if isUITest { UIView.setAnimationsEnabled(!arguments.contains("-FFNoAnimations")) }
         if isUITest { HarnessMotion.listen() }
+        if isUITest { HarnessServerEvents.scheduleFromLaunchArguments() }
     }
 
     /// A signed-in session: a far-future, unsigned JWT the stub trusts.

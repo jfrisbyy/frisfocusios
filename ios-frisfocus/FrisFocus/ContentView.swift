@@ -205,7 +205,14 @@ struct ContentView: View {
                 #endif
                 // A link opened while onboarding is up is held here (the
                 // cover is what is on screen to receive it).
-                .onOpenURL { url in
+                #if DEBUG
+            // UI tests: another person acted on the stub server; catch up
+            // the way a realtime change does.
+            .onReceive(NotificationCenter.default.publisher(for: HarnessServerEvents.didChange)) { _ in
+                if let myId = auth.user?.id { Task { await friendGraph.load(myUserId: myId) } }
+            }
+            #endif
+            .onOpenURL { url in
                     if let link = IncomingLink(url: url), case .addFriend = link { handleIncomingURL(url) }
                 }
             }
@@ -231,6 +238,13 @@ struct ContentView: View {
                 try? await Task.sleep(for: .seconds(8))
                 restoreWaitElapsed = true
             }
+            #if DEBUG
+            // UI tests: another person acted on the stub server; catch up
+            // the way a realtime change does.
+            .onReceive(NotificationCenter.default.publisher(for: HarnessServerEvents.didChange)) { _ in
+                if let myId = auth.user?.id { Task { await friendGraph.load(myUserId: myId) } }
+            }
+            #endif
             .onOpenURL { url in
                 #if DEBUG
                 // UI tests only: a tapped push's payload, or a hosted link
@@ -242,11 +256,6 @@ struct ContentView: View {
                 }
                 if let forwarded = HarnessLinks.forwardedURL(from: url) {
                     handleIncomingURL(forwarded)
-                    return
-                }
-                if HarnessLinks.runServerEvent(from: url) {
-                    // As a realtime change would: the friend graph catches up.
-                    if let myId = auth.user?.id { Task { await friendGraph.load(myUserId: myId) } }
                     return
                 }
                 #endif

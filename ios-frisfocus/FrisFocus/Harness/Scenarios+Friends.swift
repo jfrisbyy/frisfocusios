@@ -383,10 +383,30 @@ enum HarnessFriendsBackend {
 #endif
 
 #if DEBUG
-/// Things other people do on the server while the app runs, fired by a UI
-/// test with `frisfocus://harness/server?event=<name>`.
+/// Things other people do on the server while the app runs. A UI test
+/// schedules them at launch with `-FFServerEvent <name>@<seconds>`
+/// (repeatable); each runs that many seconds after boot and posts
+/// `didChange`, which the app treats like a realtime change. (Opening a
+/// URL from a UI test relaunches the app, so it can't carry live events.)
 enum HarnessServerEvents {
+    static let didChange = Notification.Name("HarnessServerEvents.didChange")
+
     private static func s(_ v: Any?) -> String { StubBackend.norm(StubBackend.str(v)) ?? "" }
+
+    @MainActor
+    static func scheduleFromLaunchArguments() {
+        let args = TestHarness.arguments
+        for (i, arg) in args.enumerated() where arg == "-FFServerEvent" && i + 1 < args.count {
+            let parts = args[i + 1].split(separator: "@")
+            guard let name = parts.first.map(String.init), let event = all[name] else { continue }
+            let delay = parts.count > 1 ? Double(parts[1]) ?? 0 : 0
+            DispatchQueue.main.asyncAfter(deadline: .now() + delay) {
+                event(StubBackend.shared)
+                StubBackend.shared.persist()
+                NotificationCenter.default.post(name: didChange, object: nil)
+            }
+        }
+    }
 
     static let all: [String: (StubBackend) -> Void] = [
         // Lee sends me a friend request.
