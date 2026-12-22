@@ -102,4 +102,46 @@ final class ScoringTests: XCTestCase {
         XCTAssertEqual(store.weekScore(containing: day(2026, 3, 15, 9), calendar: sunday), 100_000)
         XCTAssertEqual(store.weekScore(containing: day(2026, 3, 8, 9), calendar: monday), 1 + 10)
     }
+
+    /// REQ-344: after lock-in, completing tasks and scoring the day is
+    /// all on the phone — it works with the network off and never calls
+    /// an AI function.
+    func testScoringIsLocal() async throws {
+        let backend = StubBackend.shared
+        backend.reset()
+        HarnessFixtures.installDefaultHandlers(backend)
+        TestHarness.signIn(userId: TestHarness.meId)
+        var aiCalls: [String] = []
+        for name in ["season-setup", "task-tune", "todays-read", "cold-start", "season-name"] {
+            backend.onFunction(name) { _, _, _ in
+                aiCalls.append(name)
+                return .json(["error": "should not be called"], status: 500)
+            }
+        }
+
+        // A committed (locked-in) season, begun this morning.
+        let store = makeStore(seasonStartedAt: cal.startOfDay(for: Date()))
+        store.appMode = .clean
+        store.currentSeason.isProvisional = false
+        let lift = FFTask(title: "Lift", category: .fitness, pointValue: 10, pinSchedule: .daily)
+        let pages = FFTask(title: "Morning pages", category: .creative, pointValue: 6, pinSchedule: .daily)
+        store.tasks = [lift, pages]
+        store.flushPendingSaves()
+
+        backend.setOffline(true)
+        defer { backend.setOffline(false) }
+        backend.clearRequests()
+
+        store.completeTask(lift)
+        store.completeTask(pages)
+        store.flushPendingSaves()
+        XCTAssertEqual(store.score(on: Date()), 16, "the day scores from the phone alone")
+        XCTAssertEqual(store.todayScore, 16)
+
+        // Give anything asynchronous a moment to try the network.
+        try await Task.sleep(for: .seconds(1))
+        XCTAssertTrue(aiCalls.isEmpty, "scoring called an AI function: \(aiCalls)")
+        let functionCalls = backend.requests.filter { $0.path.contains("/functions/v1/") }
+        XCTAssertTrue(functionCalls.isEmpty, "scoring reached an edge function: \(functionCalls.map(\.path))")
+    }
 }
