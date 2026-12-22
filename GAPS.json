@@ -1486,6 +1486,82 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-098.log",
       "requirement": "REQ-074"
+    },
+    {
+      "id": "G-099",
+      "title": "Today's Plan composition",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN pinned tasks, buckets, linked Cadence routines and due to-dos WHEN the plan builds THEN all appear and completed items stay visible"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-099 FrisFocusTests/PlanTests/testPlanComposition",
+      "owner": "agent",
+      "priority": 99,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-099.log",
+      "requirement": "REQ-075"
+    },
+    {
+      "id": "G-100",
+      "title": "Plan row gestures",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a plan row WHEN swiped right THEN it completes; on a done row swiping right opens the proof camera; swiping left removes it from today only"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-100 FrisFocusUITests/PlanUITests/testRowGestures",
+      "owner": "agent",
+      "priority": 100,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-100.log",
+      "requirement": "REQ-076"
+    },
+    {
+      "id": "G-101",
+      "title": "Amount sheet prices live",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a tiered or quantity task WHEN completed THEN a sheet shows points updating as the amount is dialled, and confirming logs that amount"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-101 FrisFocusUITests/PlanUITests/testAmountSheet",
+      "owner": "agent",
+      "priority": 101,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-101.log",
+      "requirement": "REQ-077"
+    },
+    {
+      "id": "G-102",
+      "title": "Mechanics tour runs once after onboarding",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN onboarding just finished with cards on the board WHEN Home appears THEN the seven-step tour starts, never blocks touches, and Skip tour is always visible",
+        "GIVEN the tour was finished or skipped WHEN the app relaunches THEN it does not start again; Help → Replay the guided tour runs it again"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-102 FrisFocusUITests/TourUITests/testTourRunsOnce FrisFocusUITests/TourUITests/testTourReplayFromHelp",
+      "owner": "agent",
+      "priority": 102,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-102.log",
+      "requirement": "REQ-034"
+    },
+    {
+      "id": "G-103",
+      "title": "No OS permission dialog at startup",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a fresh install WHEN onboarding completes and Home first appears THEN no system permission alert has been shown"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-103 FrisFocusUITests/OnboardingUITests/testNoSystemAlertAtStartup",
+      "owner": "agent",
+      "priority": 103,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-103.log",
+      "requirement": "REQ-035"
     }
   ],
   "vision_sources": [
@@ -1969,9 +2045,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-034 FrisFocusUITests/TourUITests/testTourRunsOnce FrisFocusUITests/TourUITests/testTourReplayFromHelp",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-034.log"
     },
     {
       "id": "REQ-035",
@@ -1983,9 +2059,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-035 FrisFocusUITests/OnboardingUITests/testNoSystemAlertAtStartup",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-035.log"
     },
     {
       "id": "REQ-036",
@@ -2547,9 +2623,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-075 FrisFocusTests/PlanTests/testPlanComposition",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-075.log"
     },
     {
       "id": "REQ-076",
@@ -2561,9 +2637,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-076 FrisFocusUITests/PlanUITests/testRowGestures",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-076.log"
     },
     {
       "id": "REQ-077",
@@ -2575,9 +2651,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-077 FrisFocusUITests/PlanUITests/testAmountSheet",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-077.log"
     },
     {
       "id": "REQ-078",

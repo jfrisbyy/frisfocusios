@@ -1,0 +1,21 @@
+# finish-gaps evidence
+gap: G-099
+command: bash scripts/verify/ios.sh G-099 FrisFocusTests/PlanTests/testPlanComposition
+command_sha256: 20b16f3ce182b17fa6c39789d3b1771929066630097160f30001f4491605ccb7
+commit: 92107b0731c61caf94ab4a4e9dbd93ba6ff59912
+tree: 67cb5aea4f4ef38a64c3720e0de1dbcff8c29100
+started: 2026-12-22T02:31:31+00:00
+finished: 2026-12-22T02:31:53+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/G-099.xcresult
+
+Testing started
+passed: FrisFocusTests/PlanTests/testPlanComposition
+
+2026-12-21 21:31:50.184 xcodebuild[32036:1740007] [MT] IDETestOperationsObserverDebug: 14.160 elapsed -- Testing started completed.
+2026-12-21 21:31:50.184 xcodebuild[32036:1740007] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-21 21:31:50.184 xcodebuild[32036:1740007] [MT] IDETestOperationsObserverDebug: 14.160 sec, +14.160 sec -- end
+
