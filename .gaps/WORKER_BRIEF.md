@@ -56,6 +56,9 @@ The orchestrator merges your branch and runs `gaps.py verify` itself.
   file in `backend/migrations/` (timestamped name sorting after the existing ones), plus the SQL test
   the requirement names (must contain `assert`). Look at existing tests for the style and the
   `shim` helpers for acting as a user.
+- **After adding a migration**: run `PG_BIN=/opt/homebrew/opt/postgresql@16/bin bash scripts/types/regen.sh`
+  (REQ-288 checks backend/types.ts) and add any NEW table to `pending_added` in
+  backend/tests/sql/migrations_apply.sql (REQ-277). Don't reuse retired names like `onCaptureTap` (REQ-301).
 - **Edge functions**: `bash scripts/verify/deno.sh <function> '<test name filter>'`.
 
 ## Rules (hard)
