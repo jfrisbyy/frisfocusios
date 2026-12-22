@@ -252,7 +252,7 @@ struct EditProfileView: View {
                         .strokeBorder(Theme.textPrimary.opacity(0.08), lineWidth: 1)
                 )
 
-            PhotosPicker(selection: $headerPhotoItem, matching: .images, photoLibrary: .shared()) {
+            StubbablePhotosPicker(selection: $headerPhotoItem, onStub: { headerCropTarget = HeaderCropTarget(image: $0) }) {
                 ZStack {
                     Circle().fill(Theme.textPrimary)
                     Image(systemName: "photo.fill")
@@ -265,6 +265,7 @@ struct EditProfileView: View {
             .buttonStyle(.plain)
             .padding(10)
             .accessibilityLabel("Change header background")
+            .accessibilityIdentifier("editProfile.headerPhoto")
         }
     }
 
@@ -364,6 +365,7 @@ struct EditProfileView: View {
                     .font(.serifItalic(15, weight: .regular))
                     .foregroundStyle(Theme.textPrimary)
                     .lineLimit(1...2)
+                    .accessibilityIdentifier("editProfile.intention")
                     .padding(.horizontal, 14)
                     .padding(.vertical, 13)
                     .background(Theme.paperCream)
@@ -484,7 +486,7 @@ struct EditProfileView: View {
     }
 
     private var photoPicker: some View {
-        PhotosPicker(selection: $photoItem, matching: .images, photoLibrary: .shared()) {
+        StubbablePhotosPicker(selection: $photoItem, onStub: { avatarCropTarget = AvatarCropTarget(image: $0) }) {
             ZStack(alignment: .bottomTrailing) {
                 avatar
                     .frame(width: 104, height: 104)
@@ -505,6 +507,8 @@ struct EditProfileView: View {
             }
         }
         .buttonStyle(.plain)
+        .accessibilityLabel("Change your photo")
+        .accessibilityIdentifier("editProfile.avatar")
     }
 
     @ViewBuilder
@@ -536,6 +540,7 @@ struct EditProfileView: View {
     private var nameField: some View {
         fieldCard(label: "DISPLAY NAME") {
             TextField("Your name", text: $name)
+                .accessibilityIdentifier("editProfile.name")
                 .font(.sans(16, weight: .regular))
                 .foregroundStyle(Theme.textPrimary)
                 .textInputAutocapitalization(.words)
@@ -553,6 +558,7 @@ struct EditProfileView: View {
                         .font(.sans(16, weight: .medium))
                         .foregroundStyle(Theme.textSecondary)
                     TextField("username", text: $username)
+                        .accessibilityIdentifier("editProfile.username")
                         .font(.sans(16, weight: .regular))
                         .foregroundStyle(Theme.textPrimary)
                         .textInputAutocapitalization(.never)
@@ -606,6 +612,7 @@ struct EditProfileView: View {
         VStack(alignment: .leading, spacing: 8) {
             fieldCard(label: "PHONE NUMBER") {
                 TextField("Optional", text: $phone)
+                    .accessibilityIdentifier("editProfile.phone")
                     .font(.sans(16, weight: .regular))
                     .foregroundStyle(Theme.textPrimary)
                     .keyboardType(.phonePad)
@@ -639,8 +646,9 @@ struct EditProfileView: View {
                 if nearYouBusy {
                     ProgressView().tint(Theme.textTertiary)
                 } else {
-                    Toggle("", isOn: $nearYouOn)
+                    Toggle("Appear in Near you", isOn: $nearYouOn)
                         .labelsHidden()
+                        .accessibilityIdentifier("editProfile.nearYou")
                         .tint(Theme.textPrimary)
                 }
             }
@@ -671,6 +679,16 @@ struct EditProfileView: View {
         return profileStore.nearYouEnabled ? "On" : "Off"
     }
 
+    /// A fixed position under the UI harness (the simulator has no GPS
+    /// to grant); nil in production.
+    private static var harnessFix: CLLocationCoordinate2D? {
+        #if DEBUG
+        return HarnessLocation.fix
+        #else
+        return nil
+        #endif
+    }
+
     private func handleNearYouToggle(_ turnOn: Bool) {
         guard let myId else { return }
         nearYouHint = nil
@@ -679,15 +697,16 @@ struct EditProfileView: View {
             return
         }
         nearYouBusy = true
-        location.requestPermissionIfNeeded()
+        let stubbedFix = Self.harnessFix
+        if stubbedFix == nil { location.requestPermissionIfNeeded() }
         Task {
             var waited = 0
-            while location.coordinate == nil && waited < 24 {
+            while stubbedFix == nil && location.coordinate == nil && waited < 24 {
                 if location.authorizationStatus == .denied || location.authorizationStatus == .restricted { break }
                 try? await Task.sleep(for: .milliseconds(250))
                 waited += 1
             }
-            if let coordinate = location.coordinate {
+            if let coordinate = stubbedFix ?? location.coordinate {
                 let ok = await profileStore.enableNearYou(
                     latitude: coordinate.latitude,
                     longitude: coordinate.longitude,

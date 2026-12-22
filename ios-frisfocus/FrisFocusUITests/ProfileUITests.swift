@@ -343,4 +343,113 @@ final class ProfileUITests: XCTestCase {
         XCTAssertTrue(waitForSeason(app) { $0["moodLine"] is NSNull }["moodLine"] is NSNull, "the saved status is cleared")
     }
 
+    // MARK: REQ-380
+
+    @MainActor
+    func testEditProfile() throws {
+        let app = XCUIApplication.harness("profileEdit", extra: ["-FFNoAnimations", "-FFStubPhotos", "-FFStubLocation"])
+        app.launch()
+        openMyProfile(app)
+        openEditProfile(app)
+        let save = app.buttons["Save"].firstMatch
+
+        // Header photo: framed, then it can be removed again.
+        app.buttons["editProfile.headerPhoto"].waitToAppear(10).tap()
+        app.staticTexts["Frame your header"].waitToAppear(8)
+        app.buttons["Use this framing"].tap()
+        app.staticTexts["Frame your header"].waitToVanish()
+        let removeHeader = app.buttons["Remove header photo"]
+        XCTAssertTrue(removeHeader.waitForExistence(timeout: 5), "a framed photo can be removed")
+        removeHeader.tap()
+        XCTAssertTrue(removeHeader.waitForNonExistence(timeout: 5))
+        app.buttons["editProfile.headerPhoto"].tap()
+        app.buttons["Use this framing"].waitToAppear(8).tap()
+        removeHeader.waitToAppear(5)
+
+        // Avatar: circular crop.
+        app.buttons["editProfile.avatar"].tap()
+        app.staticTexts["Frame your photo"].waitToAppear(8)
+        app.buttons["Use this framing"].tap()
+        app.staticTexts["Frame your photo"].waitToVanish()
+
+        // Accent colour and the intention (80 characters at most).
+        let swatch = app.buttons["accent.5B8AA6"]
+        scrollTo(swatch, app)
+        swatch.tap()
+        XCTAssertTrue(swatch.isSelected)
+        let intention = app.descendants(matching: .any)["editProfile.intention"]
+        scrollTo(intention, app)
+        intention.tap()
+        intention.typeText(String(repeating: "a", count: 90))
+        XCTAssertEqual((intention.value as? String)?.count, 80, "the intention holds 80 characters")
+        clearText(intention)
+        intention.typeText("Finish the album")
+
+        // Name.
+        let name = app.textFields["editProfile.name"]
+        scrollTo(name, app)
+        clearText(name)
+        name.typeText("Robin Frost")
+
+        // @username: live check. Save is off while checking, invalid or taken.
+        let username = app.textFields["editProfile.username"]
+        scrollTo(username, app)
+        clearText(username)
+        username.typeText("ab")
+        XCTAssertTrue(app.staticTexts["3–20 letters, numbers, or underscores."].waitForExistence(timeout: 5), "too short")
+        XCTAssertFalse(save.isEnabled, "Save is off while the handle is invalid")
+        clearText(username)
+        username.typeText("maya")
+        XCTAssertFalse(save.isEnabled, "Save is off while the handle is being checked")
+        XCTAssertTrue(app.staticTexts["That @username is already taken."].waitForExistence(timeout: 10), "Maya has it")
+        XCTAssertFalse(save.isEnabled, "Save is off while the handle is taken")
+        clearText(username)
+        username.typeText("robin_f")
+        XCTAssertFalse(save.isEnabled, "Save is off while checking")
+        XCTAssertTrue(app.staticTexts["That handle is free."].waitForExistence(timeout: 10))
+        XCTAssertTrue(save.isEnabled, "Save is on once the handle is free")
+
+        // Phone, and Near you (a fixed position stands in for GPS).
+        let phone = app.textFields["editProfile.phone"]
+        scrollTo(phone, app)
+        phone.tap()
+        phone.typeText("2025550143")
+        let nearYou = app.switches["editProfile.nearYou"]
+        scrollTo(nearYou, app)
+        nearYou.tap()
+        let near = waitForServer(app) { $0["areaKey"] is String }
+        XCTAssertTrue(near["areaKey"] is String, "Near you saved a coarse area")
+
+        // Save: everything lands on the server.
+        save.tap()
+        app.navigationBars["Edit profile"].waitToVanish(15)
+        let server = waitForServer(app) { $0["username"] as? String == "robin_f" && $0["headerUrl"] is String && $0["avatarUrl"] is String }
+        XCTAssertEqual(server["name"] as? String, "Robin Frost")
+        XCTAssertEqual(server["username"] as? String, "robin_f")
+        XCTAssertEqual(server["phone"] as? String, "2025550143")
+        XCTAssertTrue(server["areaKey"] is String, "Near you stays on")
+        let avatarUrl = try XCTUnwrap(server["avatarUrl"] as? String)
+        let headerUrl = try XCTUnwrap(server["headerUrl"] as? String)
+        let objects = (server["avatarObjects"] as? [[String: Any]]) ?? []
+        let avatarObject = try XCTUnwrap(objects.first { avatarUrl.hasSuffix(($0["path"] as? String) ?? "\u{0}") }, "the avatar was uploaded")
+        let headerObject = try XCTUnwrap(objects.first { headerUrl.hasSuffix(($0["path"] as? String) ?? "\u{0}") }, "the header was uploaded")
+        XCTAssertTrue((avatarObject["path"] as? String)?.hasPrefix("00000000-0000-4000-8000-000000000001/") == true, "in my own folder")
+        XCTAssertEqual(avatarObject["width"] as? Int, 512, "the avatar is downscaled to 512")
+        XCTAssertEqual(avatarObject["height"] as? Int, 512)
+        XCTAssertTrue((headerObject["width"] as? Int ?? 0) > 512, "the header keeps its framing")
+
+        // The season holds the accent and the intention, and the page shows the new identity.
+        let season = waitForSeason(app) { $0["accentHex"] as? String == "5B8AA6" }
+        XCTAssertEqual(season["accentHex"] as? String, "5B8AA6")
+        XCTAssertEqual(season["intention"] as? String, "Finish the album")
+        XCTAssertTrue(page(app).staticTexts["Robin Frost"].waitForExistence(timeout: 8), "the new name on my page")
+        XCTAssertTrue(shows(app, "@robin_f"), "the new handle on my page")
+        XCTAssertTrue(app.staticTexts["profile.intention"].exists)
+
+        // And in Account & settings.
+        app.buttons["Account and settings"].tap()
+        XCTAssertTrue(app.staticTexts["Robin Frost"].waitForExistence(timeout: 8), "the new name in the hub")
+        XCTAssertTrue(app.staticTexts["robin_f"].exists || app.staticTexts["@robin_f"].exists, "the new handle in the hub")
+    }
+
 }
