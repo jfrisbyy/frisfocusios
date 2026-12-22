@@ -26,11 +26,14 @@ enum AccountLifecycle {
         let proofLibrarySync: ProofLibrarySyncService
         let socialSync: SocialSyncService
         let walkthrough: WalkthroughManager
+        /// Removes this device's push token before the session goes.
+        var notifications: NotificationManager? = nil
     }
 
     /// Flush, sign out, wipe.
     static func signOut(_ s: Services) async {
         await flushPending(s)
+        await s.notifications?.removeDeviceToken()
         await s.auth.signOut()
         wipeLocal(s)
     }

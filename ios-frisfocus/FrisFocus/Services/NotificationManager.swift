@@ -136,9 +136,18 @@ final class NotificationManager {
     @ObservationIgnored let permissions: NotificationPermissionClient
     @ObservationIgnored private let defaults: UserDefaults
 
-    init(permissions: NotificationPermissionClient? = nil, defaults: UserDefaults = .standard) {
+    /// How the app asks iOS for an APNs token once permission is granted.
+    /// A seam only because a unit-test host has no push entitlement.
+    @ObservationIgnored private let registerForRemote: @MainActor () -> Void
+
+    init(
+        permissions: NotificationPermissionClient? = nil,
+        defaults: UserDefaults = .standard,
+        registerForRemote: @escaping @MainActor () -> Void = { UIApplication.shared.registerForRemoteNotifications() }
+    ) {
         self.permissions = permissions ?? .forThisApp
         self.defaults = defaults
+        self.registerForRemote = registerForRemote
     }
 
     /// The OS permission as last read (`refreshPrimeEligibility`).
@@ -154,7 +163,7 @@ final class NotificationManager {
 
     private func requestAuthorization() async {
         if await permissions.request() {
-            UIApplication.shared.registerForRemoteNotifications()
+            registerForRemote()
         }
     }
 
@@ -295,7 +304,9 @@ final class NotificationManager {
         guard let userId = currentUserId else { return }
         let disabled = next.sorted()
         UserDefaults.standard.set(disabled, forKey: Self.disabledKindsKey(userId))
-        Task {
+        let previous = prefsTask
+        prefsTask = Task {
+            await previous?.value
             do {
                 try await supabase
                     .from("notification_preferences")
@@ -312,6 +323,14 @@ final class NotificationManager {
                 Log.notifications.error("Preference save failed: \(error)")
             }
         }
+    }
+
+    /// The latest preference write, chained so writes land in order.
+    @ObservationIgnored private var prefsTask: Task<Void, Never>?
+
+    /// Resolves once every requested preference save has finished.
+    func preferencesSettled() async {
+        await prefsTask?.value
     }
 
     /// Re-read the account's preferences. Called on sign-in and again when
@@ -349,6 +368,33 @@ final class NotificationManager {
         storeToken(hex)
     }
 
+    /// The token write in flight, so a caller (and a test) can wait for it.
+    @ObservationIgnored private var tokenTask: Task<Void, Never>?
+
+    /// Resolves once the latest token upsert has finished.
+    func tokenWriteSettled() async {
+        await tokenTask?.value
+    }
+
+    /// Sign-out: delete this device's token row so the account stops
+    /// receiving pushes here. Runs while the session is still valid (the
+    /// delete is the person's own, under their own row rules). The token
+    /// stays buffered, so signing in again re-registers it.
+    func removeDeviceToken() async {
+        await tokenWriteSettled()
+        guard let userId = currentUserId, let token = pendingToken else { return }
+        do {
+            try await supabase
+                .from("device_tokens")
+                .delete()
+                .eq("token", value: token)
+                .eq("user_id", value: userId)
+                .execute()
+        } catch {
+            Log.notifications.error("Token delete failed: \(error)")
+        }
+    }
+
     func didFailToRegister(_ error: Error) {
         Log.notifications.error("Remote registration failed: \(error)")
     }
@@ -359,7 +405,7 @@ final class NotificationManager {
     /// surfaced.
     private func storeToken(_ token: String) {
         guard let userId = currentUserId else { return }
-        Task {
+        tokenTask = Task {
             do {
                 try await supabase
                     .from("device_tokens")
@@ -396,11 +442,24 @@ final class NotificationManager {
     /// carry a server-counted badge; the client re-syncs as threads are
     /// read so the icon never shows a stale count. Fire-and-forget.
     static func syncBadge(_ count: Int) {
-        UNUserNotificationCenter.current().setBadgeCount(max(0, count)) { error in
+        badgeSetter(max(0, count))
+    }
+
+    /// The OS badge write. A seam so a test can see the badge cleared.
+    static var badgeSetter: (Int) -> Void = { count in
+        UNUserNotificationCenter.current().setBadgeCount(count) { error in
             if let error {
                 Log.notifications.error("Badge sync failed: \(error)")
             }
         }
+    }
+
+    /// A push arriving while the app is open: it still shows as a banner
+    /// (a friend's proof landing should be seen), and the icon badge is
+    /// cleared because the person is looking at the app.
+    static func foregroundPresentation() -> UNNotificationPresentationOptions {
+        clearBadge()
+        return [.banner, .sound]
     }
 
     /// Clear the badge entirely — called when the app comes to the
