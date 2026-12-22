@@ -589,15 +589,11 @@ struct CaptureReviewView: View {
         } message: {
             Text("The task itself isn't touched — this only takes the card off the shot.")
         }
-        .alert("Photos access needed", isPresented: $showSaveDenied) {
-            Button("Open Settings") {
-                if let url = URL(string: UIApplication.openSettingsURLString) {
-                    UIApplication.shared.open(url)
-                }
-            }
+        .alert(PermissionDenial.photoSave.title, isPresented: $showSaveDenied) {
+            Button(PermissionDenial.photoSave.actionTitle) { PermissionDenial.photoSave.openSettings() }
             Button("Not now", role: .cancel) {}
         } message: {
-            Text("FrisFocus needs permission to add to your photos. You can turn it on in Settings.")
+            Text(PermissionDenial.photoSave.message)
         }
         .sheet(isPresented: $showTaskPicker) {
             TaskStickerPickerView { block in
