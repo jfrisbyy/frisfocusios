@@ -15,14 +15,17 @@ import UIKit
 struct CirclePresenceSection: View {
     @Environment(Store.self) private var store
     let circle: FFCircle
+    /// Members across a block from me: still in the circle, not shown.
+    var hiddenMemberIds: Set<UUID> = []
 
     @State private var profileTarget: ProfileTarget?
 
     /// Self first, then everyone else in roster order — deliberately
     /// NOT sorted by any measure of activity.
     private var orderedMembers: [UUID] {
-        let me = circle.memberIds.filter { $0 == store.currentUserId }
-        let others = circle.memberIds.filter { $0 != store.currentUserId }
+        let visible = circle.memberIds.filter { !hiddenMemberIds.contains($0) }
+        let me = visible.filter { $0 == store.currentUserId }
+        let others = visible.filter { $0 != store.currentUserId }
         return me + others
     }
 
@@ -51,7 +54,7 @@ struct CirclePresenceSection: View {
                 .font(.serif(20, weight: .medium))
                 .foregroundStyle(Theme.textPrimary)
             Spacer()
-            Text("\(circle.memberIds.count) PRESENT")
+            Text("\(orderedMembers.count) PRESENT")
                 .font(.sans(10, weight: .medium))
                 .tracking(2)
                 .foregroundStyle(Theme.textPrimary.opacity(0.5))
