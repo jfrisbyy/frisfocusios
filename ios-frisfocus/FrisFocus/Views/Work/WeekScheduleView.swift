@@ -179,6 +179,8 @@ struct WeekScheduleView: View {
             }
         }
         .padding(14)
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("week.day.\(cal.component(.weekday, from: day))")
         .background(isToday ? Color.white : Color.white.opacity(0.55))
         .clipShape(RoundedRectangle(cornerRadius: Theme.cardCornerRadius, style: .continuous))
         .overlay(
@@ -203,6 +205,7 @@ struct WeekScheduleView: View {
             ForEach(timed) { task in
                 HStack(alignment: .top, spacing: 10) {
                     Text(task.timeWindow?.startText ?? "")
+                        .accessibilityIdentifier("week.time.\(task.title)")
                         .font(.serif(12, weight: .medium))
                         .foregroundStyle(Theme.textPrimary.opacity(0.55))
                         .frame(width: 64, alignment: .trailing)
@@ -276,6 +279,7 @@ struct WeekScheduleView: View {
         }
         .buttonStyle(.plain)
         .accessibilityLabel("Adjust schedule for \(task.title)")
+        .accessibilityIdentifier("week.row.\(task.title)")
     }
 
     /// Short label for how this task earns its place on the day.
