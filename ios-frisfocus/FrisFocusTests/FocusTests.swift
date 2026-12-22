@@ -57,4 +57,39 @@ final class FocusTests: StubTestCase {
         XCTAssertEqual(c.handleScenePhase(.background, now: t0 + 601), .none)
         XCTAssertEqual(store.focusSessions.last?.leaves.count, 2, "the record keeps exactly the two real leaves")
     }
+
+    /// REQ-106: a session with attached tasks scores nothing by itself —
+    /// clean or not; only checking off an attached task logs points.
+    func testNoPointsForSession() {
+        let store = FocusFixture.store()
+        let task = FFTask(title: "Write the chapter", category: .work, pointValue: 5, pinSchedule: .daily)
+        let todo = Todo(title: "Email the editor", dueDate: Date(), pointValue: 2)
+        store.tasks = [task]
+        store.todos = [todo]
+        let attachments = [FocusTaskAttachment(taskId: task.id, kind: .task),
+                           FocusTaskAttachment(taskId: todo.id, kind: .todo)]
+        let scoreBefore = store.todayScore
+
+        // A clean session, ended by the timer.
+        let c1 = controller(store, "clean")
+        c1.begin(plannedDuration: 25 * 60, label: nil, attachments: attachments)
+        XCTAssertEqual(store.activeFocusSession?.attachments, attachments, "the tasks ride along")
+        c1.finish()
+        XCTAssertEqual(store.focusSessions.count, 1)
+        XCTAssertTrue(store.focusSessions[0].clean)
+        XCTAssertEqual(store.logEntries.count, 0, "a clean session logs nothing")
+        XCTAssertEqual(store.todayScore, scoreBefore, "a clean session scores nothing")
+        XCTAssertFalse(store.hasLogEntryToday(forTaskId: task.id), "attached task is not auto-credited")
+        XCTAssertFalse(store.todos[0].isCompleted, "attached to-do is not auto-completed")
+
+        // A second session where the person checks off the attached task.
+        let c2 = controller(store, "checked")
+        c2.begin(plannedDuration: 25 * 60, label: nil, attachments: attachments)
+        store.toggleFocusAttachment(attachments[0], to: true)
+        c2.finish()
+        XCTAssertEqual(store.logEntries.filter { $0.taskId == task.id }.count, 1, "the check-off logs once")
+        XCTAssertEqual(store.logEntries.count, 1, "nothing else is logged for the session")
+        XCTAssertEqual(store.todayScore, scoreBefore + 5, "only the checked-off task scores")
+        XCTAssertFalse(store.todos[0].isCompleted, "the unchecked to-do stays open")
+    }
 }
