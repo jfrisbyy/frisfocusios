@@ -1,0 +1,36 @@
+# finish-gaps evidence
+gap: G-133
+command: bash scripts/verify/ios.sh G-133 FrisFocusTests/WalkthroughLessonTests/testDayShapeTrigger FrisFocusTests/WalkthroughLessonTests/testFullDayTrigger FrisFocusTests/WalkthroughLessonTests/testPointsPrivateTrigger FrisFocusTests/WalkthroughLessonTests/testPeoplePrivacyTrigger FrisFocusTests/WalkthroughLessonTests/testTheReadTrigger FrisFocusTests/WalkthroughLessonTests/testShareAttributionTrigger FrisFocusTests/WalkthroughLessonTests/testFirstProofTrigger FrisFocusTests/WalkthroughLessonTests/testGoldenHourWindowTrigger FrisFocusTests/WalkthroughLessonTests/testFirstCircleTrigger FrisFocusTests/WalkthroughLessonTests/testStoriesExpireTrigger FrisFocusTests/WalkthroughLessonTests/testWhoSeesThisTrigger FrisFocusTests/WalkthroughLessonTests/testCheersAreTheReplyTrigger FrisFocusTests/WalkthroughLessonTests/testPactShapeTrigger FrisFocusTests/WalkthroughLessonTests/testSafetyToolsTrigger FrisFocusTests/WalkthroughLessonTests/testTomorrowStartsNewTrigger FrisFocusTests/WalkthroughLessonTests/testWeekShapeTrigger
+command_sha256: f847ece8abf6045b8383a6e2ac7105ee3b6bf32f9a11f8c7739b36fdfa79257b
+commit: 588a6b4fa38c222f9e1105a908271a37fa8b624e
+tree: 67cb5aea4f4ef38a64c3720e0de1dbcff8c29100
+started: 2026-12-22T03:58:20+00:00
+finished: 2026-12-22T03:58:43+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/G-133.xcresult
+
+Testing started
+passed: FrisFocusTests/WalkthroughLessonTests/testDayShapeTrigger
+passed: FrisFocusTests/WalkthroughLessonTests/testFullDayTrigger
+passed: FrisFocusTests/WalkthroughLessonTests/testPointsPrivateTrigger
+passed: FrisFocusTests/WalkthroughLessonTests/testPeoplePrivacyTrigger
+passed: FrisFocusTests/WalkthroughLessonTests/testTheReadTrigger
+passed: FrisFocusTests/WalkthroughLessonTests/testShareAttributionTrigger
+passed: FrisFocusTests/WalkthroughLessonTests/testFirstProofTrigger
+passed: FrisFocusTests/WalkthroughLessonTests/testGoldenHourWindowTrigger
+passed: FrisFocusTests/WalkthroughLessonTests/testFirstCircleTrigger
+passed: FrisFocusTests/WalkthroughLessonTests/testStoriesExpireTrigger
+passed: FrisFocusTests/WalkthroughLessonTests/testWhoSeesThisTrigger
+passed: FrisFocusTests/WalkthroughLessonTests/testCheersAreTheReplyTrigger
+passed: FrisFocusTests/WalkthroughLessonTests/testPactShapeTrigger
+passed: FrisFocusTests/WalkthroughLessonTests/testSafetyToolsTrigger
+passed: FrisFocusTests/WalkthroughLessonTests/testTomorrowStartsNewTrigger
+passed: FrisFocusTests/WalkthroughLessonTests/testWeekShapeTrigger
+
+2026-12-21 22:58:39.837 xcodebuild[61206:2064583] [MT] IDETestOperationsObserverDebug: 15.391 elapsed -- Testing started completed.
+2026-12-21 22:58:39.837 xcodebuild[61206:2064583] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-21 22:58:39.837 xcodebuild[61206:2064583] [MT] IDETestOperationsObserverDebug: 15.391 sec, +15.391 sec -- end
+
