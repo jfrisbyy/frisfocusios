@@ -191,7 +191,7 @@ final class GoldenHourService {
     var showError = false
 
     /// Turns-mode picks keyed by "circleId#day".
-    @ObservationIgnored private var picks: [String: GoldenHourPick] = [:]
+    @ObservationIgnored var picks: [String: GoldenHourPick] = [:]
     @ObservationIgnored private var channel: RealtimeChannelV2?
     @ObservationIgnored private var realtimeTask: Task<Void, Never>?
     @ObservationIgnored private var signedURLCache: [String: (url: URL, expires: Date)] = [:]
@@ -345,7 +345,7 @@ final class GoldenHourService {
         f.locale = Locale(identifier: "en_US_POSIX")
         f.timeZone = .current
         f.dateFormat = "yyyy-MM-dd"
-        return f.string(from: Date().addingTimeInterval(TimeInterval(-daysAgo * 86_400)))
+        return f.string(from: GoldenHourService.clock().addingTimeInterval(TimeInterval(-daysAgo * 86_400)))
     }
 
     // MARK: Moments & phases
@@ -354,7 +354,7 @@ final class GoldenHourService {
 
     /// Resolve the fire minute for a circle on a given day, honoring the
     /// scheduling mode (turns-mode pick > deterministic fallback).
-    private func resolvedMinute(_ settings: GoldenHourSettings, day: String) -> Int {
+    func resolvedMinute(_ settings: GoldenHourSettings, day: String) -> Int {
         switch settings.mode {
         case .fixed:
             return settings.fireMinute
@@ -369,7 +369,7 @@ final class GoldenHourService {
     }
 
     /// The moment for a circle on the day containing `reference`.
-    private func moment(for settings: GoldenHourSettings, onDayOf reference: Date) -> GoldenHourMoment? {
+    func moment(for settings: GoldenHourSettings, onDayOf reference: Date) -> GoldenHourMoment? {
         let tz = TimeZone(identifier: settings.timeZone) ?? .current
         let day = GoldenHourSchedule.dayKey(for: reference, timeZone: tz)
         let minute = resolvedMinute(settings, day: day)
@@ -380,7 +380,7 @@ final class GoldenHourService {
     /// The relevant moment for a circle right now: today's, unless
     /// yesterday's window is still draining (a near-midnight fire).
     /// Returns nil when Golden Hour is off for the circle.
-    func currentMoment(for circleId: UUID, now: Date = Date()) -> GoldenHourMoment? {
+    func currentMoment(for circleId: UUID, now: Date = GoldenHourService.clock()) -> GoldenHourMoment? {
         guard let settings = settingsByCircle[circleId], settings.enabled else { return nil }
         if let yesterday = moment(for: settings, onDayOf: now.addingTimeInterval(-86_400)),
            yesterday.phase(at: now) == .live || yesterday.phase(at: now) == .viewing {
@@ -390,7 +390,7 @@ final class GoldenHourService {
     }
 
     /// Today's turns-mode picker for a circle (nil for other modes).
-    func todaysPicker(for circleId: UUID, now: Date = Date()) -> RemoteProfile? {
+    func todaysPicker(for circleId: UUID, now: Date = GoldenHourService.clock()) -> RemoteProfile? {
         guard let circle = circle(circleId), circle.settings.mode == .turns else { return nil }
         let tz = TimeZone(identifier: circle.settings.timeZone) ?? .current
         let day = GoldenHourSchedule.dayKey(for: now, timeZone: tz)
@@ -400,7 +400,7 @@ final class GoldenHourService {
     }
 
     /// Whether today's pick has already been locked in (turns mode).
-    func hasPickToday(for circleId: UUID, now: Date = Date()) -> Bool {
+    func hasPickToday(for circleId: UUID, now: Date = GoldenHourService.clock()) -> Bool {
         guard let settings = settingsByCircle[circleId] else { return false }
         let tz = TimeZone(identifier: settings.timeZone) ?? .current
         let day = GoldenHourSchedule.dayKey(for: now, timeZone: tz)
@@ -409,7 +409,7 @@ final class GoldenHourService {
 
     /// The single most urgent active moment across all circles — live
     /// beats viewing, earlier deadline beats later. Drives the orb.
-    func mostUrgentActive(now: Date = Date()) -> (moment: GoldenHourMoment, phase: GoldenHourPhase)? {
+    func mostUrgentActive(now: Date = GoldenHourService.clock()) -> (moment: GoldenHourMoment, phase: GoldenHourPhase)? {
         var live: [GoldenHourMoment] = []
         var viewing: [GoldenHourMoment] = []
         for circle in circles {
@@ -446,7 +446,7 @@ final class GoldenHourService {
     /// Consecutive days (ending today or yesterday) the user made
     /// Golden Hour in this circle. Today only breaks the streak once
     /// its moment is fully over without a post.
-    func streak(circleId: UUID, userId: String, now: Date = Date()) -> Int {
+    func streak(circleId: UUID, userId: String, now: Date = GoldenHourService.clock()) -> Int {
         guard let settings = settingsByCircle[circleId] else { return 0 }
         let tz = TimeZone(identifier: settings.timeZone) ?? .current
         let myDays = Set(posts.filter { $0.circleId == circleId && $0.userId == userId }.map(\.day))
@@ -507,7 +507,7 @@ final class GoldenHourService {
     func submitPick(circleId: UUID, fireMinute: Int, myUserId: String) async -> Bool {
         guard let settings = settingsByCircle[circleId] else { return false }
         let tz = TimeZone(identifier: settings.timeZone) ?? .current
-        let day = GoldenHourSchedule.dayKey(for: Date(), timeZone: tz)
+        let day = GoldenHourSchedule.dayKey(for: Self.clock(), timeZone: tz)
         isWorking = true
         defer { isWorking = false }
         do {
@@ -543,7 +543,7 @@ final class GoldenHourService {
         durationSeconds: Double?,
         myUserId: String
     ) async -> Bool {
-        let now = Date()
+        let now = Self.clock()
         guard let moment = currentMoment(for: circleId, now: now), moment.phase(at: now) == .live else {
             fail("The 5-minute window has closed.", URLError(.cancelled))
             return false
@@ -601,7 +601,7 @@ final class GoldenHourService {
             }
 
             // "Maya made Golden Hour — 3:12 left" to everyone else.
-            let remaining = GoldenHourSchedule.countdownString(until: moment.captureClosesAt, from: Date())
+            let remaining = GoldenHourSchedule.countdownString(until: moment.captureClosesAt, from: Self.clock())
             if let circle = circle(circleId) {
                 for member in circle.members where member.id != myUserId {
                     PushService.send(to: member.id, kind: .goldenPost, circleId: circleId.uuidString, preview: "\(remaining) left")
@@ -640,7 +640,7 @@ final class GoldenHourService {
     /// Quietly warm caches for today's viewable walls so tiles render
     /// instantly when the user opens one.
     private func prefetchTodayMedia() {
-        let now = Date()
+        let now = Self.clock()
         var targets: [(path: String, kind: ProofMediaKind)] = []
         for circle in circles {
             guard let m = currentMoment(for: circle.id, now: now),
@@ -665,7 +665,8 @@ final class GoldenHourService {
     /// (Re)schedule the synchronized fire alerts for the next three days
     /// across every enabled circle. Deterministic times mean every
     /// member's device schedules the exact same instants.
-    func rescheduleFireNotifications() {
+    @discardableResult
+    func rescheduleFireNotifications() -> Task<Void, Never> {
         struct Plan {
             let id: String
             let circleName: String
@@ -677,7 +678,7 @@ final class GoldenHourService {
 
         let plans: [Plan] = {
             var out: [Plan] = []
-            let now = Date()
+            let now = Self.clock()
             for circle in circles where circle.settings.enabled {
                 for dayOffset in 0..<3 {
                     let reference = now.addingTimeInterval(TimeInterval(dayOffset * 86_400))
@@ -706,8 +707,8 @@ final class GoldenHourService {
             return Array(out.prefix(Self.maxScheduledMoments))
         }()
 
-        Task {
-            let center = UNUserNotificationCenter.current()
+        return Task { @MainActor in
+            let center = Self.center
             let pending = await center.pendingNotificationRequests()
             let stale = pending.map(\.identifier).filter {
                 $0.hasPrefix("golden-fire-") || $0.hasPrefix("golden-soon-")
@@ -789,9 +790,9 @@ final class GoldenHourService {
 
     /// "Golden Hour disappears in 10 minutes" — scheduled when the user
     /// posts, canceled the moment they open the wall.
-    private func scheduleClosingReminder(for moment: GoldenHourMoment) {
+    func scheduleClosingReminder(for moment: GoldenHourMoment) {
         let reminderAt = moment.wallClosesAt.addingTimeInterval(-10 * 60)
-        guard reminderAt > Date() else { return }
+        guard reminderAt > Self.clock() else { return }
         let circleName = circle(moment.circleId)?.name ?? "your circle"
         let content = UNMutableNotificationContent()
         content.title = "Golden Hour — \(circleName)"
@@ -799,7 +800,7 @@ final class GoldenHourService {
         content.sound = .default
         content.userInfo = ["route": "golden", "circleId": moment.circleId.uuidString]
         let trigger = UNTimeIntervalNotificationTrigger(
-            timeInterval: max(1, reminderAt.timeIntervalSinceNow),
+            timeInterval: max(1, reminderAt.timeIntervalSince(Self.clock())),
             repeats: false
         )
         let request = UNNotificationRequest(
@@ -807,14 +808,17 @@ final class GoldenHourService {
             content: content,
             trigger: trigger
         )
-        UNUserNotificationCenter.current().add(request) { error in
-            if let error { Log.goldenHour.error("Failed to schedule closing reminder: \(error)") }
+        let center = Self.center
+        Task { @MainActor in
+            do { try await center.add(request) } catch {
+                Log.goldenHour.error("Failed to schedule closing reminder: \(error)")
+            }
         }
     }
 
     /// The user has seen the wall — the closing reminder is moot.
     func cancelClosingReminder(circleId: UUID, day: String) {
-        UNUserNotificationCenter.current().removePendingNotificationRequests(
+        Self.center.removePendingNotificationRequests(
             withIdentifiers: ["golden-close-\(circleId.uuidString)-\(day)"]
         )
     }
@@ -824,7 +828,7 @@ final class GoldenHourService {
     /// Ask the backend to actually delete expired media. Fire-and-forget,
     /// once per session plus whenever an expired wall is encountered.
     func sweepIfNeeded(force: Bool = false) {
-        let now = Date()
+        let now = Self.clock()
         let hasExpiredMedia = posts.contains {
             $0.mediaPath != nil && now.timeIntervalSince($0.firedAt) > GoldenHourSchedule.viewingWindow + 5 * 60
         }
@@ -834,7 +838,7 @@ final class GoldenHourService {
             do {
                 let _: SweepResponse = try await supabase.functions.invoke("golden-hour-sweep")
                 // Reflect the deletion locally without a full reload.
-                let cutoff = Date().addingTimeInterval(-(GoldenHourSchedule.viewingWindow + 5 * 60))
+                let cutoff = Self.clock().addingTimeInterval(-(GoldenHourSchedule.viewingWindow + 5 * 60))
                 posts = posts.map { post in
                     guard post.mediaPath != nil, post.firedAt < cutoff else { return post }
                     return GoldenHourPost(
