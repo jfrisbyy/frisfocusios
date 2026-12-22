@@ -41,6 +41,8 @@ struct VoiceMemoStripView: View {
             }
             .buttonStyle(.plain)
             .disabled(loadFailed)
+            .accessibilityLabel(player.isPlaying ? "Pause voice memo" : "Play voice memo")
+            .accessibilityIdentifier("voiceMemo.row")
 
             VStack(alignment: .leading, spacing: 6) {
                 HStack(spacing: 6) {
