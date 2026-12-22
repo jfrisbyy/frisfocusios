@@ -1949,5 +1949,25 @@
     "requirement": "REQ-142",
     "title": "Setup resumes exactly",
     "verify_command": "bash scripts/verify/ios.sh G-194 FrisFocusTests/SeasonSetupResumeTests/testResumeEachStage FrisFocusTests/SeasonSetupResumeTests/testCorruptDropped FrisFocusTests/SeasonSetupResumeTests/testPausedDaysSentOnce"
+  },
+  "G-195": {
+    "acceptance_criteria": [
+      "GIVEN the service returns offline, 429, 503 or 502 WHEN a turn fails THEN the banner shows the message and Try again resends; inline from the fork it offers 'Build it in about a minute', as a sheet 'Start from a simple board'"
+    ],
+    "id": "G-195",
+    "owner": "agent",
+    "requirement": "REQ-143",
+    "title": "Setup failures recover",
+    "verify_command": "bash scripts/verify/ios.sh G-195 FrisFocusUITests/SeasonSetupUITests/testFailureInline FrisFocusUITests/SeasonSetupUITests/testFailureSheet"
+  },
+  "G-196": {
+    "acceptance_criteria": [
+      "GIVEN signed out WHEN setup is opened THEN 'You need to be signed in to set up a season.' shows"
+    ],
+    "id": "G-196",
+    "owner": "agent",
+    "requirement": "REQ-144",
+    "title": "Setup needs sign-in",
+    "verify_command": "bash scripts/verify/ios.sh G-196 FrisFocusUITests/SeasonSetupUITests/testSignedOut"
   }
 }

@@ -459,3 +459,6 @@ Do not stop. Break it into gaps (`python3 .gaps/bin/gaps.py add --requirement RE
 - 2026-12-22T16:17:48+00:00 G-055 REGRESSED on re-verify; flipped to todo
 - 2026-12-22T16:19:28+00:00 G-195 passed at 285c63d433 (Setup failures recover)
 - 2026-12-22T16:23:04+00:00 REQ-143 passed at 285c63d433 (Setup failures recover)
+- 2026-12-22T16:25:30+00:00 G-064 REGRESSED on re-verify; flipped to todo
+- 2026-12-22T16:28:52+00:00 G-196 passed at ca1b3990d4 (Setup needs sign-in)
+- 2026-12-22T16:31:04+00:00 REQ-144 passed at ca1b3990d4 (Setup needs sign-in)

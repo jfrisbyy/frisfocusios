@@ -2945,6 +2945,21 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-195.log",
       "requirement": "REQ-143"
+    },
+    {
+      "id": "G-196",
+      "title": "Setup needs sign-in",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN signed out WHEN setup is opened THEN 'You need to be signed in to set up a season.' shows"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-196 FrisFocusUITests/SeasonSetupUITests/testSignedOut",
+      "owner": "agent",
+      "priority": 196,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-196.log",
+      "requirement": "REQ-144"
     }
   ],
   "vision_sources": [
@@ -4973,9 +4988,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-144 FrisFocusUITests/SeasonSetupUITests/testSignedOut",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-144.log"
     },
     {
       "id": "REQ-145",
