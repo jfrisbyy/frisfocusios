@@ -2,27 +2,22 @@
 gap: G-069
 command: bash scripts/verify/ios.sh G-069 FrisFocusUITests/NavigationUITests/testHelpCards
 command_sha256: ed309ee612163facd582ba53b8c7adccbb2e2a0b3523c99ec1dc31e29b39a824
-commit: d50c9a3ef84cd22b7efd57c38a7878c7ec91ae1e
-tree: b0dc86a589e82b28bb0098aa285ea07c530bf347
-started: 2026-12-22T16:45:18+00:00
-finished: 2026-12-22T16:49:05+00:00
-exit_code: 1
+commit: 7ad495ea523ed7a48f58268385614bd42863cb93
+tree: 9d123fca58fdaf851d4a6a277e250f3e2d3aa911
+started: 2026-12-22T18:22:10+00:00
+finished: 2026-12-22T18:24:47+00:00
+exit_code: 0
 timed_out: false
 --- output ---
 Writing result bundle at path:
 	/Users/jordanfrisby/frisfocusios/.gaps/evidence/G-069.xcresult
 
 Testing started
-FAILED: FrisFocusUITests/NavigationUITests/testHelpCards -> ['Failed']
+passed: FrisFocusUITests/NavigationUITests/testHelpCards
 
-2026-12-22 11:45:49.612 xcodebuild[36485:5798294] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-22 11:45:49.612 xcodebuild[36485:5798294] [MT] IDELaunchParametersSnapshot: no debugger version
-2026-12-22 11:49:00.447 xcodebuild[36485:5798294] [MT] IDETestOperationsObserverDebug: 208.583 elapsed -- Testing started completed.
-2026-12-22 11:49:00.447 xcodebuild[36485:5798294] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
-2026-12-22 11:49:00.447 xcodebuild[36485:5798294] [MT] IDETestOperationsObserverDebug: 208.583 sec, +208.583 sec -- end
-Failing tests:
-	NavigationUITests.testHelpCards()
-
-** TEST FAILED **
-
+2026-12-22 13:22:53.850 xcodebuild[6553:6571024] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-22 13:22:53.850 xcodebuild[6553:6571024] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-22 13:24:44.566 xcodebuild[6553:6571024] [MT] IDETestOperationsObserverDebug: 147.971 elapsed -- Testing started completed.
+2026-12-22 13:24:44.567 xcodebuild[6553:6571024] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 13:24:44.567 xcodebuild[6553:6571024] [MT] IDETestOperationsObserverDebug: 147.971 sec, +147.971 sec -- end
 

@@ -543,3 +543,6 @@ Do not stop. Break it into gaps (`python3 .gaps/bin/gaps.py add --requirement RE
 - 2026-12-22T18:13:25+00:00 REQ-161 passed at ba6544e047 (Discover people)
 - 2026-12-22T18:14:23+00:00 G-208 passed at ba6544e047 (Discover queries work under the profiles lockdown)
 - 2026-12-22T18:15:29+00:00 REQ-162 passed at ba6544e047 (Discover queries work under the profiles lockdown)
+- 2026-12-22T18:18:54+00:00 G-064 REGRESSED on re-verify; flipped to todo
+- 2026-12-22T18:22:15+00:00 G-209 passed at 7ad495ea52 (Friend requests)
+- 2026-12-22T18:24:49+00:00 REQ-163 passed at 7ad495ea52 (Friend requests)

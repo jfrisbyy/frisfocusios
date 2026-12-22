@@ -3140,6 +3140,22 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-208.log",
       "requirement": "REQ-162"
+    },
+    {
+      "id": "G-209",
+      "title": "Friend requests",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN incoming and sent requests WHEN accepted, declined or cancelled THEN friendships update on both sides and the Home banner shows on arrival and on acceptance",
+        "GIVEN two users WHEN a request is accepted, declined or cancelled THEN the database rows are correct for both and only the right party may perform each action"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-209 FrisFocusUITests/FriendsUITests/testRequests && bash scripts/verify/sql.sh backend/tests/sql/friend_requests.sql",
+      "owner": "agent",
+      "priority": 209,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-209.log",
+      "requirement": "REQ-163"
     }
   ],
   "vision_sources": [
@@ -5435,9 +5451,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-163 FrisFocusUITests/FriendsUITests/testRequests && bash scripts/verify/sql.sh backend/tests/sql/friend_requests.sql",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-163.log"
     },
     {
       "id": "REQ-164",
