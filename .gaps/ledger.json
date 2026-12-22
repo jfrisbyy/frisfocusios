@@ -2210,5 +2210,35 @@
     "requirement": "REQ-146",
     "title": "Season stats",
     "verify_command": "bash scripts/verify/ios.sh G-220 FrisFocusUITests/SeasonUITests/testStats"
+  },
+  "G-221": {
+    "acceptance_criteria": [
+      "GIVEN season options WHEN 'End season, keep what I choose' is used THEN the carry-forward picker brings exactly the chosen items into the new season"
+    ],
+    "id": "G-221",
+    "owner": "agent",
+    "requirement": "REQ-147",
+    "title": "End a season",
+    "verify_command": "bash scripts/verify/ios.sh G-221 FrisFocusTests/SeasonCarryForwardTests/testChosenItemsCarry FrisFocusUITests/SeasonUITests/testEndSeasonOptions"
+  },
+  "G-222": {
+    "acceptance_criteria": [
+      "GIVEN a milestone-ending season WHEN the last milestone completes THEN 'Every milestone landed' offers Start the next season / Keep going and nothing is wiped"
+    ],
+    "id": "G-222",
+    "owner": "agent",
+    "requirement": "REQ-148",
+    "title": "Milestone-ending season completes",
+    "verify_command": "bash scripts/verify/ios.sh G-222 FrisFocusUITests/SeasonUITests/testMilestoneEnding"
+  },
+  "G-223": {
+    "acceptance_criteria": [
+      "GIVEN a date-ending season WHEN its end date arrives THEN the same Start the next season / Keep going moment shows once"
+    ],
+    "id": "G-223",
+    "owner": "agent",
+    "requirement": "REQ-149",
+    "title": "Date-ending season completes",
+    "verify_command": "bash scripts/verify/ios.sh G-223 FrisFocusTests/SeasonEndTests/testDateEndingMoment FrisFocusUITests/SeasonUITests/testDateEnding"
   }
 }

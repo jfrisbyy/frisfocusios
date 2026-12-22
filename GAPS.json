@@ -3336,6 +3336,36 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-221.log",
       "requirement": "REQ-147"
+    },
+    {
+      "id": "G-222",
+      "title": "Milestone-ending season completes",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a milestone-ending season WHEN the last milestone completes THEN 'Every milestone landed' offers Start the next season / Keep going and nothing is wiped"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-222 FrisFocusUITests/SeasonUITests/testMilestoneEnding",
+      "owner": "agent",
+      "priority": 222,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-222.log",
+      "requirement": "REQ-148"
+    },
+    {
+      "id": "G-223",
+      "title": "Date-ending season completes",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a date-ending season WHEN its end date arrives THEN the same Start the next season / Keep going moment shows once"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-223 FrisFocusTests/SeasonEndTests/testDateEndingMoment FrisFocusUITests/SeasonUITests/testDateEnding",
+      "owner": "agent",
+      "priority": 223,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-223.log",
+      "requirement": "REQ-149"
     }
   ],
   "vision_sources": [
@@ -5420,9 +5450,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-148 FrisFocusUITests/SeasonUITests/testMilestoneEnding",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-148.log"
     },
     {
       "id": "REQ-149",
@@ -5434,9 +5464,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-149 FrisFocusTests/SeasonEndTests/testDateEndingMoment FrisFocusUITests/SeasonUITests/testDateEnding",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-149.log"
     },
     {
       "id": "REQ-150",

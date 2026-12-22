@@ -570,3 +570,7 @@ Do not stop. Break it into gaps (`python3 .gaps/bin/gaps.py add --requirement RE
 - 2026-12-22T21:19:42+00:00 REQ-146 passed at 5bb928a9d9 (Season stats)
 - 2026-12-22T21:24:05+00:00 G-221 passed at ccdb0291f9 (End a season)
 - 2026-12-22T21:27:24+00:00 REQ-147 passed at ccdb0291f9 (End a season)
+- 2026-12-22T21:30:53+00:00 G-222 passed at 2302d5214b (Milestone-ending season completes)
+- 2026-12-22T21:32:13+00:00 REQ-148 passed at 2302d5214b (Milestone-ending season completes)
+- 2026-12-22T21:34:34+00:00 G-223 passed at 2302d5214b (Date-ending season completes)
+- 2026-12-22T21:37:03+00:00 REQ-149 passed at 2302d5214b (Date-ending season completes)
