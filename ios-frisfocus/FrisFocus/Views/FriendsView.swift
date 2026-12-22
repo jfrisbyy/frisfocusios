@@ -30,6 +30,9 @@ struct FriendsView: View {
     @State private var hasSearched: Bool = false
     @State private var searchTask: Task<Void, Never>?
     @State private var reportTarget: ReportTarget?
+    /// Remove and Block each ask first (VISION §13 friend row menu).
+    @State private var confirmRemove: RemoteProfile?
+    @State private var confirmBlock: RemoteProfile?
     @State private var discoverPreview: DiscoverSuggestion?
     /// True once the first Discover fetch has answered — before that,
     /// the section holds shimmering placeholders instead of popping in.
@@ -95,6 +98,45 @@ struct FriendsView: View {
                 .environment(auth)
                 .environment(socialSync)
         }
+        .confirmationDialog(
+            "Remove \(confirmRemove?.displayName ?? "this friend")?",
+            isPresented: Binding(get: { confirmRemove != nil }, set: { if !$0 { confirmRemove = nil } }),
+            titleVisibility: .visible,
+            presenting: confirmRemove
+        ) { friend in
+            Button("Remove friend", role: .destructive) {
+                guard let myId else { return }
+                Task {
+                    await service.unfriend(friend, myUserId: myId)
+                    await socialSync.refreshFriends()
+                }
+            }
+            Button("Cancel", role: .cancel) { }
+        } message: { _ in
+            Text("You can add them again later. They aren't notified.")
+        }
+        .confirmationDialog(
+            "Block \(confirmBlock?.displayName ?? "this person")?",
+            isPresented: Binding(get: { confirmBlock != nil }, set: { if !$0 { confirmBlock = nil } }),
+            titleVisibility: .visible,
+            presenting: confirmBlock
+        ) { friend in
+            Button("Block", role: .destructive) {
+                guard let myId else { return }
+                UIImpactFeedbackGenerator(style: .rigid).impactOccurred()
+                Task {
+                    await moderation.block(friend.id, myUserId: myId)
+                    await service.load(myUserId: myId)
+                    await socialSync.refreshFriends()
+                }
+            }
+            Button("Cancel", role: .cancel) { }
+        } message: { _ in
+            Text("Blocking removes the friendship and stops all messages and requests between you. They aren't notified.")
+        }
+        #if DEBUG
+        .harnessServerProbe()
+        #endif
     }
 
     /// The privacy model, at the moment it stops being hypothetical:
@@ -190,6 +232,7 @@ struct FriendsView: View {
                     .submitLabel(.search)
                     .onSubmit { Task { await runSearch() } }
                     .onChange(of: query) { _, newValue in scheduleLiveSearch(newValue) }
+                    .accessibilityIdentifier("friends.search")
                     .font(.sans(15, weight: .regular))
                     .foregroundStyle(Theme.textPrimary)
                     .padding(.horizontal, 14)
@@ -269,6 +312,8 @@ struct FriendsView: View {
                 pill("Add", filled: true)
             }
             .buttonStyle(.plain)
+            .accessibilityLabel("Add \(profile.displayName)")
+            .accessibilityIdentifier("friends.searchResult.add")
         }
     }
 
@@ -293,6 +338,7 @@ struct FriendsView: View {
                                 .clipShape(Circle())
                         }
                         .buttonStyle(.plain)
+                        .accessibilityLabel("Decline \(request.profile.displayName)")
 
                         Button {
                             guard let myId else { return }
@@ -302,6 +348,7 @@ struct FriendsView: View {
                             pill("Accept", filled: true)
                         }
                         .buttonStyle(.plain)
+                        .accessibilityLabel("Accept \(request.profile.displayName)")
                     }
                 }
             }
@@ -353,11 +400,10 @@ struct FriendsView: View {
         }
     }
 
-    /// Discover renders while suggestions exist — or while the first
-    /// fetch is still in flight, holding shimmering placeholders.
-    private var showDiscover: Bool {
-        !discoverSuggestions.isEmpty || !discoverLoaded
-    }
+    /// Discover always has a doorway: shimmering placeholders while the
+    /// first fetch is in flight, then the people — or a calm line when
+    /// there's no one new, with "See all" still there to search.
+    private var showDiscover: Bool { true }
 
     private var discoverSection: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -379,11 +425,15 @@ struct FriendsView: View {
                 .accessibilityLabel("See all suggestions")
             }
 
-            if discoverSuggestions.isEmpty {
+            if discoverSuggestions.isEmpty && !discoverLoaded {
                 ForEach(0..<3, id: \.self) { index in
                     SkeletonPersonRow()
                         .opacity(1.0 - Double(index) * 0.18)
                 }
+            } else if discoverSuggestions.isEmpty {
+                Text("No one new right now. Search above, or invite friends with your link.")
+                    .font(.sans(13, weight: .regular))
+                    .foregroundStyle(Theme.textTertiary)
             }
 
             ForEach(discoverSuggestions.prefix(6)) { suggestion in
@@ -433,15 +483,12 @@ struct FriendsView: View {
                                 Label("Report", systemImage: "flag")
                             }
                             Button(role: .destructive) {
-                                guard let myId else { return }
-                                Task { await service.unfriend(friend, myUserId: myId) }
+                                confirmRemove = friend
                             } label: {
                                 Label("Remove friend", systemImage: "person.fill.xmark")
                             }
                             Button(role: .destructive) {
-                                guard let myId else { return }
-                                UIImpactFeedbackGenerator(style: .rigid).impactOccurred()
-                                Task { await moderation.block(friend.id, myUserId: myId) }
+                                confirmBlock = friend
                             } label: {
                                 Label("Block", systemImage: "hand.raised")
                             }
@@ -451,6 +498,7 @@ struct FriendsView: View {
                                 .foregroundStyle(Theme.textSecondary)
                                 .frame(width: 34, height: 34)
                         }
+                        .accessibilityLabel("More for \(friend.displayName)")
                     }
                 }
             }

@@ -53,6 +53,9 @@ struct InviteFriendsView: View {
         .toolbarBackground(Theme.warmWheat, for: .navigationBar)
         .toolbarBackground(.visible, for: .navigationBar)
         .task(id: myId) { renderQRIfNeeded() }
+        #if DEBUG
+        .harnessPasteboardProbe()
+        #endif
     }
 
     // MARK: - Pieces
@@ -91,6 +94,8 @@ struct InviteFriendsView: View {
                         .resizable()
                         .scaledToFit()
                         .frame(width: 176, height: 176)
+                        .accessibilityLabel("Your invite QR code")
+                        .accessibilityIdentifier("invite.qr")
                 } else {
                     ProgressView().tint(Theme.textTertiary)
                 }

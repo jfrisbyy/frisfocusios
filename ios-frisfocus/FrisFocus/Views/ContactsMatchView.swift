@@ -61,6 +61,9 @@ struct ContactsMatchView: View {
                 .environment(auth)
                 .environment(socialSync)
         }
+        #if DEBUG
+        .harnessOpenedURLsProbe()
+        #endif
     }
 
     @ViewBuilder
@@ -278,6 +281,9 @@ struct ContactsMatchView: View {
         let allowed = CharacterSet.urlQueryAllowed.subtracting(CharacterSet(charactersIn: "&=+"))
         let body = inviteMessage.addingPercentEncoding(withAllowedCharacters: allowed) ?? ""
         guard let url = URL(string: "sms:\(number)&body=\(body)") else { return }
+        #if DEBUG
+        HarnessRecorder.shared.recordOpened(url)
+        #endif
         UIApplication.shared.open(url)
     }
 }

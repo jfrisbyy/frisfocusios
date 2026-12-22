@@ -38,6 +38,12 @@ struct FriendRequestBanner: View {
             guard let event = friendGraph.banner else { return }
             present(event)
         }
+        // A moment that landed while Home was off screen (or being
+        // rebuilt on return to the foreground) still gets its banner.
+        .onAppear {
+            guard let event = friendGraph.banner else { return }
+            present(event)
+        }
     }
 
     private func present(_ event: FriendBannerEvent) {
