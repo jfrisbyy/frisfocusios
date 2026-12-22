@@ -2891,7 +2891,9 @@ extension Store {
         var stamped = note
         stamped.updatedAt = Date()
         notes.append(stamped)
-        persistAll()
+        // Written now, not debounced: autosave must survive the app
+        // being killed the moment after an edit.
+        flushPendingSaves()
         notesSync?.noteSaved(stamped)
     }
 
@@ -2903,7 +2905,7 @@ extension Store {
         var stamped = note
         stamped.updatedAt = Date()
         notes[idx] = stamped
-        persistAll()
+        flushPendingSaves()
         notesSync?.noteSaved(stamped)
     }
 

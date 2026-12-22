@@ -58,6 +58,7 @@ struct SmartNoteEditor: UIViewRepresentable {
         textView.tintColor = UIColor(Theme.sunShadow)
         textView.autocapitalizationType = .sentences
         textView.keyboardDismissMode = .interactive
+        textView.accessibilityLabel = "Note body"
         textView.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
 
         let placeholderLabel = UILabel()
