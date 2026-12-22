@@ -435,122 +435,136 @@ struct HomeView: View {
             .overlay { MechanicsTourOverlay() }
             .walkthroughLessonSheet($homeLesson) { walkthrough.markSeen($0); walkthrough.release($0) }
             .overlay(alignment: .top) {
+                // One stack, in the order VISION §4 sets (HomeBanner).
                 VStack(spacing: 8) {
-                    // A rejected session never fails silently — the way
-                    // back in lives right here.
-                    SessionExpiredBanner()
-
-                    // Time machine — the real home has transformed to a
-                    // past day; this pill is the marker + the way back.
-                    if let day = store.viewingDay {
-                        PastDayBanner(day: day) {
-                            withAnimation(.easeInOut(duration: 0.3)) {
-                                store.viewingDay = nil
-                            }
-                        }
-                    }
-
-                    // First-check coaching, only in the session right
-                    // after the cold-start board lands here. Suppressed
-                    // while the interactive mechanics tour is running so
-                    // the two never coach at once.
-                    if !walkthrough.tourActive {
-                        ColdStartCoachBanner()
-                    }
-
-                    // Live friend-graph moments — a request just arrived,
-                    // or someone accepted yours. Tap opens Friends.
-                    FriendRequestBanner {
-                        showFriendsFromBanner = true
-                    }
-
-                    // Engagement entry — always reachable. Warm counted
-                    // pill while unseen likes / comments / cheers wait;
-                    // a quiet bell otherwise. Tap opens Recent Activity.
-                    if store.viewingDay == nil {
-                        HStack {
-                            // The "?" used to sit here; help now lives on
-                            // the profile quick card with the rest of the
-                            // me-shaped surfaces, so the sky keeps one
-                            // control per corner.
-                            Spacer()
-                            ActivityGlanceChip(count: store.unseenActivityCount) {
-                                UIImpactFeedbackGenerator(style: .light).impactOccurred()
-                                showActivity = true
-                            }
-                        }
-                        .padding(.horizontal, Theme.pageHorizontalPadding)
-                        // Clear the sun zone's header row. This overlay is
-                        // layered ABOVE the sun zone, and the activity chip
-                        // is trailing-aligned at the same x as the profile
-                        // avatar (both ~24pt from the right edge) — so at
-                        // the same y the chip silently swallows every tap
-                        // meant for the avatar, and the profile card can
-                        // never open.
-                        //
-                        // This row used to be gated on
-                        // `unseenActivityCount > 0`, which made the
-                        // collision rare enough to look like a flake.
-                        // Making activity always accessible made it
-                        // permanent: the profile button was simply dead.
-                        .transition(.opacity.combined(with: .move(edge: .top)))
-                    }
-
-                    // The next circle event you're in on — one glance away.
-                    UpcomingEventsGlance { event in
-                        homeEventTarget = HomeEventTarget(eventId: event.id)
-                    }
-                    .padding(.horizontal, Theme.pageHorizontalPadding)
-
-                    // Golden Hour orb — exists only while a moment is live
-                    // (pulsing banner) or its wall is still open (draining
-                    // chip). Gone the rest of the day.
-                    GoldenHourBanner { circleId in
-                        goldenTarget = GoldenHourTarget(circleId: circleId)
-                    }
-
-                    BoosterAwardToast(
-                        award: store.pendingBoosterAward,
-                        onDismiss: { store.clearPendingBoosterAward() }
-                    )
-                    .allowsHitTesting(store.pendingBoosterAward != nil)
-
-                    HabitTrainAwardToast(
-                        award: store.pendingTrainAward,
-                        onDismiss: { store.clearPendingTrainAward() }
-                    )
-                    .allowsHitTesting(store.pendingTrainAward != nil)
-
-                    if let message = undoMessage {
-                        UndoBanner(text: message)
-                            .transition(.move(edge: .top).combined(with: .opacity))
-                    }
-
-                    // Invitation into the deeper season conversation —
-                    // only when local logic has something specific to say,
-                    // and never during the mechanics tour.
-                    if !walkthrough.tourActive,
-                       store.viewingDay == nil,
-                       let invitation = store.seasonInvitation(excluding: invitationDismissed) {
-                        SeasonInvitationCard(
-                            invitation: invitation,
-                            onTap: {
-                                UIImpactFeedbackGenerator(style: .medium).impactOccurred()
-                                switch invitation.target {
-                                case .season:
-                                    showSeasonConversation = true
-                                case .task(let id):
-                                    talkSubject = .task(id)
-                                case .milestone(let id):
-                                    talkSubject = .milestone(id)
-                                }
-                            },
-                            onDismiss: { dismissInvitation(invitation) }
-                        )
-                        .transition(.opacity.combined(with: .move(edge: .top)))
+                    ForEach(HomeBanner.ordered(activeBanners)) { banner in
+                        homeBanner(banner)
                     }
                 }
                 .padding(.top, max(topSafeInset, 12) + Self.sunHeaderBandHeight + 6)
+            }
+        }
+    }
+
+    // MARK: - Top banners
+
+    /// Which banners may show right now. Several of them also decide for
+    /// themselves (a live session, a pending request, a live Golden Hour)
+    /// and draw nothing when they have nothing to say.
+    private var activeBanners: [HomeBanner] {
+        var active: [HomeBanner] = [.sessionExpired, .friendRequest, .upcomingEvent, .goldenHour, .awardToasts]
+        if store.viewingDay != nil { active.append(.pastDay) }
+        if !walkthrough.tourActive { active.append(.coldStartCoach) }
+        if store.viewingDay == nil { active.append(.activityGlance) }
+        if undoMessage != nil { active.append(.undo) }
+        if !walkthrough.tourActive, store.viewingDay == nil,
+           store.seasonInvitation(excluding: invitationDismissed) != nil {
+            active.append(.seasonInvitation)
+        }
+        return active
+    }
+
+    @ViewBuilder
+    private func homeBanner(_ banner: HomeBanner) -> some View {
+        switch banner {
+        case .sessionExpired:
+            // A rejected session never fails silently — the way back in
+            // lives right here.
+            SessionExpiredBanner()
+
+        case .pastDay:
+            // Time machine — the real home has transformed to a past day;
+            // this pill is the marker + the way back.
+            if let day = store.viewingDay {
+                PastDayBanner(day: day) {
+                    withAnimation(.easeInOut(duration: 0.3)) {
+                        store.viewingDay = nil
+                    }
+                }
+            }
+
+        case .coldStartCoach:
+            // First-check coaching, only in the session right after the
+            // cold-start board lands here. Never while the mechanics tour
+            // runs, so the two never coach at once.
+            ColdStartCoachBanner()
+
+        case .friendRequest:
+            // Live friend-graph moments — a request just arrived, or
+            // someone accepted yours. Tap opens Friends.
+            FriendRequestBanner {
+                showFriendsFromBanner = true
+            }
+
+        case .activityGlance:
+            // Engagement entry — always reachable. Warm counted pill while
+            // unseen likes / comments / cheers wait; a quiet bell otherwise.
+            HStack {
+                Spacer()
+                ActivityGlanceChip(count: store.unseenActivityCount) {
+                    UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                    showActivity = true
+                }
+            }
+            .padding(.horizontal, Theme.pageHorizontalPadding)
+            // This overlay sits below the sun zone's header row (see the
+            // stack's top padding), so the chip never swallows the taps
+            // meant for the profile avatar at the same x.
+            .transition(.opacity.combined(with: .move(edge: .top)))
+
+        case .upcomingEvent:
+            // The next circle event you're in on — one glance away.
+            UpcomingEventsGlance { event in
+                homeEventTarget = HomeEventTarget(eventId: event.id)
+            }
+            .padding(.horizontal, Theme.pageHorizontalPadding)
+
+        case .goldenHour:
+            // Golden Hour orb — only while a moment is live or its wall is
+            // still open. Gone the rest of the day.
+            GoldenHourBanner { circleId in
+                goldenTarget = GoldenHourTarget(circleId: circleId)
+            }
+
+        case .awardToasts:
+            BoosterAwardToast(
+                award: store.pendingBoosterAward,
+                onDismiss: { store.clearPendingBoosterAward() }
+            )
+            .allowsHitTesting(store.pendingBoosterAward != nil)
+
+            HabitTrainAwardToast(
+                award: store.pendingTrainAward,
+                onDismiss: { store.clearPendingTrainAward() }
+            )
+            .allowsHitTesting(store.pendingTrainAward != nil)
+
+        case .undo:
+            if let message = undoMessage {
+                UndoBanner(text: message)
+                    .transition(.move(edge: .top).combined(with: .opacity))
+            }
+
+        case .seasonInvitation:
+            // Invitation into the deeper season conversation — only when
+            // local logic has something specific to say.
+            if let invitation = store.seasonInvitation(excluding: invitationDismissed) {
+                SeasonInvitationCard(
+                    invitation: invitation,
+                    onTap: {
+                        UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+                        switch invitation.target {
+                        case .season:
+                            showSeasonConversation = true
+                        case .task(let id):
+                            talkSubject = .task(id)
+                        case .milestone(let id):
+                            talkSubject = .milestone(id)
+                        }
+                    },
+                    onDismiss: { dismissInvitation(invitation) }
+                )
+                .transition(.opacity.combined(with: .move(edge: .top)))
             }
         }
     }
