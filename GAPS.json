@@ -3460,7 +3460,7 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-080 FrisFocusUITests/AgendaUITests/testDragBetweenBands FrisFocusUITests/AgendaUITests/testAgendaAsDefault",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
       "evidence": ".gaps/evidence/REQ-080.log"
     },
@@ -3502,7 +3502,7 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-083 FrisFocusUITests/AgendaUITests/testWeekSchedule",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
       "evidence": ".gaps/evidence/REQ-083.log"
     },

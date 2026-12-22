@@ -2,34 +2,31 @@
 gap: REQ-080
 command: bash scripts/verify/ios.sh REQ-080 FrisFocusUITests/AgendaUITests/testDragBetweenBands FrisFocusUITests/AgendaUITests/testAgendaAsDefault
 command_sha256: 4b294f86d11ca49966c83f14f5f5652de96e3eea72d16e1e0a5a12241135e0b2
-commit: 30a00e6573c6b21db4bc7440ddac8265fcb79f09
-tree: 60c7c65010c1037132d88ecfe344cf7abd03d770
-started: 2026-12-22T08:35:03+00:00
-finished: 2026-12-22T08:40:01+00:00
-exit_code: 1
+commit: 523043ee5a017b0324bab2060cbddf34990c1bbd
+tree: 9bd61f9d1c5034e64968c1126a9aabbac87e61b1
+started: 2026-12-22T11:20:35+00:00
+finished: 2026-12-22T11:25:26+00:00
+exit_code: 0
 timed_out: false
 --- output ---
 Writing result bundle at path:
 	/Users/jordanfrisby/frisfocusios/.gaps/evidence/REQ-080.xcresult
 
 Testing started
-FAILED: FrisFocusUITests/AgendaUITests/testDragBetweenBands -> ['Failed']
+passed: FrisFocusUITests/AgendaUITests/testDragBetweenBands
 passed: FrisFocusUITests/AgendaUITests/testAgendaAsDefault
 
-2026-12-22 03:36:02.613 xcodebuild[71132:2772137] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-22 03:36:02.614 xcodebuild[71132:2772137] [MT] IDELaunchParametersSnapshot: no debugger version
-2026-12-22 03:37:15.546 xcodebuild[71132:2772137] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-22 03:37:15.546 xcodebuild[71132:2772137] [MT] IDELaunchParametersSnapshot: no debugger version
-2026-12-22 03:38:30.251 xcodebuild[71132:2772137] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-22 03:38:30.251 xcodebuild[71132:2772137] [MT] IDELaunchParametersSnapshot: no debugger version
-2026-12-22 03:38:48.028 xcodebuild[71132:2772137] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-22 03:38:48.028 xcodebuild[71132:2772137] [MT] IDELaunchParametersSnapshot: no debugger version
-2026-12-22 03:39:57.196 xcodebuild[71132:2772137] [MT] IDETestOperationsObserverDebug: 283.150 elapsed -- Testing started completed.
-2026-12-22 03:39:57.196 xcodebuild[71132:2772137] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
-2026-12-22 03:39:57.196 xcodebuild[71132:2772137] [MT] IDETestOperationsObserverDebug: 283.150 sec, +283.150 sec -- end
-Failing tests:
-	AgendaUITests.testDragBetweenBands()
-
-** TEST FAILED **
-
+2026-12-22 06:21:45.323 xcodebuild[56254:3584921] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-22 06:21:45.324 xcodebuild[56254:3584921] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-22 06:22:56.884 xcodebuild[56254:3584921] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-22 06:22:56.884 xcodebuild[56254:3584921] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-22 06:23:59.696 xcodebuild[56254:3584921] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-22 06:23:59.696 xcodebuild[56254:3584921] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-22 06:24:14.491 xcodebuild[56254:3584921] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-22 06:24:14.491 xcodebuild[56254:3584921] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-22 06:25:05.338 xcodebuild[56254:3584921] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-22 06:25:05.338 xcodebuild[56254:3584921] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-22 06:25:25.283 xcodebuild[56254:3584921] [MT] IDETestOperationsObserverDebug: 274.684 elapsed -- Testing started completed.
+2026-12-22 06:25:25.283 xcodebuild[56254:3584921] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 06:25:25.283 xcodebuild[56254:3584921] [MT] IDETestOperationsObserverDebug: 274.684 sec, +274.684 sec -- end
 
