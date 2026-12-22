@@ -237,4 +237,73 @@ final class QuickPathUITests: XCTestCase {
         XCTAssertNotEqual(probe.task("Strength session")?["category"] as? String, areaCategory,
                           "the library direction keeps its own area")
     }
+
+    // MARK: REQ-318
+
+    @MainActor
+    func testCapstoneCalibrateEnding() throws {
+        // Skip the capstone, lower the target, end on a set date.
+        let app = launch()
+        app.openQuickPath()
+        app.pickDirection("Health & Fitness")
+        app.continueFromPick()
+        app.place("Water", in: "floor")
+        app.place("Hit your steps", in: "normal")
+        app.place("Strength session", in: "ideal")
+        app.nextBoardPage()
+
+        app.capstoneTitle.waitToAppear()
+        app.buttons["Skip"].firstMatch.tap()
+        let suggested = app.calibratedTarget
+        app.buttons["Raise the target"].tap()
+        app.buttons["Raise the target"].tap()
+        app.buttons["Lower the target"].tap()
+        XCTAssertEqual(app.calibratedTarget, suggested + 1)
+        app.acceptTarget()
+
+        XCTAssertFalse(app.element("seasonEnd.milestones").exists, "no milestones, so no milestone ending")
+        app.nameSeason("Dated")
+        app.element("seasonEnd.date").tap()
+        let picker = app.datePickers.firstMatch.waitToAppear()
+        // Choose a specific day in the graphical calendar: the 15th of the
+        // month after the one it opens on (90 days out by default).
+        picker.buttons["Next Month"].tap()
+        let fifteenth = picker.buttons.matching(NSPredicate(format: "label CONTAINS[c] ' 15'")).firstMatch
+        fifteenth.waitToAppear().tap()
+        app.beginSeason()
+        app.notNowToHome()
+
+        var probe = ProbeSnapshot(app.probe())
+        XCTAssertEqual(probe.milestones, [], "a skipped capstone commits no milestones")
+        XCTAssertEqual(probe.dailyGoal, suggested + 1, "the adjusted target is the daily goal")
+        XCTAssertEqual(probe.endMode, "date")
+        let cal = Calendar.current
+        let opensOn = cal.date(byAdding: .day, value: 90, to: Date())!
+        let next = cal.date(byAdding: .month, value: 1, to: opensOn)!
+        var parts = cal.dateComponents([.year, .month], from: next)
+        parts.day = 15
+        let expected = cal.date(from: parts)!
+        let fmt = ISO8601DateFormatter()
+        fmt.formatOptions = [.withFullDate]
+        fmt.timeZone = .current
+        XCTAssertEqual(probe.endDate, fmt.string(from: expected), "the season ends on the chosen day")
+
+        // "When my milestones land" with a capstone milestone.
+        let second = launch()
+        second.openQuickPath()
+        second.pickDirection("Health & Fitness")
+        second.continueFromPick()
+        second.place("Water", in: "normal")
+        second.nextBoardPage()
+        second.addMilestone("Run the 10K")
+        second.leaveCapstone()
+        second.acceptTarget()
+        second.element("seasonEnd.milestones").waitToAppear().tap()
+        second.beginSeason()
+        second.notNowToHome()
+        probe = ProbeSnapshot(second.probe())
+        XCTAssertEqual(probe.endMode, "milestones")
+        XCTAssertEqual(probe.milestones, ["Run the 10K"])
+        XCTAssertTrue(probe.endDate == nil)
+    }
 }
