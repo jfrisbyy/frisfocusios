@@ -1666,6 +1666,80 @@ export type Database = {
           },
         ]
       }
+      scheduled_grove_invitees: {
+        Row: {
+          created_at: string
+          grove_id: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          grove_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          grove_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "scheduled_grove_invitees_grove_id_fkey"
+            columns: ["grove_id"]
+            isOneToOne: false
+            referencedRelation: "scheduled_groves"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "scheduled_grove_invitees_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      scheduled_groves: {
+        Row: {
+          created_at: string
+          host_id: string
+          id: string
+          label: string | null
+          planned_minutes: number
+          recurrence: string
+          start_at: string
+          weekdays: number[]
+        }
+        Insert: {
+          created_at?: string
+          host_id: string
+          id?: string
+          label?: string | null
+          planned_minutes?: number
+          recurrence?: string
+          start_at: string
+          weekdays?: number[]
+        }
+        Update: {
+          created_at?: string
+          host_id?: string
+          id?: string
+          label?: string | null
+          planned_minutes?: number
+          recurrence?: string
+          start_at?: string
+          weekdays?: number[]
+        }
+        Relationships: [
+          {
+            foreignKeyName: "scheduled_groves_host_id_fkey"
+            columns: ["host_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       season_cards: {
         Row: {
           card: string | null
@@ -1975,6 +2049,10 @@ export type Database = {
     }
     Functions: {
       are_friends: { Args: { other_id: string }; Returns: boolean }
+      can_see_scheduled_grove: {
+        Args: { p_grove_id: string }
+        Returns: boolean
+      }
       can_see_story: { Args: { p_post_id: string }; Returns: boolean }
       can_see_story_media: { Args: { p_name: string }; Returns: boolean }
       circle_join_rule: { Args: { p_circle_id: string }; Returns: string }
@@ -1995,10 +2073,36 @@ export type Database = {
           type: string
         }[]
       }
+      discover_season_glimpses: {
+        Args: { target_ids: string[] }
+        Returns: {
+          accent_hex: string
+          cover_id: string
+          season_length_days: number
+          season_name: string
+          season_start_date: string
+          user_id: string
+        }[]
+      }
+      email_hash: { Args: { p_email: string }; Returns: string }
       esengo_has_product: { Args: { p_product: string }; Returns: boolean }
       filter_not_blocked: {
         Args: { candidate_ids: string[] }
         Returns: string[]
+      }
+      friend_request_guard: { Args: never; Returns: unknown }
+      friends_of_friends: {
+        Args: never
+        Returns: {
+          area_key: string
+          area_name: string
+          avatar_url: string
+          header_url: string
+          id: string
+          mutual_count: number
+          name: string
+          username: string
+        }[]
       }
       get_season_cards: {
         Args: { target_ids: string[] }
@@ -2025,12 +2129,21 @@ export type Database = {
         Args: { p_circle_id: string; p_day: string }
         Returns: boolean
       }
+      hosts_scheduled_grove: { Args: { p_grove_id: string }; Returns: boolean }
       in_focus_block: { Args: { p_block_id: string }; Returns: boolean }
       is_blocked: { Args: { other_id: string }; Returns: boolean }
       is_circle_member: { Args: { p_circle_id: string }; Returns: boolean }
       is_muted: { Args: { other_id: string }; Returns: boolean }
       is_pact_member: { Args: { p_pact_id: string }; Returns: boolean }
       is_suspended: { Args: { p_user_id: string }; Returns: boolean }
+      match_contact_hashes: {
+        Args: { p_email_hashes: string[]; p_phone_hashes: string[] }
+        Returns: {
+          matched_email_hash: string
+          matched_phone_hash: string
+          profile_id: string
+        }[]
+      }
       match_contact_keys: {
         Args: { p_emails: string[]; p_phone_hashes: string[] }
         Returns: {
@@ -2042,6 +2155,16 @@ export type Database = {
       match_contacts: {
         Args: { p_emails: string[]; p_phone_hashes: string[] }
         Returns: string[]
+      }
+      mutual_friends: {
+        Args: { other_id: string }
+        Returns: {
+          avatar_url: string
+          header_url: string
+          id: string
+          name: string
+          username: string
+        }[]
       }
       my_age_check_passed: { Args: never; Returns: boolean }
       my_circle_role: { Args: { p_circle_id: string }; Returns: string }

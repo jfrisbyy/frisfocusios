@@ -355,3 +355,5 @@ Do not stop. Break it into gaps (`python3 .gaps/bin/gaps.py add --requirement RE
 - 2026-12-22T13:59:30+00:00 REQ-094 passed at fc37e43378 (Needs You card actions)
 - 2026-12-22T14:17:33+00:00 G-173 passed at f27027b8b0 (Milestone credits)
 - 2026-12-22T14:18:50+00:00 REQ-124 passed at f27027b8b0 (Milestone credits)
+- 2026-12-22T14:19:50+00:00 REQ-277 passed at b102cb8fe1 (Baseline schema migration)
+- 2026-12-22T14:20:14+00:00 REQ-288 passed at b102cb8fe1 (types.ts matches the schema)

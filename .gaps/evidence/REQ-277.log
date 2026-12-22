@@ -2,10 +2,10 @@
 gap: REQ-277
 command: bash scripts/verify/sql.sh backend/tests/sql/migrations_apply.sql
 command_sha256: 5f47b145fbec5fcd8edf5ff9dd112b8c25326baa305056f22f9da2decfb93972
-commit: 0bc646c367b916478428d84e24ebd524bfdcb49a
-tree: 47a0dafaedee634137d730fb8a4d058a8f44a843
-started: 2026-12-21T19:38:26+00:00
-finished: 2026-12-21T19:38:29+00:00
+commit: b102cb8fe1ba9fa37bf44f2c75e2a1efef1297ed
+tree: 79f5a8e5b8eaff1dacee68c4638945d158fa5231
+started: 2026-12-22T14:19:43+00:00
+finished: 2026-12-22T14:19:50+00:00
 exit_code: 0
 timed_out: false
 --- output ---
