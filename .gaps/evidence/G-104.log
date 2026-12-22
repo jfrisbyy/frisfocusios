@@ -1,0 +1,23 @@
+# finish-gaps evidence
+gap: G-104
+command: bash scripts/verify/ios.sh G-104 FrisFocusUITests/OnboardingUITests/testRestoringCover
+command_sha256: c0bc8bed6562f20b021a8bb97379a207fa8b8eaf4fae076b207e8102c8107d9a
+commit: 637ef50199109138ffb7a62b30e9e842ce40a8ff
+tree: 67cb5aea4f4ef38a64c3720e0de1dbcff8c29100
+started: 2026-12-22T02:44:23+00:00
+finished: 2026-12-22T02:44:56+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/G-104.xcresult
+
+Testing started
+passed: FrisFocusUITests/OnboardingUITests/testRestoringCover
+
+2026-12-21 21:44:41.490 xcodebuild[36891:1795672] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-21 21:44:41.490 xcodebuild[36891:1795672] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-21 21:44:53.493 xcodebuild[36891:1795672] [MT] IDETestOperationsObserverDebug: 25.016 elapsed -- Testing started completed.
+2026-12-21 21:44:53.493 xcodebuild[36891:1795672] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-21 21:44:53.493 xcodebuild[36891:1795672] [MT] IDETestOperationsObserverDebug: 25.016 sec, +25.016 sec -- end
+

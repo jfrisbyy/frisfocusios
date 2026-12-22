@@ -1,0 +1,21 @@
+# finish-gaps evidence
+gap: G-111
+command: bash scripts/verify/ios.sh G-111 FrisFocusTests/PlanTests/testClearTodayOnly
+command_sha256: c75e56453fa3ec6c15021285d1dd2a2174d5596f569cd3e0a050b26cc29bc66a
+commit: 637ef50199109138ffb7a62b30e9e842ce40a8ff
+tree: 67cb5aea4f4ef38a64c3720e0de1dbcff8c29100
+started: 2026-12-22T02:56:40+00:00
+finished: 2026-12-22T02:57:00+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/G-111.xcresult
+
+Testing started
+passed: FrisFocusTests/PlanTests/testClearTodayOnly
+
+2026-12-21 21:56:57.290 xcodebuild[42845:1862985] [MT] IDETestOperationsObserverDebug: 12.974 elapsed -- Testing started completed.
+2026-12-21 21:56:57.290 xcodebuild[42845:1862985] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-21 21:56:57.290 xcodebuild[42845:1862985] [MT] IDETestOperationsObserverDebug: 12.974 sec, +12.974 sec -- end
+

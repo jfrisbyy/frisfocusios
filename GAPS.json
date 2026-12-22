@@ -1562,6 +1562,126 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-103.log",
       "requirement": "REQ-035"
+    },
+    {
+      "id": "G-104",
+      "title": "Restoring-account cover on cold launch",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN restorable credentials WHEN the app cold-launches THEN 'Restoring your account…' shows instead of the welcome screen until the restore resolves"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-104 FrisFocusUITests/OnboardingUITests/testRestoringCover",
+      "owner": "agent",
+      "priority": 104,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-104.log",
+      "requirement": "REQ-036"
+    },
+    {
+      "id": "G-105",
+      "title": "Funnel telemetry is anonymous",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN each funnel step (age check, signed in, each cold-start step, season-setup opened/committed, first task completed) WHEN it happens THEN a diagnostics_events row is queued with the random install id and no account id"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-105 FrisFocusTests/DiagnosticsTests/testFunnelEventsAreAnonymous",
+      "owner": "agent",
+      "priority": 105,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-105.log",
+      "requirement": "REQ-037"
+    },
+    {
+      "id": "G-106",
+      "title": "Account step promise and legal links",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN the account step WHEN it shows THEN 'Nothing you build here is public' is visible and the Privacy Policy and Terms links each open their document"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-106 FrisFocusUITests/OnboardingUITests/testAccountStepPromiseAndLegal",
+      "owner": "agent",
+      "priority": 106,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-106.log",
+      "requirement": "REQ-313"
+    },
+    {
+      "id": "G-107",
+      "title": "Slow cloud restore falls through",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN the cloud season restore takes longer than 8 s WHEN sign-in completes THEN onboarding continues by the handle rule, an app-wide 'restoring' banner shows until the restore resolves, and a season that arrives late replaces nothing the person built"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-107 FrisFocusUITests/OnboardingUITests/testSlowRestoreFallsThrough FrisFocusTests/SeasonSyncTests/testLateRestoreDoesNotClobber",
+      "owner": "agent",
+      "priority": 107,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-107.log",
+      "requirement": "REQ-314"
+    },
+    {
+      "id": "G-108",
+      "title": "Claim name suggestion and optional photo",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN Claim name WHEN it opens THEN a suggested available handle is pre-filled, a photo can be added or skipped, and the saved profile carries the chosen handle and photo"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-108 FrisFocusUITests/OnboardingUITests/testClaimNameSuggestionAndPhoto",
+      "owner": "agent",
+      "priority": 108,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-108.log",
+      "requirement": "REQ-315"
+    },
+    {
+      "id": "G-109",
+      "title": "First-check coaching banner",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN onboarding just finished WHEN Home appears THEN the cold-start coaching banner shows; WHEN the first task is checked THEN it goes away and does not return after relaunch"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-109 FrisFocusUITests/OnboardingUITests/testFirstCheckCoachBanner",
+      "owner": "agent",
+      "priority": 109,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-109.log",
+      "requirement": "REQ-319"
+    },
+    {
+      "id": "G-110",
+      "title": "MetricKit reports sent anonymously",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a MetricKit diagnostic payload WHEN it is delivered THEN a diagnostics_events row is queued with the install id and no account id"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-110 FrisFocusTests/DiagnosticsTests/testMetricKitPayloadQueuedAnonymously",
+      "owner": "agent",
+      "priority": 110,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-110.log",
+      "requirement": "REQ-320"
+    },
+    {
+      "id": "G-111",
+      "title": "Clear today's plan",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN recurring items today WHEN 'Clear today's plan' is used THEN they are skipped today only and return tomorrow"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-111 FrisFocusTests/PlanTests/testClearTodayOnly",
+      "owner": "agent",
+      "priority": 111,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-111.log",
+      "requirement": "REQ-078"
     }
   ],
   "vision_sources": [
@@ -2073,9 +2193,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-036 FrisFocusUITests/OnboardingUITests/testRestoringCover",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-036.log"
     },
     {
       "id": "REQ-037",
@@ -2087,9 +2207,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-037 FrisFocusTests/DiagnosticsTests/testFunnelEventsAreAnonymous",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-037.log"
     },
     {
       "id": "REQ-038",
@@ -2665,9 +2785,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-078 FrisFocusTests/PlanTests/testClearTodayOnly",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-078.log"
     },
     {
       "id": "REQ-079",
@@ -5968,9 +6088,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-313 FrisFocusUITests/OnboardingUITests/testAccountStepPromiseAndLegal",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-313.log"
     },
     {
       "id": "REQ-314",
@@ -5982,9 +6102,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-314 FrisFocusUITests/OnboardingUITests/testSlowRestoreFallsThrough FrisFocusTests/SeasonSyncTests/testLateRestoreDoesNotClobber",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-314.log"
     },
     {
       "id": "REQ-315",
@@ -5996,9 +6116,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-315 FrisFocusUITests/OnboardingUITests/testClaimNameSuggestionAndPhoto",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-315.log"
     },
     {
       "id": "REQ-316",
@@ -6052,9 +6172,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-319 FrisFocusUITests/OnboardingUITests/testFirstCheckCoachBanner",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-319.log"
     },
     {
       "id": "REQ-320",
@@ -6066,9 +6186,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-320 FrisFocusTests/DiagnosticsTests/testMetricKitPayloadQueuedAnonymously",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-320.log"
     },
     {
       "id": "REQ-321",

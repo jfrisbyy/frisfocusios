@@ -1,0 +1,21 @@
+# finish-gaps evidence
+gap: REQ-078
+command: bash scripts/verify/ios.sh REQ-078 FrisFocusTests/PlanTests/testClearTodayOnly
+command_sha256: c158d21be3a5723040eb99ee24397e8597f8d7e497c9cafdf6b96508f400c689
+commit: 637ef50199109138ffb7a62b30e9e842ce40a8ff
+tree: 67cb5aea4f4ef38a64c3720e0de1dbcff8c29100
+started: 2026-12-22T02:57:00+00:00
+finished: 2026-12-22T02:57:21+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/REQ-078.xcresult
+
+Testing started
+passed: FrisFocusTests/PlanTests/testClearTodayOnly
+
+2026-12-21 21:57:18.328 xcodebuild[43180:1866354] [MT] IDETestOperationsObserverDebug: 13.455 elapsed -- Testing started completed.
+2026-12-21 21:57:18.328 xcodebuild[43180:1866354] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-21 21:57:18.328 xcodebuild[43180:1866354] [MT] IDETestOperationsObserverDebug: 13.455 sec, +13.455 sec -- end
+

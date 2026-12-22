@@ -1,0 +1,21 @@
+# finish-gaps evidence
+gap: REQ-037
+command: bash scripts/verify/ios.sh REQ-037 FrisFocusTests/DiagnosticsTests/testFunnelEventsAreAnonymous
+command_sha256: b72d0b66f1afa297f37e7115548a1c6148304458fa3905f108508466e18a989b
+commit: 637ef50199109138ffb7a62b30e9e842ce40a8ff
+tree: 67cb5aea4f4ef38a64c3720e0de1dbcff8c29100
+started: 2026-12-22T02:45:53+00:00
+finished: 2026-12-22T02:46:16+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/REQ-037.xcresult
+
+Testing started
+passed: FrisFocusTests/DiagnosticsTests/testFunnelEventsAreAnonymous
+
+2026-12-21 21:46:12.752 xcodebuild[37992:1808025] [MT] IDETestOperationsObserverDebug: 15.580 elapsed -- Testing started completed.
+2026-12-21 21:46:12.752 xcodebuild[37992:1808025] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-21 21:46:12.752 xcodebuild[37992:1808025] [MT] IDETestOperationsObserverDebug: 15.580 sec, +15.580 sec -- end
+

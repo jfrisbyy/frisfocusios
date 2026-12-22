@@ -1,0 +1,21 @@
+# finish-gaps evidence
+gap: G-110
+command: bash scripts/verify/ios.sh G-110 FrisFocusTests/DiagnosticsTests/testMetricKitPayloadQueuedAnonymously
+command_sha256: 5590a8dfe22e1f517515b4654d4937a38ada4dc0a42b61220d8a75111da69f7f
+commit: 637ef50199109138ffb7a62b30e9e842ce40a8ff
+tree: 67cb5aea4f4ef38a64c3720e0de1dbcff8c29100
+started: 2026-12-22T02:55:57+00:00
+finished: 2026-12-22T02:56:19+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/G-110.xcresult
+
+Testing started
+passed: FrisFocusTests/DiagnosticsTests/testMetricKitPayloadQueuedAnonymously
+
+2026-12-21 21:56:15.889 xcodebuild[42146:1855997] [MT] IDETestOperationsObserverDebug: 13.714 elapsed -- Testing started completed.
+2026-12-21 21:56:15.889 xcodebuild[42146:1855997] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-21 21:56:15.889 xcodebuild[42146:1855997] [MT] IDETestOperationsObserverDebug: 13.714 sec, +13.714 sec -- end
+

@@ -1,0 +1,21 @@
+# finish-gaps evidence
+gap: G-105
+command: bash scripts/verify/ios.sh G-105 FrisFocusTests/DiagnosticsTests/testFunnelEventsAreAnonymous
+command_sha256: ca7314e0d87baca2fb1961bab9530d6855e391501966ffea9bbbb10764bc6ac9
+commit: 637ef50199109138ffb7a62b30e9e842ce40a8ff
+tree: 67cb5aea4f4ef38a64c3720e0de1dbcff8c29100
+started: 2026-12-22T02:45:29+00:00
+finished: 2026-12-22T02:45:53+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/G-105.xcresult
+
+Testing started
+passed: FrisFocusTests/DiagnosticsTests/testFunnelEventsAreAnonymous
+
+2026-12-21 21:45:49.722 xcodebuild[37658:1804738] [MT] IDETestOperationsObserverDebug: 15.498 elapsed -- Testing started completed.
+2026-12-21 21:45:49.722 xcodebuild[37658:1804738] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-21 21:45:49.722 xcodebuild[37658:1804738] [MT] IDETestOperationsObserverDebug: 15.498 sec, +15.498 sec -- end
+
