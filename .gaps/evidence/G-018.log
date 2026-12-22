@@ -2,15 +2,15 @@
 gap: G-018
 command: bash scripts/verify/deno.sh golden-hour-sweep 'cors'
 command_sha256: f8ba67cbef8db4789e367634c79e3ea9e3d3413cf14f1d2fd8ea7921edc2fa64
-commit: ef91b0336c5e1496cd3d1ea85b5a22572cc02f31
-tree: 67cb5aea4f4ef38a64c3720e0de1dbcff8c29100
-started: 2026-12-22T04:01:33+00:00
-finished: 2026-12-22T04:01:33+00:00
+commit: e5523e20a91d447e9a845529de08df5bdf5adc83
+tree: b0dc86a589e82b28bb0098aa285ea07c530bf347
+started: 2026-12-22T15:29:01+00:00
+finished: 2026-12-22T15:29:02+00:00
 exit_code: 0
 timed_out: false
 --- output ---
 running 1 test from ./backend/functions/golden-hour-sweep/index_test.ts
-cors: OPTIONS preflight with no JWT answers 2xx with CORS headers ... ok (3ms)
+cors: OPTIONS preflight with no JWT answers 2xx with CORS headers ... ok (26ms)
 
-ok | 1 passed | 0 failed | 4 filtered out (4ms)
+ok | 1 passed | 0 failed | 4 filtered out (42ms)
 

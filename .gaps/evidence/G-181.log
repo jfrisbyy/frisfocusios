@@ -1,0 +1,21 @@
+# finish-gaps evidence
+gap: G-181
+command: bash scripts/verify/ios.sh G-181 FrisFocusTests/ShareCardTests/testMilestoneOverlayToggles
+command_sha256: aa824ffe84a73514f4c4b8cb189f1cd2d46f7ef576a27d5572a0b1b110418e2e
+commit: 99dfaaac2804cf1906edd71846f32d590028ae35
+tree: 570cd1c39870d113002ce2bc45c79ab7c253b7e3
+started: 2026-12-22T15:12:27+00:00
+finished: 2026-12-22T15:13:16+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/G-181.xcresult
+
+Testing started
+passed: FrisFocusTests/ShareCardTests/testMilestoneOverlayToggles
+
+2026-12-22 10:13:12.634 xcodebuild[85513:5039897] [MT] IDETestOperationsObserverDebug: 34.136 elapsed -- Testing started completed.
+2026-12-22 10:13:12.634 xcodebuild[85513:5039897] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 10:13:12.634 xcodebuild[85513:5039897] [MT] IDETestOperationsObserverDebug: 34.136 sec, +34.136 sec -- end
+

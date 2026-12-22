@@ -1338,5 +1338,516 @@
     "requirement": "REQ-384",
     "title": "Each concept lesson fires on its own trigger",
     "verify_command": "bash scripts/verify/ios.sh G-133 FrisFocusTests/WalkthroughLessonTests/testDayShapeTrigger FrisFocusTests/WalkthroughLessonTests/testFullDayTrigger FrisFocusTests/WalkthroughLessonTests/testPointsPrivateTrigger FrisFocusTests/WalkthroughLessonTests/testPeoplePrivacyTrigger FrisFocusTests/WalkthroughLessonTests/testTheReadTrigger FrisFocusTests/WalkthroughLessonTests/testShareAttributionTrigger FrisFocusTests/WalkthroughLessonTests/testFirstProofTrigger FrisFocusTests/WalkthroughLessonTests/testGoldenHourWindowTrigger FrisFocusTests/WalkthroughLessonTests/testFirstCircleTrigger FrisFocusTests/WalkthroughLessonTests/testStoriesExpireTrigger FrisFocusTests/WalkthroughLessonTests/testWhoSeesThisTrigger FrisFocusTests/WalkthroughLessonTests/testCheersAreTheReplyTrigger FrisFocusTests/WalkthroughLessonTests/testPactShapeTrigger FrisFocusTests/WalkthroughLessonTests/testSafetyToolsTrigger FrisFocusTests/WalkthroughLessonTests/testTomorrowStartsNewTrigger FrisFocusTests/WalkthroughLessonTests/testWeekShapeTrigger"
+  },
+  "G-134": {
+    "acceptance_criteria": [
+      "GIVEN a running session WHEN the app is backgrounded by switching apps THEN a leaf falls; WHEN the phone is locked THEN none does"
+    ],
+    "id": "G-134",
+    "owner": "agent",
+    "requirement": "REQ-104",
+    "title": "Leaving drops a leaf, locking doesn't",
+    "verify_command": "bash scripts/verify/ios.sh G-134 FrisFocusTests/FocusTests/testLeaveDropsLeafLockDoesNot"
+  },
+  "G-135": {
+    "acceptance_criteria": [
+      "GIVEN a session with attached tasks WHEN it ends THEN no points are logged unless the person checks off an attached task"
+    ],
+    "id": "G-135",
+    "owner": "agent",
+    "requirement": "REQ-106",
+    "title": "Focus itself awards no points",
+    "verify_command": "bash scripts/verify/ios.sh G-135 FrisFocusTests/FocusTests/testNoPointsForSession"
+  },
+  "G-136": {
+    "acceptance_criteria": [
+      "GIVEN authorization not determined, denied, or unavailable WHEN the block list opens THEN each shows plain-language help and the right next step"
+    ],
+    "id": "G-136",
+    "owner": "agent",
+    "requirement": "REQ-107",
+    "title": "Screen Time states explained",
+    "verify_command": "bash scripts/verify/ios.sh G-136 FrisFocusTests/FocusBlockingTests/testAuthorizationStates"
+  },
+  "G-137": {
+    "acceptance_criteria": [
+      "GIVEN a block ended, was cancelled, or the app was killed mid-block WHEN the session ends or the app next launches THEN no shield remains"
+    ],
+    "id": "G-137",
+    "owner": "agent",
+    "requirement": "REQ-108",
+    "title": "Shield is always lifted",
+    "verify_command": "bash scripts/verify/ios.sh G-137 FrisFocusTests/FocusBlockingTests/testShieldLifted"
+  },
+  "G-138": {
+    "acceptance_criteria": [
+      "GIVEN a running session WHEN a leaf falls THEN the Live Activity content updates startedAt, plannedDuration, leavesFallen and canopyTotal"
+    ],
+    "id": "G-138",
+    "owner": "agent",
+    "requirement": "REQ-109",
+    "title": "Live Activity payload",
+    "verify_command": "bash scripts/verify/ios.sh G-138 FrisFocusTests/FocusActivityTests/testPayloadUpdates"
+  },
+  "G-139": {
+    "acceptance_criteria": [
+      "GIVEN bullets, numbers, checkboxes, headings and bold markers WHEN rendered THEN each shows formatted and round-trips unchanged"
+    ],
+    "id": "G-139",
+    "owner": "agent",
+    "requirement": "REQ-115",
+    "title": "Light formatting",
+    "verify_command": "bash scripts/verify/ios.sh G-139 FrisFocusTests/NoteFormattingTests/testRoundTrip"
+  },
+  "G-140": {
+    "acceptance_criteria": [
+      "GIVEN edits made offline on two devices WHEN both reconnect THEN queued changes upload and the latest edit wins; the first sync after sign-in pushes all local notes"
+    ],
+    "id": "G-140",
+    "owner": "agent",
+    "requirement": "REQ-120",
+    "title": "Notes sync offline-first",
+    "verify_command": "bash scripts/verify/ios.sh G-140 FrisFocusTests/NotesSyncTests/testOfflineQueue FrisFocusTests/NotesSyncTests/testLatestWins FrisFocusTests/NotesSyncTests/testFirstSyncPushesAll"
+  },
+  "G-141": {
+    "acceptance_criteria": [
+      "GIVEN an unfinished capture WHEN the camera is closed THEN one draft is kept and offered next time; a newer draft replaces it"
+    ],
+    "id": "G-141",
+    "owner": "agent",
+    "requirement": "REQ-122",
+    "title": "One capture draft",
+    "verify_command": "bash scripts/verify/ios.sh G-141 FrisFocusTests/CaptureDraftTests/testSingleDraft"
+  },
+  "G-142": {
+    "acceptance_criteria": [
+      "GIVEN camera, microphone or photo-save permission denied WHEN that feature is used THEN a plain explanation with Open Settings shows"
+    ],
+    "id": "G-142",
+    "owner": "agent",
+    "requirement": "REQ-123",
+    "title": "Permission denials explain themselves",
+    "verify_command": "bash scripts/verify/ios.sh G-142 FrisFocusTests/PermissionCopyTests/testDeniedStates"
+  },
+  "G-143": {
+    "acceptance_criteria": [
+      "GIVEN the proof, story or clip camera WHEN tapped THEN a photo is taken; WHEN held THEN video records and stops automatically at 30 s"
+    ],
+    "id": "G-143",
+    "owner": "agent",
+    "requirement": "REQ-334",
+    "title": "Camera tap and hold limits",
+    "verify_command": "bash scripts/verify/ios.sh G-143 FrisFocusTests/CaptureTests/testHoldCapsAt30Seconds"
+  },
+  "G-144": {
+    "acceptance_criteria": [
+      "GIVEN a season with no tasks pinned today WHEN Work shows THEN the dashed CTA 'Your tasks live in your season. Pin the ones you want…' appears and opens the library"
+    ],
+    "id": "G-144",
+    "owner": "agent",
+    "requirement": "REQ-079",
+    "title": "Empty plan invites pinning",
+    "verify_command": "bash scripts/verify/ios.sh G-144 FrisFocusUITests/PlanUITests/testEmptyPlanCTA"
+  },
+  "G-145": {
+    "acceptance_criteria": [
+      "GIVEN the agenda view WHEN items are dragged between Morning, Afternoon, Evening and the Anytime tray THEN their placement persists; choosing agenda as default persists across relaunch"
+    ],
+    "id": "G-145",
+    "owner": "agent",
+    "requirement": "REQ-080",
+    "title": "Agenda bands",
+    "verify_command": "bash scripts/verify/ios.sh G-145 FrisFocusUITests/AgendaUITests/testDragBetweenBands FrisFocusUITests/AgendaUITests/testAgendaAsDefault"
+  },
+  "G-146": {
+    "acceptance_criteria": [
+      "GIVEN tasks across the week WHEN the week schedule opens THEN seven days show their items, with arrange-by-time"
+    ],
+    "id": "G-146",
+    "owner": "agent",
+    "requirement": "REQ-083",
+    "title": "Week schedule view",
+    "verify_command": "bash scripts/verify/ios.sh G-146 FrisFocusUITests/AgendaUITests/testWeekSchedule"
+  },
+  "G-147": {
+    "acceptance_criteria": [
+      "GIVEN a booster threshold or a habit train completes WHEN the bonus pays THEN its award toast shows once on Home with the bonus named"
+    ],
+    "id": "G-147",
+    "owner": "agent",
+    "requirement": "REQ-328",
+    "title": "Booster and train award toasts",
+    "verify_command": "bash scripts/verify/ios.sh G-147 FrisFocusUITests/ScoringUITests/testAwardToasts"
+  },
+  "G-148": {
+    "acceptance_criteria": [
+      "GIVEN the season WHEN a booster, a behavior to reduce and a habit train are created, edited and deleted in their managers THEN each change persists across relaunch and scores per its rule"
+    ],
+    "id": "G-148",
+    "owner": "agent",
+    "requirement": "REQ-329",
+    "title": "Manage boosters, behaviors and trains",
+    "verify_command": "bash scripts/verify/ios.sh G-148 FrisFocusUITests/ScoringUITests/testManagers"
+  },
+  "G-149": {
+    "acceptance_criteria": [
+      "GIVEN high-value open tasks pinned today, Cadence routines with a skip penalty, and non-quiet areas idle 7+ days WHEN Needs You builds THEN all appear ranked, and nothing else"
+    ],
+    "id": "G-149",
+    "owner": "agent",
+    "requirement": "REQ-092",
+    "title": "Needs You ranks the right items",
+    "verify_command": "bash scripts/verify/ios.sh G-149 FrisFocusTests/NeedsYouTests/testSourcesAndRanking"
+  },
+  "G-150": {
+    "acceptance_criteria": [
+      "GIVEN a card WHEN Start focus, Log it, Open, 'Not today' or 'Snooze til evening' is tapped THEN that action happens, and dismiss/snooze persist for that day only"
+    ],
+    "id": "G-150",
+    "owner": "agent",
+    "requirement": "REQ-094",
+    "title": "Needs You card actions",
+    "verify_command": "bash scripts/verify/ios.sh G-150 FrisFocusTests/NeedsYouTests/testActionsPersistPerDay FrisFocusUITests/NeedsYouUITests/testCardActions"
+  },
+  "G-151": {
+    "acceptance_criteria": [
+      "GIVEN a read was fetched today WHEN reopened THEN the cached read shows; 'Think again' is offered only if the day changed and at most twice a day"
+    ],
+    "id": "G-151",
+    "owner": "agent",
+    "requirement": "REQ-096",
+    "title": "Today's Read once a day",
+    "verify_command": "bash scripts/verify/ios.sh G-151 FrisFocusTests/TodaysReadTests/testCachedPerDay FrisFocusTests/TodaysReadTests/testThinkAgainRules"
+  },
+  "G-152": {
+    "acceptance_criteria": [
+      "GIVEN a stubbed service WHEN the panel runs THEN it shows the resting prompt, the thinking state, the read with its CTA, or a calm failure note; signed out, it asks to sign in"
+    ],
+    "id": "G-152",
+    "owner": "agent",
+    "requirement": "REQ-097",
+    "title": "Today's Read states",
+    "verify_command": "bash scripts/verify/ios.sh G-152 FrisFocusUITests/TodaysReadUITests/testStates"
+  },
+  "G-153": {
+    "acceptance_criteria": [
+      "GIVEN a reprice proposal WHEN applied THEN the value stays within 1–100 and moves at most ±50% of the current value, enforced both by task-tune and the app"
+    ],
+    "id": "G-153",
+    "owner": "agent",
+    "requirement": "REQ-100",
+    "title": "Task Tune reprice range",
+    "verify_command": "bash scripts/verify/ios.sh G-153 FrisFocusTests/TaskTuneTests/testRepriceBounds && bash scripts/verify/deno.sh task-tune 'reprice'"
+  },
+  "G-154": {
+    "acceptance_criteria": [
+      "GIVEN the service fails WHEN the person sends a message THEN the error shows inline and the message can be resent"
+    ],
+    "id": "G-154",
+    "owner": "agent",
+    "requirement": "REQ-102",
+    "title": "Task Tune errors show inline",
+    "verify_command": "bash scripts/verify/ios.sh G-154 FrisFocusUITests/TaskTuneUITests/testErrorInline"
+  },
+  "G-155": {
+    "acceptance_criteria": [
+      "GIVEN Start focus WHEN 25/45/60/custom, a label, friends, apps to silence and tasks are chosen THEN the session starts with those settings"
+    ],
+    "id": "G-155",
+    "owner": "agent",
+    "requirement": "REQ-103",
+    "title": "Start a focus session",
+    "verify_command": "bash scripts/verify/ios.sh G-155 FrisFocusUITests/FocusUITests/testStartSheet"
+  },
+  "G-156": {
+    "acceptance_criteria": [
+      "GIVEN leaves fell while away WHEN the person returns THEN 'Welcome back · N leaves fell' offers Back to it and End here"
+    ],
+    "id": "G-156",
+    "owner": "agent",
+    "requirement": "REQ-105",
+    "title": "Welcome back",
+    "verify_command": "bash scripts/verify/ios.sh G-156 FrisFocusUITests/FocusUITests/testWelcomeBack"
+  },
+  "G-157": {
+    "acceptance_criteria": [
+      "GIVEN a grove of up to 4 WHEN a friend's tree renders THEN it shows full / thinning / sparse, never a leaf count"
+    ],
+    "id": "G-157",
+    "owner": "agent",
+    "requirement": "REQ-110",
+    "title": "Grove shows coarse presence only",
+    "verify_command": "bash scripts/verify/ios.sh G-157 FrisFocusTests/GroveTests/testCoarseTierOnly"
+  },
+  "G-158": {
+    "acceptance_criteria": [
+      "GIVEN a running solo session or live grove WHEN a friend is invited THEN they receive the invite and appear as invited, then in-block when they join"
+    ],
+    "id": "G-158",
+    "owner": "agent",
+    "requirement": "REQ-111",
+    "title": "Grove invites",
+    "verify_command": "bash scripts/verify/ios.sh G-158 FrisFocusTests/GroveTests/testInviteIntoRunningSession"
+  },
+  "G-159": {
+    "acceptance_criteria": [
+      "GIVEN a grove scheduled weekly on Mon/Wed WHEN reminders are armed THEN pending notifications exist only for Mondays and Wednesdays, 5 minutes before"
+    ],
+    "id": "G-159",
+    "owner": "agent",
+    "requirement": "REQ-112",
+    "title": "Scheduled grove reminders on chosen days",
+    "verify_command": "bash scripts/verify/ios.sh G-159 FrisFocusTests/ScheduledGroveTests/testRemindersOnChosenDaysOnly"
+  },
+  "G-160": {
+    "acceptance_criteria": [
+      "GIVEN a scheduled grove with invitees WHEN it is saved THEN each invitee is sent a send-push invite and it syncs so they see it",
+      "GIVEN scheduled groves WHEN saved THEN they are stored server-side, readable by host and invitees only"
+    ],
+    "id": "G-160",
+    "owner": "agent",
+    "requirement": "REQ-113",
+    "title": "Scheduled grove invitees get a push",
+    "verify_command": "bash scripts/verify/ios.sh G-160 FrisFocusTests/ScheduledGroveTests/testInviteesNotified && bash scripts/verify/sql.sh backend/tests/sql/scheduled_groves.sql"
+  },
+  "G-161": {
+    "acceptance_criteria": [
+      "GIVEN a grove WHEN a friend's tree thins THEN a nudge-back cheer can be sent; after sessions together the co-focus streak counts and the grove history lists past sessions"
+    ],
+    "id": "G-161",
+    "owner": "agent",
+    "requirement": "REQ-369",
+    "title": "Grove cheers, streak and history",
+    "verify_command": "bash scripts/verify/ios.sh G-161 FrisFocusTests/GroveTests/testCheerStreakHistory FrisFocusUITests/FocusUITests/testGroveHistory"
+  },
+  "G-162": {
+    "acceptance_criteria": [
+      "GIVEN app blocking never used WHEN the person chooses apps to silence THEN a first-run explainer shows before Apple's authorization and picker, and only once"
+    ],
+    "id": "G-162",
+    "owner": "agent",
+    "requirement": "REQ-370",
+    "title": "Screen Time explainer before the picker",
+    "verify_command": "bash scripts/verify/ios.sh G-162 FrisFocusUITests/FocusUITests/testScreenTimeExplainerOnce"
+  },
+  "G-163": {
+    "acceptance_criteria": [
+      "GIVEN the note composer WHEN text, two voice memos, a photo, a folder, a tag and a pin are added THEN the saved note shows all of them after relaunch"
+    ],
+    "id": "G-163",
+    "owner": "agent",
+    "requirement": "REQ-114",
+    "title": "Compose a note",
+    "verify_command": "bash scripts/verify/ios.sh G-163 FrisFocusUITests/NotesUITests/testComposeRichNote"
+  },
+  "G-164": {
+    "acceptance_criteria": [
+      "GIVEN an open note WHEN it is edited and the app is killed THEN the edit is there on relaunch"
+    ],
+    "id": "G-164",
+    "owner": "agent",
+    "requirement": "REQ-116",
+    "title": "Notes autosave",
+    "verify_command": "bash scripts/verify/ios.sh G-164 FrisFocusUITests/NotesUITests/testAutosave"
+  },
+  "G-165": {
+    "acceptance_criteria": [
+      "GIVEN Home's Note zone WHEN a quick note is written THEN it appears for that day; a day with none shows 'the page is blank' (today) or 'no notes were written this day' (past)"
+    ],
+    "id": "G-165",
+    "owner": "agent",
+    "requirement": "REQ-117",
+    "title": "Journal zone",
+    "verify_command": "bash scripts/verify/ios.sh G-165 FrisFocusUITests/NotesUITests/testJournalZone"
+  },
+  "G-166": {
+    "acceptance_criteria": [
+      "GIVEN notes in folders WHEN the library opens THEN search, folder chips, Unfiled, Pinned and day groups work; an empty search shows its empty state"
+    ],
+    "id": "G-166",
+    "owner": "agent",
+    "requirement": "REQ-118",
+    "title": "Notes library",
+    "verify_command": "bash scripts/verify/ios.sh G-166 FrisFocusUITests/NotesUITests/testLibrary"
+  },
+  "G-167": {
+    "acceptance_criteria": [
+      "GIVEN a folder with notes WHEN deleted THEN the person chooses to move notes out or delete them too, and that happens"
+    ],
+    "id": "G-167",
+    "owner": "agent",
+    "requirement": "REQ-119",
+    "title": "Deleting a folder asks about its notes",
+    "verify_command": "bash scripts/verify/ios.sh G-167 FrisFocusUITests/NotesUITests/testDeleteFolderChoice"
+  },
+  "G-168": {
+    "acceptance_criteria": [
+      "GIVEN a captured photo (stub camera source in tests) WHEN filters, a caption, a drawing and a task sticker are added THEN the export includes them and the task is not completed by the sticker"
+    ],
+    "id": "G-168",
+    "owner": "agent",
+    "requirement": "REQ-121",
+    "title": "Camera editor",
+    "verify_command": "bash scripts/verify/ios.sh G-168 FrisFocusUITests/CaptureUITests/testEditor"
+  },
+  "G-169": {
+    "acceptance_criteria": [
+      "GIVEN the + capture sheet WHEN Task, To-do, Note and Voice memo are each used THEN each saves the right kind of item to today and the season"
+    ],
+    "id": "G-169",
+    "owner": "agent",
+    "requirement": "REQ-333",
+    "title": "Capture sheet offers all four kinds",
+    "verify_command": "bash scripts/verify/ios.sh G-169 FrisFocusUITests/CaptureUITests/testCaptureSheetFourKinds"
+  },
+  "G-170": {
+    "acceptance_criteria": [
+      "GIVEN times before 10 AM, after 10 PM, or a day already at target WHEN Needs You builds THEN it is hidden"
+    ],
+    "id": "G-170",
+    "owner": "agent",
+    "requirement": "REQ-093",
+    "title": "Needs You keeps its hours",
+    "verify_command": "bash scripts/verify/ios.sh G-170 FrisFocusTests/NeedsYouTests/testHoursAndTargetHide"
+  },
+  "G-171": {
+    "acceptance_criteria": [
+      "GIVEN nothing needs attention during hours WHEN shown THEN 'You're where you need to be today.' appears"
+    ],
+    "id": "G-171",
+    "owner": "agent",
+    "requirement": "REQ-095",
+    "title": "Needs You empty state",
+    "verify_command": "bash scripts/verify/ios.sh G-171 FrisFocusUITests/NeedsYouUITests/testEmptyState"
+  },
+  "G-172": {
+    "acceptance_criteria": [
+      "GIVEN a Task Tune reply with proposals WHEN nothing is tapped THEN nothing changes; WHEN one is tapped THEN exactly that change is applied"
+    ],
+    "id": "G-172",
+    "owner": "agent",
+    "requirement": "REQ-099",
+    "title": "Task Tune proposals apply only on tap",
+    "verify_command": "bash scripts/verify/ios.sh G-172 FrisFocusTests/TaskTuneTests/testApplyOnlyOnTap"
+  },
+  "G-173": {
+    "acceptance_criteria": [
+      "GIVEN a milestone with points-per-step WHEN steps are checked and it completes THEN each step credits and the remainder lands on completion day; un-completing removes the completion credit and keeps step credits"
+    ],
+    "id": "G-173",
+    "owner": "agent",
+    "requirement": "REQ-124",
+    "title": "Milestone credits",
+    "verify_command": "bash scripts/verify/ios.sh G-173 FrisFocusTests/MilestoneTests/testStepCredits FrisFocusTests/MilestoneTests/testUncomplete"
+  },
+  "G-174": {
+    "acceptance_criteria": [
+      "GIVEN milestones WHEN Home's Milestone zone shows THEN the next in-motion one glows and '+ New milestone' opens the composer; with none, the empty state teaches"
+    ],
+    "id": "G-174",
+    "owner": "agent",
+    "requirement": "REQ-125",
+    "title": "Milestone zone",
+    "verify_command": "bash scripts/verify/ios.sh G-174 FrisFocusUITests/MilestoneUITests/testZone"
+  },
+  "G-175": {
+    "acceptance_criteria": [
+      "GIVEN a milestone WHEN steps are added, a journey photo and voice memo attached, a note linked, and it is marked complete THEN each shows, and the celebration offers Share / Not now"
+    ],
+    "id": "G-175",
+    "owner": "agent",
+    "requirement": "REQ-126",
+    "title": "Milestone detail",
+    "verify_command": "bash scripts/verify/ios.sh G-175 FrisFocusUITests/MilestoneUITests/testDetailFlow"
+  },
+  "G-176": {
+    "acceptance_criteria": [
+      "GIVEN a milestone with credits and linked notes WHEN deleted and confirmed THEN its steps, media and credits are removed and the notes remain; open elsewhere it shows 'This milestone is gone'"
+    ],
+    "id": "G-176",
+    "owner": "agent",
+    "requirement": "REQ-127",
+    "title": "Deleting a milestone",
+    "verify_command": "bash scripts/verify/ios.sh G-176 FrisFocusTests/MilestoneTests/testDeleteKeepsNotes"
+  },
+  "G-177": {
+    "acceptance_criteria": [
+      "GIVEN a dated, unfinished milestone WHEN nudges refresh THEN one notification is pending at 9 AM on that date; completing or deleting removes it; undated milestones get none"
+    ],
+    "id": "G-177",
+    "owner": "agent",
+    "requirement": "REQ-128",
+    "title": "Milestone nudge",
+    "verify_command": "bash scripts/verify/ios.sh G-177 FrisFocusTests/MilestoneNudgeTests/testSingleNudge"
+  },
+  "G-178": {
+    "acceptance_criteria": [
+      "GIVEN the milestone share camera WHEN shared outside THEN '@USERNAME · FRISFOCUS' is always present; WHEN shared in-app THEN it is absent"
+    ],
+    "id": "G-178",
+    "owner": "agent",
+    "requirement": "REQ-129",
+    "title": "Milestone share attribution",
+    "verify_command": "bash scripts/verify/ios.sh G-178 FrisFocusTests/ShareCardTests/testMilestoneAttribution"
+  },
+  "G-179": {
+    "acceptance_criteria": [
+      "GIVEN a milestone with three steps WHEN a step is dragged to a new position THEN the order persists across relaunch and sync"
+    ],
+    "id": "G-179",
+    "owner": "agent",
+    "requirement": "REQ-336",
+    "title": "Milestone steps can be reordered",
+    "verify_command": "bash scripts/verify/ios.sh G-179 FrisFocusUITests/MilestoneUITests/testReorderSteps"
+  },
+  "G-180": {
+    "acceptance_criteria": [
+      "GIVEN a milestone whose journey media has not downloaded on this device WHEN detail opens THEN 'Still syncing…' shows in place of the media, then the media once it arrives"
+    ],
+    "id": "G-180",
+    "owner": "agent",
+    "requirement": "REQ-337",
+    "title": "Undownloaded milestone media says Still syncing",
+    "verify_command": "bash scripts/verify/ios.sh G-180 FrisFocusTests/MilestoneTests/testStillSyncingPlaceholder"
+  },
+  "G-181": {
+    "acceptance_criteria": [
+      "GIVEN the milestone share camera WHEN journey strip, steps/LANDED, season name and timeline are toggled THEN the overlay shows exactly the enabled parts, and there is no points option and no point value on the card"
+    ],
+    "id": "G-181",
+    "owner": "agent",
+    "requirement": "REQ-338",
+    "title": "Milestone share overlay toggles",
+    "verify_command": "bash scripts/verify/ios.sh G-181 FrisFocusTests/ShareCardTests/testMilestoneOverlayToggles"
+  },
+  "G-182": {
+    "acceptance_criteria": [
+      "GIVEN any milestone share card, in-app or external WHEN rendered THEN no point value appears and no layer can turn one on"
+    ],
+    "id": "G-182",
+    "owner": "agent",
+    "requirement": "REQ-387",
+    "title": "Milestone shares never carry points",
+    "verify_command": "bash scripts/verify/ios.sh G-182 FrisFocusTests/ShareCardTests/testMilestoneCardHasNoPoints"
+  },
+  "G-183": {
+    "acceptance_criteria": [
+      "GIVEN a stubbed season-setup service WHEN the person goes Begin → conversation → review → shape → naming → begins THEN a season is committed with the reviewed rubric"
+    ],
+    "id": "G-183",
+    "owner": "agent",
+    "requirement": "REQ-131",
+    "title": "Season setup runs end to end",
+    "verify_command": "bash scripts/verify/ios.sh G-183 FrisFocusUITests/SeasonSetupUITests/testEndToEnd"
+  },
+  "G-184": {
+    "acceptance_criteria": [
+      "GIVEN a saved conversation WHEN Begin shows THEN a 'continue where you left off' card with its age appears, and Begin asks Start fresh / Keep my saved conversation"
+    ],
+    "id": "G-184",
+    "owner": "agent",
+    "requirement": "REQ-132",
+    "title": "Begin offers the saved conversation",
+    "verify_command": "bash scripts/verify/ios.sh G-184 FrisFocusUITests/SeasonSetupUITests/testBeginWithSave"
   }
 }

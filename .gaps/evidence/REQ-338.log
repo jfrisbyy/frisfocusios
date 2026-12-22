@@ -1,0 +1,21 @@
+# finish-gaps evidence
+gap: REQ-338
+command: bash scripts/verify/ios.sh REQ-338 FrisFocusTests/ShareCardTests/testMilestoneOverlayToggles
+command_sha256: 66c64b537daf8a79dc8b6c8d4b065e9108d2d815229cb2a33e0d06b330497640
+commit: 99dfaaac2804cf1906edd71846f32d590028ae35
+tree: 570cd1c39870d113002ce2bc45c79ab7c253b7e3
+started: 2026-12-22T15:13:16+00:00
+finished: 2026-12-22T15:14:02+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/REQ-338.xcresult
+
+Testing started
+passed: FrisFocusTests/ShareCardTests/testMilestoneOverlayToggles
+
+2026-12-22 10:13:59.481 xcodebuild[86851:5046513] [MT] IDETestOperationsObserverDebug: 31.598 elapsed -- Testing started completed.
+2026-12-22 10:13:59.481 xcodebuild[86851:5046513] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 10:13:59.481 xcodebuild[86851:5046513] [MT] IDETestOperationsObserverDebug: 31.598 sec, +31.598 sec -- end
+

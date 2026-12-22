@@ -2705,6 +2705,96 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-179.log",
       "requirement": "REQ-336"
+    },
+    {
+      "id": "G-180",
+      "title": "Undownloaded milestone media says Still syncing",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a milestone whose journey media has not downloaded on this device WHEN detail opens THEN 'Still syncing…' shows in place of the media, then the media once it arrives"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-180 FrisFocusTests/MilestoneTests/testStillSyncingPlaceholder",
+      "owner": "agent",
+      "priority": 180,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-180.log",
+      "requirement": "REQ-337"
+    },
+    {
+      "id": "G-181",
+      "title": "Milestone share overlay toggles",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN the milestone share camera WHEN journey strip, steps/LANDED, season name and timeline are toggled THEN the overlay shows exactly the enabled parts, and there is no points option and no point value on the card"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-181 FrisFocusTests/ShareCardTests/testMilestoneOverlayToggles",
+      "owner": "agent",
+      "priority": 181,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-181.log",
+      "requirement": "REQ-338"
+    },
+    {
+      "id": "G-182",
+      "title": "Milestone shares never carry points",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN any milestone share card, in-app or external WHEN rendered THEN no point value appears and no layer can turn one on"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-182 FrisFocusTests/ShareCardTests/testMilestoneCardHasNoPoints",
+      "owner": "agent",
+      "priority": 182,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-182.log",
+      "requirement": "REQ-387"
+    },
+    {
+      "id": "G-183",
+      "title": "Season setup runs end to end",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a stubbed season-setup service WHEN the person goes Begin → conversation → review → shape → naming → begins THEN a season is committed with the reviewed rubric"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-183 FrisFocusUITests/SeasonSetupUITests/testEndToEnd",
+      "owner": "agent",
+      "priority": 183,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-183.log",
+      "requirement": "REQ-131"
+    },
+    {
+      "id": "G-184",
+      "title": "Begin offers the saved conversation",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a saved conversation WHEN Begin shows THEN a 'continue where you left off' card with its age appears, and Begin asks Start fresh / Keep my saved conversation"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-184 FrisFocusUITests/SeasonSetupUITests/testBeginWithSave",
+      "owner": "agent",
+      "priority": 184,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-184.log",
+      "requirement": "REQ-132"
+    },
+    {
+      "id": "G-185",
+      "title": "Conversation surface",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a reply with threads, a teaching note and answer options WHEN shown THEN the question types out large, thread chips (≤8) appear, the note shows, and tapping a pill sends it"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-185 FrisFocusUITests/SeasonSetupUITests/testConversationSurface",
+      "owner": "agent",
+      "priority": 185,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-185.log",
+      "requirement": "REQ-133"
     }
   ],
   "vision_sources": [
@@ -4551,9 +4641,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-131 FrisFocusUITests/SeasonSetupUITests/testEndToEnd",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-131.log"
     },
     {
       "id": "REQ-132",
@@ -4565,9 +4655,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-132 FrisFocusUITests/SeasonSetupUITests/testBeginWithSave",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-132.log"
     },
     {
       "id": "REQ-133",
@@ -4579,9 +4669,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-133 FrisFocusUITests/SeasonSetupUITests/testConversationSurface",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-133.log"
     },
     {
       "id": "REQ-134",
@@ -7447,9 +7537,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-337 FrisFocusTests/MilestoneTests/testStillSyncingPlaceholder",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-337.log"
     },
     {
       "id": "REQ-338",
@@ -7461,9 +7551,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-338 FrisFocusTests/ShareCardTests/testMilestoneOverlayToggles",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-338.log"
     },
     {
       "id": "REQ-339",
@@ -8147,9 +8237,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-387 FrisFocusTests/ShareCardTests/testMilestoneCardHasNoPoints",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-387.log"
     },
     {
       "id": "REQ-388",

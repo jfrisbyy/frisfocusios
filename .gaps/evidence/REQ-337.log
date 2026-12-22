@@ -1,0 +1,21 @@
+# finish-gaps evidence
+gap: REQ-337
+command: bash scripts/verify/ios.sh REQ-337 FrisFocusTests/MilestoneTests/testStillSyncingPlaceholder
+command_sha256: f6d911154a330d135fe7959810470099d5ef3c5d3006b8e08eb8a63f6f7b4fdd
+commit: 99dfaaac2804cf1906edd71846f32d590028ae35
+tree: 570cd1c39870d113002ce2bc45c79ab7c253b7e3
+started: 2026-12-22T15:11:49+00:00
+finished: 2026-12-22T15:12:27+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/REQ-337.xcresult
+
+Testing started
+passed: FrisFocusTests/MilestoneTests/testStillSyncingPlaceholder
+
+2026-12-22 10:12:23.856 xcodebuild[84135:5032553] [MT] IDETestOperationsObserverDebug: 24.153 elapsed -- Testing started completed.
+2026-12-22 10:12:23.856 xcodebuild[84135:5032553] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 10:12:23.856 xcodebuild[84135:5032553] [MT] IDETestOperationsObserverDebug: 24.153 sec, +24.153 sec -- end
+

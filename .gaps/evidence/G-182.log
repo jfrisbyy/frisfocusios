@@ -1,0 +1,21 @@
+# finish-gaps evidence
+gap: G-182
+command: bash scripts/verify/ios.sh G-182 FrisFocusTests/ShareCardTests/testMilestoneCardHasNoPoints
+command_sha256: 74240f80cce6661094dfe7b90fec5b376e4798d5867ac985f8cd6f897a11e0f6
+commit: 99dfaaac2804cf1906edd71846f32d590028ae35
+tree: 570cd1c39870d113002ce2bc45c79ab7c253b7e3
+started: 2026-12-22T15:14:03+00:00
+finished: 2026-12-22T15:14:35+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/G-182.xcresult
+
+Testing started
+passed: FrisFocusTests/ShareCardTests/testMilestoneCardHasNoPoints
+
+2026-12-22 10:14:31.730 xcodebuild[88129:5052966] [MT] IDETestOperationsObserverDebug: 22.861 elapsed -- Testing started completed.
+2026-12-22 10:14:31.730 xcodebuild[88129:5052966] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 10:14:31.730 xcodebuild[88129:5052966] [MT] IDETestOperationsObserverDebug: 22.861 sec, +22.861 sec -- end
+
