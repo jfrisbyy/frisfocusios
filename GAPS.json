@@ -4725,6 +4725,36 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-313.log",
       "requirement": "REQ-235"
+    },
+    {
+      "id": "G-314",
+      "title": "Muted people leave the feed",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a muted friend WHEN feeds load THEN their stories are absent and they are never told"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-314 FrisFocusTests/MuteTests/testMutedStoriesHidden",
+      "owner": "agent",
+      "priority": 314,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-314.log",
+      "requirement": "REQ-237"
+    },
+    {
+      "id": "G-315",
+      "title": "Like and comment from the player",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a friend's story WHEN liked and commented on from the player THEN the author sees the like and comment; comments cannot be replied to or edited"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-315 FrisFocusUITests/StoriesUITests/testLikeAndComment",
+      "owner": "agent",
+      "priority": 315,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-315.log",
+      "requirement": "REQ-364"
     }
   ],
   "vision_sources": [
@@ -8065,9 +8095,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-237 FrisFocusTests/MuteTests/testMutedStoriesHidden",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-237.log"
     },
     {
       "id": "REQ-238",
@@ -9845,9 +9875,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-364 FrisFocusUITests/StoriesUITests/testLikeAndComment",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-364.log"
     },
     {
       "id": "REQ-365",

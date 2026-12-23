@@ -757,3 +757,7 @@ Do not stop. Break it into gaps (`python3 .gaps/bin/gaps.py add --requirement RE
 - 2026-12-23T20:01:06+00:00 REQ-234 passed at d489361f5a (Stories expire)
 - 2026-12-23T20:01:46+00:00 G-313 passed at d489361f5a (Circle clips)
 - 2026-12-23T20:03:40+00:00 REQ-235 passed at d489361f5a (Circle clips)
+- 2026-12-23T20:04:50+00:00 G-314 passed at 80b07d4090 (Muted people leave the feed)
+- 2026-12-23T20:06:04+00:00 REQ-237 passed at 80b07d4090 (Muted people leave the feed)
+- 2026-12-23T20:08:48+00:00 G-315 passed at 80b07d4090 (Like and comment from the player)
+- 2026-12-23T20:13:17+00:00 REQ-364 passed at 80b07d4090 (Like and comment from the player)

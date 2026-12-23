@@ -1,0 +1,21 @@
+# finish-gaps evidence
+gap: REQ-237
+command: bash scripts/verify/ios.sh REQ-237 FrisFocusTests/MuteTests/testMutedStoriesHidden
+command_sha256: e20c79d110e92e19789a637e54dc22fa3d1d106d97d37e420e7a0dead48aa880
+commit: 80b07d409055014cd5bce47192748ddbe977270f
+tree: 102f70202fdc6ca0b6a34816d9820afc098d8ae0
+started: 2026-12-23T20:04:50+00:00
+finished: 2026-12-23T20:06:04+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/REQ-237.xcresult
+
+Testing started
+passed: FrisFocusTests/MuteTests/testMutedStoriesHidden
+
+2026-12-23 15:06:00.508 xcodebuild[43549:9477180] [MT] IDETestOperationsObserverDebug: 53.405 elapsed -- Testing started completed.
+2026-12-23 15:06:00.508 xcodebuild[43549:9477180] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-23 15:06:00.556 xcodebuild[43549:9477180] [MT] IDETestOperationsObserverDebug: 53.405 sec, +53.405 sec -- end
+

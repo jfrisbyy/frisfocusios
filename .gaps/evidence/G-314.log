@@ -1,0 +1,80 @@
+# finish-gaps evidence
+gap: G-314
+command: bash scripts/verify/ios.sh G-314 FrisFocusTests/MuteTests/testMutedStoriesHidden
+command_sha256: 23aab1c2b15b744bb57c7211304f95ee73b5b55d0372f1deb20c7ac575575392
+commit: 80b07d409055014cd5bce47192748ddbe977270f
+tree: 102f70202fdc6ca0b6a34816d9820afc098d8ae0
+started: 2026-12-23T20:03:43+00:00
+finished: 2026-12-23T20:04:50+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/G-314.xcresult
+
+error: the following command failed with exit code 0 but produced no further output
+SwiftCompile normal arm64 (in target 'FrisFocusTests' from project 'FrisFocus')
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocusTests/CircleEventTests.swift:59:44: warning: main actor-isolated static property 'none' can not be referenced from a nonisolated context
+ 57 |     @discardableResult
+ 58 |     private func make(_ store: Store, _ circle: FFCircle, start: Date, end: Date? = nil,
+ 59 |                       rule: EventRepeat = .none, title: String = "Long run") -> CircleEvent {
+    |                                            `- warning: main actor-isolated static property 'none' can not be referenced from a nonisolated context
+ 60 |         store.createEvent(circleId: circle.id, title: title, details: nil, location: "The track",
+ 61 |                           startAt: start, endAt: end, linkedCircleTaskId: nil, repeatRule: rule,
+
+FrisFocus.EventRepeat.none:2:32: note: static property declared here
+1 | struct EventRepeat {
+2 | @MainActor internal static let none: FrisFocus.EventRepeat}
+  |                                `- note: static property declared here
+3 | 
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocusTests/HarnessTests.swift:90:31: warning: main actor-isolated property 'requests' can not be referenced from a nonisolated autoclosure
+88 |         let rows: [P] = try await supabase.from("profiles").select("id, name").in("id", values: ["b"]).execute().value
+89 |         XCTAssertEqual(rows.map(\.name), ["Ben"])
+90 |         XCTAssertTrue(backend.requests.contains { $0.path == "/rest/v1/profiles" })
+   |                               `- warning: main actor-isolated property 'requests' can not be referenced from a nonisolated autoclosure
+91 |     }
+92 | }
+
+FrisFocus.StubBackend.requests:2:25: note: property declared here
+1 | class StubBackend {
+2 | @MainActor internal var requests: [FrisFocus.StubRequestRecord] { get }}
+  |                         `- note: property declared here
+3 | 
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocusTests/HarnessTests.swift:90:54: warning: main actor-isolated property 'path' can not be referenced from a nonisolated context
+88 |         let rows: [P] = try await supabase.from("profiles").select("id, name").in("id", values: ["b"]).execute().value
+89 |         XCTAssertEqual(rows.map(\.name), ["Ben"])
+90 |         XCTAssertTrue(backend.requests.contains { $0.path == "/rest/v1/profiles" })
+   |                                                      `- warning: main actor-isolated property 'path' can not be referenced from a nonisolated context
+91 |     }
+92 | }
+
+FrisFocus.StubRequestRecord.path:2:25: note: property declared here
+1 | struct StubRequestRecord {
+2 | @MainActor internal let path: String}
+  |                         `- note: property declared here
+3 | 
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocusTests/HarnessTests.swift:82:35: warning: main actor-isolated class property 'shared' cannot be accessed from outside of the actor; this is an error in the Swift 6 language mode
+80 |     /// A Supabase query is answered by the stub, with PostgREST filters applied.
+81 |     func testSupabaseQueriesHitTheStub() async throws {
+82 |         let backend = StubBackend.shared
+   |                                   `- warning: main actor-isolated class property 'shared' cannot be accessed from outside of the actor; this is an error in the Swift 6 language mode
+83 |         backend.setRows("profiles", [
+84 |             ["id": "a", "name": "Ana", "username": "ana"],
+
+/Users/jordanfrisby/frisfocusios/ios-frisfocus/FrisFocusTests/HarnessTests.swift:83:17: warning: main actor-isolated instance method 'setRows' cannot be called from outside of the actor; this is an error in the Swift 6 language mode
+81 |     func testSupabaseQueriesHitTheStub() async throws {
+82 |         let backend = StubBackend.shared
+83 |         backend.setRows("profiles", [
+   |                 `- warning: main actor-isolated instance method 'setRows' cannot be called from outside of the actor; this is an error in the Swift 6 language mode
+84 |             ["id": "a", "name": "Ana", "username": "ana"],
+85 |             ["id": "b", "name": "Ben", "username": "ben"],
+Testing started
+passed: FrisFocusTests/MuteTests/testMutedStoriesHidden
+
+2026-12-23 15:04:44.944 xcodebuild[42444:9469565] [MT] IDETestOperationsObserverDebug: 41.727 elapsed -- Testing started completed.
+2026-12-23 15:04:44.944 xcodebuild[42444:9469565] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-23 15:04:44.944 xcodebuild[42444:9469565] [MT] IDETestOperationsObserverDebug: 41.727 sec, +41.727 sec -- end
+
