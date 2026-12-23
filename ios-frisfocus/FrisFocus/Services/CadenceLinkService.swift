@@ -9,9 +9,9 @@
 //
 //  FrisFocus is whole without Cadence: `isEligible` is false unless the
 //  account holds BOTH `frisfocus` and `cadence` entitlements, and every
-//  link surface is gated on that. (DEBUG builds report eligible + seed a
-//  few sample routines so the flow is reviewable in the simulator; the
-//  outcome sync still runs against the real table.)
+//  link surface is gated on that. (DEBUG builds may force eligibility and
+//  seed a few sample routines so the flow is reviewable in the simulator;
+//  the outcome sync still runs against the real table.)
 //
 
 import Foundation
@@ -29,13 +29,21 @@ final class CadenceLinkService {
 
     var isRefreshing: Bool = false
 
+    #if DEBUG
+    /// Developer-only: report eligible without the entitlements so the
+    /// link flow is reviewable in the simulator. Unit tests run with it
+    /// off so eligibility is the real rule. Not compiled into release.
+    var forceEligible: Bool = !TestHarness.isUnitTest
+    #endif
+
     /// The link feature is available only when the account holds BOTH
-    /// entitlements. In DEBUG we force eligible so the UI is reviewable.
+    /// entitlements. Release builds never force it on.
     var isEligible: Bool {
+        if hasCadence && hasFrisFocus { return true }
         #if DEBUG
-        return true
+        return forceEligible
         #else
-        return hasCadence && hasFrisFocus
+        return false
         #endif
     }
 
