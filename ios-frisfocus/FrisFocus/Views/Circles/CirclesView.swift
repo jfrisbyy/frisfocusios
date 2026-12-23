@@ -194,6 +194,9 @@ struct CirclesView: View {
             // the proof camera (VISION §4). Home is one tap away on the
             // pill; deeper pages opened from here swipe back instead.
             .edgeSwipeCamera()
+            #if DEBUG
+            .harnessServerProbe()
+            #endif
             .fullScreenCover(isPresented: $showStoryCapture) {
                 CaptureView(mode: .generalPost)
             }

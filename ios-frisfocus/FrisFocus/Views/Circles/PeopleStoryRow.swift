@@ -55,6 +55,7 @@ struct PeopleStoryRow: View {
                     photoURL: userPhotoURL,
                     thumbMedia: store.myStoryThumbMedia,
                     thumbCaption: store.myStoryThumbCaption,
+                    hasStory: store.hasActiveMyStories,
                     uploadFailed: !failedMyStoryIds.isEmpty,
                     action: onYouTap,
                     addAction: onYouAddTap,
@@ -110,7 +111,7 @@ struct PeopleStoryRow: View {
 
         // Newest first, so `first` below is the story to preview.
         var byAuthor: [UUID: [StoryPost]] = [:]
-        for post in store.activeFriendStories {
+        for post in store.friendStoryFeed(muted: moderation.mutedLocalIds) {
             byAuthor[post.authorId, default: []].append(post)
         }
 
@@ -193,6 +194,9 @@ private struct YourStoryBubble: View {
     var photoURL: URL? = nil
     var thumbMedia: MediaAsset? = nil
     var thumbCaption: String? = nil
+    /// True when I have an unexpired story: the bubble plays it rather
+    /// than opening the camera (a caption-only story has no thumbnail).
+    var hasStory: Bool = false
     var uploadFailed: Bool = false
     let action: () -> Void
     let addAction: () -> Void
@@ -220,7 +224,7 @@ private struct YourStoryBubble: View {
                     .contentShape(Circle())
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel(thumbMedia != nil ? "View your story" : "Add to your story")
+                .accessibilityLabel(hasStory || thumbMedia != nil ? "View your story" : "Add to your story")
 
                 Button(action: addAction) {
                     ZStack {

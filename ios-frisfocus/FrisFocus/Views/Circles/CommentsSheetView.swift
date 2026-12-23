@@ -307,6 +307,7 @@ struct CommentsSheetView: View {
                 .foregroundStyle(Theme.textPrimary)
                 .focused($inputFocused)
                 .lineLimit(1...4)
+                .accessibilityIdentifier("comments.field")
                 .padding(.horizontal, 14)
                 .padding(.vertical, 10)
                 .background(

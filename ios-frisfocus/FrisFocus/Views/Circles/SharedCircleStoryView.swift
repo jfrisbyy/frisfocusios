@@ -13,6 +13,7 @@ import SwiftUI
 
 struct SharedCircleStoryView: View {
     @Environment(\.dismiss) private var dismiss
+    @Environment(SocialSyncService.self) private var socialSync
 
     let circle: SharedCircle
 
@@ -41,6 +42,10 @@ struct SharedCircleStoryView: View {
             }
             .background(Theme.warmWheat)
             .navigationTitle("Our story")
+            // Clips older than the 30-day live window are history: they
+            // load the first time someone opens Our story, so the whole
+            // journey can be played back from here on.
+            .task { await socialSync.loadCircleArchive(circleId: circle.id) }
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
