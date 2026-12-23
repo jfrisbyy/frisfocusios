@@ -4227,6 +4227,52 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-280.log",
       "requirement": "REQ-267"
+    },
+    {
+      "id": "G-281",
+      "title": "Propose a pact",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a friend WHEN a pact with title, tasks and duration is proposed THEN the friend sees it pending with Accept / Decline and gets a pact invite push"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-281 FrisFocusUITests/PactsUITests/testPropose",
+      "owner": "agent",
+      "priority": 281,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-281.log",
+      "requirement": "REQ-209"
+    },
+    {
+      "id": "G-282",
+      "title": "Pact lifecycle",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a pending pact WHEN accepted THEN both windows start together; declined → 'This pact was declined.'; ended manually or by window → completed; leave → gone for both",
+        "GIVEN a pact WHEN accepted, declined, ended or left THEN only its two participants can change it and the rows reflect the outcome for both"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-282 FrisFocusTests/PactTests/testAccept FrisFocusTests/PactTests/testDecline FrisFocusTests/PactTests/testEnd FrisFocusTests/PactTests/testAutoComplete FrisFocusTests/PactTests/testLeaveDeletesForBoth && bash scripts/verify/sql.sh backend/tests/sql/pact_lifecycle.sql",
+      "owner": "agent",
+      "priority": 282,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-282.log",
+      "requirement": "REQ-210"
+    },
+    {
+      "id": "G-283",
+      "title": "Pact detail is symmetric",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN an active pact WHEN detail opens THEN both people face each other with 'N of {window} days' each, today's tasks, Cheer {partner}, and no winner"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-283 FrisFocusUITests/PactsUITests/testDetail",
+      "owner": "agent",
+      "priority": 283,
+      "status": "todo",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-283.log",
+      "requirement": "REQ-211"
     }
   ],
   "vision_sources": [
@@ -7172,9 +7218,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-209 FrisFocusUITests/PactsUITests/testPropose",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-209.log"
     },
     {
       "id": "REQ-210",
@@ -7187,9 +7233,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-210 FrisFocusTests/PactTests/testAccept FrisFocusTests/PactTests/testDecline FrisFocusTests/PactTests/testEnd FrisFocusTests/PactTests/testAutoComplete FrisFocusTests/PactTests/testLeaveDeletesForBoth && bash scripts/verify/sql.sh backend/tests/sql/pact_lifecycle.sql",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-210.log"
     },
     {
       "id": "REQ-211",
@@ -7203,7 +7249,7 @@
       "owner": "agent",
       "status": "todo",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-211.log"
     },
     {
       "id": "REQ-212",

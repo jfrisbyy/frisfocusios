@@ -1,0 +1,28 @@
+# finish-gaps evidence
+gap: REQ-211
+command: bash scripts/verify/ios.sh REQ-211 FrisFocusUITests/PactsUITests/testDetail
+command_sha256: b7db88fd5c561e4d750abcb5c9a6d3bb7ccf1bfcfd1932cf91ad8289afecfc43
+commit: d2cc7b7eef20f18adfb54c92801406adec11963d
+tree: ea4a6b012bf85544b6dbf813506b7805b272d0fc
+started: 2026-12-23T00:20:39+00:00
+finished: 2026-12-23T00:21:47+00:00
+exit_code: 1
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/REQ-211.xcresult
+
+Testing started
+FAILED: FrisFocusUITests/PactsUITests/testDetail -> ['Failed']
+
+2026-12-22 19:21:05.757 xcodebuild[88711:8319191] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-22 19:21:05.757 xcodebuild[88711:8319191] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-22 19:21:43.360 xcodebuild[88711:8319191] [MT] IDETestOperationsObserverDebug: 60.678 elapsed -- Testing started completed.
+2026-12-22 19:21:43.360 xcodebuild[88711:8319191] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 19:21:43.360 xcodebuild[88711:8319191] [MT] IDETestOperationsObserverDebug: 60.678 sec, +60.678 sec -- end
+Failing tests:
+	PactsUITests.testDetail()
+
+** TEST FAILED **
+
+
