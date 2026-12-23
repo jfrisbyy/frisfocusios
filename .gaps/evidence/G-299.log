@@ -1,0 +1,24 @@
+# finish-gaps evidence
+gap: G-299
+command: bash scripts/verify/ios.sh G-299 FrisFocusTests/ProofLibraryTests/testDeleteLibraryCopyOnly FrisFocusUITests/ProofLibraryUITests/testDeleteConfirmCopy
+command_sha256: d8320d3ca643c4ac8682818ef1e8d4c2d1a1a6a394f3314d8e9fe0c90e7f1154
+commit: 572a6bd4e52578b50b643eb341b19c2884ebc05d
+tree: ea4a6b012bf85544b6dbf813506b7805b272d0fc
+started: 2026-12-23T01:00:36+00:00
+finished: 2026-12-23T01:01:45+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/G-299.xcresult
+
+Testing started
+passed: FrisFocusTests/ProofLibraryTests/testDeleteLibraryCopyOnly
+passed: FrisFocusUITests/ProofLibraryUITests/testDeleteConfirmCopy
+
+2026-12-22 20:01:08.476 xcodebuild[12759:8506280] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-22 20:01:08.476 xcodebuild[12759:8506280] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-22 20:01:41.531 xcodebuild[12759:8506280] [MT] IDETestOperationsObserverDebug: 60.645 elapsed -- Testing started completed.
+2026-12-22 20:01:41.531 xcodebuild[12759:8506280] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 20:01:41.531 xcodebuild[12759:8506280] [MT] IDETestOperationsObserverDebug: 60.645 sec, +60.645 sec -- end
+

@@ -4470,6 +4470,51 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-296.log",
       "requirement": "REQ-222"
+    },
+    {
+      "id": "G-297",
+      "title": "Library filters",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN proofs tied to tasks, notes and milestones and kept or sent WHEN filters are used THEN the grid narrows correctly"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-297 FrisFocusUITests/ProofLibraryUITests/testFilters",
+      "owner": "agent",
+      "priority": 297,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-297.log",
+      "requirement": "REQ-223"
+    },
+    {
+      "id": "G-298",
+      "title": "Media uploads wait for unmetered networks",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a cellular connection WHEN a proof is added THEN the row syncs and media waits; on Wi-Fi the media uploads"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-298 FrisFocusTests/ProofLibrarySyncTests/testMediaWaitsForUnmetered",
+      "owner": "agent",
+      "priority": 298,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-298.log",
+      "requirement": "REQ-224"
+    },
+    {
+      "id": "G-299",
+      "title": "Delete from the library",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a library item that was also sent WHEN deleted and confirmed THEN only the library copy (row and object) is removed, recipients keep theirs, and the confirm says so"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-299 FrisFocusTests/ProofLibraryTests/testDeleteLibraryCopyOnly FrisFocusUITests/ProofLibraryUITests/testDeleteConfirmCopy",
+      "owner": "agent",
+      "priority": 299,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-299.log",
+      "requirement": "REQ-225"
     }
   ],
   "vision_sources": [
@@ -7614,9 +7659,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-223 FrisFocusUITests/ProofLibraryUITests/testFilters",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-223.log"
     },
     {
       "id": "REQ-224",
@@ -7628,9 +7673,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-224 FrisFocusTests/ProofLibrarySyncTests/testMediaWaitsForUnmetered",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-224.log"
     },
     {
       "id": "REQ-225",
@@ -7642,9 +7687,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-225 FrisFocusTests/ProofLibraryTests/testDeleteLibraryCopyOnly FrisFocusUITests/ProofLibraryUITests/testDeleteConfirmCopy",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-225.log"
     },
     {
       "id": "REQ-226",

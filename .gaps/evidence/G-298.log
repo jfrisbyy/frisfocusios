@@ -1,0 +1,21 @@
+# finish-gaps evidence
+gap: G-298
+command: bash scripts/verify/ios.sh G-298 FrisFocusTests/ProofLibrarySyncTests/testMediaWaitsForUnmetered
+command_sha256: 69f853c7b2f7ef90de8fbdeec8199343a38b7aa5ce2bba884814b33b2d365731
+commit: 572a6bd4e52578b50b643eb341b19c2884ebc05d
+tree: ea4a6b012bf85544b6dbf813506b7805b272d0fc
+started: 2026-12-23T00:59:22+00:00
+finished: 2026-12-23T01:00:04+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/G-298.xcresult
+
+Testing started
+passed: FrisFocusTests/ProofLibrarySyncTests/testMediaWaitsForUnmetered
+
+2026-12-22 20:00:01.095 xcodebuild[11747:8496922] [MT] IDETestOperationsObserverDebug: 30.491 elapsed -- Testing started completed.
+2026-12-22 20:00:01.095 xcodebuild[11747:8496922] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 20:00:01.095 xcodebuild[11747:8496922] [MT] IDETestOperationsObserverDebug: 30.491 sec, +30.491 sec -- end
+
