@@ -101,6 +101,9 @@ struct MemberListSheet: View {
 
     var title: String = "Members"
     let memberIds: [UUID]
+    /// Names for people the local friend graph doesn't know (circle
+    /// members who aren't friends yet), so their row still reads right.
+    var names: [UUID: String] = [:]
     /// Called once the sheet has dismissed, with the chosen person.
     let onSelect: (ProfileTarget) -> Void
 
@@ -167,8 +170,9 @@ struct MemberListSheet: View {
         let isUser = id == store.currentUserId
         let friend = store.friend(by: id)
         let target: ProfileTarget? = isUser ? .me : friend.map { ProfileTarget.friend($0) }
-        let name = isUser ? "You" : (friend?.displayName ?? "Member")
-        let initials = isUser ? (auth.user?.initials ?? "?") : (friend?.initials ?? "?")
+        let name = isUser ? "You" : (friend?.displayName ?? names[id] ?? "Member")
+        let initials = isUser ? (auth.user?.initials ?? "?")
+            : (friend?.initials ?? names[id].map { String($0.prefix(1)).uppercased() } ?? "?")
         let color: Color = isUser
             ? Theme.textPrimary
             : (friend.map { Color(hex: $0.accentColorHex) } ?? Theme.textTertiary)
