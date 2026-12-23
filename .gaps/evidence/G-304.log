@@ -1,0 +1,21 @@
+# finish-gaps evidence
+gap: G-304
+command: bash scripts/verify/ios.sh G-304 FrisFocusTests/PushServiceTests/testTokenRegisteredAndRemoved
+command_sha256: 2684192a8d7626548ec0a8ed9c6f7316e1a9b14f6edacbce975d3b924b497d3b
+commit: 5d9e2565f4435b5c71cb31530248bd965d742cc9
+tree: ea4a6b012bf85544b6dbf813506b7805b272d0fc
+started: 2026-12-23T01:48:56+00:00
+finished: 2026-12-23T02:06:48+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/G-304.xcresult
+
+Testing started
+passed: FrisFocusTests/PushServiceTests/testTokenRegisteredAndRemoved
+
+2026-12-22 20:57:12.137 xcodebuild[19278:8568442] [MT] IDETestOperationsObserverDebug: 347.683 elapsed -- Testing started completed.
+2026-12-22 20:57:12.137 xcodebuild[19278:8568442] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 20:57:12.137 xcodebuild[19278:8568442] [MT] IDETestOperationsObserverDebug: 347.683 sec, +347.683 sec -- end
+

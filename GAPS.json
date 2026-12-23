@@ -4575,6 +4575,21 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-303.log",
       "requirement": "REQ-265"
+    },
+    {
+      "id": "G-304",
+      "title": "Device token is registered and removed",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN notification permission granted WHEN APNs returns a token THEN it is upserted to device_tokens for the account; WHEN the person signs out THEN that token row is deleted"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-304 FrisFocusTests/PushServiceTests/testTokenRegisteredAndRemoved",
+      "owner": "agent",
+      "priority": 304,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-304.log",
+      "requirement": "REQ-367"
     }
   ],
   "vision_sources": [
@@ -9737,9 +9752,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-367 FrisFocusTests/PushServiceTests/testTokenRegisteredAndRemoved",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-367.log"
     },
     {
       "id": "REQ-368",
