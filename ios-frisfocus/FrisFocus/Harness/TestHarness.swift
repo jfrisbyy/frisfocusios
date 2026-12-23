@@ -107,6 +107,7 @@ nonisolated enum TestHarness {
         if isUITest { HarnessMotion.listen() }
         if isUITest { HarnessServerEvents.scheduleFromLaunchArguments() }
         if isUITest { HarnessPendingCenter.install() }
+        if isUITest { HarnessConnectivity.listen() }
     }
 
     /// A signed-in session: a far-future, unsigned JWT the stub trusts.

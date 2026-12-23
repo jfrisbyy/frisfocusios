@@ -191,6 +191,7 @@ struct ProofsInboxView: View {
                 }
             }
         }
+        .offlineNote()
         .task { await load() }
         .walkthroughLessonSheet($lesson) { walkthrough.markSeen($0); walkthrough.release($0) }
         // Realtime drops new messages straight into the service, so the

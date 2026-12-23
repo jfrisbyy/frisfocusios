@@ -76,6 +76,7 @@ struct SetupConversationView: View {
                 }
             }
         }
+        .offlineNote()
         .onChange(of: viewModel.conversationDone) { _, done in
             guard done else { return }
             // The reveal is the ONLY place the season's mechanics are

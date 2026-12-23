@@ -89,6 +89,7 @@ struct CircleRoomView: View {
                 missing
             }
         }
+        .offlineNote()
         .navigationBarBackButtonHidden(true)
         .toolbar(.hidden, for: .navigationBar)
         #if DEBUG

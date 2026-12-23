@@ -285,6 +285,7 @@ struct CirclesView: View {
                     )
                 }
             }
+            .offlineNote()
             .navigationDestination(item: $route) { route in
                 destination(for: route)
             }
