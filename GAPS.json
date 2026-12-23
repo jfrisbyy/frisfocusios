@@ -4394,6 +4394,21 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-291.log",
       "requirement": "REQ-217"
+    },
+    {
+      "id": "G-292",
+      "title": "Thread",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a thread WHEN opened THEN notes show as bubbles and proofs as 'Tap to view' pills, earlier messages load on demand, and an empty thread says 'Just you two'"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-292 FrisFocusUITests/ProofsUITests/testThread",
+      "owner": "agent",
+      "priority": 292,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-292.log",
+      "requirement": "REQ-218"
     }
   ],
   "vision_sources": [
@@ -7467,9 +7482,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-218 FrisFocusUITests/ProofsUITests/testThread",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-218.log"
     },
     {
       "id": "REQ-219",

@@ -713,3 +713,5 @@ Do not stop. Break it into gaps (`python3 .gaps/bin/gaps.py add --requirement RE
 - 2026-12-23T00:37:45+00:00 REQ-216 passed at d6f4c1fa15 (Unsend)
 - 2026-12-23T00:40:23+00:00 G-291 passed at d6f4c1fa15 (Proofs inbox)
 - 2026-12-23T00:43:20+00:00 REQ-217 passed at d6f4c1fa15 (Proofs inbox)
+- 2026-12-23T00:46:09+00:00 G-292 passed at 005e809398 (Thread)
+- 2026-12-23T00:50:18+00:00 REQ-218 passed at 005e809398 (Thread)
