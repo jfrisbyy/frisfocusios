@@ -2,16 +2,16 @@
 gap: G-031
 command: bash scripts/verify/deno.sh task-tune 'quota limits'
 command_sha256: 17e3d35693c82b6af1078bc80b06eefcbd031869ca9654badd751b0947dadc3d
-commit: 262344684c6de39bc77e89b62667478bf9ff7554
-tree: ea4a6b012bf85544b6dbf813506b7805b272d0fc
-started: 2026-12-22T20:50:06+00:00
-finished: 2026-12-22T20:50:09+00:00
+commit: f8d9003d868aa353f2d7dd6aa47299df2e007719
+tree: 5f4930c3f91592d74deea5fccc1ea89f9b2fef2d
+started: 2026-12-23T19:13:02+00:00
+finished: 2026-12-23T19:13:02+00:00
 exit_code: 0
 timed_out: false
 --- output ---
 running 4 tests from ./backend/functions/task-tune/quota_test.ts
-quota limits: task-tune allows 60 per hour and 150 per day ... ok (575µs)
-quota limits: the 61st call in an hour gets 429 and the model is not called ... ok (10ms)
+quota limits: task-tune allows 60 per hour and 150 per day ... ok (387µs)
+quota limits: the 61st call in an hour gets 429 and the model is not called ... ok (6ms)
 quota limits: the 151st call in a day gets 429 and the model is not called ... ok (1ms)
 quota limits: a failing ledger refuses with 503 and the model is not called ...
 ------- post-test output -------
@@ -24,7 +24,7 @@ quota limits: a failing ledger refuses with 503 and the model is not called ...
     at async exitSanitizer (ext:cli/40_test.js:201:27)
     at async outerWrapped (ext:cli/40_test.js:239:22)
 ----- post-test output end -----
-quota limits: a failing ledger refuses with 503 and the model is not called ... ok (2ms)
+quota limits: a failing ledger refuses with 503 and the model is not called ... ok (970µs)
 
-ok | 4 passed | 0 failed | 10 filtered out (465ms)
+ok | 4 passed | 0 failed | 10 filtered out (100ms)
 

@@ -2,10 +2,10 @@
 gap: G-034
 command: bash scripts/verify/sql.sh backend/tests/sql/account_delete_coverage.sql
 command_sha256: fac5d16c3e866e49e08489a8bbf467f2b956dccd245167ac0f0fab01d0450cf2
-commit: 262344684c6de39bc77e89b62667478bf9ff7554
-tree: ea4a6b012bf85544b6dbf813506b7805b272d0fc
-started: 2026-12-22T20:50:15+00:00
-finished: 2026-12-22T20:50:20+00:00
+commit: f8d9003d868aa353f2d7dd6aa47299df2e007719
+tree: 5f4930c3f91592d74deea5fccc1ea89f9b2fef2d
+started: 2026-12-23T19:13:06+00:00
+finished: 2026-12-23T19:13:12+00:00
 exit_code: 0
 timed_out: false
 --- output ---

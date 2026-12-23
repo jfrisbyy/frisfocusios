@@ -2,23 +2,23 @@
 gap: G-027
 command: bash scripts/verify/deno.sh todays-read 'parseRead'
 command_sha256: f81fe6d1c7ad4636f4e25e8d87483adbe5d852d9af6bffdd008c839d8503c4c5
-commit: 262344684c6de39bc77e89b62667478bf9ff7554
-tree: ea4a6b012bf85544b6dbf813506b7805b272d0fc
-started: 2026-12-22T20:50:01+00:00
-finished: 2026-12-22T20:50:03+00:00
+commit: f8d9003d868aa353f2d7dd6aa47299df2e007719
+tree: 5f4930c3f91592d74deea5fccc1ea89f9b2fef2d
+started: 2026-12-23T19:12:59+00:00
+finished: 2026-12-23T19:13:00+00:00
 exit_code: 0
 timed_out: false
 --- output ---
 running 5 tests from ./backend/functions/todays-read/index_test.ts
-parseRead coerces unknown cta_type to none and unknown tone to calm ... ok (676µs)
-parseRead keeps valid values and strips markdown fences ... ok (303µs)
-parseRead returns null for malformed JSON or a missing read ... ok (640µs)
+parseRead coerces unknown cta_type to none and unknown tone to calm ... ok (675µs)
+parseRead keeps valid values and strips markdown fences ... ok (80µs)
+parseRead returns null for malformed JSON or a missing read ... ok (435µs)
 parseRead: malformed model JSON makes the handler return 502 ...
 ------- output -------
 Unparseable read content: Here is your read: {oops
 ----- output end -----
-parseRead: malformed model JSON makes the handler return 502 ... ok (14ms)
-parseRead: well-formed model output is returned coerced by the handler ... ok (491µs)
+parseRead: malformed model JSON makes the handler return 502 ... ok (8ms)
+parseRead: well-formed model output is returned coerced by the handler ... ok (199µs)
 
-ok | 5 passed | 0 failed | 6 filtered out (152ms)
+ok | 5 passed | 0 failed | 6 filtered out (12ms)
 

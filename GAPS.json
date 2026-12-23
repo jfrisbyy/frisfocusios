@@ -4605,6 +4605,21 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-305.log",
       "requirement": "REQ-368"
+    },
+    {
+      "id": "G-306",
+      "title": "Post a story",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN 'Your story' WHEN tapped with no story THEN capture opens; with one it plays; a failed upload shows 'Didn't send' and retries on tap"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-306 FrisFocusUITests/StoriesUITests/testPostAndRetry",
+      "owner": "agent",
+      "priority": 306,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-306.log",
+      "requirement": "REQ-227"
     }
   ],
   "vision_sources": [
@@ -7805,9 +7820,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-227 FrisFocusUITests/StoriesUITests/testPostAndRetry",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-227.log"
     },
     {
       "id": "REQ-228",

@@ -2300,5 +2300,774 @@
     "requirement": "REQ-344",
     "title": "Scoring after lock-in makes no network or AI call",
     "verify_command": "bash scripts/verify/ios.sh G-229 FrisFocusTests/ScoringTests/testScoringIsLocal"
+  },
+  "G-230": {
+    "acceptance_criteria": [
+      "GIVEN the inline season view WHEN the Tasks tab opens THEN tasks are grouped by area, mode filters narrow them, to-dos are listed, and Cadence credits show under 'Earned from Cadence'"
+    ],
+    "id": "G-230",
+    "owner": "agent",
+    "requirement": "REQ-345",
+    "title": "Season Tasks tab",
+    "verify_command": "bash scripts/verify/ios.sh G-230 FrisFocusUITests/SeasonUITests/testTasksTab"
+  },
+  "G-231": {
+    "acceptance_criteria": [
+      "GIVEN the Week stats WHEN a day is tapped THEN its breakdown shows entries with proof thumbnails; WHEN 'share week suns' is used THEN the share camera opens with the 7-sun week subject"
+    ],
+    "id": "G-231",
+    "owner": "agent",
+    "requirement": "REQ-346",
+    "title": "Week stats day breakdown and share",
+    "verify_command": "bash scripts/verify/ios.sh G-231 FrisFocusUITests/SeasonUITests/testWeekDayBreakdownAndShare"
+  },
+  "G-232": {
+    "acceptance_criteria": [
+      "GIVEN an archived season WHEN its recap opens THEN cover, intention, length and each milestone's result show"
+    ],
+    "id": "G-232",
+    "owner": "agent",
+    "requirement": "REQ-347",
+    "title": "Past season recap",
+    "verify_command": "bash scripts/verify/ios.sh G-232 FrisFocusUITests/SeasonUITests/testPastSeasonRecap"
+  },
+  "G-233": {
+    "acceptance_criteria": [
+      "GIVEN My profile WHEN the cover (one of 7 skies, a photo or a colour), accent and mood line are changed THEN the card updates and is republished for friends"
+    ],
+    "id": "G-233",
+    "owner": "agent",
+    "requirement": "REQ-348",
+    "title": "Season card can be customised",
+    "verify_command": "bash scripts/verify/ios.sh G-233 FrisFocusUITests/ProfileUITests/testCustomiseSeasonCard"
+  },
+  "G-234": {
+    "acceptance_criteria": [
+      "GIVEN the invitation card WHEN its CTA is tapped THEN it opens season setup or a Task Tune scoped to the observed task or area"
+    ],
+    "id": "G-234",
+    "owner": "agent",
+    "requirement": "REQ-349",
+    "title": "Season invitation card actions",
+    "verify_command": "bash scripts/verify/ios.sh G-234 FrisFocusUITests/SeasonUITests/testInvitationCardCTA"
+  },
+  "G-235": {
+    "acceptance_criteria": [
+      "GIVEN the primary season store is unreadable and the cloud is unreachable WHEN the app launches THEN the latest on-device snapshot is loaded and nothing is uploaded over the cloud copy"
+    ],
+    "id": "G-235",
+    "owner": "agent",
+    "requirement": "REQ-350",
+    "title": "On-device season snapshot is a fallback",
+    "verify_command": "bash scripts/verify/ios.sh G-235 FrisFocusTests/SeasonSyncTests/testSnapshotFallback"
+  },
+  "G-236": {
+    "acceptance_criteria": [
+      "GIVEN a circle WHEN reached from the Friends page, Profile → Circles, or a push THEN the same detail screen opens with the same capabilities"
+    ],
+    "id": "G-236",
+    "owner": "agent",
+    "requirement": "REQ-173",
+    "title": "One circle surface",
+    "verify_command": "bash scripts/verify/ios.sh G-236 FrisFocusUITests/CirclesUITests/testSingleSurfaceFromEveryEntry"
+  },
+  "G-237": {
+    "acceptance_criteria": [
+      "GIVEN a circle created with friends WHEN it syncs THEN friends receive invitations, not memberships",
+      "GIVEN an authenticated user WHEN they insert a circle_members row for someone else THEN the database refuses it"
+    ],
+    "id": "G-237",
+    "owner": "agent",
+    "requirement": "REQ-175",
+    "title": "Invite-and-accept everywhere",
+    "verify_command": "bash scripts/verify/ios.sh G-237 FrisFocusTests/CircleCreateTests/testCreateInvitesNotEnrolls && bash scripts/verify/sql.sh backend/tests/sql/circle_membership.sql"
+  },
+  "G-238": {
+    "acceptance_criteria": [
+      "GIVEN Create circle WHEN name, shape (witness/parallel/collective/hybrid), friends, list or target, window, visibility and join rule are set THEN the circle exists with those and the creator is owner"
+    ],
+    "id": "G-238",
+    "owner": "agent",
+    "requirement": "REQ-176",
+    "title": "Create a circle",
+    "verify_command": "bash scripts/verify/ios.sh G-238 FrisFocusUITests/CirclesUITests/testCreateCircle"
+  },
+  "G-239": {
+    "acceptance_criteria": [
+      "GIVEN an invitation WHEN Join circle or Decline is tapped THEN membership or removal of the invitation follows on both sides",
+      "GIVEN an invitation WHEN the invitee (and only the invitee) accepts or declines THEN membership and invitation rows are correct"
+    ],
+    "id": "G-239",
+    "owner": "agent",
+    "requirement": "REQ-177",
+    "title": "Join by invitation",
+    "verify_command": "bash scripts/verify/ios.sh G-239 FrisFocusUITests/CirclesUITests/testInvitationJoinDecline && bash scripts/verify/sql.sh backend/tests/sql/circle_invitations.sql"
+  },
+  "G-240": {
+    "acceptance_criteria": [
+      "GIVEN public circles WHEN Discover circles opens THEN open ones offer Join (instant) and approval ones Ask to join → Requested",
+      "GIVEN discover_public_circles WHEN called THEN circles owned by test accounts, already joined, or ended are excluded"
+    ],
+    "id": "G-240",
+    "owner": "agent",
+    "requirement": "REQ-178",
+    "title": "Discover public circles",
+    "verify_command": "bash scripts/verify/ios.sh G-240 FrisFocusUITests/CirclesUITests/testDiscoverJoin && bash scripts/verify/sql.sh backend/tests/sql/discover_circles.sql"
+  },
+  "G-241": {
+    "acceptance_criteria": [
+      "GIVEN requests to join WHEN an owner or admin approves or declines THEN the requester becomes a member or is told no"
+    ],
+    "id": "G-241",
+    "owner": "agent",
+    "requirement": "REQ-179",
+    "title": "Join-request queue",
+    "verify_command": "bash scripts/verify/ios.sh G-241 FrisFocusUITests/CirclesUITests/testJoinRequestQueue"
+  },
+  "G-242": {
+    "acceptance_criteria": [
+      "GIVEN a circle WHEN Invite is opened THEN non-member friends are listed; with none left 'Everyone's already here'"
+    ],
+    "id": "G-242",
+    "owner": "agent",
+    "requirement": "REQ-180",
+    "title": "Invite more friends",
+    "verify_command": "bash scripts/verify/ios.sh G-242 FrisFocusUITests/CirclesUITests/testInviteMore"
+  },
+  "G-243": {
+    "acceptance_criteria": [
+      "GIVEN a parallel circle WHEN its detail opens THEN 'The work' supports check-off, link to a personal task and add to story, with Today/Overall, and 'The circle today' shows each member's done of total"
+    ],
+    "id": "G-243",
+    "owner": "agent",
+    "requirement": "REQ-183",
+    "title": "Parallel circle detail",
+    "verify_command": "bash scripts/verify/ios.sh G-243 FrisFocusUITests/CircleDetailUITests/testParallel"
+  },
+  "G-244": {
+    "acceptance_criteria": [
+      "GIVEN a collective circle WHEN a member logs a contribution THEN the bar and member totals update for everyone",
+      "GIVEN members of a collective circle WHEN one logs a contribution THEN every member can read it and non-members cannot"
+    ],
+    "id": "G-244",
+    "owner": "agent",
+    "requirement": "REQ-184",
+    "title": "Collective circle detail",
+    "verify_command": "bash scripts/verify/ios.sh G-244 FrisFocusUITests/CircleDetailUITests/testCollective && bash scripts/verify/sql.sh backend/tests/sql/circle_contributions.sql"
+  },
+  "G-245": {
+    "acceptance_criteria": [
+      "GIVEN a witness circle WHEN its detail opens THEN 'In the room' / 'N present' shows each member at their own tier"
+    ],
+    "id": "G-245",
+    "owner": "agent",
+    "requirement": "REQ-185",
+    "title": "Witness circle detail",
+    "verify_command": "bash scripts/verify/ios.sh G-245 FrisFocusUITests/CircleDetailUITests/testWitness"
+  },
+  "G-246": {
+    "acceptance_criteria": [
+      "GIVEN an owner changes 'Members can propose tasks', approves a task request, adds or sets aside a layer, or a chapter is recorded WHEN another member's device refreshes THEN it shows the same state",
+      "GIVEN circle governance state WHEN stored THEN it lives in synced tables writable by owner/admin only and readable by members"
+    ],
+    "id": "G-246",
+    "owner": "agent",
+    "requirement": "REQ-187",
+    "title": "Circle governance syncs",
+    "verify_command": "bash scripts/verify/ios.sh G-246 FrisFocusTests/CircleGovernanceSyncTests/testProposalsSetting FrisFocusTests/CircleGovernanceSyncTests/testTaskRequestQueue FrisFocusTests/CircleGovernanceSyncTests/testLayerChange FrisFocusTests/CircleGovernanceSyncTests/testChapters && bash scripts/verify/sql.sh backend/tests/sql/circle_governance.sql"
+  },
+  "G-247": {
+    "acceptance_criteria": [
+      "GIVEN a member or owner WHEN Leave circle or Delete circle is confirmed THEN the member leaves or the circle is gone for everyone"
+    ],
+    "id": "G-247",
+    "owner": "agent",
+    "requirement": "REQ-188",
+    "title": "Leave or delete a circle",
+    "verify_command": "bash scripts/verify/ios.sh G-247 FrisFocusUITests/CirclesUITests/testLeaveDelete"
+  },
+  "G-248": {
+    "acceptance_criteria": [
+      "GIVEN no circles / a deleted circle / a failed action WHEN shown THEN 'No circles yet — start one with a friend', 'This circle is no longer available' with Back to circles, or 'Something went wrong'"
+    ],
+    "id": "G-248",
+    "owner": "agent",
+    "requirement": "REQ-189",
+    "title": "Circle states",
+    "verify_command": "bash scripts/verify/ios.sh G-248 FrisFocusUITests/CirclesUITests/testStates"
+  },
+  "G-249": {
+    "acceptance_criteria": [
+      "GIVEN a circle's history WHEN Our story opens THEN chapters show completed / set aside / returned and nothing is deleted"
+    ],
+    "id": "G-249",
+    "owner": "agent",
+    "requirement": "REQ-190",
+    "title": "Our story timeline",
+    "verify_command": "bash scripts/verify/ios.sh G-249 FrisFocusUITests/CircleDetailUITests/testOurStory"
+  },
+  "G-250": {
+    "acceptance_criteria": [
+      "GIVEN two members who block each other WHEN either views the circle THEN neither sees the other's posts, clips, presence or progress, and both stay members"
+    ],
+    "id": "G-250",
+    "owner": "agent",
+    "requirement": "REQ-191",
+    "title": "Blocking inside a shared circle",
+    "verify_command": "bash scripts/verify/ios.sh G-250 FrisFocusTests/CircleBlockTests/testBlockedHiddenInCircle && bash scripts/verify/sql.sh backend/tests/sql/circle_block_visibility.sql"
+  },
+  "G-251": {
+    "acceptance_criteria": [
+      "GIVEN owner, admin and member WHEN promote/demote, visibility, join rule, blurb and header photo are changed THEN only owner/admin succeed (only the owner deletes the circle), the database refuses others, and another member's device shows the change after refresh"
+    ],
+    "id": "G-251",
+    "owner": "agent",
+    "requirement": "REQ-357",
+    "title": "Governance permissions are enforced and synced",
+    "verify_command": "bash scripts/verify/sql.sh backend/tests/sql/circle_governance.sql && bash scripts/verify/ios.sh G-251 FrisFocusTests/CircleGovernanceSyncTests/testRolesAndSettingsSync"
+  },
+  "G-252": {
+    "acceptance_criteria": [
+      "GIVEN a time-boxed circle WHEN its end date passes THEN new check-offs, contributions and clips are refused (app and database) and the circle stays readable in Our story"
+    ],
+    "id": "G-252",
+    "owner": "agent",
+    "requirement": "REQ-388",
+    "title": "A time-boxed circle closes when its window ends",
+    "verify_command": "bash scripts/verify/ios.sh G-252 FrisFocusTests/CircleWindowTests/testClosedAfterWindow && bash scripts/verify/sql.sh backend/tests/sql/circle_window.sql"
+  },
+  "G-253": {
+    "acceptance_criteria": [
+      "GIVEN a circle whose window just ended WHEN a member next opens the app THEN a closing card shows each member's days kept side by side with no ranking, once"
+    ],
+    "id": "G-253",
+    "owner": "agent",
+    "requirement": "REQ-389",
+    "title": "Closing card for a time-boxed circle",
+    "verify_command": "bash scripts/verify/ios.sh G-253 FrisFocusUITests/CirclesUITests/testClosingCard"
+  },
+  "G-254": {
+    "acceptance_criteria": [
+      "GIVEN a closed time-boxed circle WHEN the owner extends the window or restarts it THEN it reopens for everyone with the new dates; members cannot do this"
+    ],
+    "id": "G-254",
+    "owner": "agent",
+    "requirement": "REQ-390",
+    "title": "Owner extends or restarts a closed circle",
+    "verify_command": "bash scripts/verify/ios.sh G-254 FrisFocusUITests/CirclesUITests/testExtendRestart"
+  },
+  "G-255": {
+    "acceptance_criteria": [
+      "GIVEN a circle WHEN a member creates an event with title, time, place, repeat, linked task and reminder THEN members see it and the reminder is pending"
+    ],
+    "id": "G-255",
+    "owner": "agent",
+    "requirement": "REQ-192",
+    "title": "Create an event",
+    "verify_command": "bash scripts/verify/ios.sh G-255 FrisFocusUITests/EventsUITests/testCreateEvent"
+  },
+  "G-256": {
+    "acceptance_criteria": [
+      "GIVEN an event WHEN members choose Going / Maybe / Can't THEN tallies update for everyone",
+      "GIVEN members WHEN they RSVP THEN each can only write their own RSVP and every member can read the tallies"
+    ],
+    "id": "G-256",
+    "owner": "agent",
+    "requirement": "REQ-193",
+    "title": "RSVP",
+    "verify_command": "bash scripts/verify/ios.sh G-256 FrisFocusUITests/EventsUITests/testRSVP && bash scripts/verify/sql.sh backend/tests/sql/event_rsvps.sql"
+  },
+  "G-257": {
+    "acceptance_criteria": [
+      "GIVEN an event WHEN 'I'm here' is tried before 1 h prior, during, and after the end (2 h if no end) THEN it is allowed only in the window, with HAPPENING NOW / STARTING SOON badges"
+    ],
+    "id": "G-257",
+    "owner": "agent",
+    "requirement": "REQ-194",
+    "title": "Check-in window",
+    "verify_command": "bash scripts/verify/ios.sh G-257 FrisFocusTests/CircleEventTests/testCheckInWindow FrisFocusTests/CircleEventTests/testBadges"
+  },
+  "G-258": {
+    "acceptance_criteria": [
+      "GIVEN the creator or an owner/admin WHEN an event is deleted THEN RSVPs and check-ins go and its proofs stay; others cannot delete it"
+    ],
+    "id": "G-258",
+    "owner": "agent",
+    "requirement": "REQ-195",
+    "title": "Delete an event",
+    "verify_command": "bash scripts/verify/ios.sh G-258 FrisFocusTests/CircleEventTests/testDeletePermissions"
+  },
+  "G-259": {
+    "acceptance_criteria": [
+      "GIVEN a weekly event with an end count WHEN an occurrence passes THEN the next is created, until the count is reached"
+    ],
+    "id": "G-259",
+    "owner": "agent",
+    "requirement": "REQ-196",
+    "title": "Repeating events",
+    "verify_command": "bash scripts/verify/ios.sh G-259 FrisFocusTests/CircleEventTests/testRepeats"
+  },
+  "G-260": {
+    "acceptance_criteria": [
+      "GIVEN an event soon WHEN Home shows THEN the glance names it and opens its detail; with none, 'No events yet' in the circle"
+    ],
+    "id": "G-260",
+    "owner": "agent",
+    "requirement": "REQ-197",
+    "title": "Upcoming events glance",
+    "verify_command": "bash scripts/verify/ios.sh G-260 FrisFocusUITests/EventsUITests/testGlanceAndEmpty"
+  },
+  "G-261": {
+    "acceptance_criteria": [
+      "GIVEN a member creates an event WHEN it saves THEN every other member who hasn't disabled circle activity is sent a push that opens the event"
+    ],
+    "id": "G-261",
+    "owner": "agent",
+    "requirement": "REQ-358",
+    "title": "New events notify members",
+    "verify_command": "bash scripts/verify/ios.sh G-261 FrisFocusTests/CircleEventTests/testCreateSendsPush"
+  },
+  "G-262": {
+    "acceptance_criteria": [
+      "GIVEN a monthly event and a daily event ending on a date WHEN occurrences pass THEN the next is created on the right day, and none after the end date"
+    ],
+    "id": "G-262",
+    "owner": "agent",
+    "requirement": "REQ-359",
+    "title": "Monthly and end-by-date repeats",
+    "verify_command": "bash scripts/verify/ios.sh G-262 FrisFocusTests/CircleEventTests/testMonthlyAndEndDate"
+  },
+  "G-263": {
+    "acceptance_criteria": [
+      "GIVEN fixed, turns and surprise modes WHEN two devices in different timezones compute today's moment THEN they get the same instant; surprise falls 9 AM–6 PM in the configurer's zone; turns falls back to surprise if nobody picks"
+    ],
+    "id": "G-263",
+    "owner": "agent",
+    "requirement": "REQ-199",
+    "title": "Moment time is the same on every device",
+    "verify_command": "bash scripts/verify/ios.sh G-263 FrisFocusTests/GoldenHourTimeTests/testFixed FrisFocusTests/GoldenHourTimeTests/testTurns FrisFocusTests/GoldenHourTimeTests/testSurprise FrisFocusTests/GoldenHourTimeTests/testCrossTimezone"
+  },
+  "G-264": {
+    "acceptance_criteria": [
+      "GIVEN a member WHEN they try to change settings THEN the UI shows a read-only summary and the database refuses the write"
+    ],
+    "id": "G-264",
+    "owner": "agent",
+    "requirement": "REQ-200",
+    "title": "Only owners and admins change Golden Hour",
+    "verify_command": "bash scripts/verify/ios.sh G-264 FrisFocusUITests/GoldenHourUITests/testMemberReadOnly && bash scripts/verify/sql.sh backend/tests/sql/golden_hour_permissions.sql"
+  },
+  "G-265": {
+    "acceptance_criteria": [
+      "GIVEN many circles WHEN scheduled THEN at most 12 moments over the next 3 days are pending, soonest first; only fixed mode gets the 10-minute heads-up; the wall-closing reminder is cancelled on opening the wall"
+    ],
+    "id": "G-265",
+    "owner": "agent",
+    "requirement": "REQ-202",
+    "title": "Golden Hour notifications",
+    "verify_command": "bash scripts/verify/ios.sh G-265 FrisFocusTests/GoldenHourScheduleTests/testCapAndOrder FrisFocusTests/GoldenHourScheduleTests/testHeadsUpFixedOnly FrisFocusTests/GoldenHourScheduleTests/testWallReminderCancelled"
+  },
+  "G-266": {
+    "acceptance_criteria": [
+      "GIVEN a member posts WHEN it uploads THEN other members are sent a golden_post push with time left"
+    ],
+    "id": "G-266",
+    "owner": "agent",
+    "requirement": "REQ-203",
+    "title": "Posting notifies the circle",
+    "verify_command": "bash scripts/verify/ios.sh G-266 FrisFocusTests/GoldenHourTests/testPostNotifiesMembers"
+  },
+  "G-267": {
+    "acceptance_criteria": [
+      "GIVEN upcoming, live-unposted, live-posted, viewing and over phases WHEN Golden Hour opens THEN residue card, camera, wall, wall and residue card show respectively"
+    ],
+    "id": "G-267",
+    "owner": "agent",
+    "requirement": "REQ-204",
+    "title": "Host routing",
+    "verify_command": "bash scripts/verify/ios.sh G-267 FrisFocusTests/GoldenHourTests/testHostRouting"
+  },
+  "G-268": {
+    "acceptance_criteria": [
+      "GIVEN the wall WHEN the person hasn't posted THEN tiles are blurred; after posting they clear; having missed it they stay blurred with 'Tomorrow's hour is yours.'"
+    ],
+    "id": "G-268",
+    "owner": "agent",
+    "requirement": "REQ-205",
+    "title": "Post to see",
+    "verify_command": "bash scripts/verify/ios.sh G-268 FrisFocusUITests/GoldenHourUITests/testPostToSee"
+  },
+  "G-269": {
+    "acceptance_criteria": [
+      "GIVEN the wall WHEN shown THEN 'WALL CLOSES IN mm:ss' counts down, members show 'still has m:ss' or 'quiet today', long-press offers Report / Hide / Block, and the footer promises deletion"
+    ],
+    "id": "G-269",
+    "owner": "agent",
+    "requirement": "REQ-206",
+    "title": "The wall closes",
+    "verify_command": "bash scripts/verify/ios.sh G-269 FrisFocusUITests/GoldenHourUITests/testWallDetails"
+  },
+  "G-270": {
+    "acceptance_criteria": [
+      "GIVEN the hour is over WHEN the residue card shows THEN it has attendance ('X of Y made it') and streak and no media"
+    ],
+    "id": "G-270",
+    "owner": "agent",
+    "requirement": "REQ-207",
+    "title": "Residue card never shows media",
+    "verify_command": "bash scripts/verify/ios.sh G-270 FrisFocusUITests/GoldenHourUITests/testResidue"
+  },
+  "G-271": {
+    "acceptance_criteria": [
+      "GIVEN Golden Hour moments in several circles WHEN Home and Circles render THEN one gold orb reflects the most urgent (live before upcoming, soonest first) and opens that circle's Golden Hour; with none, no orb"
+    ],
+    "id": "G-271",
+    "owner": "agent",
+    "requirement": "REQ-323",
+    "title": "Gold orb shows the most urgent moment",
+    "verify_command": "bash scripts/verify/ios.sh G-271 FrisFocusTests/GoldenHourTests/testOrbPicksMostUrgent FrisFocusUITests/GoldenHourUITests/testOrbOpensMoment"
+  },
+  "G-272": {
+    "acceptance_criteria": [
+      "GIVEN a live moment WHEN the camera opens THEN tap takes a photo, hold records at most 10 s, there is no editor, and after 5 minutes from fire the shutter is disabled with calm copy"
+    ],
+    "id": "G-272",
+    "owner": "agent",
+    "requirement": "REQ-324",
+    "title": "Golden Hour capture is a strict 5-minute camera",
+    "verify_command": "bash scripts/verify/ios.sh G-272 FrisFocusTests/GoldenHourTests/testCaptureLimits FrisFocusUITests/GoldenHourUITests/testCameraNoEditor"
+  },
+  "G-273": {
+    "acceptance_criteria": [
+      "GIVEN turns mode WHEN today's picker is chosen THEN only that member is asked to pick a time, other members cannot see it before it fires, and the rotation advances the next day"
+    ],
+    "id": "G-273",
+    "owner": "agent",
+    "requirement": "REQ-325",
+    "title": "Members take turns picking the time",
+    "verify_command": "bash scripts/verify/ios.sh G-273 FrisFocusTests/GoldenHourTimeTests/testTurnsRotationAndSecrecy"
+  },
+  "G-274": {
+    "acceptance_criteria": [
+      "GIVEN posting history over several days WHEN the residue card or entry shows THEN 'X of Y made it' counts today's posters and the streak counts consecutive days the circle showed up"
+    ],
+    "id": "G-274",
+    "owner": "agent",
+    "requirement": "REQ-326",
+    "title": "Golden Hour streaks and attendance",
+    "verify_command": "bash scripts/verify/ios.sh G-274 FrisFocusTests/GoldenHourTests/testStreakAndAttendance"
+  },
+  "G-275": {
+    "acceptance_criteria": [
+      "GIVEN A blocks B WHEN it applies THEN friendship and requests are gone both ways and B cannot message, request, see A's stories (table or storage) or season card"
+    ],
+    "id": "G-275",
+    "owner": "agent",
+    "requirement": "REQ-244",
+    "title": "Block",
+    "verify_command": "bash scripts/verify/ios.sh G-275 FrisFocusTests/ModerationTests/testBlockSideEffects && bash scripts/verify/sql.sh backend/tests/sql/block_effects.sql"
+  },
+  "G-276": {
+    "acceptance_criteria": [
+      "GIVEN a person, proof, story, comment, cheer or Golden Hour post WHEN reported with a reason and note THEN a reports row is written with status open"
+    ],
+    "id": "G-276",
+    "owner": "agent",
+    "requirement": "REQ-246",
+    "title": "Report anything",
+    "verify_command": "bash scripts/verify/ios.sh G-276 FrisFocusUITests/ReportUITests/testReportSheet && bash scripts/verify/sql.sh backend/tests/sql/reports.sql"
+  },
+  "G-277": {
+    "acceptance_criteria": [
+      "GIVEN a hidden story, proof or Golden Hour post WHEN a sync refreshes THEN it stays hidden"
+    ],
+    "id": "G-277",
+    "owner": "agent",
+    "requirement": "REQ-247",
+    "title": "Hide survives sync",
+    "verify_command": "bash scripts/verify/ios.sh G-277 FrisFocusTests/ModerationTests/testHideSurvivesSync"
+  },
+  "G-278": {
+    "acceptance_criteria": [
+      "GIVEN blocks and mutes WHEN the page opens THEN both lists show with Unblock / Unmute; with none 'No one blocked or muted'"
+    ],
+    "id": "G-278",
+    "owner": "agent",
+    "requirement": "REQ-248",
+    "title": "Blocked and muted page",
+    "verify_command": "bash scripts/verify/ios.sh G-278 FrisFocusUITests/ModerationUITests/testBlockedMutedPage"
+  },
+  "G-279": {
+    "acceptance_criteria": [
+      "GIVEN a stale day, an in-progress day, all done, and demo/uninitialized WHEN the timeline builds THEN entries show 'A new day is waiting', the sun at score ÷ goal with next task, 'All N done', and the placeholder"
+    ],
+    "id": "G-279",
+    "owner": "agent",
+    "requirement": "REQ-266",
+    "title": "Today's sun widget states",
+    "verify_command": "bash scripts/verify/ios.sh G-279 FrisFocusTests/WidgetTimelineTests/testStates"
+  },
+  "G-280": {
+    "acceptance_criteria": [
+      "GIVEN the widget WHEN tapped THEN its URL is frisfocus://today; WHEN content changes THEN the timeline reloads, and otherwise every 30 minutes"
+    ],
+    "id": "G-280",
+    "owner": "agent",
+    "requirement": "REQ-267",
+    "title": "Widget opens today and refreshes",
+    "verify_command": "bash scripts/verify/ios.sh G-280 FrisFocusTests/WidgetTimelineTests/testURLAndRefresh"
+  },
+  "G-281": {
+    "acceptance_criteria": [
+      "GIVEN a friend WHEN a pact with title, tasks and duration is proposed THEN the friend sees it pending with Accept / Decline and gets a pact invite push"
+    ],
+    "id": "G-281",
+    "owner": "agent",
+    "requirement": "REQ-209",
+    "title": "Propose a pact",
+    "verify_command": "bash scripts/verify/ios.sh G-281 FrisFocusUITests/PactsUITests/testPropose"
+  },
+  "G-282": {
+    "acceptance_criteria": [
+      "GIVEN a pending pact WHEN accepted THEN both windows start together; declined → 'This pact was declined.'; ended manually or by window → completed; leave → gone for both",
+      "GIVEN a pact WHEN accepted, declined, ended or left THEN only its two participants can change it and the rows reflect the outcome for both"
+    ],
+    "id": "G-282",
+    "owner": "agent",
+    "requirement": "REQ-210",
+    "title": "Pact lifecycle",
+    "verify_command": "bash scripts/verify/ios.sh G-282 FrisFocusTests/PactTests/testAccept FrisFocusTests/PactTests/testDecline FrisFocusTests/PactTests/testEnd FrisFocusTests/PactTests/testAutoComplete FrisFocusTests/PactTests/testLeaveDeletesForBoth && bash scripts/verify/sql.sh backend/tests/sql/pact_lifecycle.sql"
+  },
+  "G-283": {
+    "acceptance_criteria": [
+      "GIVEN an active pact WHEN detail opens THEN both people face each other with 'N of {window} days' each, today's tasks, Cheer {partner}, and no winner"
+    ],
+    "id": "G-283",
+    "owner": "agent",
+    "requirement": "REQ-211",
+    "title": "Pact detail is symmetric",
+    "verify_command": "bash scripts/verify/ios.sh G-283 FrisFocusUITests/PactsUITests/testDetail"
+  },
+  "G-284": {
+    "acceptance_criteria": [
+      "GIVEN two pacts ended WHEN the app opens THEN the closing sheet shows the oldest first with both counts and an honest line even if both fell off"
+    ],
+    "id": "G-284",
+    "owner": "agent",
+    "requirement": "REQ-212",
+    "title": "Pact closing",
+    "verify_command": "bash scripts/verify/ios.sh G-284 FrisFocusTests/PactTests/testClosingOrderAndLine"
+  },
+  "G-285": {
+    "acceptance_criteria": [
+      "GIVEN Friends or a friend's hub WHEN the person looks for their pacts THEN a visible entry opens the Pacts list, which can be closed"
+    ],
+    "id": "G-285",
+    "owner": "agent",
+    "requirement": "REQ-213",
+    "title": "Pacts list is reachable in the app",
+    "verify_command": "bash scripts/verify/ios.sh G-285 FrisFocusUITests/PactsUITests/testPactsListReachable"
+  },
+  "G-286": {
+    "acceptance_criteria": [
+      "GIVEN Start together WHEN a pact is proposed from it THEN the friend gets the invite; WHEN they accept THEN the proposer gets an accept push that opens the pact"
+    ],
+    "id": "G-286",
+    "owner": "agent",
+    "requirement": "REQ-362",
+    "title": "Pact accept push and Start together entry",
+    "verify_command": "bash scripts/verify/ios.sh G-286 FrisFocusUITests/PactsUITests/testProposeFromStartTogether FrisFocusTests/PactTests/testAcceptSendsPush"
+  },
+  "G-287": {
+    "acceptance_criteria": [
+      "GIVEN a circle WHEN its hero shows THEN the type-tinted sky, shared header photo (owner/admin can change), member stack with +N, Our story and new-clip badge appear; Add to story tags the latest finished task"
+    ],
+    "id": "G-287",
+    "owner": "agent",
+    "requirement": "REQ-186",
+    "title": "Circle hero",
+    "verify_command": "bash scripts/verify/ios.sh G-287 FrisFocusUITests/CircleDetailUITests/testHero"
+  },
+  "G-288": {
+    "acceptance_criteria": [
+      "GIVEN a friend's thread WHEN a photo proof is sent THEN upload progress shows and the friend receives it in direct_messages"
+    ],
+    "id": "G-288",
+    "owner": "agent",
+    "requirement": "REQ-214",
+    "title": "Send a proof 1:1",
+    "verify_command": "bash scripts/verify/ios.sh G-288 FrisFocusUITests/ProofsUITests/testSendProof FrisFocusTests/MessageGraphTests/testSendProofWritesMessage"
+  },
+  "G-289": {
+    "acceptance_criteria": [
+      "GIVEN an upload failure WHEN it fails THEN the message shows 'Not sent · Tap to retry' with Delete, survives relaunch, and retry sends it"
+    ],
+    "id": "G-289",
+    "owner": "agent",
+    "requirement": "REQ-215",
+    "title": "Failed sends persist",
+    "verify_command": "bash scripts/verify/ios.sh G-289 FrisFocusTests/MessageGraphTests/testFailedSendPersistsAndRetries"
+  },
+  "G-290": {
+    "acceptance_criteria": [
+      "GIVEN a sent message WHEN unsent THEN it disappears for both people",
+      "GIVEN a sent message WHEN its sender deletes it THEN it is gone for both; the recipient cannot delete the sender's message"
+    ],
+    "id": "G-290",
+    "owner": "agent",
+    "requirement": "REQ-216",
+    "title": "Unsend",
+    "verify_command": "bash scripts/verify/ios.sh G-290 FrisFocusTests/MessageGraphTests/testUnsend && bash scripts/verify/sql.sh backend/tests/sql/direct_messages_unsend.sql"
+  },
+  "G-291": {
+    "acceptance_criteria": [
+      "GIVEN conversations WHEN the inbox opens THEN one row per person shows preview, time, unread dot and Opened/Seen receipt; tap opens the thread, hold opens the camera, compose starts a new one"
+    ],
+    "id": "G-291",
+    "owner": "agent",
+    "requirement": "REQ-217",
+    "title": "Proofs inbox",
+    "verify_command": "bash scripts/verify/ios.sh G-291 FrisFocusUITests/ProofsUITests/testInbox"
+  },
+  "G-292": {
+    "acceptance_criteria": [
+      "GIVEN a thread WHEN opened THEN notes show as bubbles and proofs as 'Tap to view' pills, earlier messages load on demand, and an empty thread says 'Just you two'"
+    ],
+    "id": "G-292",
+    "owner": "agent",
+    "requirement": "REQ-218",
+    "title": "Thread",
+    "verify_command": "bash scripts/verify/ios.sh G-292 FrisFocusUITests/ProofsUITests/testThread"
+  },
+  "G-293": {
+    "acceptance_criteria": [
+      "GIVEN both people in a thread WHEN one types or watches a proof THEN the other sees here now / TYPING… / WATCHING YOUR PROOF",
+      "GIVEN a pair's presence channel WHEN a third user subscribes THEN they are refused (channel authorization)"
+    ],
+    "id": "G-293",
+    "owner": "agent",
+    "requirement": "REQ-219",
+    "title": "Thread presence",
+    "verify_command": "bash scripts/verify/ios.sh G-293 FrisFocusTests/ThreadPresenceTests/testStates && bash scripts/verify/sql.sh backend/tests/sql/thread_presence.sql"
+  },
+  "G-294": {
+    "acceptance_criteria": [
+      "GIVEN an incoming proof WHEN opened THEN it is marked watched, a reaction sends a big emoji note and a push, and Hide / Report work"
+    ],
+    "id": "G-294",
+    "owner": "agent",
+    "requirement": "REQ-220",
+    "title": "Proof player",
+    "verify_command": "bash scripts/verify/ios.sh G-294 FrisFocusTests/MessageGraphTests/testOpenMarksWatched FrisFocusTests/MessageGraphTests/testReactionSendsNoteAndPush"
+  },
+  "G-295": {
+    "acceptance_criteria": [
+      "GIVEN a proof WHEN attached to tasks, to-dos, notes or milestones THEN each holds it; already-pinned items arrive pre-ticked and locked"
+    ],
+    "id": "G-295",
+    "owner": "agent",
+    "requirement": "REQ-221",
+    "title": "Attach a proof to the record",
+    "verify_command": "bash scripts/verify/ios.sh G-295 FrisFocusTests/ProofAttachTests/testAttachDestinations FrisFocusTests/ProofAttachTests/testPrePinnedLocked"
+  },
+  "G-296": {
+    "acceptance_criteria": [
+      "GIVEN proofs made and received WHEN the library loads THEN it lists every proof the person made and none they received"
+    ],
+    "id": "G-296",
+    "owner": "agent",
+    "requirement": "REQ-222",
+    "title": "Library holds only your own proofs",
+    "verify_command": "bash scripts/verify/ios.sh G-296 FrisFocusTests/ProofLibraryTests/testOwnOnly"
+  },
+  "G-297": {
+    "acceptance_criteria": [
+      "GIVEN proofs tied to tasks, notes and milestones and kept or sent WHEN filters are used THEN the grid narrows correctly"
+    ],
+    "id": "G-297",
+    "owner": "agent",
+    "requirement": "REQ-223",
+    "title": "Library filters",
+    "verify_command": "bash scripts/verify/ios.sh G-297 FrisFocusUITests/ProofLibraryUITests/testFilters"
+  },
+  "G-298": {
+    "acceptance_criteria": [
+      "GIVEN a cellular connection WHEN a proof is added THEN the row syncs and media waits; on Wi-Fi the media uploads"
+    ],
+    "id": "G-298",
+    "owner": "agent",
+    "requirement": "REQ-224",
+    "title": "Media uploads wait for unmetered networks",
+    "verify_command": "bash scripts/verify/ios.sh G-298 FrisFocusTests/ProofLibrarySyncTests/testMediaWaitsForUnmetered"
+  },
+  "G-299": {
+    "acceptance_criteria": [
+      "GIVEN a library item that was also sent WHEN deleted and confirmed THEN only the library copy (row and object) is removed, recipients keep theirs, and the confirm says so"
+    ],
+    "id": "G-299",
+    "owner": "agent",
+    "requirement": "REQ-225",
+    "title": "Delete from the library",
+    "verify_command": "bash scripts/verify/ios.sh G-299 FrisFocusTests/ProofLibraryTests/testDeleteLibraryCopyOnly FrisFocusUITests/ProofLibraryUITests/testDeleteConfirmCopy"
+  },
+  "G-300": {
+    "acceptance_criteria": [
+      "GIVEN real mode and permission WHEN today's plan saves THEN the morning preview, timed windows (≤8), part-of-day nudges and evening check-in (only if open items) are scheduled per their switches; none in demo or without permission"
+    ],
+    "id": "G-300",
+    "owner": "agent",
+    "requirement": "REQ-260",
+    "title": "Plan reminders",
+    "verify_command": "bash scripts/verify/ios.sh G-300 FrisFocusTests/PlanReminderTests/testSchedule FrisFocusTests/PlanReminderTests/testSwitches FrisFocusTests/PlanReminderTests/testNoneInDemoOrDenied"
+  },
+  "G-301": {
+    "acceptance_criteria": [
+      "GIVEN every local source at its worst case (plan, Golden Hour, milestones, events, groves) WHEN all schedule THEN total pending ≤ 64 and the soonest are kept"
+    ],
+    "id": "G-301",
+    "owner": "agent",
+    "requirement": "REQ-261",
+    "title": "The 64-notification budget holds",
+    "verify_command": "bash scripts/verify/ios.sh G-301 FrisFocusTests/NotificationBudgetTests/testNeverExceeds64 FrisFocusTests/NotificationBudgetTests/testSoonestWin"
+  },
+  "G-302": {
+    "acceptance_criteria": [
+      "GIVEN a disabled group in Settings → Notifications WHEN a push of that kind is sent THEN send-push skips it with kind_disabled"
+    ],
+    "id": "G-302",
+    "owner": "agent",
+    "requirement": "REQ-262",
+    "title": "Friend notification switches are honored",
+    "verify_command": "bash scripts/verify/ios.sh G-302 FrisFocusTests/NotificationPrefsTests/testGroupsSaved && bash scripts/verify/deno.sh send-push 'kind_disabled'"
+  },
+  "G-303": {
+    "acceptance_criteria": [
+      "GIVEN permission denied WHEN Settings → Notifications opens THEN 'Notifications are off' links to iOS Settings and the switches dim"
+    ],
+    "id": "G-303",
+    "owner": "agent",
+    "requirement": "REQ-265",
+    "title": "Notifications denied state",
+    "verify_command": "bash scripts/verify/ios.sh G-303 FrisFocusUITests/NotificationsUITests/testDeniedBanner"
+  },
+  "G-304": {
+    "acceptance_criteria": [
+      "GIVEN notification permission granted WHEN APNs returns a token THEN it is upserted to device_tokens for the account; WHEN the person signs out THEN that token row is deleted"
+    ],
+    "id": "G-304",
+    "owner": "agent",
+    "requirement": "REQ-367",
+    "title": "Device token is registered and removed",
+    "verify_command": "bash scripts/verify/ios.sh G-304 FrisFocusTests/PushServiceTests/testTokenRegisteredAndRemoved"
+  },
+  "G-305": {
+    "acceptance_criteria": [
+      "GIVEN the app in the foreground WHEN a push arrives THEN it is presented as a banner and the app badge is cleared"
+    ],
+    "id": "G-305",
+    "owner": "agent",
+    "requirement": "REQ-368",
+    "title": "Foreground pushes still show",
+    "verify_command": "bash scripts/verify/ios.sh G-305 FrisFocusTests/PushServiceTests/testForegroundPresentation"
   }
 }

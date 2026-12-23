@@ -2,16 +2,16 @@
 gap: G-023
 command: bash scripts/verify/deno.sh task-tune 'cors'
 command_sha256: 09c06ae3c03f2e635b716d10d8cce9201f2d89bbd6bfaf7264f69cda4ff5fe41
-commit: 262344684c6de39bc77e89b62667478bf9ff7554
-tree: ea4a6b012bf85544b6dbf813506b7805b272d0fc
-started: 2026-12-22T20:49:50+00:00
-finished: 2026-12-22T20:49:51+00:00
+commit: f8d9003d868aa353f2d7dd6aa47299df2e007719
+tree: 5f4930c3f91592d74deea5fccc1ea89f9b2fef2d
+started: 2026-12-23T19:12:53+00:00
+finished: 2026-12-23T19:12:54+00:00
 exit_code: 0
 timed_out: false
 --- output ---
 running 2 tests from ./backend/functions/task-tune/cors_test.ts
-cors: OPTIONS preflight with no JWT returns 2xx with the CORS headers ... ok (4ms)
-cors: POST with no JWT is 401 Unauthorized and still carries CORS headers ... ok (625µs)
+cors: OPTIONS preflight with no JWT returns 2xx with the CORS headers ... ok (12ms)
+cors: POST with no JWT is 401 Unauthorized and still carries CORS headers ... ok (1ms)
 
-ok | 2 passed | 0 failed | 12 filtered out (84ms)
+ok | 2 passed | 0 failed | 12 filtered out (185ms)
 

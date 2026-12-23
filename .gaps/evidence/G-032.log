@@ -2,17 +2,17 @@
 gap: G-032
 command: bash scripts/verify/deno.sh todays-read 'quota limits'
 command_sha256: cab1de582ec3ce7fd46cf6d4544eee485a7406b1d0e14219104fba74802b7576
-commit: 262344684c6de39bc77e89b62667478bf9ff7554
-tree: ea4a6b012bf85544b6dbf813506b7805b272d0fc
-started: 2026-12-22T20:50:09+00:00
-finished: 2026-12-22T20:50:10+00:00
+commit: f8d9003d868aa353f2d7dd6aa47299df2e007719
+tree: 5f4930c3f91592d74deea5fccc1ea89f9b2fef2d
+started: 2026-12-23T19:13:02+00:00
+finished: 2026-12-23T19:13:03+00:00
 exit_code: 0
 timed_out: false
 --- output ---
 running 4 tests from ./backend/functions/todays-read/index_test.ts
-quota limits are 10 per hour and 30 per day ... ok (535µs)
+quota limits are 10 per hour and 30 per day ... ok (412µs)
 quota limits: the 11th call within an hour gets 429 without calling the model ... ok (11ms)
-quota limits: the 31st call within a day gets 429 without calling the model ... ok (2ms)
+quota limits: the 31st call within a day gets 429 without calling the model ... ok (1ms)
 quota limits: a failing ledger refuses with 503 and never calls the model ...
 ------- output -------
 [rateLimit] todays-read: metering unavailable, refusing Error: db down
@@ -26,5 +26,5 @@ quota limits: a failing ledger refuses with 503 and never calls the model ...
 ----- output end -----
 quota limits: a failing ledger refuses with 503 and never calls the model ... ok (1ms)
 
-ok | 4 passed | 0 failed | 7 filtered out (127ms)
+ok | 4 passed | 0 failed | 7 filtered out (17ms)
 
