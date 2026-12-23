@@ -4665,6 +4665,36 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-309.log",
       "requirement": "REQ-230"
+    },
+    {
+      "id": "G-310",
+      "title": "Seen by",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN viewers who are friends and circle members WHEN Seen by opens THEN all of them show, likers with a heart"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-310 FrisFocusTests/StorySeenByTests/testIncludesCircleMembers",
+      "owner": "agent",
+      "priority": 310,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-310.log",
+      "requirement": "REQ-231"
+    },
+    {
+      "id": "G-311",
+      "title": "No bare like counts",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN your own story with likes WHEN the footer shows THEN likers' faces appear and no number"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-311 FrisFocusUITests/StoriesUITests/testNoLikeCount",
+      "owner": "agent",
+      "priority": 311,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-311.log",
+      "requirement": "REQ-232"
     }
   ],
   "vision_sources": [
@@ -7921,9 +7951,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-231 FrisFocusTests/StorySeenByTests/testIncludesCircleMembers",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-231.log"
     },
     {
       "id": "REQ-232",
@@ -7935,9 +7965,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-232 FrisFocusUITests/StoriesUITests/testNoLikeCount",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-232.log"
     },
     {
       "id": "REQ-233",

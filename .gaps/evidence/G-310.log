@@ -1,0 +1,21 @@
+# finish-gaps evidence
+gap: G-310
+command: bash scripts/verify/ios.sh G-310 FrisFocusTests/StorySeenByTests/testIncludesCircleMembers
+command_sha256: 35ddef90ac9e11ae1b32fa4ed2aa1403ba98f8f30a2417e39360baf1c21c9e0b
+commit: 2454117529fb41c010d0b553bd68759166e3b48b
+tree: 5f4930c3f91592d74deea5fccc1ea89f9b2fef2d
+started: 2026-12-23T19:50:09+00:00
+finished: 2026-12-23T19:51:08+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/G-310.xcresult
+
+Testing started
+passed: FrisFocusTests/StorySeenByTests/testIncludesCircleMembers
+
+2026-12-23 14:51:04.075 xcodebuild[27288:9360997] [MT] IDETestOperationsObserverDebug: 36.710 elapsed -- Testing started completed.
+2026-12-23 14:51:04.075 xcodebuild[27288:9360997] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-23 14:51:04.075 xcodebuild[27288:9360997] [MT] IDETestOperationsObserverDebug: 36.710 sec, +36.710 sec -- end
+

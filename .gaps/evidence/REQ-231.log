@@ -1,0 +1,21 @@
+# finish-gaps evidence
+gap: REQ-231
+command: bash scripts/verify/ios.sh REQ-231 FrisFocusTests/StorySeenByTests/testIncludesCircleMembers
+command_sha256: 099d8fd70acb5d008acdb9dcc95095e29593d6d26ca19249138fcd2141048ada
+commit: 2454117529fb41c010d0b553bd68759166e3b48b
+tree: 5f4930c3f91592d74deea5fccc1ea89f9b2fef2d
+started: 2026-12-23T19:51:08+00:00
+finished: 2026-12-23T19:52:04+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/REQ-231.xcresult
+
+Testing started
+passed: FrisFocusTests/StorySeenByTests/testIncludesCircleMembers
+
+2026-12-23 14:51:59.600 xcodebuild[28329:9369656] [MT] IDETestOperationsObserverDebug: 41.871 elapsed -- Testing started completed.
+2026-12-23 14:51:59.600 xcodebuild[28329:9369656] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-23 14:51:59.600 xcodebuild[28329:9369656] [MT] IDETestOperationsObserverDebug: 41.871 sec, +41.871 sec -- end
+

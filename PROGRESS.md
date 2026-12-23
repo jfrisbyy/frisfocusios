@@ -749,3 +749,7 @@ Do not stop. Break it into gaps (`python3 .gaps/bin/gaps.py add --requirement RE
 - 2026-12-23T19:40:27+00:00 REQ-229 passed at 6235b630ff (Story player)
 - 2026-12-23T19:45:32+00:00 G-309 passed at 918e55288a (Story actions)
 - 2026-12-23T19:49:25+00:00 REQ-230 passed at 918e55288a (Story actions)
+- 2026-12-23T19:51:08+00:00 G-310 passed at 2454117529 (Seen by)
+- 2026-12-23T19:52:04+00:00 REQ-231 passed at 2454117529 (Seen by)
+- 2026-12-23T19:54:57+00:00 G-311 passed at 2454117529 (No bare like counts)
+- 2026-12-23T19:56:50+00:00 REQ-232 passed at 2454117529 (No bare like counts)

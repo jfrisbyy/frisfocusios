@@ -1,0 +1,23 @@
+# finish-gaps evidence
+gap: REQ-232
+command: bash scripts/verify/ios.sh REQ-232 FrisFocusUITests/StoriesUITests/testNoLikeCount
+command_sha256: f6511b25a3bff1b0f5dda29b27b32746ebd2a77e804d85abc711af7a1adc099a
+commit: 2454117529fb41c010d0b553bd68759166e3b48b
+tree: 5f4930c3f91592d74deea5fccc1ea89f9b2fef2d
+started: 2026-12-23T19:54:58+00:00
+finished: 2026-12-23T19:56:50+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/REQ-232.xcresult
+
+Testing started
+passed: FrisFocusUITests/StoriesUITests/testNoLikeCount
+
+2026-12-23 14:55:59.497 xcodebuild[32412:9404004] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-23 14:55:59.497 xcodebuild[32412:9404004] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-23 14:56:46.311 xcodebuild[32412:9404004] [MT] IDETestOperationsObserverDebug: 92.561 elapsed -- Testing started completed.
+2026-12-23 14:56:46.311 xcodebuild[32412:9404004] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-23 14:56:46.311 xcodebuild[32412:9404004] [MT] IDETestOperationsObserverDebug: 92.561 sec, +92.561 sec -- end
+
