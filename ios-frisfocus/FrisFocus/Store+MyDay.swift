@@ -16,7 +16,11 @@ extension Store {
     /// The current user's day in the friend-profile shape. Honest by
     /// design — every field reads from real local state, so the
     /// preview shows exactly the texture a Full-tier friend would see.
-    var myDay: FriendDay {
+    var myDay: FriendDay { myDay(friendFacing: false) }
+
+    /// `friendFacing` builds the day as friends receive it: Cadence
+    /// points count toward the shape of my days only if I opted in.
+    func myDay(friendFacing: Bool) -> FriendDay {
         let cal = Calendar.current
         let today = Date()
 
@@ -100,16 +104,18 @@ extension Store {
         let goal = Double(max(1, currentSeason.dailyGoal))
         let bars: [Double] = (0..<10).reversed().map { offset in
             guard let day = cal.date(byAdding: .day, value: -offset, to: today) else { return 0 }
-            let score = logEntries
-                .filter { cal.isDate($0.date, inSameDayAs: day) }
-                .reduce(0) { $0 + $1.pointsEarned }
+            let score = friendFacing
+                ? socialVisibleScore(on: day)
+                : logEntries
+                    .filter { cal.isDate($0.date, inSameDayAs: day) }
+                    .reduce(0) { $0 + $1.pointsEarned }
             return max(0, min(1, Double(score) / goal))
         }
         let momentumAvg = bars.reduce(0, +) / 10.0
 
         return FriendDay(
             moodLine: forwardSentence,
-            todayLogged: todayScore,
+            todayLogged: friendFacing ? socialVisibleTodayScore : todayScore,
             rhythmDays: bars.filter { $0 > 0 }.count,
             weekHeldBack: false,
             rhythmBars: bars,

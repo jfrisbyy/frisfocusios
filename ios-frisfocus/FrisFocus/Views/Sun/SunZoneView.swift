@@ -121,13 +121,14 @@ struct SunZoneView: View {
 
             // 2. Stars
             StarFieldView()
+                .opacity(sky.starsOpacity)
 
             // 3. Crescent moon — tucked into upper-left, editorial balance
             CrescentMoonView()
                 .padding(.leading, 40)
                 .padding(.top, 108)
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-                .opacity(moonOpacity(for: sky.dayProgress))
+                .opacity(sky.moonOpacity)
 
             // 4. Cloud wisps — palette-tinted
             CloudWispsView(tint: palette.halo)
@@ -499,12 +500,7 @@ struct SunZoneView: View {
     /// reads as "in progress". Past days scale from a 0.15 floor to 0.9
     /// based on how close they came to the daily goal.
     private var weekStripeOpacities: [Double] {
-        let goal = max(1, store.currentSeason.dailyGoal)
-        return store.weekStripeData.enumerated().map { index, score in
-            if index == 6 { return 0.9 }
-            let progress = Double(score) / Double(goal)
-            return 0.15 + min(progress, 1.0) * 0.75
-        }
+        store.weekStripeOpacities
     }
 
     /// What the week stripe shows, for VoiceOver: one segment per day,
@@ -524,18 +520,6 @@ struct SunZoneView: View {
         }
     }
 
-    /// The moon should be visible at dawn / dusk and quiet through the
-    /// brightest part of the day.
-    private func moonOpacity(for dayProgress: Double) -> Double {
-        // Bell curve peaked at the day's edges
-        if dayProgress < 0.25 {
-            return 1.0 - dayProgress / 0.25 * 0.6
-        }
-        if dayProgress > 0.75 {
-            return 0.4 + (dayProgress - 0.75) / 0.25 * 0.6
-        }
-        return 0.4
-    }
 }
 
 #Preview {

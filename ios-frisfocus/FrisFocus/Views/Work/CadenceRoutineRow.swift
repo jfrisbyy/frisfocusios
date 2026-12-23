@@ -89,6 +89,7 @@ struct CadenceRoutineRow: View {
         .contentShape(RoundedRectangle(cornerRadius: Theme.cardCornerRadius, style: .continuous))
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(.isButton)
+        .accessibilityIdentifier("cadence.routine.\(link.id.uuidString)")
         .accessibilityLabel(
             isEarned
                 ? "\(link.routineName), earned from Cadence"
@@ -168,9 +169,13 @@ struct CadenceRoutineRow: View {
 
     private func openInCadence() {
         UIImpactFeedbackGenerator(style: .medium).impactOccurred()
-        guard let url = link.runURL else { return }
-        UIApplication.shared.open(url, options: [:]) { success in
-            if !success { Log.cadence.error("couldn't open \(url) — is Cadence installed?") }
+        CadencePlay.play(link) { url in
+            #if DEBUG
+            HarnessRecorder.shared.recordOpened(url)
+            #endif
+            UIApplication.shared.open(url, options: [:]) { success in
+                if !success { Log.cadence.error("couldn't open \(url) — is Cadence installed?") }
+            }
         }
     }
 }

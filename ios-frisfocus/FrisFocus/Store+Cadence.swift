@@ -115,17 +115,25 @@ extension Store {
 
     // MARK: - Privacy
 
-    /// Today's score as the friend-facing layer would see it: Cadence
-    /// sleep/focus points are excluded unless the user opted in to
-    /// surface them socially. (Their own Season total always includes
-    /// them via `todayScore`.)
-    var socialVisibleTodayScore: Int {
+    /// Log entries as the friend-facing layer may count them: Cadence
+    /// points are left out unless the person opted in to surface them.
+    /// (Their own Season total always includes them via `todayScore`.)
+    var socialVisibleEntries: [LogEntry] {
+        cadenceSurfacePointsSocially ? logEntries : logEntries.filter { $0.cadenceLinkId == nil }
+    }
+
+    /// Points on one day as friends may see them (see `socialVisibleEntries`).
+    func socialVisibleScore(on day: Date) -> Int {
         let cal = Calendar.current
-        return logEntries
-            .filter { cal.isDateInToday($0.date) }
-            .filter { cadenceSurfacePointsSocially || $0.cadenceLinkId == nil }
+        return socialVisibleEntries
+            .filter { cal.isDate($0.date, inSameDayAs: day) }
             .map { $0.pointsEarned }
             .reduce(0, +)
+    }
+
+    /// Today's score as the friend-facing layer would see it.
+    var socialVisibleTodayScore: Int {
+        socialVisibleScore(on: Date())
     }
 
     // MARK: - Credit (the read side of the seam)
@@ -150,7 +158,8 @@ extension Store {
             todoId: nil,
             cadenceLinkId: link.id,
             pointsEarned: pts,
-            entryType: .completed
+            entryType: .completed,
+            title: link.displayTitle
         ))
         persistAll()
         return true
@@ -174,7 +183,8 @@ extension Store {
             todoId: nil,
             cadenceLinkId: link.id,
             pointsEarned: pts,
-            entryType: .completed
+            entryType: .completed,
+            title: link.displayTitle
         ))
         cadenceOutcomeFulfillments.append(CadenceOutcomeFulfillment(
             linkId: link.id,
@@ -324,4 +334,19 @@ extension Store {
         }
     }
     #endif
+}
+
+// MARK: - Play
+
+/// What the play button on a launch-run routine does: hand the routine
+/// to Cadence through its deep link. `open` is the system boundary
+/// (`UIApplication.open`); nothing is opened for a link that has no
+/// routine to run.
+enum CadencePlay {
+    @discardableResult
+    static func play(_ link: CadenceLink, open: (URL) -> Void) -> URL? {
+        guard link.type == .launchRun, let url = link.runURL else { return nil }
+        open(url)
+        return url
+    }
 }

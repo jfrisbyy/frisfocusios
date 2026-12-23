@@ -116,7 +116,7 @@ extension Store {
             ? Dictionary(todaysCadenceLinks.map { ($0.displayTitle, $0.points) }, uniquingKeysWith: { a, _ in a })
             : nil
         return FriendFacingPage.project(
-            day: myDay,
+            day: myDay(friendFacing: true),
             card: mySeasonCard,
             tier: tier,
             showOpenItems: showOpenItems,

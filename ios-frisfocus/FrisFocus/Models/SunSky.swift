@@ -102,9 +102,36 @@ struct SunSky {
         return max(0.0, min(1.0, elapsed / span))
     }
 
-    /// The palette interpolated to this exact moment of the day.
+    /// How often the home re-reads the clock and repaints the sky.
+    static let refreshInterval: TimeInterval = 60
+    /// After sunset the dusk sky settles into night over this long.
+    static let duskFade: TimeInterval = 60 * 60
+    /// Before sunrise the night sky lifts toward dawn over this long.
+    static let dawnLead: TimeInterval = 45 * 60
+
+    /// 0 through the day; ramps to 1 in the hour after sunset, holds
+    /// through the night, and lifts back to 0 over the 45 minutes
+    /// before sunrise.
+    var nightness: Double {
+        if currentTime >= sunset {
+            return max(0, min(1, currentTime.timeIntervalSince(sunset) / Self.duskFade))
+        }
+        if currentTime < sunrise {
+            return max(0, min(1, sunrise.timeIntervalSince(currentTime) / Self.dawnLead))
+        }
+        return 0
+    }
+
+    /// Stars and the moon belong to the night only.
+    var starsOpacity: Double { nightness }
+    var moonOpacity: Double { nightness }
+
+    /// The palette interpolated to this exact moment: dawn, mid-morning,
+    /// afternoon and dusk across the day, then night.
     var palette: SkyPalette {
-        SkyPalette.interpolated(progress: dayProgress)
+        let day = SkyPalette.interpolated(progress: dayProgress)
+        let night = nightness
+        return night > 0 ? SkyPalette.lerp(day, .night, t: night) : day
     }
 
     // MARK: - Sun position
