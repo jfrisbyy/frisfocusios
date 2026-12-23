@@ -4875,6 +4875,66 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-323.log",
       "requirement": "REQ-239"
+    },
+    {
+      "id": "G-324",
+      "title": "Reduce Motion makes overlays static",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN Reduce Motion on WHEN a video share renders THEN the rising mark is static"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-324 FrisFocusTests/ShareCardTests/testReduceMotionStatic",
+      "owner": "agent",
+      "priority": 324,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-324.log",
+      "requirement": "REQ-240"
+    },
+    {
+      "id": "G-325",
+      "title": "Sending to friends actually delivers",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a share or capture sent to chosen friends WHEN sent THEN each friend receives it as a proof in direct_messages, and 'Sent to…' shows only after success; failures persist with retry"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-325 FrisFocusTests/DirectSendTests/testSendToFriendsUsesMessageGraph FrisFocusTests/DirectSendTests/testToastOnlyAfterSuccess",
+      "owner": "agent",
+      "priority": 325,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-325.log",
+      "requirement": "REQ-241"
+    },
+    {
+      "id": "G-326",
+      "title": "Cheers",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a friend WHEN a cheer (≤80 chars or a quick phrase) is sent THEN it lands on their Home today, fades after, cannot be replied to, and their one-emoji reaction is visible to the sender"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-326 FrisFocusTests/CheerTests/testCheerLifecycle",
+      "owner": "agent",
+      "priority": 326,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-326.log",
+      "requirement": "REQ-242"
+    },
+    {
+      "id": "G-327",
+      "title": "Recent activity",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN likes, comments and cheers on you WHEN Recent activity opens THEN rows open the story or say it expired; with none 'Quiet for now'"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-327 FrisFocusUITests/ActivityUITests/testRecentActivity",
+      "owner": "agent",
+      "priority": 327,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-327.log",
+      "requirement": "REQ-243"
     }
   ],
   "vision_sources": [
@@ -8257,9 +8317,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-240 FrisFocusTests/ShareCardTests/testReduceMotionStatic",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-240.log"
     },
     {
       "id": "REQ-241",
@@ -8271,9 +8331,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-241 FrisFocusTests/DirectSendTests/testSendToFriendsUsesMessageGraph FrisFocusTests/DirectSendTests/testToastOnlyAfterSuccess",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-241.log"
     },
     {
       "id": "REQ-242",
@@ -8285,9 +8345,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-242 FrisFocusTests/CheerTests/testCheerLifecycle",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-242.log"
     },
     {
       "id": "REQ-243",
@@ -8299,9 +8359,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-243 FrisFocusUITests/ActivityUITests/testRecentActivity",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-243.log"
     },
     {
       "id": "REQ-244",

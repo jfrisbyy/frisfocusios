@@ -1,0 +1,22 @@
+# finish-gaps evidence
+gap: G-325
+command: bash scripts/verify/ios.sh G-325 FrisFocusTests/DirectSendTests/testSendToFriendsUsesMessageGraph FrisFocusTests/DirectSendTests/testToastOnlyAfterSuccess
+command_sha256: c9ca08fcfafaf548a9d65a2ebea0cb8c5bb7b28da69d2968f99030c03c933ff1
+commit: 18e076cdcec1205145cf50fd89d12bac5ce5d2b3
+tree: 55e3f84dbbfc6dd79e33499b1a31c9500f2f9562
+started: 2026-12-23T21:21:57+00:00
+finished: 2026-12-23T21:22:24+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/G-325.xcresult
+
+Testing started
+passed: FrisFocusTests/DirectSendTests/testSendToFriendsUsesMessageGraph
+passed: FrisFocusTests/DirectSendTests/testToastOnlyAfterSuccess
+
+2026-12-23 16:22:21.333 xcodebuild[32698:10021970] [MT] IDETestOperationsObserverDebug: 18.738 elapsed -- Testing started completed.
+2026-12-23 16:22:21.333 xcodebuild[32698:10021970] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-23 16:22:21.333 xcodebuild[32698:10021970] [MT] IDETestOperationsObserverDebug: 18.738 sec, +18.738 sec -- end
+

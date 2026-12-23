@@ -1,0 +1,22 @@
+# finish-gaps evidence
+gap: REQ-241
+command: bash scripts/verify/ios.sh REQ-241 FrisFocusTests/DirectSendTests/testSendToFriendsUsesMessageGraph FrisFocusTests/DirectSendTests/testToastOnlyAfterSuccess
+command_sha256: 458ec341dbee7291a468307303cc7bf903c750f20e1c5641c2342518a186f6e4
+commit: 18e076cdcec1205145cf50fd89d12bac5ce5d2b3
+tree: 55e3f84dbbfc6dd79e33499b1a31c9500f2f9562
+started: 2026-12-23T21:22:24+00:00
+finished: 2026-12-23T21:22:51+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/REQ-241.xcresult
+
+Testing started
+passed: FrisFocusTests/DirectSendTests/testSendToFriendsUsesMessageGraph
+passed: FrisFocusTests/DirectSendTests/testToastOnlyAfterSuccess
+
+2026-12-23 16:22:48.387 xcodebuild[33457:10026554] [MT] IDETestOperationsObserverDebug: 19.249 elapsed -- Testing started completed.
+2026-12-23 16:22:48.387 xcodebuild[33457:10026554] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-23 16:22:48.387 xcodebuild[33457:10026554] [MT] IDETestOperationsObserverDebug: 19.249 sec, +19.249 sec -- end
+

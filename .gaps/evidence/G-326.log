@@ -1,0 +1,21 @@
+# finish-gaps evidence
+gap: G-326
+command: bash scripts/verify/ios.sh G-326 FrisFocusTests/CheerTests/testCheerLifecycle
+command_sha256: a68b7747b71355584e5123324c13aadd636df2138b352b626f66877c2460a811
+commit: 18e076cdcec1205145cf50fd89d12bac5ce5d2b3
+tree: 55e3f84dbbfc6dd79e33499b1a31c9500f2f9562
+started: 2026-12-23T21:22:51+00:00
+finished: 2026-12-23T21:23:20+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/G-326.xcresult
+
+Testing started
+passed: FrisFocusTests/CheerTests/testCheerLifecycle
+
+2026-12-23 16:23:16.428 xcodebuild[34281:10031354] [MT] IDETestOperationsObserverDebug: 19.855 elapsed -- Testing started completed.
+2026-12-23 16:23:16.428 xcodebuild[34281:10031354] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-23 16:23:16.428 xcodebuild[34281:10031354] [MT] IDETestOperationsObserverDebug: 19.855 sec, +19.855 sec -- end
+

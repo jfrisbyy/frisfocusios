@@ -1,0 +1,21 @@
+# finish-gaps evidence
+gap: G-324
+command: bash scripts/verify/ios.sh G-324 FrisFocusTests/ShareCardTests/testReduceMotionStatic
+command_sha256: d1282d75dc3b27ed8d7f709fab0607d55466c92d8d97d3cecd76e5fd6e75a25e
+commit: 18e076cdcec1205145cf50fd89d12bac5ce5d2b3
+tree: 55e3f84dbbfc6dd79e33499b1a31c9500f2f9562
+started: 2026-12-23T21:20:52+00:00
+finished: 2026-12-23T21:21:26+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/G-324.xcresult
+
+Testing started
+passed: FrisFocusTests/ShareCardTests/testReduceMotionStatic
+
+2026-12-23 16:21:23.294 xcodebuild[30851:10010367] [MT] IDETestOperationsObserverDebug: 26.675 elapsed -- Testing started completed.
+2026-12-23 16:21:23.294 xcodebuild[30851:10010367] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-23 16:21:23.294 xcodebuild[30851:10010367] [MT] IDETestOperationsObserverDebug: 26.675 sec, +26.675 sec -- end
+
