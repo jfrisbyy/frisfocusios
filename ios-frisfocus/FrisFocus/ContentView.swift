@@ -110,6 +110,7 @@ struct ContentView: View {
         return HomeView(showProfileSheet: $showProfileSheet)
             #if DEBUG
             .harnessProbe()
+            .harnessPerfProbe()
             #endif
             // Quiet top-of-home layers: cloud-restore state, the demo
             // marker, and the soft notification prime card.

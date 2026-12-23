@@ -196,6 +196,7 @@ struct MyProfileView: View {
         .navigationBarBackButtonHidden(true)
         .toolbar(.hidden, for: .navigationBar)
         .edgeSwipeBack()
+        .onAppear { PerfSignpost.destinationAppeared("openProfile") }
         .sheet(isPresented: $showEditProfile) {
             NavigationStack {
                 EditProfileView()

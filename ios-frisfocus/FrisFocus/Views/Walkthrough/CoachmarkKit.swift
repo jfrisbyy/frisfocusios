@@ -342,6 +342,7 @@ struct WalkthroughHelpButton: View {
             Image(systemName: "questionmark.circle")
                 .font(.system(size: 15, weight: .semibold))
                 .foregroundStyle(tint)
+                .minimumTapTarget()
         }
         .buttonStyle(.plain)
         .accessibilityLabel("What does this mean?")

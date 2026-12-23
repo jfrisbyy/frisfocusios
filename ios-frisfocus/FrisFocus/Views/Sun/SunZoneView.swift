@@ -330,7 +330,7 @@ struct SunZoneView: View {
                             .font(.system(size: 8, weight: .semibold))
                             .foregroundStyle(Theme.textCream.opacity(0.7))
                     }
-                    .contentShape(Rectangle())
+                    .minimumTapTarget(alignment: .leading)
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel("Open day picker")

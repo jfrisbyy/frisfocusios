@@ -230,7 +230,7 @@ struct SideRailView: View {
                         .animation(.linear(duration: 0.06), value: progress)
                 }
             }
-            .contentShape(Rectangle())
+            .minimumTapTarget(alignment: .trailing)
         }
         .buttonStyle(.plain)
         .accessibilityLabel(Text(zone.rawValue))

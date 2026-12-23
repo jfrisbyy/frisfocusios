@@ -130,6 +130,7 @@ enum HarnessExtraScenarios {
             stories,
             profile,
             share,
+            quality,
         ]
         return groups.flatMap { $0 }
     }

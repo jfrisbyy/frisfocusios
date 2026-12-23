@@ -417,6 +417,8 @@ private struct ProfileQuickCardOverlay: View {
     private func close(routingTo dest: ProfileQuickDestination?) {
         guard !isClosing else { return }
         isClosing = true
+        if dest == .friends { PerfSignpost.begin("homeToFriends") }
+        if dest == .myProfile { PerfSignpost.begin("openProfile") }
         UIImpactFeedbackGenerator(style: .light).impactOccurred()
         withAnimation(reduceMotion ? nil : .easeIn(duration: 0.13), completionCriteria: .logicallyComplete) {
             shown = false

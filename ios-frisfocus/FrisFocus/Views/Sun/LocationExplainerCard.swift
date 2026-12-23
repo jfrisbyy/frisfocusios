@@ -57,6 +57,7 @@ struct LocationExplainerCard: View {
                         .font(.sans(13, weight: .medium))
                         .foregroundStyle(Theme.textSecondary)
                         .padding(.vertical, 8)
+                        .minimumTapTarget(alignment: .leading)
                 }
                 .buttonStyle(.plain)
                 Spacer(minLength: 0)
