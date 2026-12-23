@@ -791,3 +791,8 @@ Do not stop. Break it into gaps (`python3 .gaps/bin/gaps.py add --requirement RE
 - 2026-12-23T21:26:45+00:00 REQ-243 passed at 18e076cdce (Recent activity)
 - 2026-12-23T22:30:54+00:00 G-328 passed at 67dc0613bf (Share preview destinations)
 - 2026-12-23T22:35:20+00:00 REQ-365 passed at 67dc0613bf (Share preview destinations)
+- 2026-12-23T22:37:16+00:00 G-048 REGRESSED on re-verify; flipped to todo
+- 2026-12-23T23:07:21+00:00 G-048 REGRESSED on re-verify; flipped to todo
+- 2026-12-23T23:10:33+00:00 G-060 REGRESSED on re-verify; flipped to todo
+- 2026-12-23T23:13:43+00:00 G-329 passed at 879c96eb1c (Cheer composer and cheer history)
+- 2026-12-23T23:17:26+00:00 REQ-366 passed at 64acab8e8f (Cheer composer and cheer history)

@@ -4950,6 +4950,21 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-328.log",
       "requirement": "REQ-365"
+    },
+    {
+      "id": "G-329",
+      "title": "Cheer composer and cheer history",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN the cheer composer WHEN text over 80 characters is typed THEN it is capped, the three quick phrases send in one tap; My profile lists cheers received with any reaction"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-329 FrisFocusUITests/CheerUITests/testComposerAndHistory",
+      "owner": "agent",
+      "priority": 329,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-329.log",
+      "requirement": "REQ-366"
     }
   ],
   "vision_sources": [
@@ -10098,9 +10113,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-366 FrisFocusUITests/CheerUITests/testComposerAndHistory",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-366.log"
     },
     {
       "id": "REQ-367",

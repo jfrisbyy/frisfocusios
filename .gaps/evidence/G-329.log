@@ -1,0 +1,23 @@
+# finish-gaps evidence
+gap: G-329
+command: bash scripts/verify/ios.sh G-329 FrisFocusUITests/CheerUITests/testComposerAndHistory
+command_sha256: 4b20dccf1a5860275ad99ab6129cc03d2c417f17ce1f9979ee3d26ea62414118
+commit: 879c96eb1cf9a75ae4d7a6746522296e0b74043e
+tree: 55e3f84dbbfc6dd79e33499b1a31c9500f2f9562
+started: 2026-12-23T23:11:34+00:00
+finished: 2026-12-23T23:13:43+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/G-329.xcresult
+
+Testing started
+passed: FrisFocusUITests/CheerUITests/testComposerAndHistory
+
+2026-12-23 18:12:11.246 xcodebuild[75515:10261291] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-23 18:12:11.247 xcodebuild[75515:10261291] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-23 18:13:41.570 xcodebuild[75515:10261291] [MT] IDETestOperationsObserverDebug: 115.299 elapsed -- Testing started completed.
+2026-12-23 18:13:41.570 xcodebuild[75515:10261291] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-23 18:13:41.570 xcodebuild[75515:10261291] [MT] IDETestOperationsObserverDebug: 115.299 sec, +115.299 sec -- end
+
