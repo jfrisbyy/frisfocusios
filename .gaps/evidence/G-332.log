@@ -1,0 +1,21 @@
+# finish-gaps evidence
+gap: G-332
+command: bash scripts/verify/ios.sh G-332 FrisFocusTests/CadenceTests/testPrivateByDefault
+command_sha256: a71ba3d58dd57de6fefd491f406ba38c4bd81593e24c5340cff0c522a7d5d411
+commit: b46e86154242f3ee0a3c2b21faaa7109f85bd771
+tree: 5d3d975348f19ec4bfe5cb14dd26fee4e8ceeb93
+started: 2026-12-23T23:20:45+00:00
+finished: 2026-12-23T23:21:18+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/G-332.xcresult
+
+Testing started
+passed: FrisFocusTests/CadenceTests/testPrivateByDefault
+
+2026-12-23 18:21:15.230 xcodebuild[87392:10326932] [MT] IDETestOperationsObserverDebug: 21.489 elapsed -- Testing started completed.
+2026-12-23 18:21:15.230 xcodebuild[87392:10326932] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-23 18:21:15.230 xcodebuild[87392:10326932] [MT] IDETestOperationsObserverDebug: 21.489 sec, +21.489 sec -- end
+

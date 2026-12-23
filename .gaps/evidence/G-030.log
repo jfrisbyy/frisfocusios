@@ -2,16 +2,16 @@
 gap: G-030
 command: bash scripts/verify/deno.sh season-setup 'quota limits'
 command_sha256: 551f3d5bd1058f7a8e76b3a5384617009ef23bb5232bd23aabf70642261b07f4
-commit: 9588649febb555b0f60e259bca312c80bea7a3b6
-tree: 55e3f84dbbfc6dd79e33499b1a31c9500f2f9562
-started: 2026-12-23T20:49:31+00:00
-finished: 2026-12-23T20:49:32+00:00
+commit: 2803ed490bdcdf06b24057ea5ae9326b482bc0e2
+tree: cd21aa68a752f2d21c0468b7f17f7be56015010d
+started: 2026-12-23T23:22:24+00:00
+finished: 2026-12-23T23:22:25+00:00
 exit_code: 0
 timed_out: false
 --- output ---
 running 4 tests from ./backend/functions/season-setup/index_test.ts
-quota limits are 80 per hour and 200 per day ... ok (1ms)
-quota limits: call 81 in an hour gets 429 without calling the model ... ok (24ms)
+quota limits are 80 per hour and 200 per day ... ok (19ms)
+quota limits: call 81 in an hour gets 429 without calling the model ... ok (42ms)
 quota limits: call 201 in a day gets 429 without calling the model ... ok (1ms)
 quota limits: an unreadable ledger fails closed with 503 and no model call ...
 ------- output -------
@@ -26,5 +26,5 @@ quota limits: an unreadable ledger fails closed with 503 and no model call ...
 ----- output end -----
 quota limits: an unreadable ledger fails closed with 503 and no model call ... ok (2ms)
 
-ok | 4 passed | 0 failed | 9 filtered out (71ms)
+ok | 4 passed | 0 failed | 9 filtered out (188ms)
 

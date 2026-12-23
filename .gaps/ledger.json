@@ -3299,5 +3299,45 @@
     "requirement": "REQ-365",
     "title": "Share preview destinations",
     "verify_command": "bash scripts/verify/ios.sh G-328 FrisFocusUITests/ShareUITests/testPreviewDestinations"
+  },
+  "G-329": {
+    "acceptance_criteria": [
+      "GIVEN the cheer composer WHEN text over 80 characters is typed THEN it is capped, the three quick phrases send in one tap; My profile lists cheers received with any reaction"
+    ],
+    "id": "G-329",
+    "owner": "agent",
+    "requirement": "REQ-366",
+    "title": "Cheer composer and cheer history",
+    "verify_command": "bash scripts/verify/ios.sh G-329 FrisFocusUITests/CheerUITests/testComposerAndHistory"
+  },
+  "G-330": {
+    "acceptance_criteria": [
+      "GIVEN entitlements WHEN only one of frisfocus/cadence is held THEN no Cadence surfaces show; with both they show; release builds never force eligibility"
+    ],
+    "id": "G-330",
+    "owner": "agent",
+    "requirement": "REQ-268",
+    "title": "Cadence eligibility",
+    "verify_command": "bash scripts/verify/ios.sh G-330 FrisFocusTests/CadenceTests/testEligibility && python3 scripts/verify/check_debug_only.py ios-frisfocus/FrisFocus/Services/CadenceLinkService.swift forceEligible"
+  },
+  "G-331": {
+    "acceptance_criteria": [
+      "GIVEN a linked launch-run routine and passive outcomes WHEN verified routine_completed or outcome events arrive THEN points credit (≤15 per link) and show as Earned from Cadence; removing a link keeps earned points"
+    ],
+    "id": "G-331",
+    "owner": "agent",
+    "requirement": "REQ-269",
+    "title": "Cadence routines and outcomes credit points",
+    "verify_command": "bash scripts/verify/ios.sh G-331 FrisFocusTests/CadenceTests/testRoutineCredit FrisFocusTests/CadenceTests/testOutcomeCredit FrisFocusTests/CadenceTests/testCapPerLink FrisFocusTests/CadenceTests/testUnlinkKeepsPoints"
+  },
+  "G-332": {
+    "acceptance_criteria": [
+      "GIVEN Cadence points WHEN the friend-facing score is built THEN they are excluded unless the person opted in"
+    ],
+    "id": "G-332",
+    "owner": "agent",
+    "requirement": "REQ-270",
+    "title": "Cadence points are private by default",
+    "verify_command": "bash scripts/verify/ios.sh G-332 FrisFocusTests/CadenceTests/testPrivateByDefault"
   }
 }

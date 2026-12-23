@@ -1,0 +1,22 @@
+# finish-gaps evidence
+gap: REQ-268
+command: bash scripts/verify/ios.sh REQ-268 FrisFocusTests/CadenceTests/testEligibility && python3 scripts/verify/check_debug_only.py ios-frisfocus/FrisFocus/Services/CadenceLinkService.swift forceEligible
+command_sha256: dd85bb5bb898d441401ff10bad2281e670a2f2fdb9d17ece1e4a18b3b7e5cce3
+commit: b46e86154242f3ee0a3c2b21faaa7109f85bd771
+tree: 5d3d975348f19ec4bfe5cb14dd26fee4e8ceeb93
+started: 2026-12-23T23:18:22+00:00
+finished: 2026-12-23T23:19:15+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/REQ-268.xcresult
+
+Testing started
+passed: FrisFocusTests/CadenceTests/testEligibility
+forceEligible: 2 use(s), all DEBUG-only
+
+2026-12-23 18:19:12.253 xcodebuild[84129:10308656] [MT] IDETestOperationsObserverDebug: 34.795 elapsed -- Testing started completed.
+2026-12-23 18:19:12.253 xcodebuild[84129:10308656] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-23 18:19:12.253 xcodebuild[84129:10308656] [MT] IDETestOperationsObserverDebug: 34.795 sec, +34.795 sec -- end
+

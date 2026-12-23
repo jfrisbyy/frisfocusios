@@ -1,0 +1,24 @@
+# finish-gaps evidence
+gap: REQ-269
+command: bash scripts/verify/ios.sh REQ-269 FrisFocusTests/CadenceTests/testRoutineCredit FrisFocusTests/CadenceTests/testOutcomeCredit FrisFocusTests/CadenceTests/testCapPerLink FrisFocusTests/CadenceTests/testUnlinkKeepsPoints
+command_sha256: a83fcce1fd508d705f48b46a1e24680207f944742897c69b85f15d379b12c636
+commit: b46e86154242f3ee0a3c2b21faaa7109f85bd771
+tree: 5d3d975348f19ec4bfe5cb14dd26fee4e8ceeb93
+started: 2026-12-23T23:19:58+00:00
+finished: 2026-12-23T23:20:44+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/REQ-269.xcresult
+
+Testing started
+passed: FrisFocusTests/CadenceTests/testRoutineCredit
+passed: FrisFocusTests/CadenceTests/testOutcomeCredit
+passed: FrisFocusTests/CadenceTests/testCapPerLink
+passed: FrisFocusTests/CadenceTests/testUnlinkKeepsPoints
+
+2026-12-23 18:20:41.205 xcodebuild[86320:10320810] [MT] IDETestOperationsObserverDebug: 28.965 elapsed -- Testing started completed.
+2026-12-23 18:20:41.205 xcodebuild[86320:10320810] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-23 18:20:41.206 xcodebuild[86320:10320810] [MT] IDETestOperationsObserverDebug: 28.965 sec, +28.965 sec -- end
+

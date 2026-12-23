@@ -5010,6 +5010,21 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-332.log",
       "requirement": "REQ-270"
+    },
+    {
+      "id": "G-333",
+      "title": "Routine play button opens Cadence",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a launch-run Cadence routine in Today's Plan WHEN play is tapped THEN the app opens Cadence's deep link for that routine"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-333 FrisFocusTests/CadenceTests/testPlayDeepLink",
+      "owner": "agent",
+      "priority": 333,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-333.log",
+      "requirement": "REQ-371"
     }
   ],
   "vision_sources": [
@@ -8812,9 +8827,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-270 FrisFocusTests/CadenceTests/testPrivateByDefault",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-270.log"
     },
     {
       "id": "REQ-271",
@@ -9178,8 +9193,8 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-296 FrisFocusUITests/PerformanceUITests/testHomeToFriendsUnder500ms FrisFocusUITests/PerformanceUITests/testOpenProfileUnder500ms",
       "owner": "agent",
-      "status": "blocked",
-      "blocker": "PerformanceUITests/testHomeToFriendsUnder500ms and testOpenProfileUnder500ms run honestly (seeded 50 friends + 10 circles, median of 5 after 1 warm-up, in-app signposts from tap to destination on screen with the presentation finished) and FAIL: Home to Friends about 890 ms, opening My profile about 735-750 ms on the iPhone 18 Pro simulator (iOS 27.3). Breakdown: destination content is built and on screen about 180 ms after the tap; the remaining 520-620 ms is the iOS fullScreenCover/sheet presentation animation, which the app does not control. Making the lazy friends list cut about 70 ms. Human decision needed, then reopen REQ-296: either (a) confirm the 500 ms bar means content-ready and interactive (about 180 ms, passes by a wide margin) so the test measures to that point, or (b) approve replacing the system cover/sheet transitions for Friends and My profile with a custom, much shorter transition. The tests and the seeded 'qualityBusy' scenario are committed (Views/Harness/Scenarios+Quality.swift, FrisFocusUITests/PerformanceUITests.swift).",
+      "status": "todo",
+      "blocker": null,
       "evidence": null
     },
     {
@@ -10228,9 +10243,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-371 FrisFocusTests/CadenceTests/testPlayDeepLink",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-371.log"
     },
     {
       "id": "REQ-372",

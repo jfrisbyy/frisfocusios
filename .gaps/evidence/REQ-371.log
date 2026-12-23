@@ -1,0 +1,21 @@
+# finish-gaps evidence
+gap: REQ-371
+command: bash scripts/verify/ios.sh REQ-371 FrisFocusTests/CadenceTests/testPlayDeepLink
+command_sha256: 68c3fad17ce45a018adce3fac9b7b805494c235c6e7365a1d6c4319c6652ec9e
+commit: 2803ed490bdcdf06b24057ea5ae9326b482bc0e2
+tree: cd21aa68a752f2d21c0468b7f17f7be56015010d
+started: 2026-12-23T23:23:20+00:00
+finished: 2026-12-23T23:24:21+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/REQ-371.xcresult
+
+Testing started
+passed: FrisFocusTests/CadenceTests/testPlayDeepLink
+
+2026-12-23 18:24:18.085 xcodebuild[93939:10355065] [MT] IDETestOperationsObserverDebug: 36.039 elapsed -- Testing started completed.
+2026-12-23 18:24:18.085 xcodebuild[93939:10355065] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-23 18:24:18.085 xcodebuild[93939:10355065] [MT] IDETestOperationsObserverDebug: 36.039 sec, +36.039 sec -- end
+
