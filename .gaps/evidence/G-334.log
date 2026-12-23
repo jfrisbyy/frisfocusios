@@ -1,0 +1,21 @@
+# finish-gaps evidence
+gap: G-334
+command: bash scripts/verify/ios.sh G-334 FrisFocusTests/SeasonReadoutTests/testThreeForms
+command_sha256: b2313bdca72a7e30f4ade69fcf6e83c0c0d71135d65a8fcd66f371b44f401bae
+commit: f6a6ae195aecd99d46d1c1d7dc0a94990e3505d7
+tree: cd21aa68a752f2d21c0468b7f17f7be56015010d
+started: 2026-12-23T23:24:25+00:00
+finished: 2026-12-23T23:25:18+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/G-334.xcresult
+
+Testing started
+passed: FrisFocusTests/SeasonReadoutTests/testThreeForms
+
+2026-12-23 18:25:15.145 xcodebuild[95444:10362931] [MT] IDETestOperationsObserverDebug: 32.366 elapsed -- Testing started completed.
+2026-12-23 18:25:15.145 xcodebuild[95444:10362931] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-23 18:25:15.145 xcodebuild[95444:10362931] [MT] IDETestOperationsObserverDebug: 32.366 sec, +32.366 sec -- end
+

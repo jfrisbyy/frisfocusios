@@ -5025,6 +5025,51 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-333.log",
       "requirement": "REQ-371"
+    },
+    {
+      "id": "G-334",
+      "title": "Season day readout",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN an open-ended, a date-ending and a milestone-ending season WHEN the day readout is built THEN it reads 'day 12', 'day 12 of 90 · 79 left', and 'day 12 · 2 of 5 milestones'"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-334 FrisFocusTests/SeasonReadoutTests/testThreeForms",
+      "owner": "agent",
+      "priority": 334,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-334.log",
+      "requirement": "REQ-330"
+    },
+    {
+      "id": "G-335",
+      "title": "Sky follows the time of day",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN times across dawn, mid-morning, afternoon, dusk and night WHEN the sky palette is computed THEN it interpolates between those palettes, shows stars and moon only at night, and the view refreshes every 60 s"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-335 FrisFocusTests/SunSkyTests/testPaletteByTime FrisFocusTests/SunSkyTests/testRefreshInterval",
+      "owner": "agent",
+      "priority": 335,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-335.log",
+      "requirement": "REQ-331"
+    },
+    {
+      "id": "G-336",
+      "title": "Week stripe reflects each day's goal attainment",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN past days at 0%, 50% and 100%+ of goal WHEN the week stripe renders THEN each segment's opacity rises with attainment and future days are neutral"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-336 FrisFocusTests/WeekStripeTests/testOpacityTracksGoal",
+      "owner": "agent",
+      "priority": 336,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-336.log",
+      "requirement": "REQ-332"
     }
   ],
   "vision_sources": [
@@ -9669,9 +9714,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-330 FrisFocusTests/SeasonReadoutTests/testThreeForms",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-330.log"
     },
     {
       "id": "REQ-331",
@@ -9683,9 +9728,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-331 FrisFocusTests/SunSkyTests/testPaletteByTime FrisFocusTests/SunSkyTests/testRefreshInterval",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-331.log"
     },
     {
       "id": "REQ-332",
@@ -9697,9 +9742,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-332 FrisFocusTests/WeekStripeTests/testOpacityTracksGoal",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-332.log"
     },
     {
       "id": "REQ-333",

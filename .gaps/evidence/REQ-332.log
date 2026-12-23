@@ -1,0 +1,21 @@
+# finish-gaps evidence
+gap: REQ-332
+command: bash scripts/verify/ios.sh REQ-332 FrisFocusTests/WeekStripeTests/testOpacityTracksGoal
+command_sha256: f62069cd3fbfba3cec0605f50f3f648322c08b2c56bf451b5c9ff58722eedf78
+commit: f6a6ae195aecd99d46d1c1d7dc0a94990e3505d7
+tree: cd21aa68a752f2d21c0468b7f17f7be56015010d
+started: 2026-12-23T23:30:07+00:00
+finished: 2026-12-23T23:31:32+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/REQ-332.xcresult
+
+Testing started
+passed: FrisFocusTests/WeekStripeTests/testOpacityTracksGoal
+
+2026-12-23 18:31:28.409 xcodebuild[5171:10416674] [MT] IDETestOperationsObserverDebug: 62.451 elapsed -- Testing started completed.
+2026-12-23 18:31:28.409 xcodebuild[5171:10416674] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-23 18:31:28.409 xcodebuild[5171:10416674] [MT] IDETestOperationsObserverDebug: 62.451 sec, +62.451 sec -- end
+

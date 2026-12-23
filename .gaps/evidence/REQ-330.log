@@ -1,0 +1,21 @@
+# finish-gaps evidence
+gap: REQ-330
+command: bash scripts/verify/ios.sh REQ-330 FrisFocusTests/SeasonReadoutTests/testThreeForms
+command_sha256: c88717b70e608b406e975ca75caa1f2415541fef465a4851565692cc878b6941
+commit: f6a6ae195aecd99d46d1c1d7dc0a94990e3505d7
+tree: cd21aa68a752f2d21c0468b7f17f7be56015010d
+started: 2026-12-23T23:25:18+00:00
+finished: 2026-12-23T23:26:04+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/REQ-330.xcresult
+
+Testing started
+passed: FrisFocusTests/SeasonReadoutTests/testThreeForms
+
+2026-12-23 18:26:00.913 xcodebuild[96758:10369834] [MT] IDETestOperationsObserverDebug: 27.049 elapsed -- Testing started completed.
+2026-12-23 18:26:00.913 xcodebuild[96758:10369834] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-23 18:26:00.913 xcodebuild[96758:10369834] [MT] IDETestOperationsObserverDebug: 27.049 sec, +27.049 sec -- end
+

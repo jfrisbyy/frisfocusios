@@ -1,0 +1,22 @@
+# finish-gaps evidence
+gap: G-335
+command: bash scripts/verify/ios.sh G-335 FrisFocusTests/SunSkyTests/testPaletteByTime FrisFocusTests/SunSkyTests/testRefreshInterval
+command_sha256: a6cfb0b3de593e048408d667e5f320ac19f9ccc3259b54cf6a35501dbb42aad6
+commit: f6a6ae195aecd99d46d1c1d7dc0a94990e3505d7
+tree: cd21aa68a752f2d21c0468b7f17f7be56015010d
+started: 2026-12-23T23:26:07+00:00
+finished: 2026-12-23T23:27:26+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/G-335.xcresult
+
+Testing started
+passed: FrisFocusTests/SunSkyTests/testPaletteByTime
+passed: FrisFocusTests/SunSkyTests/testRefreshInterval
+
+2026-12-23 18:27:22.612 xcodebuild[98152:10377619] [MT] IDETestOperationsObserverDebug: 50.834 elapsed -- Testing started completed.
+2026-12-23 18:27:22.612 xcodebuild[98152:10377619] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-23 18:27:22.612 xcodebuild[98152:10377619] [MT] IDETestOperationsObserverDebug: 50.834 sec, +50.834 sec -- end
+
