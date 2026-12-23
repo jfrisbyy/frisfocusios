@@ -522,6 +522,10 @@ final class Store {
         /// launch. Kept out of the DataKey slices deliberately: it has to
         /// survive the very load that failed.
         static let decodeFailures = "store.decodeFailures.v1"
+        /// Slices whose cloud copy must not be overwritten until it has
+        /// been pulled back. Separate from `decodeFailures` so dismissing
+        /// the banner never lifts the protection.
+        static let syncHold = "store.syncHold.v1"
     }
 
     /// Bumped whenever the on-disk shape changes incompatibly. The
@@ -636,6 +640,7 @@ final class Store {
                 // or, offline, the newest on-device snapshot.
                 if let storedSeasonData {
                     userDefaults.set(storedSeasonData, forKey: "recovery.\(Keys.currentSeason)")
+                    Store.recordDecodeFailure(Keys.currentSeason)
                     Log.store.error("Season decode failed — raw data preserved under 'recovery.\(Keys.currentSeason)'.")
                 }
                 self.currentSeason = Store.emptySeason()
@@ -956,10 +961,52 @@ final class Store {
 
     /// Note that a slice did not read cleanly, so the app can say so.
     private static func recordDecodeFailure(_ key: String) {
+        // The cloud copy of an unreadable slice is protected until it has
+        // been pulled back (or proven empty): see `syncIsHeld`. Unlike the
+        // banner's list, dismissing the warning never lifts this.
+        var held = UserDefaults.standard.stringArray(forKey: Keys.syncHold) ?? []
+        if !held.contains(key) {
+            held.append(key)
+            UserDefaults.standard.set(held, forKey: Keys.syncHold)
+        }
         var failed = UserDefaults.standard.stringArray(forKey: Keys.decodeFailures) ?? []
         guard !failed.contains(key) else { return }
         failed.append(key)
         UserDefaults.standard.set(failed, forKey: Keys.decodeFailures)
+    }
+
+    /// What the person is told when a slice of their history would not load.
+    static let unreadableDataMessage = "Some of your history didn't load. It's still saved \u{2014} don't re-enter it yet."
+
+    private static func storageKeys(for key: DataKey) -> [String] {
+        switch key {
+        case .season: return [Keys.currentSeason]
+        case .scheduleConfig: return [Keys.weekTemplateAssignments, Keys.daySwaps]
+        default: return [String(describing: key)]
+        }
+    }
+
+    /// True while this slice failed to read on this phone and the cloud
+    /// copy has not yet been pulled back. No sync service may upload a
+    /// slice that is held: what the phone holds is a partial or empty
+    /// stand-in, and sending it would replace the only good copy.
+    func syncIsHeld(_ key: DataKey) -> Bool {
+        let held = userDefaults.stringArray(forKey: Keys.syncHold) ?? []
+        return Store.storageKeys(for: key).contains { held.contains($0) }
+    }
+
+    /// Lift the hold once the cloud's copy is on the phone (or the cloud
+    /// proved to hold nothing to protect). The `recovery.*` bytes stay.
+    func releaseSyncHold(_ key: DataKey) {
+        var held = userDefaults.stringArray(forKey: Keys.syncHold) ?? []
+        let before = held.count
+        held.removeAll { Store.storageKeys(for: key).contains($0) }
+        guard held.count != before else { return }
+        if held.isEmpty {
+            userDefaults.removeObject(forKey: Keys.syncHold)
+        } else {
+            userDefaults.set(held, forKey: Keys.syncHold)
+        }
     }
 
     /// Slices that failed to decode on this launch, by storage key.

@@ -185,6 +185,25 @@ final class SeasonSyncService {
         }
     }
 
+    private static func dataKey(forSlice slice: String) -> Store.DataKey? {
+        switch slice {
+        case "season": return .season
+        case "pastSeasons": return .pastSeasons
+        case "archivedSeasons": return .archivedSeasons
+        case "tasks": return .tasks
+        case "todos": return .todos
+        case "logEntries": return .logEntries
+        case "boosters": return .boosters
+        case "habitTrains": return .habitTrains
+        case "avoidanceItems": return .avoidanceItems
+        case "avoidanceOccurrences": return .avoidanceOccurrences
+        case "buckets": return .buckets
+        case "dayTemplates": return .dayTemplates
+        case "scheduleConfig": return .scheduleConfig
+        default: return nil
+        }
+    }
+
     private static let allSlices = [
         "season", "pastSeasons", "archivedSeasons", "tasks", "todos", "logEntries",
         "boosters", "habitTrains", "avoidanceItems", "avoidanceOccurrences",
@@ -409,8 +428,12 @@ final class SeasonSyncService {
                 // person cleared it may fill it again.
                 let restoresEmpty = localEmpty
                     && (clearedSlices[row.sliceKey].map { remoteStamp > $0 } ?? true)
+                // A slice that would not read on this phone is replaced by
+                // the cloud copy whatever the stamps say: the local one is
+                // a partial stand-in whose stamp means nothing.
+                let heldLocally = Self.dataKey(forSlice: row.sliceKey).map { store.syncIsHeld($0) } ?? false
                 let shouldApply = remoteState == .content && !builtMeanwhile
-                    && ((remoteStamp > localStamp) || restoresEmpty || row.sliceKey == "logEntries")
+                    && ((remoteStamp > localStamp) || restoresEmpty || heldLocally || row.sliceKey == "logEntries")
                 guard shouldApply else { continue }
 
                 suppressedSlices.insert(row.sliceKey)
@@ -421,6 +444,7 @@ final class SeasonSyncService {
                 suppressedSlices.remove(row.sliceKey)
 
                 if applied {
+                    if let key = Self.dataKey(forSlice: row.sliceKey) { store.releaseSyncHold(key) }
                     // Keep the stamp monotonic: never move it backwards
                     // when we restored purely because local was empty.
                     localStamps[row.sliceKey] = max(remoteStamp, localStamp)
@@ -438,6 +462,11 @@ final class SeasonSyncService {
                 }
             }
             cloudNonEmptySlices = nonEmpty
+            // The cloud was reached and holds nothing for a slice that
+            // would not read here: there is no copy left to protect.
+            for slice in Self.allSlices where !nonEmpty.contains(slice) {
+                if let key = Self.dataKey(forSlice: slice) { store.releaseSyncHold(key) }
+            }
             persistState()
 
             // Media already in the bucket needs no re-upload; fetch
@@ -643,6 +672,12 @@ final class SeasonSyncService {
         let touchesSeasonCard = !pendingSlices.isDisjoint(with: Self.seasonCardSlices)
 
         for slice in pendingSlices {
+            // Unreadable on this phone: what is here is a partial or empty
+            // stand-in. It stays queued, and never goes over the cloud copy.
+            if let key = Self.dataKey(forSlice: slice), store?.syncIsHeld(key) == true {
+                Log.seasonSync.debug("flush skip slice=\(slice) (unreadable locally; cloud copy protected)")
+                continue
+            }
             // Content-aware guard: never upload an empty slice over a
             // cloud slice that still holds real content. This covers both
             // the phantom-empty reinstall case (no local mutation) and a
@@ -726,6 +761,12 @@ final class SeasonSyncService {
         // after the restore publishes it.
         guard restoreConfirmed else {
             Log.seasonSync.debug("season card push skipped — cloud restore not yet confirmed")
+            return
+        }
+        // A season that would not read on this phone is not the person's
+        // season: its card must not replace the friend-visible one.
+        guard !store.syncIsHeld(.season), !store.syncIsHeld(.pastSeasons) else {
+            Log.seasonSync.debug("season card push skipped — local season unreadable")
             return
         }
         // Content-aware guard: never publish an empty card over a

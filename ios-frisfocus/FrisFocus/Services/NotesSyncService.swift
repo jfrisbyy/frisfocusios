@@ -293,6 +293,10 @@ final class NotesSyncService {
 
             persistQueues()
             if changed { store.persistAll() }
+            // The journal is back from the account: a journal that would
+            // not read on this phone may sync again.
+            store.releaseSyncHold(.notes)
+            store.releaseSyncHold(.folders)
             // Cloud reached and merged — the upload gate may open.
             restoreConfirmed = true
             return true
@@ -389,6 +393,12 @@ final class NotesSyncService {
         // so a fresh install / rebuild can't clobber the backup.
         guard restoreConfirmed else {
             Log.notesSync.debug("flush skipped — cloud restore not yet confirmed")
+            return
+        }
+        // A journal that would not read here is a partial stand-in: it
+        // stays queued until the account's copy has been merged in.
+        guard !store.syncIsHeld(.notes), !store.syncIsHeld(.folders) else {
+            Log.notesSync.debug("flush skipped — local journal unreadable")
             return
         }
         isFlushing = true

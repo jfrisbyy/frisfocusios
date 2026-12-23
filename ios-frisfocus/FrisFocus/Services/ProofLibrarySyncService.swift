@@ -309,6 +309,9 @@ final class ProofLibrarySyncService {
 
     func flushNow() async {
         guard !isFlushing, myUserId != nil, let store else { return }
+        // An archive that would not read here is a partial stand-in: it
+        // stays queued until the account's copy has been pulled back.
+        guard !store.syncIsHeld(.proofLibrary) else { return }
         isFlushing = true
         defer { isFlushing = false }
 
@@ -562,6 +565,9 @@ final class ProofLibrarySyncService {
                 item.uploadedAt = row.mediaPath == nil ? nil : Date()
                 restored.append(item)
             }
+            // The account's archive is back (or proven empty): an archive
+            // that would not read on this phone may sync again.
+            store.releaseSyncHold(.proofLibrary)
             guard merged || !restored.isEmpty else {
                 refreshMissingCount()
                 return
