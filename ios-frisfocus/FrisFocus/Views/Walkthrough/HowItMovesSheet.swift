@@ -315,7 +315,7 @@ struct HowItMovesSheet: View {
                 MoveDemoStage(demo: demo)
                     .padding(.horizontal, 10)
                     .padding(.bottom, 10)
-                    .transition(.opacity.combined(with: .move(edge: .top)))
+                    .motionTransition(.opacity.combined(with: .move(edge: .top)))
                     .onTapGesture {
                         withAnimation(.spring(response: 0.4, dampingFraction: 0.86)) {
                             expandedDemo = nil

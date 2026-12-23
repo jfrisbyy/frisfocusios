@@ -107,7 +107,7 @@ struct NewNoteFormView: View {
             VStack(spacing: 0) {
                 if formatExpanded {
                     NoteFormatOptionsRow(controller: editorController)
-                        .transition(.move(edge: .bottom).combined(with: .opacity))
+                        .motionTransition(.move(edge: .bottom).combined(with: .opacity))
                 }
                 toolStrip
             }
@@ -342,7 +342,7 @@ struct NewNoteFormView: View {
                 Text(recorder.elapsed.voiceMemoTimeString)
                     .font(.sans(12, weight: .medium).monospacedDigit())
                     .foregroundStyle(Theme.alertRed)
-                    .transition(.opacity)
+                    .motionTransition(.opacity)
             }
         }
         .padding(.horizontal, 14)

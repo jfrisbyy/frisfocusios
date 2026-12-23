@@ -42,7 +42,7 @@ struct MonthStatsView: View {
 
                 if let day = selectedDay, dayIsInMonth(day) {
                     StatsDayDetailCard(day: day)
-                        .transition(.opacity.combined(with: .offset(y: -10)))
+                        .motionTransition(.opacity.combined(with: .offset(y: -10)))
                 }
 
                 monthSummaryCard

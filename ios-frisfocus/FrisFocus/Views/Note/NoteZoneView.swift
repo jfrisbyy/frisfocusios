@@ -48,14 +48,14 @@ struct NoteZoneView: View {
                         onTyping: onComposerTyping
                     )
                     .id(Self.quickNoteAnchorID)
-                    .transition(.move(edge: .top).combined(with: .opacity))
+                    .motionTransition(.move(edge: .top).combined(with: .opacity))
                 }
 
                 entriesBlock
 
                 if !isQuickNoteOpen {
                     AddPromptView(action: openQuickNote)
-                        .transition(.opacity)
+                        .motionTransition(.opacity)
                 }
 
                 Spacer()
@@ -162,7 +162,7 @@ struct NoteZoneView: View {
                             editingNote: note
                         )
                         .id(Self.quickNoteAnchorID)
-                        .transition(.opacity)
+                        .motionTransition(.opacity)
                     } else {
                         NoteEntryView(note: note, onTap: beginEditing)
                     }

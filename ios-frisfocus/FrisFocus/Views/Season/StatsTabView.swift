@@ -60,12 +60,12 @@ struct StatsTabView: View {
                     weekContent
                 case .month:
                     MonthStatsView()
-                        .transition(.opacity)
+                        .motionTransition(.opacity)
                 case .season:
                     SeasonStatsView { offset in
                         jumpToWeek(offset)
                     }
-                    .transition(.opacity)
+                    .motionTransition(.opacity)
                 }
             }
             .padding(.top, 14)
@@ -150,7 +150,7 @@ struct StatsTabView: View {
 
                 if let day = selectedDay, dayIsInWeek(day) {
                     StatsDayDetailCard(day: day)
-                        .transition(.opacity.combined(with: .offset(y: -10)))
+                        .motionTransition(.opacity.combined(with: .offset(y: -10)))
                 }
 
                 weekSummaryCard

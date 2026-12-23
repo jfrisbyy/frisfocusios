@@ -224,7 +224,7 @@ struct NeedsYouSection: View {
             .foregroundStyle(Theme.textPrimary.opacity(0.5))
             .frame(maxWidth: .infinity, alignment: .center)
             .padding(.vertical, 18)
-            .transition(.opacity)
+            .motionTransition(.opacity)
     }
 
     // MARK: - Skeletons (thinking)

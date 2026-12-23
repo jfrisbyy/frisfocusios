@@ -75,7 +75,7 @@ struct SunZoneView: View {
                 SeasonInlineDetailView(onMinimize: collapse, activeTab: $seasonDetailTab)
                     .accessibilityElement(children: .contain)
                     .accessibilityIdentifier("season.inlineDetail")
-                    .transition(.opacity)
+                    .motionTransition(.opacity)
                     .id(SunZoneView.statsAnchorID)
             }
         }
@@ -197,7 +197,7 @@ struct SunZoneView: View {
                         if !inboundCheers.isEmpty {
                             SeasonCheerCard(cheers: inboundCheers)
                                 .padding(.bottom, 14)
-                                .transition(.opacity.combined(with: .move(edge: .bottom)))
+                                .motionTransition(.opacity.combined(with: .move(edge: .bottom)))
                         }
 
                         // The forward sentence sits low in the sky,
@@ -330,7 +330,7 @@ struct SunZoneView: View {
                             .font(.system(size: 8, weight: .semibold))
                             .foregroundStyle(Theme.textCream.opacity(0.7))
                     }
-                    .contentShape(Rectangle())
+                    .minimumTapTarget(alignment: .leading)
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel("Open day picker")

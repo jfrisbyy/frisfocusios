@@ -196,7 +196,7 @@ struct ShareCameraView: View {
                     bottomPadding: 168
                 )
                 .id(pageIndex)
-                .transition(.opacity)
+                .motionTransition(.opacity)
                 .ignoresSafeArea(edges: .bottom)
 
                 // Photo flash.
@@ -460,7 +460,7 @@ struct ShareCameraView: View {
         VStack(spacing: 14) {
             if pages.count > 1 && !isRecording {
                 overlayIndicator
-                    .transition(.opacity)
+                    .motionTransition(.opacity)
             }
 
             shutterRow
@@ -474,7 +474,7 @@ struct ShareCameraView: View {
                     .padding(.horizontal, 14)
                     .padding(.vertical, 7)
                     .background(Capsule().fill(Color.black.opacity(0.35)))
-                    .transition(.opacity)
+                    .motionTransition(.opacity)
             } else {
                 // Keep the shutter's vertical position stable.
                 Color.clear.frame(height: 28)
@@ -495,7 +495,7 @@ struct ShareCameraView: View {
                     .padding(.vertical, 5)
                     .background(Capsule().fill(Color.red.opacity(0.85)))
                     .offset(y: -64)
-                    .transition(.opacity)
+                    .motionTransition(.opacity)
             }
 
             ZStack {

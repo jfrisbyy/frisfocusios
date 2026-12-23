@@ -181,7 +181,7 @@ struct SetupOrbArc: View {
                         .frame(width: 7, height: 7)
                         .overlay(Circle().strokeBorder(Theme.paperCream.opacity(0.8), lineWidth: 1))
                         .position(p)
-                        .transition(.scale.combined(with: .opacity))
+                        .motionTransition(.scale.combined(with: .opacity))
                 }
 
                 // The orb.

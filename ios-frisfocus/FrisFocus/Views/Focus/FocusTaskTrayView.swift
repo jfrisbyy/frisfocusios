@@ -54,7 +54,7 @@ struct FocusTaskTrayView: View {
                 collapsedBar
                 if expanded {
                     expandedPanel
-                        .transition(.opacity.combined(with: .move(edge: .bottom)))
+                        .motionTransition(.opacity.combined(with: .move(edge: .bottom)))
                 }
             }
             .background(

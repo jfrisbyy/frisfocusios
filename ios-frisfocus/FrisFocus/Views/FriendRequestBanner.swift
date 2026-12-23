@@ -28,7 +28,7 @@ struct FriendRequestBanner: View {
         ZStack(alignment: .top) {
             if let event = shown {
                 bannerCard(event)
-                    .transition(reduceMotion
+                    .motionTransition(reduceMotion
                                 ? .opacity
                                 : .move(edge: .top).combined(with: .opacity))
             }

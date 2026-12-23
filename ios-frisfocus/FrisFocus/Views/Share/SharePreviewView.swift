@@ -256,7 +256,7 @@ struct SharePreviewView: View {
                 if isDraggingBlock {
                     trashZone
                         .padding(.bottom, 16)
-                        .transition(.opacity)
+                        .motionTransition(.opacity)
                 }
             }
     }
@@ -290,7 +290,7 @@ struct SharePreviewView: View {
                         .frame(width: 1, height: geo.size.height)
                         .position(x: geo.size.width / 2, y: geo.size.height / 2)
                         .allowsHitTesting(false)
-                        .transition(.opacity)
+                        .motionTransition(.opacity)
                 }
             }
             .frame(width: geo.size.width, height: geo.size.height)
@@ -572,7 +572,7 @@ struct SharePreviewView: View {
             if showAudiencePanel {
                 audiencePanel
                     .padding(.horizontal, 14)
-                    .transition(.move(edge: .bottom).combined(with: .opacity))
+                    .motionTransition(.move(edge: .bottom).combined(with: .opacity))
             }
 
             HStack(spacing: 12) {
@@ -1136,7 +1136,7 @@ struct SharePreviewView: View {
                     .foregroundStyle(.white.opacity(0.85))
             }
         }
-        .transition(.opacity)
+        .motionTransition(.opacity)
     }
 
     private func postedToast(_ text: String) -> some View {
@@ -1158,12 +1158,12 @@ struct SharePreviewView: View {
 
                 if attachChipVisible {
                     attachChip
-                        .transition(.scale(scale: 0.94).combined(with: .opacity))
+                        .motionTransition(.scale(scale: 0.94).combined(with: .opacity))
                 }
             }
             .padding(.bottom, 140)
         }
-        .transition(.opacity)
+        .motionTransition(.opacity)
         .animation(.spring(response: 0.34, dampingFraction: 0.82), value: attachChipVisible)
     }
 

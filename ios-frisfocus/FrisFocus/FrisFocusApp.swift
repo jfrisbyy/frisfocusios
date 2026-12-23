@@ -70,12 +70,9 @@ struct FrisFocusApp: App {
                 .environment(focusBlocking)
                 .environment(walkthrough)
                 .environment(appDelegate.notifications)
-                .preferredColorScheme(.light)
                 .statusBarHidden(false)
-                // Dynamic Type rides through the Theme fonts (UIFontMetrics).
-                // Accessibility sizes cap at AX2 so the largest settings
-                // still read beautifully instead of shattering the layout.
-                .dynamicTypeSize(...DynamicTypeSize.accessibility2)
-        }
+                // Always light; Dynamic Type capped at AX2 (see AppAppearance).
+                .appAppearance()
+                .reduceMotionCrossFade()        }
     }
 }

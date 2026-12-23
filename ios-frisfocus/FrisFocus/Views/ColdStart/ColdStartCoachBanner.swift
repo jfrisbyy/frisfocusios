@@ -77,7 +77,7 @@ struct ColdStartCoachBanner: View {
             }
             .buttonStyle(.plain)
             .padding(.horizontal, Theme.pageHorizontalPadding)
-            .transition(.move(edge: .top).combined(with: .opacity))
+            .motionTransition(.move(edge: .top).combined(with: .opacity))
             .animation(reduceMotion ? nil : .spring(response: 0.45, dampingFraction: 0.82), value: started)
             .accessibilityIdentifier("coldStartCoachBanner")
             .onChange(of: progress.done) { old, done in

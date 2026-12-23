@@ -217,7 +217,7 @@ struct SideRailView: View {
                     .font(.sans(8, weight: .semibold))
                     .tracking(1.5)
                     .foregroundStyle(tint)
-                    .transition(.opacity.animation(.easeInOut(duration: 0.20)))
+                    .motionTransition(.opacity.animation(.easeInOut(duration: 0.20)))
 
                 ZStack(alignment: .leading) {
                     RoundedRectangle(cornerRadius: 2, style: .continuous)
@@ -230,7 +230,7 @@ struct SideRailView: View {
                         .animation(.linear(duration: 0.06), value: progress)
                 }
             }
-            .contentShape(Rectangle())
+            .minimumTapTarget(alignment: .trailing)
         }
         .buttonStyle(.plain)
         .accessibilityLabel(Text(zone.rawValue))

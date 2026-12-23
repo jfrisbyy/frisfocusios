@@ -69,7 +69,10 @@ struct FriendsView: View {
             }
         }
         .walkthroughLessonSheet($lesson) { walkthrough.markSeen($0); walkthrough.release($0) }
-        .onAppear { maybeFirePrivacyLesson() }
+        .onAppear {
+            PerfSignpost.destinationAppeared("homeToFriends")
+            maybeFirePrivacyLesson()
+        }
         // Accepting a request lands right here, so the graph gaining its
         // first friend is the same beat as the friendship being made.
         .onChange(of: service.friends.count) { _, _ in maybeFirePrivacyLesson() }
@@ -463,6 +466,7 @@ struct FriendsView: View {
                             .font(.system(size: 10, weight: .semibold))
                     }
                     .foregroundStyle(Theme.textPrimary.opacity(0.6))
+                    .minimumTapTarget(alignment: .trailing)
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel("See all suggestions")
@@ -500,7 +504,9 @@ struct FriendsView: View {
     // MARK: - Friends
 
     private var friendsSection: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        // Lazy: with 50 friends only the rows on screen are built when the
+        // page opens (REQ-296), the rest as they scroll into view.
+        LazyVStack(alignment: .leading, spacing: 12) {
             sectionHeader("YOUR FRIENDS", subtitle: nil)
 
             if (service.isLoading || !discoverLoaded) && service.friends.isEmpty {

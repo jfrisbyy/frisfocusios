@@ -58,7 +58,7 @@ struct ColdStartFlowView: View {
                         advance(to: .board)
                     }
                 )
-                .transition(stageTransition)
+                .motionTransition(stageTransition)
 
             case .board:
                 DirectionBoardContainer(
@@ -66,7 +66,7 @@ struct ColdStartFlowView: View {
                     onBackToPick: { advance(to: .pick) },
                     onFinish: { advance(to: .capstone) }
                 )
-                .transition(stageTransition)
+                .motionTransition(stageTransition)
 
             case .capstone:
                 ColdStartCapstoneView(
@@ -74,7 +74,7 @@ struct ColdStartFlowView: View {
                     onBack: { advance(to: .board) },
                     onContinue: { advance(to: .calibrate) }
                 )
-                .transition(stageTransition)
+                .motionTransition(stageTransition)
 
             case .calibrate:
                 ColdStartCalibrateView(
@@ -82,7 +82,7 @@ struct ColdStartFlowView: View {
                     onBack: { advance(to: .capstone) },
                     onContinue: { advance(to: .season) }
                 )
-                .transition(stageTransition)
+                .motionTransition(stageTransition)
 
             case .season:
                 ColdStartSeasonCreateView(
@@ -105,7 +105,7 @@ struct ColdStartFlowView: View {
                         )
                     }
                 )
-                .transition(stageTransition)
+                .motionTransition(stageTransition)
             }
         }
         .onAppear {

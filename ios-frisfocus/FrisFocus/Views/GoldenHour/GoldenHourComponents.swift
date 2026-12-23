@@ -117,7 +117,7 @@ struct GoldenHourBanner: View {
             let now = context.date
             if let active = service.mostUrgent(now: now) {
                 banner(for: active.moment, phase: active.phase, now: now)
-                    .transition(.move(edge: .top).combined(with: .opacity))
+                    .motionTransition(.move(edge: .top).combined(with: .opacity))
             }
         }
         // The sheet hangs off the timeline, not the banner: the banner
@@ -203,7 +203,7 @@ struct GoldenHourBanner: View {
                 .font(.system(size: 17, weight: .semibold))
                 .foregroundStyle(GoldenTheme.ink)
                 .scaleEffect(pulsing ? 1.12 : 0.94)
-                .animation(.easeInOut(duration: 0.8).repeatForever(autoreverses: true), value: pulsing)
+                .motionRepeating(.easeInOut(duration: 0.8).repeatForever(autoreverses: true), value: pulsing)
 
             VStack(alignment: .leading, spacing: 1) {
                 Text("GOLDEN HOUR · \(circleName.uppercased())")
@@ -233,7 +233,7 @@ struct GoldenHourBanner: View {
             RoundedRectangle(cornerRadius: 18, style: .continuous)
                 .strokeBorder(GoldenTheme.goldBright.opacity(0.8), lineWidth: 1)
         )
-        .animation(.easeInOut(duration: 0.8).repeatForever(autoreverses: true), value: pulsing)
+        .motionRepeating(.easeInOut(duration: 0.8).repeatForever(autoreverses: true), value: pulsing)
         .padding(.horizontal, 16)
     }
 

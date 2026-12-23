@@ -58,7 +58,7 @@ struct CirclesGroupsSection: View {
                 content
                     .padding(.horizontal, Theme.pageHorizontalPadding)
                     .padding(.top, 14)
-                    .transition(.opacity.combined(with: .move(edge: .top)))
+                    .motionTransition(.opacity.combined(with: .move(edge: .top)))
             }
         }
         .clipped()

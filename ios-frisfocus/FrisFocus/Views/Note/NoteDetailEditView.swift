@@ -133,7 +133,7 @@ struct NoteDetailEditView: View {
                     onCirclesTap: { dismiss() }
                 )
                 .ignoresSafeArea(edges: .bottom)
-                .transition(.move(edge: .bottom).combined(with: .opacity))
+                .motionTransition(.move(edge: .bottom).combined(with: .opacity))
             }
         }
         .observeKeyboard($keyboardVisible)
@@ -394,7 +394,7 @@ struct NoteDetailEditView: View {
                 NoteFormatOptionsRow(controller: editorController)
                     .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
                     .padding(.bottom, 8)
-                    .transition(.move(edge: .bottom).combined(with: .opacity))
+                    .motionTransition(.move(edge: .bottom).combined(with: .opacity))
             }
 
             Rectangle()

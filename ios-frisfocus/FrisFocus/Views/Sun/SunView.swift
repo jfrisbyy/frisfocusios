@@ -169,8 +169,8 @@ struct SunView: View {
                     .offset(x: -14 * scale, y: -10 * scale)
         }
         .frame(width: frameSize, height: frameSize)
-        .animation(.easeOut(duration: 0.6), value: progress)
-        .animation(.easeOut(duration: 0.6), value: scale)
+        .animation(MotionPolicy.animation(.easeOut(duration: 0.6), reduceMotion: reduceMotion), value: progress)
+        .animation(MotionPolicy.animation(.easeOut(duration: 0.6), reduceMotion: reduceMotion), value: scale)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Today's sun")
         .accessibilityValue(sunAccessibilityValue)

@@ -722,7 +722,7 @@ struct FocusTreeView: View {
             .rotationEffect(.degrees(restingRotation))
             .position(x: restingX, y: restingY)
             .shadow(color: Color.black.opacity(0.10), radius: 1.5, x: 0, y: 1)
-            .transition(
+            .motionTransition(
                 .asymmetric(
                     insertion: .modifier(
                         active: FallTransitionModifier(progress: 0, startOffset: startOffset),

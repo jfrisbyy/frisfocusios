@@ -41,7 +41,7 @@ struct NotesSearchField: View {
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel("Clear search")
-                .transition(.opacity)
+                .motionTransition(.opacity)
             }
         }
         .padding(.horizontal, 12)

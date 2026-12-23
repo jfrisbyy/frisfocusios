@@ -87,7 +87,7 @@ struct DiscoverPersonRow: View {
         case .requestSent:
             DiscoverPill(title: "Pending", filled: false)
                 .opacity(0.55)
-                .transition(.scale(scale: 0.92).combined(with: .opacity))
+                .motionTransition(.scale(scale: 0.92).combined(with: .opacity))
         case .friends:
             DiscoverPill(title: "Friends", filled: false)
                 .opacity(0.55)

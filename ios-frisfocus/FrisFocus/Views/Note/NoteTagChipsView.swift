@@ -53,7 +53,7 @@ struct CollapsibleNoteTagsView: View {
 
                 if isExpanded {
                     NoteTagChipsView(tags: tags)
-                        .transition(.opacity.combined(with: .move(edge: .top)))
+                        .motionTransition(.opacity.combined(with: .move(edge: .top)))
                 }
             }
         }

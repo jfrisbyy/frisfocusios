@@ -78,7 +78,7 @@ struct QuickAddToDaySheet: View {
                         Image(systemName: "arrow.up.circle.fill")
                             .font(.system(size: 26, weight: .regular))
                             .foregroundStyle(Theme.alertGreen)
-                            .transition(.scale.combined(with: .opacity))
+                            .motionTransition(.scale.combined(with: .opacity))
                     }
                     .buttonStyle(.plain)
                 }
@@ -136,7 +136,7 @@ struct QuickAddToDaySheet: View {
                     VStack(spacing: 8) {
                         ForEach(rows) { row in
                             candidateRow(row)
-                                .transition(.asymmetric(
+                                .motionTransition(.asymmetric(
                                     insertion: .opacity,
                                     removal: .move(edge: .trailing).combined(with: .opacity)
                                 ))

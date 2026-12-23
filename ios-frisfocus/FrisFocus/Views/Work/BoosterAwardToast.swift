@@ -18,7 +18,7 @@ struct BoosterAwardToast: View {
         Group {
             if let award {
                 toast(for: award)
-                    .transition(.move(edge: .top).combined(with: .opacity))
+                    .motionTransition(.move(edge: .top).combined(with: .opacity))
                     .id(award.id)
                     .onAppear {
                         UINotificationFeedbackGenerator().notificationOccurred(.success)

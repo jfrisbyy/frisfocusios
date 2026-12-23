@@ -39,7 +39,7 @@ struct SharingSettingsView: View {
                     tierPicker
                     if clearance.tier == .full {
                         fullOptionsCard
-                            .transition(.opacity.combined(with: .move(edge: .top)))
+                            .motionTransition(.opacity.combined(with: .move(edge: .top)))
                     }
                     previewCard
                     footerNote

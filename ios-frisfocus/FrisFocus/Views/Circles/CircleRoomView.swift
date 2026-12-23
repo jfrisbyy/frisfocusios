@@ -664,7 +664,7 @@ struct CircleRoomView: View {
                     .padding(.vertical, 5)
                     .background(circle.kind.tint.opacity(0.16))
                     .clipShape(Capsule())
-                    .transition(.scale.combined(with: .opacity))
+                    .motionTransition(.scale.combined(with: .opacity))
                 } else if total > 0 {
                     Text("\(done)/\(total)")
                         .font(.sans(13, weight: .semibold))
@@ -765,7 +765,7 @@ struct CircleRoomView: View {
                 Image(systemName: "checkmark")
                     .font(.sans(13, weight: .bold))
                     .foregroundStyle(Theme.textCream)
-                    .transition(.scale.combined(with: .opacity))
+                    .motionTransition(.scale.combined(with: .opacity))
             }
         }
         .animation(.spring(response: 0.3, dampingFraction: 0.6), value: done)

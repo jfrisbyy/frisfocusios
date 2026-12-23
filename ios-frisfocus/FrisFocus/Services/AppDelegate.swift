@@ -28,6 +28,7 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
         _ application: UIApplication,
         didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil
     ) -> Bool {
+        CrashReportingConfig.startAtLaunch()
         UNUserNotificationCenter.current().delegate = self
         // Cold launch from a tapped notification: stash the route so the
         // app shell can open it once the UI is up.

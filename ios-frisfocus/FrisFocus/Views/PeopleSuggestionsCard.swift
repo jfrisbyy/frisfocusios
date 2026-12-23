@@ -268,7 +268,7 @@ struct PeopleSuggestionsCard: View {
         case .requestSent:
             pill("Pending", filled: false)
                 .opacity(0.6)
-                .transition(.scale(scale: 0.92).combined(with: .opacity))
+                .motionTransition(.scale(scale: 0.92).combined(with: .opacity))
         case .friends, .requestReceived, .isMe:
             EmptyView()
         }

@@ -785,7 +785,7 @@ struct CaptureReviewView: View {
                         .frame(width: 1, height: geo.size.height)
                         .position(x: geo.size.width / 2, y: geo.size.height / 2)
                         .allowsHitTesting(false)
-                        .transition(.opacity)
+                        .motionTransition(.opacity)
                 }
             }
             .contentShape(Rectangle())
@@ -1009,7 +1009,7 @@ struct CaptureReviewView: View {
 
             Spacer()
         }
-        .transition(.opacity)
+        .motionTransition(.opacity)
     }
 
     // MARK: - Chrome layer
@@ -1024,7 +1024,7 @@ struct CaptureReviewView: View {
                     .ignoresSafeArea()
                     .contentShape(Rectangle())
                     .onTapGesture { closeAudiencePanel() }
-                    .transition(.opacity)
+                    .motionTransition(.opacity)
             }
 
             VStack(spacing: 0) {
@@ -1038,14 +1038,14 @@ struct CaptureReviewView: View {
                     if showAudiencePanel {
                         audiencePanel
                             .padding(.horizontal, 14)
-                            .transition(.move(edge: .bottom).combined(with: .opacity))
+                            .motionTransition(.move(edge: .bottom).combined(with: .opacity))
                     } else {
                         captionToolRow
                             .padding(.horizontal, 22)
 
                         if showFilters {
                             filterStrip
-                                .transition(.move(edge: .bottom).combined(with: .opacity))
+                                .motionTransition(.move(edge: .bottom).combined(with: .opacity))
                         }
                     }
 
@@ -1784,13 +1784,13 @@ struct CaptureReviewView: View {
 
                 if attachChipVisible {
                     attachChip
-                        .transition(.scale(scale: 0.94).combined(with: .opacity))
+                        .motionTransition(.scale(scale: 0.94).combined(with: .opacity))
                 }
             }
             .animation(.spring(response: 0.34, dampingFraction: 0.82), value: attachChipVisible)
             Spacer()
         }
-        .transition(.scale(scale: 0.92).combined(with: .opacity))
+        .motionTransition(.scale(scale: 0.92).combined(with: .opacity))
         .allowsHitTesting(attachChipVisible)
     }
 
@@ -1827,7 +1827,7 @@ struct CaptureReviewView: View {
         }
         .contentShape(Rectangle())
         .onTapGesture { postFailure = nil }
-        .transition(.scale(scale: 0.94).combined(with: .opacity))
+        .motionTransition(.scale(scale: 0.94).combined(with: .opacity))
         .accessibilityElement(children: .combine)
         .accessibilityLabel(text)
         .accessibilityHint("Double-tap to dismiss")

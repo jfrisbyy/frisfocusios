@@ -175,7 +175,7 @@ struct SundialNavView: View {
                                 )
                             )
                             .offset(x: 4, y: -4)
-                            .transition(.scale.combined(with: .opacity))
+                            .motionTransition(.scale.combined(with: .opacity))
                             .accessibilityHidden(true)
                     }
                 }

@@ -214,7 +214,7 @@ struct SetupConversationView: View {
                             .background(Theme.textPrimary.opacity(0.85))
                             .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
                             .padding(.horizontal, 40)
-                            .transition(.move(edge: .bottom).combined(with: .opacity))
+                            .motionTransition(.move(edge: .bottom).combined(with: .opacity))
                     }
 
                     // The AI's current question — large, serif, app-voice.
@@ -363,7 +363,7 @@ struct SetupConversationView: View {
                             .background(Color(hex: thread.colorHex).opacity(0.13))
                             .clipShape(Capsule())
                             .accessibilityIdentifier("setup.thread")
-                            .transition(.scale.combined(with: .opacity))
+                            .motionTransition(.scale.combined(with: .opacity))
                     }
                 }
                 .padding(.horizontal, 40)
@@ -464,7 +464,7 @@ struct SetupConversationView: View {
         .padding(.horizontal, 28)
         .padding(.bottom, 24)
         .padding(.top, 8)
-        .transition(.move(edge: .bottom).combined(with: .opacity))
+        .motionTransition(.move(edge: .bottom).combined(with: .opacity))
         .accessibilityHint("Opens the season you just built")
     }
 
@@ -541,7 +541,7 @@ struct SetupConversationView: View {
             }
         }
         .padding(.horizontal, 20)
-        .transition(.opacity.combined(with: .move(edge: .bottom)))
+        .motionTransition(.opacity.combined(with: .move(edge: .bottom)))
         .animation(.spring(duration: 0.35), value: viewModel.answerOptions)
     }
 
@@ -688,7 +688,7 @@ struct SetupConversationView: View {
             .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
             .shadow(color: Theme.textPrimary.opacity(0.08), radius: 8, y: 2)
             .padding(.horizontal, 24)
-            .transition(.opacity)
+            .motionTransition(.opacity)
     }
 
     private var waveform: some View {

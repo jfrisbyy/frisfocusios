@@ -31,7 +31,7 @@ struct DirectionBoardContainer: View {
             if viewModel.current != nil {
                 DirectionBoardPage(viewModel: viewModel)
                     .id(viewModel.index)
-                    .transition(reduceMotion ? .opacity : .asymmetric(
+                    .motionTransition(reduceMotion ? .opacity : .asymmetric(
                         insertion: .move(edge: .trailing).combined(with: .opacity),
                         removal: .move(edge: .leading).combined(with: .opacity)
                     ))
@@ -311,7 +311,7 @@ struct DirectionBoardPage: View {
         }
         .padding(12)
         .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(Color.white.opacity(0.1)))
-        .transition(.opacity.combined(with: .move(edge: .top)))
+        .motionTransition(.opacity.combined(with: .move(edge: .top)))
     }
 
     // MARK: Tray

@@ -164,7 +164,7 @@ struct SeasonCheerCard: View {
                         Text(reaction)
                             .font(.system(size: 15))
                             .padding(.top, 2)
-                            .transition(.scale(scale: 0.4).combined(with: .opacity))
+                            .motionTransition(.scale(scale: 0.4).combined(with: .opacity))
                     } else if cheer.readAt == nil {
                         Circle()
                             .fill(Color(hex: 0xED93B1))
@@ -178,7 +178,7 @@ struct SeasonCheerCard: View {
 
             if isExpanded {
                 actionRow(cheer)
-                    .transition(.opacity.combined(with: .move(edge: .top)))
+                    .motionTransition(.opacity.combined(with: .move(edge: .top)))
             }
         }
         .offset(x: offset)

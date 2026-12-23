@@ -227,7 +227,7 @@ private struct DirectionTile: View {
                         .font(.system(size: 22, weight: .bold))
                         .foregroundStyle(Theme.sunCore, area.tint.opacity(0.9))
                         .padding(10)
-                        .transition(.scale.combined(with: .opacity))
+                        .motionTransition(.scale.combined(with: .opacity))
                 }
             }
             .shadow(color: selected ? Theme.sunOuter.opacity(0.45) : .black.opacity(0.12), radius: selected ? 12 : 6, y: 4)
@@ -329,7 +329,7 @@ private struct FreeTextSheet: View {
                 Text(note)
                     .font(.sans(12.5, weight: .medium))
                     .foregroundStyle(Theme.alertGreen)
-                    .transition(.opacity)
+                    .motionTransition(.opacity)
             }
 
             Button(action: add) {

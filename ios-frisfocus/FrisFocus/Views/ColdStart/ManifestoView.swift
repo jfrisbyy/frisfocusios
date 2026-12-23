@@ -181,7 +181,7 @@ private struct AnchorCard: View {
                 .font(.serifItalic(23, weight: .regular))
                 .foregroundStyle(settled ? Theme.sunCore : Theme.textCream.opacity(0.9))
                 .id(displayed)
-                .transition(reduceMotion ? .opacity : .opacity.combined(with: .move(edge: .bottom)))
+                .motionTransition(reduceMotion ? .opacity : .opacity.combined(with: .move(edge: .bottom)))
                 .padding(.top, 14)
                 .animation(.easeInOut(duration: 0.32), value: displayed)
 

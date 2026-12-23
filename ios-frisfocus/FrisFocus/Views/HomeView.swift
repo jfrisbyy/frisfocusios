@@ -403,7 +403,7 @@ struct HomeView: View {
                     )
                     .padding(.horizontal, Theme.pageHorizontalPadding)
                     .padding(.bottom, 112)
-                    .transition(.opacity.combined(with: .move(edge: .bottom)))
+                    .motionTransition(.opacity.combined(with: .move(edge: .bottom)))
                 }
 
                 if !keyboardVisible {
@@ -430,7 +430,7 @@ struct HomeView: View {
                         onCapture: { showCaptureSheet = true }
                     )
                     .ignoresSafeArea(edges: .bottom)
-                    .transition(.move(edge: .bottom).combined(with: .opacity))
+                    .motionTransition(.move(edge: .bottom).combined(with: .opacity))
                 }
             }
             .observeKeyboard($keyboardVisible)
@@ -548,7 +548,7 @@ struct HomeView: View {
             // This overlay sits below the sun zone's header row (see the
             // stack's top padding), so the chip never swallows the taps
             // meant for the profile avatar at the same x.
-            .transition(.opacity.combined(with: .move(edge: .top)))
+            .motionTransition(.opacity.combined(with: .move(edge: .top)))
 
         case .upcomingEvent:
             // The next circle event you're in on — one glance away.
@@ -580,7 +580,7 @@ struct HomeView: View {
         case .undo:
             if let message = undoMessage {
                 UndoBanner(text: message)
-                    .transition(.move(edge: .top).combined(with: .opacity))
+                    .motionTransition(.move(edge: .top).combined(with: .opacity))
             }
 
         case .seasonInvitation:
@@ -602,7 +602,7 @@ struct HomeView: View {
                     },
                     onDismiss: { dismissInvitation(invitation) }
                 )
-                .transition(.opacity.combined(with: .move(edge: .top)))
+                .motionTransition(.opacity.combined(with: .move(edge: .top)))
             }
         }
     }
@@ -830,7 +830,7 @@ private struct ActivityGlanceChip: View {
                         .foregroundStyle(Theme.textPrimary.opacity(0.85))
                         .lineLimit(1)
                         .fixedSize()
-                        .transition(.opacity.combined(with: .move(edge: .trailing)))
+                        .motionTransition(.opacity.combined(with: .move(edge: .trailing)))
                 }
             }
             .padding(.horizontal, hasNew ? 13 : 0)
