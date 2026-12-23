@@ -46,6 +46,88 @@ struct ShareOverlayOptions: Equatable {
     var hiddenChipIds: Set<UUID> = []
 }
 
+// MARK: - Card anatomy
+
+/// One piece of the day (or week) card. The overlay draws exactly
+/// these parts, so what a test reads here is what the viewfinder shows
+/// and what leaves the app. Numbers are only ever the percent.
+enum DayCardPart: Equatable {
+    case sun(SunMark)
+    case seasonName(String)
+    case chip(id: UUID, label: String, off: Bool)
+    case percent(String)
+    case attribution(String)
+
+    /// The mark: one day's sun, or seven small suns for the week.
+    enum SunMark: Equatable {
+        case day
+        case week
+    }
+
+    /// The words this part puts on the card, if any.
+    var text: String? {
+        switch self {
+        case .sun: return nil
+        case .seasonName(let t), .percent(let t), .attribution(let t): return t
+        case .chip(_, let label, _): return label
+        }
+    }
+}
+
+extension ShareDayContext {
+    /// The card's parts for these choices. The sun is always there; the
+    /// layers add the season name, the completed tasks and the percent
+    /// (never points); the attribution closes the card whenever the
+    /// overlay mode carries it. While composing every chip stays (the
+    /// ones tapped off are marked); in a render they're left out.
+    func cardParts(options: ShareOverlayOptions, mode: ShareOverlayMode, username: String) -> [DayCardPart] {
+        var parts: [DayCardPart] = []
+        switch sun {
+        case .day: parts.append(.sun(.day))
+        case .week: parts.append(.sun(.week))
+        }
+        if options.showSeasonName { parts.append(.seasonName(seasonName)) }
+        if options.showTasks {
+            for chip in chips {
+                let off = options.hiddenChipIds.contains(chip.id)
+                if mode == .composing || !off {
+                    parts.append(.chip(id: chip.id, label: chip.label, off: off))
+                }
+            }
+        }
+        if options.showNumbers { parts.append(.percent("\(percent)%")) }
+        if mode.showsAttribution { parts.append(.attribution(ShareAttribution.line(username: username))) }
+        return parts
+    }
+}
+
+extension ShareNoteContext {
+    /// The journal capture's card: the date and the season wordmark are
+    /// always there (no layers), then the attribution when it leaves.
+    func cardTexts(mode: ShareOverlayMode, username: String) -> [String] {
+        var texts = [dateText, seasonName]
+        if mode.showsAttribution { texts.append(ShareAttribution.line(username: username)) }
+        return texts
+    }
+}
+
+extension ShareCardComposition {
+    /// Every word the card draws, whichever subject it is, in order.
+    /// One door for "what does this export say".
+    func cardTexts(mode: ShareOverlayMode, username: String) -> [String] {
+        switch self {
+        case .blank:
+            return mode.showsAttribution ? [ShareAttribution.line(username: username)] : []
+        case .day(let context, let options):
+            return context.cardParts(options: options, mode: mode, username: username).compactMap(\.text)
+        case .milestone(let context, let options):
+            return context.cardParts(options: options, mode: mode, username: username).compactMap(\.text)
+        case .note(let context):
+            return context.cardTexts(mode: mode, username: username)
+        }
+    }
+}
+
 // MARK: - Context builders
 
 extension Store {

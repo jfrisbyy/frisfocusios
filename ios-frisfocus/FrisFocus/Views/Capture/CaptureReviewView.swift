@@ -380,6 +380,7 @@ struct CaptionBlockText: View {
 struct CaptureReviewView: View {
     @Environment(Store.self) private var store
     @Environment(WalkthroughManager.self) private var walkthrough
+    @Environment(SocialSyncService.self) private var socialSync
     @Environment(MessageGraphService.self) private var messageGraph
 
     let result: CaptureResult
@@ -2407,6 +2408,10 @@ struct CaptureReviewView: View {
             // A public story post (when `everyone` is on), one circle
             // CLIP per selected circle (so each circle's story + badge
             // light up), and/or one private send per selected friend.
+            // Story + circle clips go through the audience router (so each
+            // circle's story and badge light up); friends are sent a real
+            // proof below, awaited, so the "Sent to…" line is composed
+            // from what actually landed.
             StoryAudienceRouter.route(
                 media: mediaData,
                 type: mediaType,
@@ -2415,7 +2420,7 @@ struct CaptureReviewView: View {
                 audience: StoryAudience(
                     story24h: audience.everyone,
                     circleIds: Array(audience.circleIds),
-                    friendIds: Array(audience.friendIds)
+                    friendIds: []
                 ),
                 originatingCircleId: originatingCircleId,
                 earnedTaskId: earnedTaskId,
@@ -2423,8 +2428,33 @@ struct CaptureReviewView: View {
                 store: store,
                 messages: messageGraph
             )
+            var friendReport = DirectSendReport()
+            if !audience.friendIds.isEmpty, let myId = socialSync.myUserId, let payload = mediaData {
+                friendReport = await DirectSendService.send(
+                    data: payload,
+                    type: mediaType,
+                    durationSeconds: duration,
+                    caption: captionToSend,
+                    friendIds: Array(audience.friendIds),
+                    store: store,
+                    social: socialSync,
+                    messages: messageGraph,
+                    myUserId: myId
+                )
+            } else if !audience.friendIds.isEmpty {
+                friendReport.notDelivered = Array(audience.friendIds)
+            }
             if audience.hasPrivateRecipients {
-                toast = "Proof sent to \(summaryLabel(tokens: privateTokens, empty: "your picks"))"
+                if let line = DirectSendService.toast(
+                    for: friendReport,
+                    names: { store.friend(by: $0)?.displayName ?? "a friend" },
+                    summary: { summaryLabel(tokens: $0, empty: "your picks") }
+                ) {
+                    toast = line
+                } else {
+                    // Circles only: each got a clip of its own above.
+                    toast = "Proof sent to \(summaryLabel(tokens: privateTokens, empty: "your picks"))"
+                }
             }
             // Everything a person makes is archived, not just what they
             // posted publicly. A proof sent only to a friend used to

@@ -45,6 +45,15 @@ struct ShareCameraView: View {
     /// The shared, pre-warmable app camera — same instance the proof
     /// camera uses, so both surfaces get the same gestures and warm-up.
     private var camera: CameraService { .shared }
+
+    /// A camera is there to shoot with: the device's, or (under the UI
+    /// harness's `-FFStubCamera`) a stand-in still source.
+    private var cameraAvailable: Bool {
+        #if DEBUG
+        if HarnessMedia.stubCamera { return true }
+        #endif
+        return camera.hasCamera
+    }
     @State private var options = ShareOverlayOptions()
     /// Milestone disclosure choices — loaded from (and saved back to)
     /// the user's last share so curation sticks.
@@ -520,8 +529,8 @@ struct ShareCameraView: View {
             .animation(.easeOut(duration: 0.2), value: isRecording)
             .contentShape(Circle())
             .gesture(shutterGesture)
-            .disabled(!camera.hasCamera)
-            .opacity(camera.hasCamera ? 1 : 0.4)
+            .disabled(!cameraAvailable)
+            .opacity(cameraAvailable ? 1 : 0.4)
             .accessibilityLabel(isRecording ? "Recording. Release to stop." : "Tap to photograph, hold to record")
         }
     }
@@ -623,6 +632,12 @@ struct ShareCameraView: View {
     }
 
     private func takePhoto() {
+        #if DEBUG
+        if HarnessMedia.stubCamera {
+            result = .photo(HarnessMedia.still(size: CGSize(width: 540, height: 960)))
+            return
+        }
+        #endif
         UIImpactFeedbackGenerator(style: .medium).impactOccurred()
         withAnimation(.easeIn(duration: 0.08)) { flashOpacity = 0.85 }
         Task {

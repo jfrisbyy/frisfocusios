@@ -90,7 +90,7 @@ struct NoteShareOverlayView: View {
                         .frame(width: 10, height: 10)
                         .shadow(color: Color(hex: 0xF0A340).opacity(0.7), radius: 3)
 
-                    Text("@\(username.uppercased()) · FRISFOCUS")
+                    Text(ShareAttribution.line(username: username))
                         .font(.sans(10.5, weight: .semibold))
                         .tracking(2.2)
                         .foregroundStyle(Color(hex: 0xFFF6E6).opacity(0.75))

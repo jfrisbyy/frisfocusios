@@ -101,7 +101,38 @@ enum HarnessScenarios {
 /// Scenarios added by individual features live in extensions of this
 /// type (one file per feature is fine) and are appended here.
 enum HarnessExtraScenarios {
-    static var list: [HarnessScenario] { [] + onboarding + sun + navigation + quickPath + plan + firstRun + routing + focus + agenda + needsYou + notes + milestones + seasonSetup + friends + season + circles + events + goldenHour + moderation + pacts + proofs + library + stories + profile }
+    /// Every feature's scenarios. An array of arrays, flattened: a long `+`
+    /// chain of arrays takes the type-checker too long. Add yours here.
+    static var list: [HarnessScenario] {
+        let groups: [[HarnessScenario]] = [
+            onboarding,
+            sun,
+            navigation,
+            quickPath,
+            plan,
+            firstRun,
+            routing,
+            focus,
+            agenda,
+            needsYou,
+            notes,
+            milestones,
+            seasonSetup,
+            friends,
+            season,
+            circles,
+            events,
+            goldenHour,
+            moderation,
+            pacts,
+            proofs,
+            library,
+            stories,
+            profile,
+            share,
+        ]
+        return groups.flatMap { $0 }
+    }
 }
 
 enum HarnessFixtures {
