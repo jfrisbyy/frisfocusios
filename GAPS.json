@@ -2235,7 +2235,7 @@
       "verify_command": "bash scripts/verify/ios.sh G-148 FrisFocusUITests/ScoringUITests/testManagers",
       "owner": "agent",
       "priority": 148,
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
       "evidence": ".gaps/evidence/G-148.log",
       "requirement": "REQ-329"
@@ -4197,6 +4197,36 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-278.log",
       "requirement": "REQ-248"
+    },
+    {
+      "id": "G-279",
+      "title": "Today's sun widget states",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a stale day, an in-progress day, all done, and demo/uninitialized WHEN the timeline builds THEN entries show 'A new day is waiting', the sun at score ÷ goal with next task, 'All N done', and the placeholder"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-279 FrisFocusTests/WidgetTimelineTests/testStates",
+      "owner": "agent",
+      "priority": 279,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-279.log",
+      "requirement": "REQ-266"
+    },
+    {
+      "id": "G-280",
+      "title": "Widget opens today and refreshes",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN the widget WHEN tapped THEN its URL is frisfocus://today; WHEN content changes THEN the timeline reloads, and otherwise every 30 minutes"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-280 FrisFocusTests/WidgetTimelineTests/testURLAndRefresh",
+      "owner": "agent",
+      "priority": 280,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-280.log",
+      "requirement": "REQ-267"
     }
   ],
   "vision_sources": [
@@ -7943,9 +7973,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-266 FrisFocusTests/WidgetTimelineTests/testStates",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-266.log"
     },
     {
       "id": "REQ-267",
@@ -7957,9 +7987,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-267 FrisFocusTests/WidgetTimelineTests/testURLAndRefresh",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-267.log"
     },
     {
       "id": "REQ-268",
@@ -8827,7 +8857,7 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-329 FrisFocusUITests/ScoringUITests/testManagers",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
       "evidence": ".gaps/evidence/REQ-329.log"
     },
