@@ -775,3 +775,9 @@ Do not stop. Break it into gaps (`python3 .gaps/bin/gaps.py add --requirement RE
 - 2026-12-23T21:10:27+00:00 G-321 passed at cc5749a6bd (Account & settings hub)
 - 2026-12-23T21:12:30+00:00 G-048 REGRESSED on re-verify; flipped to todo
 - 2026-12-23T21:12:45+00:00 REQ-383 passed at cc5749a6bd (Account & settings hub)
+- 2026-12-23T21:14:24+00:00 G-283 passed at 439062ace4 (Pact detail is symmetric)
+- 2026-12-23T21:15:55+00:00 REQ-211 passed at 439062ace4 (Pact detail is symmetric)
+- 2026-12-23T21:16:45+00:00 G-322 passed at 439062ace4 (Share camera layers)
+- 2026-12-23T21:17:30+00:00 REQ-238 passed at 439062ace4 (Share camera layers)
+- 2026-12-23T21:18:09+00:00 G-323 passed at 439062ace4 (External shares are attributed)
+- 2026-12-23T21:18:46+00:00 REQ-239 passed at 439062ace4 (External shares are attributed)

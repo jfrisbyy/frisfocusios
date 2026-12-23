@@ -1,0 +1,21 @@
+# finish-gaps evidence
+gap: REQ-239
+command: bash scripts/verify/ios.sh REQ-239 FrisFocusTests/ShareCardTests/testExternalAttribution
+command_sha256: 4608d5c990efec92896bdbe63dfe6b8f75365c71441db084cb0277fd2e076d05
+commit: 439062ace40878f7996ad1d6c00848fcb50ad341
+tree: 55e3f84dbbfc6dd79e33499b1a31c9500f2f9562
+started: 2026-12-23T21:18:09+00:00
+finished: 2026-12-23T21:18:46+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/REQ-239.xcresult
+
+Testing started
+passed: FrisFocusTests/ShareCardTests/testExternalAttribution
+
+2026-12-23 16:18:42.895 xcodebuild[27085:9989513] [MT] IDETestOperationsObserverDebug: 27.107 elapsed -- Testing started completed.
+2026-12-23 16:18:42.895 xcodebuild[27085:9989513] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-23 16:18:42.895 xcodebuild[27085:9989513] [MT] IDETestOperationsObserverDebug: 27.107 sec, +27.107 sec -- end
+

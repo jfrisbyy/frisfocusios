@@ -2,27 +2,22 @@
 gap: G-283
 command: bash scripts/verify/ios.sh G-283 FrisFocusUITests/PactsUITests/testDetail
 command_sha256: 200a1319a90e0fe12b4e5e32fb54d704fb258742c152e955bf727f85121fc60c
-commit: d2cc7b7eef20f18adfb54c92801406adec11963d
-tree: ea4a6b012bf85544b6dbf813506b7805b272d0fc
-started: 2026-12-23T00:18:01+00:00
-finished: 2026-12-23T00:19:16+00:00
-exit_code: 1
+commit: 439062ace40878f7996ad1d6c00848fcb50ad341
+tree: 55e3f84dbbfc6dd79e33499b1a31c9500f2f9562
+started: 2026-12-23T21:12:48+00:00
+finished: 2026-12-23T21:14:24+00:00
+exit_code: 0
 timed_out: false
 --- output ---
 Writing result bundle at path:
 	/Users/jordanfrisby/frisfocusios/.gaps/evidence/G-283.xcresult
 
 Testing started
-FAILED: FrisFocusUITests/PactsUITests/testDetail -> ['Failed']
+passed: FrisFocusUITests/PactsUITests/testDetail
 
-2026-12-22 19:18:28.094 xcodebuild[87167:8305447] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-22 19:18:28.094 xcodebuild[87167:8305447] [MT] IDELaunchParametersSnapshot: no debugger version
-2026-12-22 19:19:14.690 xcodebuild[87167:8305447] [MT] IDETestOperationsObserverDebug: 70.066 elapsed -- Testing started completed.
-2026-12-22 19:19:14.690 xcodebuild[87167:8305447] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
-2026-12-22 19:19:14.690 xcodebuild[87167:8305447] [MT] IDETestOperationsObserverDebug: 70.066 sec, +70.066 sec -- end
-Failing tests:
-	PactsUITests.testDetail()
-
-** TEST FAILED **
-
+2026-12-23 16:13:33.592 xcodebuild[19232:9941278] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-23 16:13:33.592 xcodebuild[19232:9941278] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-23 16:14:21.489 xcodebuild[19232:9941278] [MT] IDETestOperationsObserverDebug: 87.708 elapsed -- Testing started completed.
+2026-12-23 16:14:21.489 xcodebuild[19232:9941278] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-23 16:14:21.489 xcodebuild[19232:9941278] [MT] IDETestOperationsObserverDebug: 87.708 sec, +87.708 sec -- end
 

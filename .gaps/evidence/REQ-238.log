@@ -1,0 +1,21 @@
+# finish-gaps evidence
+gap: REQ-238
+command: bash scripts/verify/ios.sh REQ-238 FrisFocusTests/ShareCardTests/testLayersNeverPoints
+command_sha256: 4ec3935e194328ef2785334b636e57f76a564ad7b4beea5d9ded39767ba6d567
+commit: 439062ace40878f7996ad1d6c00848fcb50ad341
+tree: 55e3f84dbbfc6dd79e33499b1a31c9500f2f9562
+started: 2026-12-23T21:16:45+00:00
+finished: 2026-12-23T21:17:30+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/REQ-238.xcresult
+
+Testing started
+passed: FrisFocusTests/ShareCardTests/testLayersNeverPoints
+
+2026-12-23 16:17:27.195 xcodebuild[24622:9975357] [MT] IDETestOperationsObserverDebug: 32.297 elapsed -- Testing started completed.
+2026-12-23 16:17:27.195 xcodebuild[24622:9975357] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-23 16:17:27.195 xcodebuild[24622:9975357] [MT] IDETestOperationsObserverDebug: 32.297 sec, +32.297 sec -- end
+
