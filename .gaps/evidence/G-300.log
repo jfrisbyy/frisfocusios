@@ -1,0 +1,23 @@
+# finish-gaps evidence
+gap: G-300
+command: bash scripts/verify/ios.sh G-300 FrisFocusTests/PlanReminderTests/testSchedule FrisFocusTests/PlanReminderTests/testSwitches FrisFocusTests/PlanReminderTests/testNoneInDemoOrDenied
+command_sha256: 7424f494d2275e0dd310fd9690bb28421f5f971f379b719044e6e272c4dda242
+commit: e42dbc1140646855aa79cca2e9993505ff5fd234
+tree: ea4a6b012bf85544b6dbf813506b7805b272d0fc
+started: 2026-12-23T01:03:00+00:00
+finished: 2026-12-23T01:03:34+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/G-300.xcresult
+
+Testing started
+passed: FrisFocusTests/PlanReminderTests/testSchedule
+passed: FrisFocusTests/PlanReminderTests/testSwitches
+passed: FrisFocusTests/PlanReminderTests/testNoneInDemoOrDenied
+
+2026-12-22 20:03:31.153 xcodebuild[14264:8520059] [MT] IDETestOperationsObserverDebug: 23.507 elapsed -- Testing started completed.
+2026-12-22 20:03:31.153 xcodebuild[14264:8520059] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 20:03:31.153 xcodebuild[14264:8520059] [MT] IDETestOperationsObserverDebug: 23.507 sec, +23.507 sec -- end
+

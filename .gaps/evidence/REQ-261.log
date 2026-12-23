@@ -1,0 +1,22 @@
+# finish-gaps evidence
+gap: REQ-261
+command: bash scripts/verify/ios.sh REQ-261 FrisFocusTests/NotificationBudgetTests/testNeverExceeds64 FrisFocusTests/NotificationBudgetTests/testSoonestWin
+command_sha256: 12e0900fe9390111304e9e20811272c25d7f34e4af59f0a5796b6702d9d29eb6
+commit: e42dbc1140646855aa79cca2e9993505ff5fd234
+tree: ea4a6b012bf85544b6dbf813506b7805b272d0fc
+started: 2026-12-23T01:04:37+00:00
+finished: 2026-12-23T01:05:13+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/REQ-261.xcresult
+
+Testing started
+passed: FrisFocusTests/NotificationBudgetTests/testNeverExceeds64
+passed: FrisFocusTests/NotificationBudgetTests/testSoonestWin
+
+2026-12-22 20:05:09.670 xcodebuild[15679:8532812] [MT] IDETestOperationsObserverDebug: 27.240 elapsed -- Testing started completed.
+2026-12-22 20:05:09.670 xcodebuild[15679:8532812] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 20:05:09.670 xcodebuild[15679:8532812] [MT] IDETestOperationsObserverDebug: 27.240 sec, +27.240 sec -- end
+

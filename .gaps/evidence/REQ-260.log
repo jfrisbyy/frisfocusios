@@ -1,0 +1,23 @@
+# finish-gaps evidence
+gap: REQ-260
+command: bash scripts/verify/ios.sh REQ-260 FrisFocusTests/PlanReminderTests/testSchedule FrisFocusTests/PlanReminderTests/testSwitches FrisFocusTests/PlanReminderTests/testNoneInDemoOrDenied
+command_sha256: b4ee99a5cbdfcaf0b4ba86abeb1da299db1cd0d2d0bac758ddc8288a8a9c419b
+commit: e42dbc1140646855aa79cca2e9993505ff5fd234
+tree: ea4a6b012bf85544b6dbf813506b7805b272d0fc
+started: 2026-12-23T01:03:34+00:00
+finished: 2026-12-23T01:04:05+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/REQ-260.xcresult
+
+Testing started
+passed: FrisFocusTests/PlanReminderTests/testSchedule
+passed: FrisFocusTests/PlanReminderTests/testSwitches
+passed: FrisFocusTests/PlanReminderTests/testNoneInDemoOrDenied
+
+2026-12-22 20:04:02.373 xcodebuild[14743:8524401] [MT] IDETestOperationsObserverDebug: 22.558 elapsed -- Testing started completed.
+2026-12-22 20:04:02.373 xcodebuild[14743:8524401] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 20:04:02.373 xcodebuild[14743:8524401] [MT] IDETestOperationsObserverDebug: 22.558 sec, +22.558 sec -- end
+

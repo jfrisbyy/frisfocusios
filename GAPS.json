@@ -4515,6 +4515,66 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-299.log",
       "requirement": "REQ-225"
+    },
+    {
+      "id": "G-300",
+      "title": "Plan reminders",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN real mode and permission WHEN today's plan saves THEN the morning preview, timed windows (≤8), part-of-day nudges and evening check-in (only if open items) are scheduled per their switches; none in demo or without permission"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-300 FrisFocusTests/PlanReminderTests/testSchedule FrisFocusTests/PlanReminderTests/testSwitches FrisFocusTests/PlanReminderTests/testNoneInDemoOrDenied",
+      "owner": "agent",
+      "priority": 300,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-300.log",
+      "requirement": "REQ-260"
+    },
+    {
+      "id": "G-301",
+      "title": "The 64-notification budget holds",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN every local source at its worst case (plan, Golden Hour, milestones, events, groves) WHEN all schedule THEN total pending ≤ 64 and the soonest are kept"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-301 FrisFocusTests/NotificationBudgetTests/testNeverExceeds64 FrisFocusTests/NotificationBudgetTests/testSoonestWin",
+      "owner": "agent",
+      "priority": 301,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-301.log",
+      "requirement": "REQ-261"
+    },
+    {
+      "id": "G-302",
+      "title": "Friend notification switches are honored",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a disabled group in Settings → Notifications WHEN a push of that kind is sent THEN send-push skips it with kind_disabled"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-302 FrisFocusTests/NotificationPrefsTests/testGroupsSaved && bash scripts/verify/deno.sh send-push 'kind_disabled'",
+      "owner": "agent",
+      "priority": 302,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-302.log",
+      "requirement": "REQ-262"
+    },
+    {
+      "id": "G-303",
+      "title": "Notifications denied state",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN permission denied WHEN Settings → Notifications opens THEN 'Notifications are off' links to iOS Settings and the switches dim"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-303 FrisFocusUITests/NotificationsUITests/testDeniedBanner",
+      "owner": "agent",
+      "priority": 303,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-303.log",
+      "requirement": "REQ-265"
     }
   ],
   "vision_sources": [
@@ -8177,9 +8237,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-260 FrisFocusTests/PlanReminderTests/testSchedule FrisFocusTests/PlanReminderTests/testSwitches FrisFocusTests/PlanReminderTests/testNoneInDemoOrDenied",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-260.log"
     },
     {
       "id": "REQ-261",
@@ -8191,9 +8251,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-261 FrisFocusTests/NotificationBudgetTests/testNeverExceeds64 FrisFocusTests/NotificationBudgetTests/testSoonestWin",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-261.log"
     },
     {
       "id": "REQ-262",
@@ -8205,9 +8265,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-262 FrisFocusTests/NotificationPrefsTests/testGroupsSaved && bash scripts/verify/deno.sh send-push 'kind_disabled'",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-262.log"
     },
     {
       "id": "REQ-263",
@@ -8247,9 +8307,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-265 FrisFocusUITests/NotificationsUITests/testDeniedBanner",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-265.log"
     },
     {
       "id": "REQ-266",

@@ -1,0 +1,22 @@
+# finish-gaps evidence
+gap: G-301
+command: bash scripts/verify/ios.sh G-301 FrisFocusTests/NotificationBudgetTests/testNeverExceeds64 FrisFocusTests/NotificationBudgetTests/testSoonestWin
+command_sha256: c4535ee6ba86e94c62e113b02d210bd282cfa5a73fc778397d80ec3620a9c3e6
+commit: e42dbc1140646855aa79cca2e9993505ff5fd234
+tree: ea4a6b012bf85544b6dbf813506b7805b272d0fc
+started: 2026-12-23T01:04:06+00:00
+finished: 2026-12-23T01:04:37+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/G-301.xcresult
+
+Testing started
+passed: FrisFocusTests/NotificationBudgetTests/testNeverExceeds64
+passed: FrisFocusTests/NotificationBudgetTests/testSoonestWin
+
+2026-12-22 20:04:33.910 xcodebuild[15215:8528605] [MT] IDETestOperationsObserverDebug: 22.938 elapsed -- Testing started completed.
+2026-12-22 20:04:33.910 xcodebuild[15215:8528605] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 20:04:33.910 xcodebuild[15215:8528605] [MT] IDETestOperationsObserverDebug: 22.938 sec, +22.938 sec -- end
+

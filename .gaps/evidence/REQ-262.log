@@ -1,0 +1,25 @@
+# finish-gaps evidence
+gap: REQ-262
+command: bash scripts/verify/ios.sh REQ-262 FrisFocusTests/NotificationPrefsTests/testGroupsSaved && bash scripts/verify/deno.sh send-push 'kind_disabled'
+command_sha256: 26b302934e08fa2b637672673b83d9d1b53437fc74e86a900c4481c76a0bceb1
+commit: e42dbc1140646855aa79cca2e9993505ff5fd234
+tree: ea4a6b012bf85544b6dbf813506b7805b272d0fc
+started: 2026-12-23T01:05:46+00:00
+finished: 2026-12-23T01:06:19+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/REQ-262.xcresult
+
+Testing started
+passed: FrisFocusTests/NotificationPrefsTests/testGroupsSaved
+running 1 test from ./backend/functions/send-push/index_test.ts
+send-push kind_disabled: a switched-off group is skipped kind by kind, other groups still go ... ok (6ms)
+
+ok | 1 passed | 0 failed | 13 filtered out (8ms)
+
+2026-12-22 20:06:16.043 xcodebuild[16657:8541389] [MT] IDETestOperationsObserverDebug: 25.397 elapsed -- Testing started completed.
+2026-12-22 20:06:16.043 xcodebuild[16657:8541389] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 20:06:16.043 xcodebuild[16657:8541389] [MT] IDETestOperationsObserverDebug: 25.397 sec, +25.397 sec -- end
+
