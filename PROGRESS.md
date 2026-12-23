@@ -811,3 +811,5 @@ Do not stop. Break it into gaps (`python3 .gaps/bin/gaps.py add --requirement RE
 - 2026-12-23T23:28:58+00:00 REQ-331 passed at f6a6ae195a (Sky follows the time of day)
 - 2026-12-23T23:30:04+00:00 G-336 passed at f6a6ae195a (Week stripe reflects each day's goal attainment)
 - 2026-12-23T23:31:32+00:00 REQ-332 passed at f6a6ae195a (Week stripe reflects each day's goal attainment)
+- 2026-12-23T23:41:59+00:00 G-043 REGRESSED on re-verify; flipped to todo
+- 2026-12-23T23:42:00+00:00 REQ-380 passed at 4f0b445a74 (Edit profile)

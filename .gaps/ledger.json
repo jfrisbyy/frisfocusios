@@ -3339,5 +3339,45 @@
     "requirement": "REQ-270",
     "title": "Cadence points are private by default",
     "verify_command": "bash scripts/verify/ios.sh G-332 FrisFocusTests/CadenceTests/testPrivateByDefault"
+  },
+  "G-333": {
+    "acceptance_criteria": [
+      "GIVEN a launch-run Cadence routine in Today's Plan WHEN play is tapped THEN the app opens Cadence's deep link for that routine"
+    ],
+    "id": "G-333",
+    "owner": "agent",
+    "requirement": "REQ-371",
+    "title": "Routine play button opens Cadence",
+    "verify_command": "bash scripts/verify/ios.sh G-333 FrisFocusTests/CadenceTests/testPlayDeepLink"
+  },
+  "G-334": {
+    "acceptance_criteria": [
+      "GIVEN an open-ended, a date-ending and a milestone-ending season WHEN the day readout is built THEN it reads 'day 12', 'day 12 of 90 · 79 left', and 'day 12 · 2 of 5 milestones'"
+    ],
+    "id": "G-334",
+    "owner": "agent",
+    "requirement": "REQ-330",
+    "title": "Season day readout",
+    "verify_command": "bash scripts/verify/ios.sh G-334 FrisFocusTests/SeasonReadoutTests/testThreeForms"
+  },
+  "G-335": {
+    "acceptance_criteria": [
+      "GIVEN times across dawn, mid-morning, afternoon, dusk and night WHEN the sky palette is computed THEN it interpolates between those palettes, shows stars and moon only at night, and the view refreshes every 60 s"
+    ],
+    "id": "G-335",
+    "owner": "agent",
+    "requirement": "REQ-331",
+    "title": "Sky follows the time of day",
+    "verify_command": "bash scripts/verify/ios.sh G-335 FrisFocusTests/SunSkyTests/testPaletteByTime FrisFocusTests/SunSkyTests/testRefreshInterval"
+  },
+  "G-336": {
+    "acceptance_criteria": [
+      "GIVEN past days at 0%, 50% and 100%+ of goal WHEN the week stripe renders THEN each segment's opacity rises with attainment and future days are neutral"
+    ],
+    "id": "G-336",
+    "owner": "agent",
+    "requirement": "REQ-332",
+    "title": "Week stripe reflects each day's goal attainment",
+    "verify_command": "bash scripts/verify/ios.sh G-336 FrisFocusTests/WeekStripeTests/testOpacityTracksGoal"
   }
 }

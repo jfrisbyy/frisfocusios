@@ -10414,7 +10414,7 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-380 FrisFocusUITests/ProfileUITests/testEditProfile",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
       "evidence": ".gaps/evidence/REQ-380.log"
     },
