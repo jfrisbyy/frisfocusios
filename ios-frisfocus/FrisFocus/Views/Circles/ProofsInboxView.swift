@@ -93,6 +93,10 @@ struct ProofsInboxView: View {
     /// App-wide, so it shares live state with the banners and dots.
     @Environment(FriendGraphService.self) private var friendGraph
     @Environment(WalkthroughManager.self) private var walkthrough
+    @Environment(SocialSyncService.self) private var socialSync
+
+    /// Whose profile is open from a row's photo, if anyone's.
+    @State private var profileTarget: ProfileTarget?
 
     /// The "a proof is private" concept lesson, fired once — the first
     /// time one has actually arrived from somebody.
@@ -177,7 +181,8 @@ struct ProofsInboxView: View {
                                         summary: convo,
                                         isMine: convo.latest.isMine(myId ?? ""),
                                         onTap: { open(convo.friend) },
-                                        onLongPress: { sendProof(convo.friend) }
+                                        onLongPress: { sendProof(convo.friend) },
+                                        onOpenProfile: profileOpener(for: convo.friend)
                                     )
                                 }
                             }
@@ -192,6 +197,7 @@ struct ProofsInboxView: View {
             }
         }
         .task { await load() }
+        .profileDestination($profileTarget, store: store)
         .walkthroughLessonSheet($lesson) { walkthrough.markSeen($0); walkthrough.release($0) }
         // Realtime drops new messages straight into the service, so the
         // first proof can land while this page is already open.
@@ -318,6 +324,15 @@ struct ProofsInboxView: View {
             openFriend = fetched
         } else {
             initialPeerMissing = true
+        }
+    }
+
+    /// The photo's own tap: their profile, when the social mirror knows them.
+    private func profileOpener(for friend: RemoteProfile) -> (() -> Void)? {
+        guard let local = store.friend(by: socialSync.localId(forRemote: friend.id)) else { return nil }
+        return {
+            UIImpactFeedbackGenerator(style: .light).impactOccurred()
+            profileTarget = .friend(local)
         }
     }
 
@@ -512,6 +527,9 @@ private struct ProofConversationRow: View {
     let isMine: Bool
     let onTap: () -> Void
     let onLongPress: () -> Void
+    /// Opens the person's profile from their photo; the rest of the row
+    /// keeps opening the thread. Nil when there is no profile to open.
+    var onOpenProfile: (() -> Void)? = nil
 
     @State private var pressed: Bool = false
 
@@ -528,7 +546,7 @@ private struct ProofConversationRow: View {
 
     var body: some View {
         HStack(spacing: 12) {
-            RemoteAvatarView(profile: friend, size: 52)
+            photo
 
             VStack(alignment: .leading, spacing: 3) {
                 HStack(spacing: 6) {
@@ -553,6 +571,16 @@ private struct ProofConversationRow: View {
 
                 previewLine
             }
+            .accessibilityElement(children: .combine)
+            .accessibilityAddTraits(.isButton)
+            .accessibilityLabel("Conversation with \(friend.displayName)")
+            .accessibilityValue(
+                [previewText, sentReceipt, DirectShareFormat.elapsed(from: latest.createdAt), isUnread ? "Unread" : nil]
+                    .compactMap { $0 }
+                    .joined(separator: ". ")
+            )
+            .accessibilityHint("Double tap to open.")
+            .accessibilityAction(named: "Send a proof") { onLongPress() }
         }
         .padding(10)
         .background(
@@ -573,16 +601,24 @@ private struct ProofConversationRow: View {
             pressing: { isPressing in pressed = isPressing },
             perform: { onLongPress() }
         )
-        .accessibilityElement(children: .combine)
-        .accessibilityAddTraits(.isButton)
-        .accessibilityLabel("Conversation with \(friend.displayName)")
-        .accessibilityValue(
-            [previewText, sentReceipt, DirectShareFormat.elapsed(from: latest.createdAt), isUnread ? "Unread" : nil]
-                .compactMap { $0 }
-                .joined(separator: ". ")
-        )
-        .accessibilityHint("Double tap to open.")
-        .accessibilityAction(named: "Send a proof") { onLongPress() }
+    }
+
+    /// The photo is its own target. Holding it still sends a proof, like
+    /// the rest of the row.
+    @ViewBuilder
+    private var photo: some View {
+        if let onOpenProfile {
+            RemoteAvatarView(profile: friend, size: 52)
+                .contentShape(Circle())
+                .onTapGesture { onOpenProfile() }
+                .onLongPressGesture(minimumDuration: 0.4, maximumDistance: 16) { onLongPress() }
+                .accessibilityElement(children: .ignore)
+                .accessibilityAddTraits(.isButton)
+                .accessibilityLabel("Open \(friend.displayName)'s profile")
+        } else {
+            RemoteAvatarView(profile: friend, size: 52)
+                .accessibilityHidden(true)
+        }
     }
 
     @ViewBuilder
