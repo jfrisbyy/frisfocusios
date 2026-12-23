@@ -906,6 +906,20 @@ final class MessageGraphService {
         }
     }
 
+    /// Send every message that failed while the phone had no network, in
+    /// the order they were written. Called when the app comes back to the
+    /// foreground, so a message written offline goes out on its own
+    /// instead of waiting for a tap. A send that fails again goes back to
+    /// "Not sent · Tap to retry"; nothing is dropped and nothing loops.
+    func retryFailedSends(myUserId: String) async {
+        await restoreFailedSendsIfNeeded(myUserId: myUserId)
+        let waiting = messages
+            .filter { failedMessageIds.contains($0.id) && failedPayloads[$0.id] != nil }
+            .sorted { $0.createdAt < $1.createdAt }
+            .map(\.id)
+        for id in waiting { await retrySend(id, myUserId: myUserId) }
+    }
+
     /// Throw away a failed send the user no longer wants to retry.
     func discardFailed(_ id: UUID) {
         failedPayloads[id] = nil
