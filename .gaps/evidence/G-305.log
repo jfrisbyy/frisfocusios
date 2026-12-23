@@ -1,0 +1,21 @@
+# finish-gaps evidence
+gap: G-305
+command: bash scripts/verify/ios.sh G-305 FrisFocusTests/PushServiceTests/testForegroundPresentation
+command_sha256: f3c6ce00db3ef2fa7b7b8996f355f21ca4a422920046c55b3131103ea9e9871e
+commit: 19c0141747a5a708bc29c609f81d8c427d13b43b
+tree: ea4a6b012bf85544b6dbf813506b7805b272d0fc
+started: 2026-12-23T02:26:34+00:00
+finished: 2026-12-23T02:30:17+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/G-305.xcresult
+
+Testing started
+passed: FrisFocusTests/PushServiceTests/testForegroundPresentation
+
+2026-12-22 21:30:13.859 xcodebuild[20547:8581788] [MT] IDETestOperationsObserverDebug: 169.947 elapsed -- Testing started completed.
+2026-12-22 21:30:13.859 xcodebuild[20547:8581788] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 21:30:13.859 xcodebuild[20547:8581788] [MT] IDETestOperationsObserverDebug: 169.947 sec, +169.947 sec -- end
+

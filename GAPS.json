@@ -4590,6 +4590,21 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-304.log",
       "requirement": "REQ-367"
+    },
+    {
+      "id": "G-305",
+      "title": "Foreground pushes still show",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN the app in the foreground WHEN a push arrives THEN it is presented as a banner and the app badge is cleared"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-305 FrisFocusTests/PushServiceTests/testForegroundPresentation",
+      "owner": "agent",
+      "priority": 305,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-305.log",
+      "requirement": "REQ-368"
     }
   ],
   "vision_sources": [
@@ -9766,9 +9781,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-368 FrisFocusTests/PushServiceTests/testForegroundPresentation",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-368.log"
     },
     {
       "id": "REQ-369",

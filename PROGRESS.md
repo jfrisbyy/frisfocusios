@@ -739,3 +739,5 @@ Do not stop. Break it into gaps (`python3 .gaps/bin/gaps.py add --requirement RE
 - 2026-12-23T01:48:54+00:00 REQ-265 passed at e42dbc1140 (Notifications denied state)
 - 2026-12-23T02:06:48+00:00 G-304 passed at 5d9e2565f4 (Device token is registered and removed)
 - 2026-12-23T02:26:31+00:00 REQ-367 passed at 5d9e2565f4 (Device token is registered and removed)
+- 2026-12-23T02:30:17+00:00 G-305 passed at 19c0141747 (Foreground pushes still show)
+- 2026-12-23T02:33:11+00:00 REQ-368 passed at 19c0141747 (Foreground pushes still show)
