@@ -181,9 +181,12 @@ final class PactsUITests: XCTestCase {
 
         // No winner, anywhere on the page.
         XCTAssertTrue(app.anyElement(containing: "no winner — you both finish").exists)
+        // Whole words only: "losing" must not match inside "closing" ("The
+        // window's closing"), which is calm copy, not a ranking word.
         for word in ["winning", "ahead", "behind", "leading", "losing", "you win", "won"] {
+            let pattern = ".*\\b\(NSRegularExpression.escapedPattern(for: word))\\b.*"
             XCTAssertFalse(app.descendants(matching: .any)
-                .matching(NSPredicate(format: "label CONTAINS[c] %@", word)).firstMatch.exists,
+                .matching(NSPredicate(format: "label MATCHES[c] %@", pattern)).firstMatch.exists,
                            "no ranking word: \(word)")
         }
     }
