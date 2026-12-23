@@ -5070,6 +5070,21 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-336.log",
       "requirement": "REQ-332"
+    },
+    {
+      "id": "G-337",
+      "title": "Personal record works offline",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN no network WHEN tasks are completed, notes written and milestones changed THEN all of it works and syncs when the network returns"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-337 FrisFocusUITests/OfflineUITests/testPersonalRecordOffline",
+      "owner": "agent",
+      "priority": 337,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-337.log",
+      "requirement": "REQ-272"
     }
   ],
   "vision_sources": [
@@ -8900,9 +8915,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-272 FrisFocusUITests/OfflineUITests/testPersonalRecordOffline",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-272.log"
     },
     {
       "id": "REQ-273",

@@ -2,10 +2,10 @@
 gap: G-047
 command: bash scripts/verify/ios.sh G-047 FrisFocusTests/LegalCopyTests/testDeletionCopyMatchesUI
 command_sha256: 1ff81c6e5c9127c96b7ad83527a82811fd6a3805d4e97da6d9828a38bf9ae73f
-commit: cc5749a6bde5be366a8aad0bb92e197ac64c1875
-tree: 55e3f84dbbfc6dd79e33499b1a31c9500f2f9562
-started: 2026-12-23T21:11:39+00:00
-finished: 2026-12-23T21:11:53+00:00
+commit: 55e9e3544de40aec0c7012d4ac0c28372fe8acf3
+tree: cd21aa68a752f2d21c0468b7f17f7be56015010d
+started: 2026-12-23T23:44:49+00:00
+finished: 2026-12-23T23:45:14+00:00
 exit_code: 0
 timed_out: false
 --- output ---
@@ -15,7 +15,7 @@ Writing result bundle at path:
 Testing started
 passed: FrisFocusTests/LegalCopyTests/testDeletionCopyMatchesUI
 
-2026-12-23 16:11:53.551 xcodebuild[17674:9931401] [MT] IDETestOperationsObserverDebug: 5.539 elapsed -- Testing started completed.
-2026-12-23 16:11:53.551 xcodebuild[17674:9931401] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
-2026-12-23 16:11:53.551 xcodebuild[17674:9931401] [MT] IDETestOperationsObserverDebug: 5.539 sec, +5.539 sec -- end
+2026-12-23 18:45:13.765 xcodebuild[26556:10523631] [MT] IDETestOperationsObserverDebug: 9.440 elapsed -- Testing started completed.
+2026-12-23 18:45:13.765 xcodebuild[26556:10523631] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-23 18:45:13.765 xcodebuild[26556:10523631] [MT] IDETestOperationsObserverDebug: 9.440 sec, +9.440 sec -- end
 

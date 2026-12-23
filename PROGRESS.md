@@ -813,3 +813,7 @@ Do not stop. Break it into gaps (`python3 .gaps/bin/gaps.py add --requirement RE
 - 2026-12-23T23:31:32+00:00 REQ-332 passed at f6a6ae195a (Week stripe reflects each day's goal attainment)
 - 2026-12-23T23:41:59+00:00 G-043 REGRESSED on re-verify; flipped to todo
 - 2026-12-23T23:42:00+00:00 REQ-380 passed at 4f0b445a74 (Edit profile)
+- 2026-12-23T23:47:04+00:00 G-048 REGRESSED on re-verify; flipped to todo
+- 2026-12-23T23:47:32+00:00 G-337 passed at 55e9e3544d (Personal record works offline)
+- 2026-12-23T23:47:55+00:00 G-049 REGRESSED on re-verify; flipped to todo
+- 2026-12-23T23:50:01+00:00 REQ-272 passed at 55e9e3544d (Personal record works offline)
