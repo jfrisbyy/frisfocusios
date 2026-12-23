@@ -177,6 +177,16 @@ struct DirectConversationSummary: Identifiable {
     var id: String { friend.id }
 }
 
+/// What became of one proof send.
+enum ProofSendOutcome: Equatable {
+    /// The row is on the server; the recipient has it.
+    case delivered
+    /// It did not go through, and a "Not sent · Tap to retry" pill holds it.
+    case keptForRetry
+    /// Refused before anything was kept (too large).
+    case refused
+}
+
 // MARK: - Failed-send payload
 
 /// Everything needed to retry a send that failed. Kept in memory keyed
@@ -650,6 +660,26 @@ final class MessageGraphService {
         myUserId: String,
         preUploadedPath: String? = nil
     ) async -> Bool {
+        await sendProofOutcome(
+            to: recipientId, data: data, mediaKind: mediaKind, durationSeconds: durationSeconds,
+            caption: caption, myUserId: myUserId, preUploadedPath: preUploadedPath
+        ) != .refused
+    }
+
+    /// Like `sendProof`, but says which of the three things happened:
+    /// the row is on the server, the send failed and sits in the thread
+    /// (and on disk) with "Tap to retry", or it was refused outright.
+    /// Callers that announce a send ("Sent to…") only do so for
+    /// `.delivered`.
+    func sendProofOutcome(
+        to recipientId: String,
+        data: Data,
+        mediaKind: ProofMediaKind,
+        durationSeconds: Double?,
+        caption: String?,
+        myUserId: String,
+        preUploadedPath: String? = nil
+    ) async -> ProofSendOutcome {
         isWorking = true
         defer { isWorking = false }
 
@@ -659,7 +689,7 @@ final class MessageGraphService {
         guard data.count <= VideoTranscoder.maxUploadBytes else {
             isWorking = false
             fail("That clip is too large to send. Try a shorter one.", StorageUploadError.badResponse(status: 413))
-            return false
+            return .refused
         }
 
         // A retry whose first attempt already landed the bytes reuses
@@ -729,7 +759,7 @@ final class MessageGraphService {
                 .value
             confirmOptimistic(tempId: temp.id, with: created)
             PushService.send(to: recipientId, kind: .proof, preview: trimmedCaption, messageId: created.id.uuidString)
-            return true
+            return .delivered
         } catch {
             Log.messageGraph.error("Proof send failed: \(error)")
             uploadProgress = nil
@@ -745,7 +775,7 @@ final class MessageGraphService {
             // to disk, so the send is recoverable there. Reporting a
             // failure here too would put a second retry button on the
             // same proof and invite a duplicate send.
-            return true
+            return .keptForRetry
         }
     }
 

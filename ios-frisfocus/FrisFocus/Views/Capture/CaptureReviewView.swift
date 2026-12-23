@@ -380,6 +380,8 @@ struct CaptionBlockText: View {
 struct CaptureReviewView: View {
     @Environment(Store.self) private var store
     @Environment(WalkthroughManager.self) private var walkthrough
+    @Environment(SocialSyncService.self) private var socialSync
+    @Environment(MessageGraphService.self) private var messageGraph
 
     let result: CaptureResult
     let mode: CaptureMode
@@ -2427,18 +2429,35 @@ struct CaptureReviewView: View {
                     durationSeconds: duration
                 )
             }
-            if !audience.friendIds.isEmpty {
-                store.sendDirect(
-                    imageData: mediaData,
+            // Friends get it as a proof in their inbox, for real; the
+            // "sent" line is composed from what landed, after it has.
+            var friendReport = DirectSendReport()
+            if !audience.friendIds.isEmpty, let myId = socialSync.myUserId, let payload = mediaData {
+                friendReport = await DirectSendService.send(
+                    data: payload,
                     type: mediaType,
+                    durationSeconds: duration,
                     caption: captionToSend,
                     friendIds: Array(audience.friendIds),
-                    circleIds: [],
-                    durationSeconds: duration
+                    store: store,
+                    social: socialSync,
+                    messages: messageGraph,
+                    myUserId: myId
                 )
+            } else if !audience.friendIds.isEmpty {
+                friendReport.notDelivered = Array(audience.friendIds)
             }
             if audience.hasPrivateRecipients {
-                toast = "Proof sent to \(summaryLabel(tokens: privateTokens, empty: "your picks"))"
+                if let line = DirectSendService.toast(
+                    for: friendReport,
+                    names: { store.friend(by: $0)?.displayName ?? "a friend" },
+                    summary: { summaryLabel(tokens: $0, empty: "your picks") }
+                ) {
+                    toast = line
+                } else {
+                    // Circles only: each got a clip of its own above.
+                    toast = "Proof sent to \(summaryLabel(tokens: privateTokens, empty: "your picks"))"
+                }
             }
             // Everything a person makes is archived, not just what they
             // posted publicly. A proof sent only to a friend used to

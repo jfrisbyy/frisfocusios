@@ -48,6 +48,8 @@ struct SharePreviewView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(Store.self) private var store
     @Environment(WalkthroughManager.self) private var walkthrough
+    @Environment(SocialSyncService.self) private var socialSync
+    @Environment(MessageGraphService.self) private var messageGraph
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     let result: CaptureResult
@@ -63,6 +65,24 @@ struct SharePreviewView: View {
     var onSavedToNoteComposer: ((NotePhoto) -> Void)? = nil
     /// Called after a successful post/share so the camera dismisses too.
     let onFinished: () -> Void
+
+    /// "Hide task chips": takes the completed-task chips off the card,
+    /// the live preview and every export, in-app or outside.
+    @State private var hideTaskChips: Bool = false
+
+    /// The card as it will leave: the frozen composition with the
+    /// preview's own choice about task chips applied.
+    private var effectiveComposition: ShareCardComposition {
+        guard hideTaskChips, case .day(let context, var options) = composition else { return composition }
+        options.showTasks = false
+        return .day(context, options)
+    }
+
+    /// Whether the card has task chips to hide at all.
+    private var hasTaskChips: Bool {
+        if case .day(let context, let options) = composition { return options.showTasks && !context.chips.isEmpty }
+        return false
+    }
 
     @State private var isWorking: Bool = false
     @State private var sharePayload: SharePayload?
@@ -219,7 +239,7 @@ struct SharePreviewView: View {
                 // matching the export order — but never intercepts
                 // touches, so blocks below stay draggable.
                 ShareCompositionOverlayView(
-                    composition: composition,
+                    composition: effectiveComposition,
                     mode: .render(attributed: false),
                     username: username,
                     bottomPadding: 26
@@ -451,6 +471,14 @@ struct SharePreviewView: View {
 
             Spacer()
 
+            if hasTaskChips {
+                toolButton(icon: hideTaskChips ? "eye.slash" : "eye", label: hideTaskChips ? "Show task chips" : "Hide task chips") {
+                    UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                    withAnimation(.easeOut(duration: 0.2)) { hideTaskChips.toggle() }
+                }
+                .accessibilityIdentifier("share.hideChips")
+            }
+
             toolButton(icon: "textformat", label: "Add text") {
                 addCaption()
             }
@@ -669,6 +697,7 @@ struct SharePreviewView: View {
         }
         .buttonStyle(.plain)
         .accessibilityLabel("Send to \(audienceTitle). Tap to change.")
+        .accessibilityIdentifier("share.audience")
     }
 
     private var audienceIcon: String {
@@ -1252,20 +1281,38 @@ struct SharePreviewView: View {
                     durationSeconds: duration
                 )
             }
-            if !audience.friendIds.isEmpty {
-                store.sendDirect(
-                    imageData: mediaData,
+            // Friends get it as a proof in their inbox, for real. The
+            // "Sent to…" line is composed from what landed, after it has.
+            var friendReport = DirectSendReport()
+            if !audience.friendIds.isEmpty, let myId = socialSync.myUserId {
+                friendReport = await DirectSendService.send(
+                    data: mediaData,
                     type: mediaType,
+                    durationSeconds: duration,
                     caption: nil,
                     friendIds: Array(audience.friendIds),
-                    circleIds: [],
-                    durationSeconds: duration
+                    store: store,
+                    social: socialSync,
+                    messages: messageGraph,
+                    myUserId: myId
                 )
+            } else if !audience.friendIds.isEmpty {
+                friendReport.notDelivered = Array(audience.friendIds)
             }
+            let circleNames = selectedCircles.map { $0.name }
             if audience.hasPrivateRecipients {
-                toast = audience.everyone
-                    ? "Posted + sent to \(summaryLabel(tokens: privateTokens, empty: "your picks"))"
-                    : "Sent to \(summaryLabel(tokens: privateTokens, empty: "your picks"))"
+                let friendLine = DirectSendService.toast(
+                    for: friendReport,
+                    names: { store.friend(by: $0)?.displayName ?? "a friend" },
+                    summary: { summaryLabel(tokens: $0, empty: "your picks") }
+                )
+                if let friendLine {
+                    toast = audience.everyone ? "Posted \u{00B7} \(friendLine.prefix(1).lowercased() + friendLine.dropFirst())" : friendLine
+                } else {
+                    toast = audience.everyone
+                        ? "Posted + sent to \(summaryLabel(tokens: circleNames, empty: "your picks"))"
+                        : "Sent to \(summaryLabel(tokens: circleNames, empty: "your picks"))"
+                }
             }
             if audience.everyone || !audience.circleIds.isEmpty {
                 libraryItemId = store.recordProofToLibrary(
@@ -1306,7 +1353,7 @@ struct SharePreviewView: View {
         case .photo(let image):
             let composed = ShareCardRenderer.compositePhoto(
                 image,
-                composition: composition,
+                composition: effectiveComposition,
                 username: username,
                 attributed: ShareDestination.inApp.carriesAttribution,
                 zoom: mediaZoom.scale,
@@ -1320,7 +1367,7 @@ struct SharePreviewView: View {
         case .video(let url, _, let dur):
             let composedURL = await ShareCardRenderer.compositeVideo(
                 at: url,
-                composition: composition,
+                composition: effectiveComposition,
                 username: username,
                 attributed: ShareDestination.inApp.carriesAttribution,
                 animated: !reduceMotion,
@@ -1521,7 +1568,7 @@ struct SharePreviewView: View {
             case .photo(let image):
                 let composed = ShareCardRenderer.compositePhoto(
                     image,
-                    composition: composition,
+                    composition: effectiveComposition,
                     username: username,
                     attributed: ShareDestination.outside.carriesAttribution,
                     zoom: mediaZoom.scale,
@@ -1538,7 +1585,7 @@ struct SharePreviewView: View {
             case .video(let url, _, _):
                 let composedURL = await ShareCardRenderer.compositeVideo(
                     at: url,
-                    composition: composition,
+                    composition: effectiveComposition,
                     username: username,
                     attributed: ShareDestination.outside.carriesAttribution,
                     animated: !reduceMotion,
@@ -1621,7 +1668,7 @@ struct SharePreviewView: View {
             case .photo(let image):
                 let composed = ShareCardRenderer.compositePhoto(
                     image,
-                    composition: composition,
+                    composition: effectiveComposition,
                     username: username,
                     attributed: ShareDestination.outside.carriesAttribution,
                     zoom: mediaZoom.scale,
@@ -1637,7 +1684,7 @@ struct SharePreviewView: View {
             case .video(let url, _, _):
                 let composedURL = await ShareCardRenderer.compositeVideo(
                     at: url,
-                    composition: composition,
+                    composition: effectiveComposition,
                     username: username,
                     attributed: ShareDestination.outside.carriesAttribution,
                     animated: !reduceMotion,
