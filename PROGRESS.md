@@ -703,3 +703,7 @@ Do not stop. Break it into gaps (`python3 .gaps/bin/gaps.py add --requirement RE
 - 2026-12-23T00:24:35+00:00 REQ-213 passed at 8e19c32fff (Pacts list is reachable in the app)
 - 2026-12-23T00:26:03+00:00 G-286 passed at 8e19c32fff (Pact accept push and Start together entry)
 - 2026-12-23T00:27:34+00:00 REQ-362 passed at 8e19c32fff (Pact accept push and Start together entry)
+- 2026-12-23T00:28:48+00:00 G-287 passed at 2f256ce6cc (Circle hero)
+- 2026-12-23T00:30:00+00:00 REQ-186 passed at 2f256ce6cc (Circle hero)
+- 2026-12-23T00:31:46+00:00 G-288 passed at 2f256ce6cc (Send a proof 1:1)
+- 2026-12-23T00:33:30+00:00 REQ-214 passed at 2f256ce6cc (Send a proof 1:1)

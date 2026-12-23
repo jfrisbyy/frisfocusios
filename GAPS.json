@@ -4318,6 +4318,36 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-286.log",
       "requirement": "REQ-362"
+    },
+    {
+      "id": "G-287",
+      "title": "Circle hero",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a circle WHEN its hero shows THEN the type-tinted sky, shared header photo (owner/admin can change), member stack with +N, Our story and new-clip badge appear; Add to story tags the latest finished task"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-287 FrisFocusUITests/CircleDetailUITests/testHero",
+      "owner": "agent",
+      "priority": 287,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-287.log",
+      "requirement": "REQ-186"
+    },
+    {
+      "id": "G-288",
+      "title": "Send a proof 1:1",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a friend's thread WHEN a photo proof is sent THEN upload progress shows and the friend receives it in direct_messages"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-288 FrisFocusUITests/ProofsUITests/testSendProof FrisFocusTests/MessageGraphTests/testSendProofWritesMessage",
+      "owner": "agent",
+      "priority": 288,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-288.log",
+      "requirement": "REQ-214"
     }
   ],
   "vision_sources": [
@@ -6939,9 +6969,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-186 FrisFocusUITests/CircleDetailUITests/testHero",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-186.log"
     },
     {
       "id": "REQ-187",
@@ -7334,9 +7364,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-214 FrisFocusUITests/ProofsUITests/testSendProof FrisFocusTests/MessageGraphTests/testSendProofWritesMessage",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-214.log"
     },
     {
       "id": "REQ-215",
