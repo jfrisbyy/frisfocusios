@@ -107,8 +107,13 @@ struct HomeView: View {
         @Bindable var notifications = notifications
 
         NavigationStack {
-            TimelineView(.periodic(from: .now, by: 60)) { context in
-                let sky = SunSky.make(now: context.date, coordinate: locationService.coordinate)
+            TimelineView(.periodic(from: .now, by: SunSky.refreshInterval)) { context in
+                #if DEBUG
+                let skyNow = HarnessClock.now ?? context.date
+                #else
+                let skyNow = context.date
+                #endif
+                let sky = SunSky.make(now: skyNow, coordinate: locationService.coordinate)
                 home
                     .environment(\.sunSky, sky)
                     .onChange(of: context.date) { _, _ in

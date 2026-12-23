@@ -341,12 +341,7 @@ struct SeasonInlineDetailView: View {
     /// Same translation the sky's week peek uses — today reads at a
     /// fixed 0.9, past days scale from a 0.15 floor by goal progress.
     private var weekChipOpacities: [Double] {
-        let goal = max(1, store.currentSeason.dailyGoal)
-        return store.weekStripeData.enumerated().map { index, score in
-            if index == 6 { return 0.9 }
-            let progress = Double(score) / Double(goal)
-            return 0.15 + min(progress, 1.0) * 0.75
-        }
+        store.weekStripeOpacities
     }
 
     // MARK: - Title strip

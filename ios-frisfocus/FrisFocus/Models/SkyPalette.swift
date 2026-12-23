@@ -101,6 +101,26 @@ extension SkyPalette {
         foregroundBand: Color(hex: 0x8FA53C)
     )
 
+    /// After dusk and before dawn. Deep indigo, a dim ember sun, nothing
+    /// bright enough to wake you.
+    static let night = SkyPalette(
+        skyStops: [
+            Color(hex: 0x0B1020),
+            Color(hex: 0x141B33),
+            Color(hex: 0x1D2540),
+            Color(hex: 0x262B47)
+        ],
+        sunCore: Color(hex: 0xE8C9A0),
+        sunWarm: Color(hex: 0xC99A6A),
+        sunOuter: Color(hex: 0x8A5A44),
+        halo: Color(hex: 0xC99A6A),
+        mountainShadow: Color(hex: 0x080C18),
+        ridgeFar: Color(hex: 0x12182B),
+        ridgeMid: Color(hex: 0x182236),
+        ridgeNear: Color(hex: 0x1E2C3A),
+        foregroundBand: Color(hex: 0x2C3C3E)
+    )
+
     /// ~7:45 PM. Purple-rose-amber sky, ember sun, rust-tinted ground.
     static let dusk = SkyPalette(
         skyStops: [
