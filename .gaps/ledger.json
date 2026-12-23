@@ -3209,5 +3209,25 @@
     "requirement": "REQ-381",
     "title": "Profile images upload and replace",
     "verify_command": "bash scripts/verify/ios.sh G-319 FrisFocusTests/ProfileStoreTests/testImageUploadReplaces"
+  },
+  "G-320": {
+    "acceptance_criteria": [
+      "GIVEN Header Studio WHEN the person swipes through their photo and crafted skies with the strong/quiet day toggle and taps 'Use this header' THEN the header saves and previews live first"
+    ],
+    "id": "G-320",
+    "owner": "agent",
+    "requirement": "REQ-382",
+    "title": "Header Studio",
+    "verify_command": "bash scripts/verify/ios.sh G-320 FrisFocusUITests/ProfileUITests/testHeaderStudio"
+  },
+  "G-321": {
+    "acceptance_criteria": [
+      "GIVEN Account & settings WHEN opened THEN Edit profile, Friends, Circles, Cadence (when eligible), Proofs, Language, Notifications, Why FrisFocus, Blocked and muted, Privacy Policy, Terms, Sign out and Delete account are present and each opens its screen"
+    ],
+    "id": "G-321",
+    "owner": "agent",
+    "requirement": "REQ-383",
+    "title": "Account & settings hub",
+    "verify_command": "bash scripts/verify/ios.sh G-321 FrisFocusUITests/SettingsUITests/testHubRows"
   }
 }

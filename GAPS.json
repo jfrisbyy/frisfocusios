@@ -4830,6 +4830,21 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-320.log",
       "requirement": "REQ-382"
+    },
+    {
+      "id": "G-321",
+      "title": "Account & settings hub",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN Account & settings WHEN opened THEN Edit profile, Friends, Circles, Cadence (when eligible), Proofs, Language, Notifications, Why FrisFocus, Blocked and muted, Privacy Policy, Terms, Sign out and Delete account are present and each opens its screen"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-321 FrisFocusUITests/SettingsUITests/testHubRows",
+      "owner": "agent",
+      "priority": 321,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-321.log",
+      "requirement": "REQ-383"
     }
   ],
   "vision_sources": [
@@ -10216,9 +10231,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-383 FrisFocusUITests/SettingsUITests/testHubRows",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-383.log"
     },
     {
       "id": "REQ-384",

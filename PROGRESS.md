@@ -772,3 +772,6 @@ Do not stop. Break it into gaps (`python3 .gaps/bin/gaps.py add --requirement RE
 - 2026-12-23T20:46:27+00:00 REQ-381 passed at b299378dde (Profile images upload and replace)
 - 2026-12-23T20:53:44+00:00 G-320 passed at 9588649feb (Header Studio)
 - 2026-12-23T20:55:46+00:00 REQ-382 passed at 9588649feb (Header Studio)
+- 2026-12-23T21:10:27+00:00 G-321 passed at cc5749a6bd (Account & settings hub)
+- 2026-12-23T21:12:30+00:00 G-048 REGRESSED on re-verify; flipped to todo
+- 2026-12-23T21:12:45+00:00 REQ-383 passed at cc5749a6bd (Account & settings hub)
