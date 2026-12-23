@@ -768,3 +768,5 @@ Do not stop. Break it into gaps (`python3 .gaps/bin/gaps.py add --requirement RE
 - 2026-12-23T20:28:02+00:00 G-048 REGRESSED on re-verify; flipped to todo
 - 2026-12-23T20:29:33+00:00 REQ-379 passed at 5b629c2fd2 (Status line)
 - 2026-12-23T20:35:50+00:00 G-048 REGRESSED on re-verify; flipped to todo
+- 2026-12-23T20:45:18+00:00 G-319 passed at b299378dde (Profile images upload and replace)
+- 2026-12-23T20:46:27+00:00 REQ-381 passed at b299378dde (Profile images upload and replace)

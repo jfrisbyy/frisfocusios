@@ -1,0 +1,21 @@
+# finish-gaps evidence
+gap: REQ-381
+command: bash scripts/verify/ios.sh REQ-381 FrisFocusTests/ProfileStoreTests/testImageUploadReplaces
+command_sha256: 91736275256a7181dfcf972e2fcd0f97569f5bc07df7ac23ad3aa32b74e198f1
+commit: b299378dde021298ec4389975e3901a0755dea5a
+tree: 102f70202fdc6ca0b6a34816d9820afc098d8ae0
+started: 2026-12-23T20:45:18+00:00
+finished: 2026-12-23T20:46:27+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/REQ-381.xcresult
+
+Testing started
+passed: FrisFocusTests/ProfileStoreTests/testImageUploadReplaces
+
+2026-12-23 15:46:23.774 xcodebuild[89440:9772308] [MT] IDETestOperationsObserverDebug: 47.905 elapsed -- Testing started completed.
+2026-12-23 15:46:23.774 xcodebuild[89440:9772308] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-23 15:46:23.774 xcodebuild[89440:9772308] [MT] IDETestOperationsObserverDebug: 47.905 sec, +47.905 sec -- end
+

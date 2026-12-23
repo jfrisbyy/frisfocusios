@@ -1,0 +1,21 @@
+# finish-gaps evidence
+gap: G-319
+command: bash scripts/verify/ios.sh G-319 FrisFocusTests/ProfileStoreTests/testImageUploadReplaces
+command_sha256: 3a6666bc675543aca3eba925ef43cedf5866bfbe0ce7f620e54d0ace91bd6e3e
+commit: b299378dde021298ec4389975e3901a0755dea5a
+tree: 102f70202fdc6ca0b6a34816d9820afc098d8ae0
+started: 2026-12-23T20:43:48+00:00
+finished: 2026-12-23T20:45:18+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/G-319.xcresult
+
+Testing started
+passed: FrisFocusTests/ProfileStoreTests/testImageUploadReplaces
+
+2026-12-23 15:45:14.183 xcodebuild[87552:9760670] [MT] IDETestOperationsObserverDebug: 54.022 elapsed -- Testing started completed.
+2026-12-23 15:45:14.183 xcodebuild[87552:9760670] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-23 15:45:14.183 xcodebuild[87552:9760670] [MT] IDETestOperationsObserverDebug: 54.022 sec, +54.022 sec -- end
+
