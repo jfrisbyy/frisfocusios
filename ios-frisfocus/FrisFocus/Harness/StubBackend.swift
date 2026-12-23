@@ -131,7 +131,18 @@ final class StubBackend: @unchecked Sendable {
     /// Make every request touching `name` (a table, rpc or function) fail with a 500.
     func fail(_ name: String) { lock.withLock { _ = failing.insert(name) } }
     func unfail(_ name: String) { lock.withLock { _ = failing.remove(name) } }
-    func setOffline(_ value: Bool) { lock.withLock { offline = value } }
+    /// Posted (with `["offline": Bool]`) whenever the offline switch moves,
+    /// so the connectivity indicator follows the stub like it would a radio.
+    static let offlineDidChange = Notification.Name("StubBackend.offlineDidChange")
+    func setOffline(_ value: Bool) {
+        let changed = lock.withLock { () -> Bool in
+            defer { offline = value }
+            return offline != value
+        }
+        if changed {
+            NotificationCenter.default.post(name: Self.offlineDidChange, object: nil, userInfo: ["offline": value])
+        }
+    }
     /// Hold replies for `name` (table, rpc or function; "*" for all) so
     /// in-between states like "Checking…" are observable. Storage
     /// uploads into a bucket are named `"storage:<bucket>"`.

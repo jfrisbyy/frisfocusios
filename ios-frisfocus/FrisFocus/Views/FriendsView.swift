@@ -58,6 +58,7 @@ struct FriendsView: View {
             Theme.warmWheat.ignoresSafeArea()
             content
         }
+        .offlineNote()
         .navigationTitle("Friends")
         .navigationBarTitleDisplayMode(.inline)
         .toolbarBackground(Theme.warmWheat, for: .navigationBar)

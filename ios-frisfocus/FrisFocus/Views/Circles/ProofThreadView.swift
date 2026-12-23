@@ -91,6 +91,7 @@ struct ProofThreadView: View {
                 composer
             }
         }
+        .offlineNote()
         .fullScreenCover(isPresented: $showCapture) {
             CaptureView(
                 mode: .generalPost,

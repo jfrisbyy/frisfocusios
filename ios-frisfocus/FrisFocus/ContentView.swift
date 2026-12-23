@@ -55,6 +55,15 @@ struct ContentView: View {
     /// quick path needs no network at all, must not wait on it.
     @State private var restoreWaitElapsed: Bool = false
 
+    /// The scene-phase work for every sync service (see `LifecycleSync`).
+    private var lifecycleSync: LifecycleSync {
+        LifecycleSync(
+            store: store, userId: auth.user?.id, seasonSync: seasonSync, notesSync: notesSync,
+            proofLibrarySync: proofLibrarySync, socialSync: socialSync, messageGraph: messageGraph,
+            friendGraph: friendGraph, goldenHour: goldenHour, cadence: cadence
+        )
+    }
+
     /// True when a signed-in account has finished (or exhausted) its
     /// cloud restore and still has no season — the fork is the landing,
     /// forever, for this state.
@@ -110,6 +119,7 @@ struct ContentView: View {
         return HomeView(showProfileSheet: $showProfileSheet)
             #if DEBUG
             .harnessProbe()
+            .harnessOfflineProbe()
             #endif
             // Quiet top-of-home layers: cloud-restore state, the demo
             // marker, and the soft notification prime card.
@@ -403,6 +413,11 @@ struct ContentView: View {
                     if closingPact == nil { closingPact = store.pactAwaitingClosing }
                 }
             }
+            // The network came back: whatever waited for it goes out now,
+            // without waiting for the next time the app is opened.
+            .onChange(of: ConnectivityMonitor.shared.isOffline) { wasOffline, isOffline in
+                if wasOffline && !isOffline { Task { await lifecycleSync.foreground() } }
+            }
             .onChange(of: scenePhase) { _, newPhase in
                 if newPhase == .active {
                     store.runDayRollover()
@@ -419,49 +434,20 @@ struct ContentView: View {
                     // user may have granted access in Settings or signed
                     // into iCloud while away; the UI updates immediately.
                     FocusBlockingService.shared.refreshAuthStatus()
-                    // The user is looking at the app — the icon badge
-                    // shouldn't keep nagging about things they can now see.
-                    NotificationManager.clearBadge()
                     // The prime card's eligibility may have changed in
                     // Settings while away.
                     Task { await notifications.refreshPrimeEligibility() }
-                    if let myId = auth.user?.id {
-                        Task { await cadence.sync(into: store, myUserId: myId) }
-                        // Catch up on anything that arrived while the
-                        // socket was suspended in the background.
-                        Task { await messageGraph.load(myUserId: myId) }
-                        Task { await proofLibrarySync.refresh() }
-                        Task { await friendGraph.load(myUserId: myId) }
-                        // Re-resolve today's Golden Hour moment (a turns-mode
-                        // pick may have landed) and refresh the alerts.
-                        Task { await goldenHour.load(myUserId: myId) }
-                        // Catch up the social mirror.
-                        Task { await socialSync.refreshAll() }
-                        // Catch up the journal: pull remote edits and
-                        // flush anything queued while offline.
-                        Task {
-                            await notesSync.pullRemote()
-                            await notesSync.flushNow()
-                        }
-                        // Catch up the season the same way.
-                        Task {
-                            await seasonSync.pullRemote()
-                            await seasonSync.flushNow()
-                        }
-                    }
+                    // Every sync service pulls and flushes, what failed to
+                    // send offline goes out, and the icon badge clears.
+                    Task { await lifecycleSync.foreground() }
                 } else if newPhase == .background || newPhase == .inactive {
-                    // Safety net: flush any debounced, not-yet-written
-                    // saves before iOS can suspend or kill the process.
+                    // Flush debounced saves before iOS can suspend or kill the
+                    // process, and push every pending queue now, so a season
+                    // created right before closing the app reaches the cloud
+                    // without waiting for the next foreground. Queues persist
+                    // locally, so this is best-effort.
                     store.flushPendingSaves()
-                    // Push the just-written season/journal slices to the
-                    // account now too, so a season created right before
-                    // closing the app reaches the cloud immediately rather
-                    // than waiting for the next foreground. Queued slices
-                    // still persist locally, so this is best-effort.
-                    if auth.user?.id != nil {
-                        Task { await seasonSync.flushNow() }
-                        Task { await notesSync.flushNow() }
-                    }
+                    Task { await lifecycleSync.background() }
                 }
             }
     }
@@ -736,7 +722,7 @@ private struct UnreadableDataBanner: View {
             Image(systemName: "exclamationmark.triangle")
                 .font(.system(size: 12, weight: .semibold))
                 .foregroundStyle(Theme.sunOuter)
-            Text("Some of your history didn't load. It's still saved — don't re-enter it yet.")
+            Text(Store.unreadableDataMessage)
                 .font(.sans(12.5, weight: .semibold))
                 .foregroundStyle(Theme.textPrimary.opacity(0.8))
                 .fixedSize(horizontal: false, vertical: true)
