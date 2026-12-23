@@ -195,7 +195,7 @@ struct HeaderStudioView: View {
 
             // Photo option affordances under the preview.
             if coverId == nil {
-                PhotosPicker(selection: $photoItem, matching: .images, photoLibrary: .shared()) {
+                StubbablePhotosPicker(selection: $photoItem, onStub: { cropTarget = StudioCropTarget(image: $0) }) {
                     HStack(spacing: 7) {
                         Image(systemName: "photo.on.rectangle")
                             .font(.sans(13, weight: .semibold))
@@ -212,6 +212,7 @@ struct HeaderStudioView: View {
                     )
                 }
                 .buttonStyle(.plain)
+                .accessibilityIdentifier("studio.photo")
                 .padding(.top, 14)
             } else {
                 Color.clear.frame(height: 14 + 40)
