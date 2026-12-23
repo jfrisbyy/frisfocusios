@@ -1475,9 +1475,19 @@ extension Store {
     /// lifetime number on the identity card. Computed from the full
     /// log, so it survives season changes.
     var lifetimeDaysShownUp: Int {
+        Store.distinctDays(logEntries)
+    }
+
+    /// The same count as friends receive it on the season card: a day
+    /// only Cadence filled stays private unless the person opted in.
+    var socialLifetimeDaysShownUp: Int {
+        Store.distinctDays(socialVisibleEntries)
+    }
+
+    private static func distinctDays(_ entries: [LogEntry]) -> Int {
         let cal = Calendar.current
         var days = Set<Date>()
-        for entry in logEntries where entry.pointsEarned > 0 {
+        for entry in entries where entry.pointsEarned > 0 {
             days.insert(cal.startOfDay(for: entry.date))
         }
         return days.count
@@ -1498,7 +1508,7 @@ extension Store {
             milestonesDone: currentSeason.milestones.filter { $0.status == .cleared }.count,
             milestonesTotal: currentSeason.milestones.count,
             pastSeasons: pastSeasons,
-            lifetimeDays: lifetimeDaysShownUp,
+            lifetimeDays: socialLifetimeDaysShownUp,
             moodLine: currentSeason.moodLine,
             milestones: ordered.map { milestone in
                 SeasonCardMilestone(
@@ -3651,6 +3661,14 @@ extension Store {
             results.append(dayScore)
         }
         return results
+    }
+}
+
+extension Store {
+    /// The week stripe's segment opacities: seven days ending on today,
+    /// each past day by how near it came to the daily goal.
+    var weekStripeOpacities: [Double] {
+        WeekStripe.opacities(scores: weekStripeData, goal: currentSeason.dailyGoal, todayIndex: 6)
     }
 }
 
