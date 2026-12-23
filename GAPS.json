@@ -4348,6 +4348,52 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-288.log",
       "requirement": "REQ-214"
+    },
+    {
+      "id": "G-289",
+      "title": "Failed sends persist",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN an upload failure WHEN it fails THEN the message shows 'Not sent · Tap to retry' with Delete, survives relaunch, and retry sends it"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-289 FrisFocusTests/MessageGraphTests/testFailedSendPersistsAndRetries",
+      "owner": "agent",
+      "priority": 289,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-289.log",
+      "requirement": "REQ-215"
+    },
+    {
+      "id": "G-290",
+      "title": "Unsend",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a sent message WHEN unsent THEN it disappears for both people",
+        "GIVEN a sent message WHEN its sender deletes it THEN it is gone for both; the recipient cannot delete the sender's message"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-290 FrisFocusTests/MessageGraphTests/testUnsend && bash scripts/verify/sql.sh backend/tests/sql/direct_messages_unsend.sql",
+      "owner": "agent",
+      "priority": 290,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-290.log",
+      "requirement": "REQ-216"
+    },
+    {
+      "id": "G-291",
+      "title": "Proofs inbox",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN conversations WHEN the inbox opens THEN one row per person shows preview, time, unread dot and Opened/Seen receipt; tap opens the thread, hold opens the camera, compose starts a new one"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-291 FrisFocusUITests/ProofsUITests/testInbox",
+      "owner": "agent",
+      "priority": 291,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-291.log",
+      "requirement": "REQ-217"
     }
   ],
   "vision_sources": [
@@ -7378,9 +7424,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-215 FrisFocusTests/MessageGraphTests/testFailedSendPersistsAndRetries",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-215.log"
     },
     {
       "id": "REQ-216",
@@ -7393,9 +7439,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-216 FrisFocusTests/MessageGraphTests/testUnsend && bash scripts/verify/sql.sh backend/tests/sql/direct_messages_unsend.sql",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-216.log"
     },
     {
       "id": "REQ-217",
@@ -7407,9 +7453,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-217 FrisFocusUITests/ProofsUITests/testInbox",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-217.log"
     },
     {
       "id": "REQ-218",

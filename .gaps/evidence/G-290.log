@@ -1,0 +1,39 @@
+# finish-gaps evidence
+gap: G-290
+command: bash scripts/verify/ios.sh G-290 FrisFocusTests/MessageGraphTests/testUnsend && bash scripts/verify/sql.sh backend/tests/sql/direct_messages_unsend.sql
+command_sha256: ab88e1f1aeb773b33f0151fd9715003d033b980851f39d07f8b16203719a4fb1
+commit: d6f4c1fa15f77ed55bb4694fd2079eb7ddaf4bac
+tree: ea4a6b012bf85544b6dbf813506b7805b272d0fc
+started: 2026-12-23T00:35:32+00:00
+finished: 2026-12-23T00:36:42+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/G-290.xcresult
+
+Testing started
+passed: FrisFocusTests/MessageGraphTests/testUnsend
+== backend/tests/sql/direct_messages_unsend.sql
+all SQL checks passed
+
+2026-12-22 19:36:34.787 xcodebuild[97724:8394365] [MT] IDETestOperationsObserverDebug: 51.739 elapsed -- Testing started completed.
+2026-12-22 19:36:34.787 xcodebuild[97724:8394365] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 19:36:34.787 xcodebuild[97724:8394365] [MT] IDETestOperationsObserverDebug: 51.739 sec, +51.739 sec -- end
+psql:backend/migrations/20260609214038_diagnose-cadence-routines-readonly.sql:26: WARNING:  CADENCE_DIAG counts routines=0 events=0 entitlements=0 profiles=0
+psql:backend/migrations/20260609221210_diag-esengo-readside-2.sql:20: WARNING:  ESENGODIAG db=postgres routines=0 events=0 unconsumed=0 entitlements=0 profiles=0
+psql:backend/migrations/20260609222053_esengo-readside-diagnostic.sql:22: WARNING:  ESENGO_DIAG counts routines=0 events=0 entitlements=0 profiles=0
+psql:backend/migrations/20260610033018_esengo-readside-diagnostic.sql:33: WARNING:  ESENGO_DIAG profiles_total=0
+psql:backend/migrations/20260610033018_esengo-readside-diagnostic.sql:33: WARNING:  ESENGO_DIAG routines_total=0
+psql:backend/migrations/20260610033018_esengo-readside-diagnostic.sql:33: WARNING:  ESENGO_DIAG events_total=0
+psql:backend/migrations/20260610033018_esengo-readside-diagnostic.sql:33: WARNING:  ESENGO_DIAG entitlements_total=0
+psql:backend/migrations/20260610033018_esengo-readside-diagnostic.sql:33: WARNING:  ESENGO_DIAG user_id_fn=[CREATE OR REPLACE FUNCTION public.user_id()
+ RETURNS text
+ LANGUAGE sql
+ STABLE
+ SET search_path TO 'public', 'pg_catalog'
+AS $function$
+  select nullif(current_setting('request.jwt.claims', true)::json->>'sub', '')::text;
+$function$
+]
+

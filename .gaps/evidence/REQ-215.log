@@ -1,0 +1,21 @@
+# finish-gaps evidence
+gap: REQ-215
+command: bash scripts/verify/ios.sh REQ-215 FrisFocusTests/MessageGraphTests/testFailedSendPersistsAndRetries
+command_sha256: 7b2c31a4627f8362785ccb6bf1d153e7e9e7cc116eb5692b302812bd4dbec1ff
+commit: d6f4c1fa15f77ed55bb4694fd2079eb7ddaf4bac
+tree: ea4a6b012bf85544b6dbf813506b7805b272d0fc
+started: 2026-12-23T00:34:27+00:00
+finished: 2026-12-23T00:35:32+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/REQ-215.xcresult
+
+Testing started
+passed: FrisFocusTests/MessageGraphTests/testFailedSendPersistsAndRetries
+
+2026-12-22 19:35:28.848 xcodebuild[97096:8389410] [MT] IDETestOperationsObserverDebug: 51.917 elapsed -- Testing started completed.
+2026-12-22 19:35:28.848 xcodebuild[97096:8389410] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 19:35:28.848 xcodebuild[97096:8389410] [MT] IDETestOperationsObserverDebug: 51.917 sec, +51.917 sec -- end
+
