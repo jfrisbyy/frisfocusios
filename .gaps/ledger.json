@@ -3229,5 +3229,75 @@
     "requirement": "REQ-383",
     "title": "Account & settings hub",
     "verify_command": "bash scripts/verify/ios.sh G-321 FrisFocusUITests/SettingsUITests/testHubRows"
+  },
+  "G-322": {
+    "acceptance_criteria": [
+      "GIVEN day, week, milestone and note subjects WHEN layers are toggled THEN season name, tasks and numbers show or hide, numbers only as a percent, never points"
+    ],
+    "id": "G-322",
+    "owner": "agent",
+    "requirement": "REQ-238",
+    "title": "Share camera layers",
+    "verify_command": "bash scripts/verify/ios.sh G-322 FrisFocusTests/ShareCardTests/testLayersNeverPoints"
+  },
+  "G-323": {
+    "acceptance_criteria": [
+      "GIVEN Share outside WHEN the card exports THEN '@USERNAME · FRISFOCUS' is present; in-app cards stay clean"
+    ],
+    "id": "G-323",
+    "owner": "agent",
+    "requirement": "REQ-239",
+    "title": "External shares are attributed",
+    "verify_command": "bash scripts/verify/ios.sh G-323 FrisFocusTests/ShareCardTests/testExternalAttribution"
+  },
+  "G-324": {
+    "acceptance_criteria": [
+      "GIVEN Reduce Motion on WHEN a video share renders THEN the rising mark is static"
+    ],
+    "id": "G-324",
+    "owner": "agent",
+    "requirement": "REQ-240",
+    "title": "Reduce Motion makes overlays static",
+    "verify_command": "bash scripts/verify/ios.sh G-324 FrisFocusTests/ShareCardTests/testReduceMotionStatic"
+  },
+  "G-325": {
+    "acceptance_criteria": [
+      "GIVEN a share or capture sent to chosen friends WHEN sent THEN each friend receives it as a proof in direct_messages, and 'Sent to…' shows only after success; failures persist with retry"
+    ],
+    "id": "G-325",
+    "owner": "agent",
+    "requirement": "REQ-241",
+    "title": "Sending to friends actually delivers",
+    "verify_command": "bash scripts/verify/ios.sh G-325 FrisFocusTests/DirectSendTests/testSendToFriendsUsesMessageGraph FrisFocusTests/DirectSendTests/testToastOnlyAfterSuccess"
+  },
+  "G-326": {
+    "acceptance_criteria": [
+      "GIVEN a friend WHEN a cheer (≤80 chars or a quick phrase) is sent THEN it lands on their Home today, fades after, cannot be replied to, and their one-emoji reaction is visible to the sender"
+    ],
+    "id": "G-326",
+    "owner": "agent",
+    "requirement": "REQ-242",
+    "title": "Cheers",
+    "verify_command": "bash scripts/verify/ios.sh G-326 FrisFocusTests/CheerTests/testCheerLifecycle"
+  },
+  "G-327": {
+    "acceptance_criteria": [
+      "GIVEN likes, comments and cheers on you WHEN Recent activity opens THEN rows open the story or say it expired; with none 'Quiet for now'"
+    ],
+    "id": "G-327",
+    "owner": "agent",
+    "requirement": "REQ-243",
+    "title": "Recent activity",
+    "verify_command": "bash scripts/verify/ios.sh G-327 FrisFocusUITests/ActivityUITests/testRecentActivity"
+  },
+  "G-328": {
+    "acceptance_criteria": [
+      "GIVEN the share preview WHEN it opens THEN 'Friends · 24h' is pre-selected and story, circles and friends can be combined; 'Hide task chips' removes chips from the export"
+    ],
+    "id": "G-328",
+    "owner": "agent",
+    "requirement": "REQ-365",
+    "title": "Share preview destinations",
+    "verify_command": "bash scripts/verify/ios.sh G-328 FrisFocusUITests/ShareUITests/testPreviewDestinations"
   }
 }

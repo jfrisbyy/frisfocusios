@@ -4935,6 +4935,21 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-327.log",
       "requirement": "REQ-243"
+    },
+    {
+      "id": "G-328",
+      "title": "Share preview destinations",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN the share preview WHEN it opens THEN 'Friends · 24h' is pre-selected and story, circles and friends can be combined; 'Hide task chips' removes chips from the export"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-328 FrisFocusUITests/ShareUITests/testPreviewDestinations",
+      "owner": "agent",
+      "priority": 328,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-328.log",
+      "requirement": "REQ-365"
     }
   ],
   "vision_sources": [
@@ -10069,9 +10084,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-365 FrisFocusUITests/ShareUITests/testPreviewDestinations",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-365.log"
     },
     {
       "id": "REQ-366",
