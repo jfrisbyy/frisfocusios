@@ -3379,5 +3379,25 @@
     "requirement": "REQ-332",
     "title": "Week stripe reflects each day's goal attainment",
     "verify_command": "bash scripts/verify/ios.sh G-336 FrisFocusTests/WeekStripeTests/testOpacityTracksGoal"
+  },
+  "G-337": {
+    "acceptance_criteria": [
+      "GIVEN no network WHEN tasks are completed, notes written and milestones changed THEN all of it works and syncs when the network returns"
+    ],
+    "id": "G-337",
+    "owner": "agent",
+    "requirement": "REQ-272",
+    "title": "Personal record works offline",
+    "verify_command": "bash scripts/verify/ios.sh G-337 FrisFocusUITests/OfflineUITests/testPersonalRecordOffline"
+  },
+  "G-338": {
+    "acceptance_criteria": [
+      "GIVEN no network WHEN a social surface or the season conversation is open THEN 'You're offline. This will send when you're back.' shows, and it clears on reconnect"
+    ],
+    "id": "G-338",
+    "owner": "agent",
+    "requirement": "REQ-273",
+    "title": "Offline indicator",
+    "verify_command": "bash scripts/verify/ios.sh G-338 FrisFocusUITests/OfflineUITests/testOfflineIndicator"
   }
 }

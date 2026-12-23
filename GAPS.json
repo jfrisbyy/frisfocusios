@@ -5085,6 +5085,36 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-337.log",
       "requirement": "REQ-272"
+    },
+    {
+      "id": "G-338",
+      "title": "Offline indicator",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN no network WHEN a social surface or the season conversation is open THEN 'You're offline. This will send when you're back.' shows, and it clears on reconnect"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-338 FrisFocusUITests/OfflineUITests/testOfflineIndicator",
+      "owner": "agent",
+      "priority": 338,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-338.log",
+      "requirement": "REQ-273"
+    },
+    {
+      "id": "G-339",
+      "title": "Social actions queue offline",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN no network WHEN a message, story or circle create is attempted THEN it persists and sends on reconnect"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-339 FrisFocusTests/OfflineQueueTests/testSocialActionsQueue",
+      "owner": "agent",
+      "priority": 339,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-339.log",
+      "requirement": "REQ-274"
     }
   ],
   "vision_sources": [
@@ -8929,9 +8959,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-273 FrisFocusUITests/OfflineUITests/testOfflineIndicator",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-273.log"
     },
     {
       "id": "REQ-274",
@@ -8943,9 +8973,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-274 FrisFocusTests/OfflineQueueTests/testSocialActionsQueue",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-274.log"
     },
     {
       "id": "REQ-275",

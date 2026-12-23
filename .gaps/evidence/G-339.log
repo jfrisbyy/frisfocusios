@@ -1,0 +1,21 @@
+# finish-gaps evidence
+gap: G-339
+command: bash scripts/verify/ios.sh G-339 FrisFocusTests/OfflineQueueTests/testSocialActionsQueue
+command_sha256: 8a55bcad392f59250243ee8632f6aa3bb54217923bce6643c06d4531f6e2d8c8
+commit: 5c0ed1f78160f05ad8cd12560daff85c7b295e66
+tree: cd21aa68a752f2d21c0468b7f17f7be56015010d
+started: 2026-12-23T23:54:43+00:00
+finished: 2026-12-23T23:55:40+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/G-339.xcresult
+
+Testing started
+passed: FrisFocusTests/OfflineQueueTests/testSocialActionsQueue
+
+2026-12-23 18:55:36.875 xcodebuild[41035:10602907] [MT] IDETestOperationsObserverDebug: 39.544 elapsed -- Testing started completed.
+2026-12-23 18:55:36.875 xcodebuild[41035:10602907] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-23 18:55:36.875 xcodebuild[41035:10602907] [MT] IDETestOperationsObserverDebug: 39.544 sec, +39.544 sec -- end
+

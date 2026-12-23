@@ -817,3 +817,7 @@ Do not stop. Break it into gaps (`python3 .gaps/bin/gaps.py add --requirement RE
 - 2026-12-23T23:47:32+00:00 G-337 passed at 55e9e3544d (Personal record works offline)
 - 2026-12-23T23:47:55+00:00 G-049 REGRESSED on re-verify; flipped to todo
 - 2026-12-23T23:50:01+00:00 REQ-272 passed at 55e9e3544d (Personal record works offline)
+- 2026-12-23T23:53:01+00:00 G-338 passed at 5c0ed1f781 (Offline indicator)
+- 2026-12-23T23:54:43+00:00 REQ-273 passed at 5c0ed1f781 (Offline indicator)
+- 2026-12-23T23:55:40+00:00 G-339 passed at 5c0ed1f781 (Social actions queue offline)
+- 2026-12-23T23:56:44+00:00 REQ-274 passed at 5c0ed1f781 (Social actions queue offline)

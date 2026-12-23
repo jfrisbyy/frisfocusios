@@ -1,0 +1,21 @@
+# finish-gaps evidence
+gap: REQ-274
+command: bash scripts/verify/ios.sh REQ-274 FrisFocusTests/OfflineQueueTests/testSocialActionsQueue
+command_sha256: 4d37d6a80e79641fb86a2475ed17c3505841111200463974baa88261d229f03c
+commit: 5c0ed1f78160f05ad8cd12560daff85c7b295e66
+tree: cd21aa68a752f2d21c0468b7f17f7be56015010d
+started: 2026-12-23T23:55:40+00:00
+finished: 2026-12-23T23:56:44+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/REQ-274.xcresult
+
+Testing started
+passed: FrisFocusTests/OfflineQueueTests/testSocialActionsQueue
+
+2026-12-23 18:56:40.945 xcodebuild[42468:10610137] [MT] IDETestOperationsObserverDebug: 44.801 elapsed -- Testing started completed.
+2026-12-23 18:56:40.945 xcodebuild[42468:10610137] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-23 18:56:40.945 xcodebuild[42468:10610137] [MT] IDETestOperationsObserverDebug: 44.801 sec, +44.801 sec -- end
+
