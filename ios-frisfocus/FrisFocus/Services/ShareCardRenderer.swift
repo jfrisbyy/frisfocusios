@@ -31,7 +31,7 @@ import UIKit
 
 enum ShareCardRenderer {
     /// How long the mark's rise lasts at the start of a clip.
-    private static let riseDuration: Double = 1.2
+    nonisolated static let riseDuration: Double = 1.2
 
     // MARK: - Overlay rendering
 
@@ -290,16 +290,15 @@ enum ShareCardRenderer {
                 }
 
                 if let sun = payload.sun, sun.extent.width > 0, sun.extent.height > 0 {
-                    let time = request.compositionTime.seconds
-                    let raw = payload.animated
-                        ? min(1.0, max(0.0, time / payload.duration))
-                        : 1.0
-                    // Ease-out cubic — the glide decelerates into place.
-                    let progress = 1.0 - pow(1.0 - raw, 3)
+                    let pose = markPose(
+                        at: request.compositionTime.seconds,
+                        animated: payload.animated,
+                        duration: payload.duration
+                    )
                     // Core Image's y-axis points up: a negative offset
                     // places the sun visually lower at the start.
-                    let dy = -(1.0 - CGFloat(progress)) * payload.risePixels
-                    let alpha = min(1.0, raw * 2.4)
+                    let dy = -CGFloat(pose.remainingRise) * payload.risePixels
+                    let alpha = pose.alpha
 
                     let scale = CGAffineTransform(
                         scaleX: extent.width / sun.extent.width,
@@ -333,6 +332,23 @@ enum ShareCardRenderer {
         } catch {
             return nil
         }
+    }
+
+    /// Where the rising mark sits `time` seconds into the clip.
+    /// `remainingRise` is how much of the climb is still ahead (1 = at
+    /// the starting depth, 0 = in place) and `alpha` its opacity.
+    /// Under Reduce Motion (`animated` false) the mark is already in
+    /// place and fully visible on every frame: it never moves or fades.
+    nonisolated static func markPose(
+        at time: Double,
+        animated: Bool,
+        duration: Double = riseDuration
+    ) -> (remainingRise: Double, alpha: Double) {
+        guard animated else { return (0, 1) }
+        let raw = min(1.0, max(0.0, time / duration))
+        // Ease-out cubic: the glide decelerates into place.
+        let progress = 1.0 - pow(1.0 - raw, 3)
+        return (1.0 - progress, min(1.0, raw * 2.4))
     }
 
     /// Multiplies the image's alpha channel — the sun's fade-in.
