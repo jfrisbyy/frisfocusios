@@ -743,3 +743,7 @@ Do not stop. Break it into gaps (`python3 .gaps/bin/gaps.py add --requirement RE
 - 2026-12-23T02:33:11+00:00 REQ-368 passed at 19c0141747 (Foreground pushes still show)
 - 2026-12-23T19:19:19+00:00 G-306 passed at f8d9003d86 (Post a story)
 - 2026-12-23T19:22:42+00:00 REQ-227 passed at f8d9003d86 (Post a story)
+- 2026-12-23T19:25:39+00:00 G-307 passed at 6235b630ff (Audience routing)
+- 2026-12-23T19:27:06+00:00 REQ-228 passed at 6235b630ff (Audience routing)
+- 2026-12-23T19:29:29+00:00 G-308 passed at 6235b630ff (Story player)
+- 2026-12-23T19:40:27+00:00 REQ-229 passed at 6235b630ff (Story player)

@@ -1,0 +1,21 @@
+# finish-gaps evidence
+gap: G-307
+command: bash scripts/verify/ios.sh G-307 FrisFocusTests/StoryAudienceTests/testRouting
+command_sha256: d36c3e736f9c95f64b37209dea68b8d35f9103bed5968641c67139b33e833e7d
+commit: 6235b630ff5ad86ac04a96483225b8d70c7ba8a8
+tree: 5f4930c3f91592d74deea5fccc1ea89f9b2fef2d
+started: 2026-12-23T19:24:28+00:00
+finished: 2026-12-23T19:25:39+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/G-307.xcresult
+
+Testing started
+passed: FrisFocusTests/StoryAudienceTests/testRouting
+
+2026-12-23 14:25:33.796 xcodebuild[4815:9193811] [MT] IDETestOperationsObserverDebug: 46.765 elapsed -- Testing started completed.
+2026-12-23 14:25:33.796 xcodebuild[4815:9193811] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-23 14:25:33.796 xcodebuild[4815:9193811] [MT] IDETestOperationsObserverDebug: 46.765 sec, +46.765 sec -- end
+

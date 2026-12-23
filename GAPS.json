@@ -4620,6 +4620,36 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-306.log",
       "requirement": "REQ-227"
+    },
+    {
+      "id": "G-307",
+      "title": "Audience routing",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN capture review WHEN 24h story, two circles and one friend are chosen THEN one story, two circle clips and one direct proof are created"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-307 FrisFocusTests/StoryAudienceTests/testRouting",
+      "owner": "agent",
+      "priority": 307,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-307.log",
+      "requirement": "REQ-228"
+    },
+    {
+      "id": "G-308",
+      "title": "Story player",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN stories WHEN played THEN progress segments, tap zones, hold to pause and swipe-down dismiss work; photos last 5 s and videos play through"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-308 FrisFocusUITests/StoriesUITests/testPlayerControls",
+      "owner": "agent",
+      "priority": 308,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-308.log",
+      "requirement": "REQ-229"
     }
   ],
   "vision_sources": [
@@ -7834,9 +7864,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-228 FrisFocusTests/StoryAudienceTests/testRouting",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-228.log"
     },
     {
       "id": "REQ-229",
@@ -7848,9 +7878,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-229 FrisFocusUITests/StoriesUITests/testPlayerControls",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-229.log"
     },
     {
       "id": "REQ-230",

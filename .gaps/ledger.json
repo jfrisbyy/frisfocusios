@@ -3069,5 +3069,35 @@
     "requirement": "REQ-368",
     "title": "Foreground pushes still show",
     "verify_command": "bash scripts/verify/ios.sh G-305 FrisFocusTests/PushServiceTests/testForegroundPresentation"
+  },
+  "G-306": {
+    "acceptance_criteria": [
+      "GIVEN 'Your story' WHEN tapped with no story THEN capture opens; with one it plays; a failed upload shows 'Didn't send' and retries on tap"
+    ],
+    "id": "G-306",
+    "owner": "agent",
+    "requirement": "REQ-227",
+    "title": "Post a story",
+    "verify_command": "bash scripts/verify/ios.sh G-306 FrisFocusUITests/StoriesUITests/testPostAndRetry"
+  },
+  "G-307": {
+    "acceptance_criteria": [
+      "GIVEN capture review WHEN 24h story, two circles and one friend are chosen THEN one story, two circle clips and one direct proof are created"
+    ],
+    "id": "G-307",
+    "owner": "agent",
+    "requirement": "REQ-228",
+    "title": "Audience routing",
+    "verify_command": "bash scripts/verify/ios.sh G-307 FrisFocusTests/StoryAudienceTests/testRouting"
+  },
+  "G-308": {
+    "acceptance_criteria": [
+      "GIVEN stories WHEN played THEN progress segments, tap zones, hold to pause and swipe-down dismiss work; photos last 5 s and videos play through"
+    ],
+    "id": "G-308",
+    "owner": "agent",
+    "requirement": "REQ-229",
+    "title": "Story player",
+    "verify_command": "bash scripts/verify/ios.sh G-308 FrisFocusUITests/StoriesUITests/testPlayerControls"
   }
 }

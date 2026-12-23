@@ -1,0 +1,21 @@
+# finish-gaps evidence
+gap: REQ-228
+command: bash scripts/verify/ios.sh REQ-228 FrisFocusTests/StoryAudienceTests/testRouting
+command_sha256: 2792a919421248d8397089319fb886c078fdafb4063070d13fd040f43839b4d1
+commit: 6235b630ff5ad86ac04a96483225b8d70c7ba8a8
+tree: 5f4930c3f91592d74deea5fccc1ea89f9b2fef2d
+started: 2026-12-23T19:25:40+00:00
+finished: 2026-12-23T19:27:06+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/REQ-228.xcresult
+
+Testing started
+passed: FrisFocusTests/StoryAudienceTests/testRouting
+
+2026-12-23 14:27:02.030 xcodebuild[6109:9202800] [MT] IDETestOperationsObserverDebug: 52.063 elapsed -- Testing started completed.
+2026-12-23 14:27:02.030 xcodebuild[6109:9202800] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-23 14:27:02.030 xcodebuild[6109:9202800] [MT] IDETestOperationsObserverDebug: 52.063 sec, +52.063 sec -- end
+
