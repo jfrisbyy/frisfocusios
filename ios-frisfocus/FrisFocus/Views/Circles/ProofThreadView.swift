@@ -116,16 +116,11 @@ struct ProofThreadView: View {
                 friend: friend,
                 message: message,
                 myUserId: myUserId,
-                presence: presence,
-                onOpenProfile: localFriend == nil ? nil : {
-                    // Let the player's dismissal finish before raising
-                    // the profile cover so the transitions don't fight.
-                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.45) {
-                        openProfile()
-                    }
-                }
+                presence: presence
             )
             .navigationTransition(.zoom(sourceID: "proof-\(proof.id.uuidString)", in: proofZoom))
+            .environment(store)
+            .environment(socialSync)
             .environment(auth)
             .environment(moderation)
         }
