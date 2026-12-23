@@ -753,3 +753,7 @@ Do not stop. Break it into gaps (`python3 .gaps/bin/gaps.py add --requirement RE
 - 2026-12-23T19:52:04+00:00 REQ-231 passed at 2454117529 (Seen by)
 - 2026-12-23T19:54:57+00:00 G-311 passed at 2454117529 (No bare like counts)
 - 2026-12-23T19:56:50+00:00 REQ-232 passed at 2454117529 (No bare like counts)
+- 2026-12-23T19:59:52+00:00 G-312 passed at 84f9095299 (Stories expire)
+- 2026-12-23T20:01:06+00:00 REQ-234 passed at d489361f5a (Stories expire)
+- 2026-12-23T20:01:46+00:00 G-313 passed at d489361f5a (Circle clips)
+- 2026-12-23T20:03:40+00:00 REQ-235 passed at d489361f5a (Circle clips)

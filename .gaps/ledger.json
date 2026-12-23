@@ -3109,5 +3109,45 @@
     "requirement": "REQ-230",
     "title": "Story actions",
     "verify_command": "bash scripts/verify/ios.sh G-309 FrisFocusUITests/StoriesUITests/testActions"
+  },
+  "G-310": {
+    "acceptance_criteria": [
+      "GIVEN viewers who are friends and circle members WHEN Seen by opens THEN all of them show, likers with a heart"
+    ],
+    "id": "G-310",
+    "owner": "agent",
+    "requirement": "REQ-231",
+    "title": "Seen by",
+    "verify_command": "bash scripts/verify/ios.sh G-310 FrisFocusTests/StorySeenByTests/testIncludesCircleMembers"
+  },
+  "G-311": {
+    "acceptance_criteria": [
+      "GIVEN your own story with likes WHEN the footer shows THEN likers' faces appear and no number"
+    ],
+    "id": "G-311",
+    "owner": "agent",
+    "requirement": "REQ-232",
+    "title": "No bare like counts",
+    "verify_command": "bash scripts/verify/ios.sh G-311 FrisFocusUITests/StoriesUITests/testNoLikeCount"
+  },
+  "G-312": {
+    "acceptance_criteria": [
+      "GIVEN a general story older than 24 h WHEN feeds load THEN it is gone; WHEN stories-sweep runs on one older than 25 h THEN its media is deleted and media_path/url nulled; circle clips are never swept"
+    ],
+    "id": "G-312",
+    "owner": "agent",
+    "requirement": "REQ-234",
+    "title": "Stories expire",
+    "verify_command": "bash scripts/verify/ios.sh G-312 FrisFocusTests/StoryExpiryTests/testHiddenAfter24h && bash scripts/verify/deno.sh stories-sweep 'sweep'"
+  },
+  "G-313": {
+    "acceptance_criteria": [
+      "GIVEN circle clips WHEN played THEN Today / Whole journey works, earned badges show for task-tied clips, and clips older than 30 days load when Our story opens"
+    ],
+    "id": "G-313",
+    "owner": "agent",
+    "requirement": "REQ-235",
+    "title": "Circle clips",
+    "verify_command": "bash scripts/verify/ios.sh G-313 FrisFocusTests/CircleClipTests/testWindowAndArchive"
   }
 }
