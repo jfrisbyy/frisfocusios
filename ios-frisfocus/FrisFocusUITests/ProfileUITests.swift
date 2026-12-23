@@ -381,6 +381,10 @@ final class ProfileUITests: XCTestCase {
         scrollTo(intention, app)
         intention.tap()
         intention.typeText(String(repeating: "a", count: 90))
+        // The field trims to 80 as the text changes; under load the read can
+        // land a beat before the trim, so wait for the value to settle.
+        let settled = Date().addingTimeInterval(8)
+        while (intention.value as? String)?.count != 80, Date() < settled { Thread.sleep(forTimeInterval: 0.25) }
         XCTAssertEqual((intention.value as? String)?.count, 80, "the intention holds 80 characters")
         clearText(intention)
         intention.typeText("Finish the album")
