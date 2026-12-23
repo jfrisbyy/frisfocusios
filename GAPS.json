@@ -4965,6 +4965,51 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-329.log",
       "requirement": "REQ-366"
+    },
+    {
+      "id": "G-330",
+      "title": "Cadence eligibility",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN entitlements WHEN only one of frisfocus/cadence is held THEN no Cadence surfaces show; with both they show; release builds never force eligibility"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-330 FrisFocusTests/CadenceTests/testEligibility && python3 scripts/verify/check_debug_only.py ios-frisfocus/FrisFocus/Services/CadenceLinkService.swift forceEligible",
+      "owner": "agent",
+      "priority": 330,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-330.log",
+      "requirement": "REQ-268"
+    },
+    {
+      "id": "G-331",
+      "title": "Cadence routines and outcomes credit points",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a linked launch-run routine and passive outcomes WHEN verified routine_completed or outcome events arrive THEN points credit (≤15 per link) and show as Earned from Cadence; removing a link keeps earned points"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-331 FrisFocusTests/CadenceTests/testRoutineCredit FrisFocusTests/CadenceTests/testOutcomeCredit FrisFocusTests/CadenceTests/testCapPerLink FrisFocusTests/CadenceTests/testUnlinkKeepsPoints",
+      "owner": "agent",
+      "priority": 331,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-331.log",
+      "requirement": "REQ-269"
+    },
+    {
+      "id": "G-332",
+      "title": "Cadence points are private by default",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN Cadence points WHEN the friend-facing score is built THEN they are excluded unless the person opted in"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-332 FrisFocusTests/CadenceTests/testPrivateByDefault",
+      "owner": "agent",
+      "priority": 332,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-332.log",
+      "requirement": "REQ-270"
     }
   ],
   "vision_sources": [
@@ -8739,9 +8784,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-268 FrisFocusTests/CadenceTests/testEligibility && python3 scripts/verify/check_debug_only.py ios-frisfocus/FrisFocus/Services/CadenceLinkService.swift forceEligible",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-268.log"
     },
     {
       "id": "REQ-269",
@@ -8753,9 +8798,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-269 FrisFocusTests/CadenceTests/testRoutineCredit FrisFocusTests/CadenceTests/testOutcomeCredit FrisFocusTests/CadenceTests/testCapPerLink FrisFocusTests/CadenceTests/testUnlinkKeepsPoints",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-269.log"
     },
     {
       "id": "REQ-270",
@@ -9133,8 +9178,8 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-296 FrisFocusUITests/PerformanceUITests/testHomeToFriendsUnder500ms FrisFocusUITests/PerformanceUITests/testOpenProfileUnder500ms",
       "owner": "agent",
-      "status": "todo",
-      "blocker": null,
+      "status": "blocked",
+      "blocker": "PerformanceUITests/testHomeToFriendsUnder500ms and testOpenProfileUnder500ms run honestly (seeded 50 friends + 10 circles, median of 5 after 1 warm-up, in-app signposts from tap to destination on screen with the presentation finished) and FAIL: Home to Friends about 890 ms, opening My profile about 735-750 ms on the iPhone 18 Pro simulator (iOS 27.3). Breakdown: destination content is built and on screen about 180 ms after the tap; the remaining 520-620 ms is the iOS fullScreenCover/sheet presentation animation, which the app does not control. Making the lazy friends list cut about 70 ms. Human decision needed, then reopen REQ-296: either (a) confirm the 500 ms bar means content-ready and interactive (about 180 ms, passes by a wide margin) so the test measures to that point, or (b) approve replacing the system cover/sheet transitions for Friends and My profile with a custom, much shorter transition. The tests and the seeded 'qualityBusy' scenario are committed (Views/Harness/Scenarios+Quality.swift, FrisFocusUITests/PerformanceUITests.swift).",
       "evidence": null
     },
     {

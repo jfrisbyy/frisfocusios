@@ -796,3 +796,9 @@ Do not stop. Break it into gaps (`python3 .gaps/bin/gaps.py add --requirement RE
 - 2026-12-23T23:10:33+00:00 G-060 REGRESSED on re-verify; flipped to todo
 - 2026-12-23T23:13:43+00:00 G-329 passed at 879c96eb1c (Cheer composer and cheer history)
 - 2026-12-23T23:17:26+00:00 REQ-366 passed at 64acab8e8f (Cheer composer and cheer history)
+- 2026-12-23T23:18:22+00:00 G-330 passed at b46e861542 (Cadence eligibility)
+- 2026-12-23T23:19:15+00:00 REQ-268 passed at b46e861542 (Cadence eligibility)
+- 2026-12-23T23:19:58+00:00 G-331 passed at b46e861542 (Cadence routines and outcomes credit points)
+- 2026-12-23T23:20:44+00:00 REQ-269 passed at b46e861542 (Cadence routines and outcomes credit points)
+- 2026-12-23T23:21:18+00:00 G-332 passed at b46e861542 (Cadence points are private by default)
+- 2026-12-23T23:21:24+00:00 REQ-296 BLOCKED: PerformanceUITests/testHomeToFriendsUnder500ms and testOpenProfileUnder500ms run honestly (seeded 50 friends + 10 circles, median of 5 after 1 warm-up, in-app signposts from tap to destination on screen with the presentation finished) and FAIL: Home to Friends about 890 ms, opening My profile about 735-750 ms on the iPhone 18 Pro simulator (iOS 27.3). Breakdown: destination content is built and on screen about 180 ms after the tap; the remaining 520-620 ms is the iOS fullScreenCover/sheet presentation animation, which the app does not control. Making the lazy friends list cut about 70 ms. Human decision needed, then reopen REQ-296: either (a) confirm the 500 ms bar means content-ready and interactive (about 180 ms, passes by a wide margin) so the test measures to that point, or (b) approve replacing the system cover/sheet transitions for Friends and My profile with a custom, much shorter transition. The tests and the seeded 'qualityBusy' scenario are committed (Views/Harness/Scenarios+Quality.swift, FrisFocusUITests/PerformanceUITests.swift).
