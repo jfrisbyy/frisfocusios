@@ -1,0 +1,28 @@
+# finish-gaps evidence
+gap: REQ-380
+command: bash scripts/verify/ios.sh REQ-380 FrisFocusUITests/ProfileUITests/testEditProfile
+command_sha256: 259723a2eca102efd28b0339a105d773f5eff9e7e1746e2e5bccc15b13c85bb4
+commit: 5b629c2fd2b98dbecc527b1328b78b119b4d5c96
+tree: 102f70202fdc6ca0b6a34816d9820afc098d8ae0
+started: 2026-12-23T20:37:25+00:00
+finished: 2026-12-23T20:39:51+00:00
+exit_code: 1
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/REQ-380.xcresult
+
+Testing started
+FAILED: FrisFocusUITests/ProfileUITests/testEditProfile -> ['Failed']
+
+2026-12-23 15:38:16.246 xcodebuild[79844:9712596] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-23 15:38:16.246 xcodebuild[79844:9712596] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-23 15:39:43.788 xcodebuild[79844:9712596] [MT] IDETestOperationsObserverDebug: 127.913 elapsed -- Testing started completed.
+2026-12-23 15:39:43.788 xcodebuild[79844:9712596] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-23 15:39:43.788 xcodebuild[79844:9712596] [MT] IDETestOperationsObserverDebug: 127.913 sec, +127.913 sec -- end
+Failing tests:
+	ProfileUITests.testEditProfile()
+
+** TEST FAILED **
+
+

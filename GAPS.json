@@ -4770,6 +4770,36 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-316.log",
       "requirement": "REQ-378"
+    },
+    {
+      "id": "G-317",
+      "title": "Status line",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN My profile WHEN the status line is tapped THEN 'Your status' lets the person Save or Clear it, and a witness line shows when empty"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-317 FrisFocusUITests/ProfileUITests/testStatusLine",
+      "owner": "agent",
+      "priority": 317,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-317.log",
+      "requirement": "REQ-379"
+    },
+    {
+      "id": "G-318",
+      "title": "Edit profile",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN Edit profile WHEN header photo (with crop or remove), season look, accent, intention (≤80), avatar (circular crop), name, @username (live check; Save disabled while checking/invalid/taken), phone and Near you are changed THEN they save and show everywhere"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-318 FrisFocusUITests/ProfileUITests/testEditProfile",
+      "owner": "agent",
+      "priority": 318,
+      "status": "todo",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-318.log",
+      "requirement": "REQ-380"
     }
   ],
   "vision_sources": [
@@ -10100,9 +10130,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-379 FrisFocusUITests/ProfileUITests/testStatusLine",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-379.log"
     },
     {
       "id": "REQ-380",
@@ -10116,7 +10146,7 @@
       "owner": "agent",
       "status": "todo",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-380.log"
     },
     {
       "id": "REQ-381",

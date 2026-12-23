@@ -1,0 +1,28 @@
+# finish-gaps evidence
+gap: G-318
+command: bash scripts/verify/ios.sh G-318 FrisFocusUITests/ProfileUITests/testEditProfile
+command_sha256: a4f82aae485e6e69b9a52bc8c548629401ba46e491470e32b942c2cbab5e8129
+commit: 5b629c2fd2b98dbecc527b1328b78b119b4d5c96
+tree: 102f70202fdc6ca0b6a34816d9820afc098d8ae0
+started: 2026-12-23T20:32:14+00:00
+finished: 2026-12-23T20:34:50+00:00
+exit_code: 1
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/G-318.xcresult
+
+Testing started
+FAILED: FrisFocusUITests/ProfileUITests/testEditProfile -> ['Failed']
+
+2026-12-23 15:33:18.869 xcodebuild[73554:9671306] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-23 15:33:18.869 xcodebuild[73554:9671306] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-23 15:34:43.899 xcodebuild[73554:9671306] [MT] IDETestOperationsObserverDebug: 137.179 elapsed -- Testing started completed.
+2026-12-23 15:34:43.899 xcodebuild[73554:9671306] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-23 15:34:43.899 xcodebuild[73554:9671306] [MT] IDETestOperationsObserverDebug: 137.179 sec, +137.179 sec -- end
+Failing tests:
+	ProfileUITests.testEditProfile()
+
+** TEST FAILED **
+
+

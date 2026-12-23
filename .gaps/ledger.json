@@ -3169,5 +3169,35 @@
     "requirement": "REQ-364",
     "title": "Like and comment from the player",
     "verify_command": "bash scripts/verify/ios.sh G-315 FrisFocusUITests/StoriesUITests/testLikeAndComment"
+  },
+  "G-316": {
+    "acceptance_criteria": [
+      "GIVEN My profile WHEN it opens THEN the hero header, sun-ring avatar (opens your stories, or Edit profile if none), name, handle, 'N days shown up' (hidden at 0), season pill, 7-day horizon with past-day sheets, today's board by area, destinations timeline, Cheers and Activity tiles show, with no point values"
+    ],
+    "id": "G-316",
+    "owner": "agent",
+    "requirement": "REQ-378",
+    "title": "My profile page",
+    "verify_command": "bash scripts/verify/ios.sh G-316 FrisFocusUITests/ProfileUITests/testMyProfileContents"
+  },
+  "G-317": {
+    "acceptance_criteria": [
+      "GIVEN My profile WHEN the status line is tapped THEN 'Your status' lets the person Save or Clear it, and a witness line shows when empty"
+    ],
+    "id": "G-317",
+    "owner": "agent",
+    "requirement": "REQ-379",
+    "title": "Status line",
+    "verify_command": "bash scripts/verify/ios.sh G-317 FrisFocusUITests/ProfileUITests/testStatusLine"
+  },
+  "G-318": {
+    "acceptance_criteria": [
+      "GIVEN Edit profile WHEN header photo (with crop or remove), season look, accent, intention (≤80), avatar (circular crop), name, @username (live check; Save disabled while checking/invalid/taken), phone and Near you are changed THEN they save and show everywhere"
+    ],
+    "id": "G-318",
+    "owner": "agent",
+    "requirement": "REQ-380",
+    "title": "Edit profile",
+    "verify_command": "bash scripts/verify/ios.sh G-318 FrisFocusUITests/ProfileUITests/testEditProfile"
   }
 }
