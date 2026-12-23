@@ -4815,6 +4815,21 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-319.log",
       "requirement": "REQ-381"
+    },
+    {
+      "id": "G-320",
+      "title": "Header Studio",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN Header Studio WHEN the person swipes through their photo and crafted skies with the strong/quiet day toggle and taps 'Use this header' THEN the header saves and previews live first"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-320 FrisFocusUITests/ProfileUITests/testHeaderStudio",
+      "owner": "agent",
+      "priority": 320,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-320.log",
+      "requirement": "REQ-382"
     }
   ],
   "vision_sources": [
@@ -10187,9 +10202,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-382 FrisFocusUITests/ProfileUITests/testHeaderStudio",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-382.log"
     },
     {
       "id": "REQ-383",

@@ -2,10 +2,10 @@
 gap: G-022
 command: bash scripts/verify/deno.sh season-setup 'cors'
 command_sha256: 36456544736351287b54be03be6d2dab27c551709a0faa62ffdfaf697d0191f2
-commit: 58f6282dc299211f039cf17fad53e954be2fb811
-tree: 102f70202fdc6ca0b6a34816d9820afc098d8ae0
-started: 2026-12-23T20:03:03+00:00
-finished: 2026-12-23T20:03:04+00:00
+commit: 9588649febb555b0f60e259bca312c80bea7a3b6
+tree: 55e3f84dbbfc6dd79e33499b1a31c9500f2f9562
+started: 2026-12-23T20:49:19+00:00
+finished: 2026-12-23T20:49:19+00:00
 exit_code: 0
 timed_out: false
 --- output ---
@@ -13,5 +13,5 @@ running 2 tests from ./backend/functions/season-setup/index_test.ts
 cors: OPTIONS with no JWT returns 2xx with the CORS headers ... ok (12ms)
 cors: a POST with no JWT is 401 and still carries CORS headers ... ok (1ms)
 
-ok | 2 passed | 0 failed | 11 filtered out (21ms)
+ok | 2 passed | 0 failed | 11 filtered out (47ms)
 

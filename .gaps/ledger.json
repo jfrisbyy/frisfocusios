@@ -3199,5 +3199,15 @@
     "requirement": "REQ-380",
     "title": "Edit profile",
     "verify_command": "bash scripts/verify/ios.sh G-318 FrisFocusUITests/ProfileUITests/testEditProfile"
+  },
+  "G-319": {
+    "acceptance_criteria": [
+      "GIVEN a new avatar or header WHEN saved THEN it is downscaled to 512, uploaded to the avatars bucket in the person's folder, and the previous object is removed"
+    ],
+    "id": "G-319",
+    "owner": "agent",
+    "requirement": "REQ-381",
+    "title": "Profile images upload and replace",
+    "verify_command": "bash scripts/verify/ios.sh G-319 FrisFocusTests/ProfileStoreTests/testImageUploadReplaces"
   }
 }

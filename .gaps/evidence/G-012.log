@@ -2,18 +2,18 @@
 gap: G-012
 command: bash scripts/verify/deno.sh golden-hour-sweep 'sweep'
 command_sha256: 6e63f8bb47e9a6f1c244507c2e2865c1ef40e2dea46233d0033de1de9ece1f3d
-commit: 58f6282dc299211f039cf17fad53e954be2fb811
-tree: 102f70202fdc6ca0b6a34816d9820afc098d8ae0
-started: 2026-12-23T20:02:54+00:00
-finished: 2026-12-23T20:02:55+00:00
+commit: 9588649febb555b0f60e259bca312c80bea7a3b6
+tree: 55e3f84dbbfc6dd79e33499b1a31c9500f2f9562
+started: 2026-12-23T20:49:08+00:00
+finished: 2026-12-23T20:49:09+00:00
 exit_code: 0
 timed_out: false
 --- output ---
 running 4 tests from ./backend/functions/golden-hour-sweep/index_test.ts
-sweep: removes media for posts older than 65 minutes, keeps rows ... ok (12ms)
-sweep: caps at 200 per run and a later run takes the rest ... ok (1ms)
-sweep: a second run changes nothing ... ok (304µs)
-sweep: unauthenticated caller gets 401 and nothing is touched ... ok (529µs)
+sweep: removes media for posts older than 65 minutes, keeps rows ... ok (15ms)
+sweep: caps at 200 per run and a later run takes the rest ... ok (2ms)
+sweep: a second run changes nothing ... ok (502µs)
+sweep: unauthenticated caller gets 401 and nothing is touched ... ok (751µs)
 
-ok | 4 passed | 0 failed | 1 filtered out (34ms)
+ok | 4 passed | 0 failed | 1 filtered out (47ms)
 
