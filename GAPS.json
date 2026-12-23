@@ -4755,6 +4755,21 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-315.log",
       "requirement": "REQ-364"
+    },
+    {
+      "id": "G-316",
+      "title": "My profile page",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN My profile WHEN it opens THEN the hero header, sun-ring avatar (opens your stories, or Edit profile if none), name, handle, 'N days shown up' (hidden at 0), season pill, 7-day horizon with past-day sheets, today's board by area, destinations timeline, Cheers and Activity tiles show, with no point values"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-316 FrisFocusUITests/ProfileUITests/testMyProfileContents",
+      "owner": "agent",
+      "priority": 316,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-316.log",
+      "requirement": "REQ-378"
     }
   ],
   "vision_sources": [
@@ -10071,9 +10086,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-378 FrisFocusUITests/ProfileUITests/testMyProfileContents",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-378.log"
     },
     {
       "id": "REQ-379",

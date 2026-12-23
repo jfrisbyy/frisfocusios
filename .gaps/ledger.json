@@ -3149,5 +3149,25 @@
     "requirement": "REQ-235",
     "title": "Circle clips",
     "verify_command": "bash scripts/verify/ios.sh G-313 FrisFocusTests/CircleClipTests/testWindowAndArchive"
+  },
+  "G-314": {
+    "acceptance_criteria": [
+      "GIVEN a muted friend WHEN feeds load THEN their stories are absent and they are never told"
+    ],
+    "id": "G-314",
+    "owner": "agent",
+    "requirement": "REQ-237",
+    "title": "Muted people leave the feed",
+    "verify_command": "bash scripts/verify/ios.sh G-314 FrisFocusTests/MuteTests/testMutedStoriesHidden"
+  },
+  "G-315": {
+    "acceptance_criteria": [
+      "GIVEN a friend's story WHEN liked and commented on from the player THEN the author sees the like and comment; comments cannot be replied to or edited"
+    ],
+    "id": "G-315",
+    "owner": "agent",
+    "requirement": "REQ-364",
+    "title": "Like and comment from the player",
+    "verify_command": "bash scripts/verify/ios.sh G-315 FrisFocusUITests/StoriesUITests/testLikeAndComment"
   }
 }

@@ -2,10 +2,10 @@
 gap: G-046
 command: bash scripts/verify/ios.sh G-046 FrisFocusUITests/AccountUITests/testDeleteAccountPartialFailureMessage
 command_sha256: ce325dace286053980bb00e8dae7a74f65cf0cf963291e17da21d5b42d263033
-commit: 6235b630ff5ad86ac04a96483225b8d70c7ba8a8
-tree: 5f4930c3f91592d74deea5fccc1ea89f9b2fef2d
-started: 2026-12-23T19:30:23+00:00
-finished: 2026-12-23T19:32:21+00:00
+commit: 16dbf64ef61272b96fc1827751d0c1d14175b2d1
+tree: 102f70202fdc6ca0b6a34816d9820afc098d8ae0
+started: 2026-12-23T20:24:35+00:00
+finished: 2026-12-23T20:25:52+00:00
 exit_code: 0
 timed_out: false
 --- output ---
@@ -15,9 +15,9 @@ Writing result bundle at path:
 Testing started
 passed: FrisFocusUITests/AccountUITests/testDeleteAccountPartialFailureMessage
 
-2026-12-23 14:31:49.612 xcodebuild[11161:9238437] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-23 14:31:49.613 xcodebuild[11161:9238437] [MT] IDELaunchParametersSnapshot: no debugger version
-2026-12-23 14:32:16.743 xcodebuild[11161:9238437] [MT] IDETestOperationsObserverDebug: 81.137 elapsed -- Testing started completed.
-2026-12-23 14:32:16.744 xcodebuild[11161:9238437] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
-2026-12-23 14:32:16.744 xcodebuild[11161:9238437] [MT] IDETestOperationsObserverDebug: 81.137 sec, +81.137 sec -- end
+2026-12-23 15:25:23.951 xcodebuild[64178:9609099] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-23 15:25:23.951 xcodebuild[64178:9609099] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-23 15:25:48.700 xcodebuild[64178:9609099] [MT] IDETestOperationsObserverDebug: 63.122 elapsed -- Testing started completed.
+2026-12-23 15:25:48.700 xcodebuild[64178:9609099] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-23 15:25:48.700 xcodebuild[64178:9609099] [MT] IDETestOperationsObserverDebug: 63.122 sec, +63.122 sec -- end
 
