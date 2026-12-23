@@ -419,7 +419,7 @@ struct ProofsInboxView: View {
             .padding(.top, 8)
         }
         .scrollDisabled(true)
-        .transition(.opacity)
+        .motionTransition(.opacity)
     }
 
     private var emptyState: some View {

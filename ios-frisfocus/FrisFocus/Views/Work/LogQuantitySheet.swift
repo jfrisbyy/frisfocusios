@@ -178,7 +178,7 @@ struct LogQuantitySheet: View {
                     .font(.sans(11.5, weight: .regular))
                     .foregroundStyle(Theme.textPrimary.opacity(0.55))
                     .padding(.top, 4)
-                    .transition(.opacity)
+                    .motionTransition(.opacity)
             }
         }
         .frame(maxWidth: .infinity)

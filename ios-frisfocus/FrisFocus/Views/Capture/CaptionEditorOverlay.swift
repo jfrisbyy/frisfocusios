@@ -63,7 +63,7 @@ struct CaptionEditorOverlay: View {
                 .padding(.bottom, 18)
             }
         }
-        .transition(.opacity)
+        .motionTransition(.opacity)
         .onAppear {
             // Pop the keyboard after the overlay renders.
             Task { @MainActor in

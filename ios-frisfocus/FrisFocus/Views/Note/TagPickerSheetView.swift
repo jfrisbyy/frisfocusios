@@ -90,7 +90,7 @@ struct TagPickerSheetView: View {
                         .foregroundStyle(Theme.sunOuter)
                 }
                 .buttonStyle(.plain)
-                .transition(.opacity)
+                .motionTransition(.opacity)
                 .accessibilityLabel("Add tag")
             }
         }

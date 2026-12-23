@@ -322,7 +322,7 @@ struct NotesLibraryView: View {
             }
             .frame(maxWidth: .infinity)
             .padding(.top, 40)
-            .transition(.opacity)
+            .motionTransition(.opacity)
         } else {
             VStack(alignment: .leading, spacing: 14) {
                 HStack(alignment: .firstTextBaseline) {
@@ -351,7 +351,7 @@ struct NotesLibraryView: View {
                     }
                 }
             }
-            .transition(.opacity)
+            .motionTransition(.opacity)
         }
     }
 
@@ -371,7 +371,7 @@ struct NotesLibraryView: View {
                     NoteDayGroupView(date: group.date, notes: group.notes)
                 }
             }
-            .transition(.opacity)
+            .motionTransition(.opacity)
         }
     }
 

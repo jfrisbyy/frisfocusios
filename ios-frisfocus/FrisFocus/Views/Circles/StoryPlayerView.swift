@@ -251,7 +251,7 @@ struct StoryPlayerView: View {
 
                 playerCard(bottomInset: bottomInset)
                     .id(tapeFriend?.id.uuidString ?? "tape-root")
-                    .transition(.push(from: tapeSlideForward ? .trailing : .leading))
+                    .motionTransition(.push(from: tapeSlideForward ? .trailing : .leading))
                     .playerCardEffect(drag)
 
                 if showHeartBurst {
@@ -259,7 +259,7 @@ struct StoryPlayerView: View {
                         .font(.system(size: 96))
                         .foregroundStyle(Color(hex: 0xED93B1))
                         .shadow(color: .black.opacity(0.35), radius: 14, y: 4)
-                        .transition(.scale(scale: 0.4).combined(with: .opacity))
+                        .motionTransition(.scale(scale: 0.4).combined(with: .opacity))
                         .allowsHitTesting(false)
                 }
             }
@@ -441,7 +441,7 @@ struct StoryPlayerView: View {
                         .shadow(color: .black.opacity(0.25), radius: 10, y: 4)
                         .padding(.bottom, 118)
                     }
-                    .transition(.move(edge: .bottom).combined(with: .opacity))
+                    .motionTransition(.move(edge: .bottom).combined(with: .opacity))
                     .allowsHitTesting(false)
                     .zIndex(2)
                 }
@@ -517,7 +517,7 @@ struct StoryPlayerView: View {
         return ZStack {
             SegmentedProgressBars(count: window.count, currentIndex: window.index, clock: clock)
                 .id(window.ownerKey)
-                .transition(.opacity)
+                .motionTransition(.opacity)
         }
         .animation(.easeInOut(duration: 0.22), value: window.ownerKey)
         // Which moment is playing, for VoiceOver (and the UI tests).

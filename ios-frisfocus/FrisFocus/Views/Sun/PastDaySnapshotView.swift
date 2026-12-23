@@ -475,7 +475,7 @@ struct PastEntryRow: View {
                 .padding(.bottom, 14)
                 .accessibilityElement(children: .contain)
                 .accessibilityIdentifier("pastDay.proof")
-                .transition(.opacity.combined(with: .offset(y: -6)))
+                .motionTransition(.opacity.combined(with: .offset(y: -6)))
             }
         }
         .background(Color.white)

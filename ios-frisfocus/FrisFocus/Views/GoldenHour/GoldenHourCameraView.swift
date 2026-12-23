@@ -348,7 +348,7 @@ struct GoldenHourCameraView: View {
                 previewChrome(now: context.date)
             }
         }
-        .transition(.opacity)
+        .motionTransition(.opacity)
     }
 
     @ViewBuilder

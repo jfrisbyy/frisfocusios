@@ -147,7 +147,7 @@ struct StatsDayDetailCard: View {
                 }
                 .padding(.horizontal, 12)
                 .padding(.bottom, 12)
-                .transition(.opacity.combined(with: .offset(y: -6)))
+                .motionTransition(.opacity.combined(with: .offset(y: -6)))
             }
         }
         .background(Color.white.opacity(0.06))

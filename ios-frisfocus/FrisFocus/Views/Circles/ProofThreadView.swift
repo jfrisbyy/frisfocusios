@@ -190,7 +190,7 @@ struct ProofThreadView: View {
                                 .fill(Theme.alertGreen)
                                 .frame(width: 11, height: 11)
                                 .overlay(Circle().strokeBorder(Theme.warmWheat, lineWidth: 2))
-                                .transition(.scale.combined(with: .opacity))
+                                .motionTransition(.scale.combined(with: .opacity))
                         }
                     }
                     .animation(.spring(response: 0.3, dampingFraction: 0.7), value: presence.friendIsHere)
@@ -299,7 +299,7 @@ struct ProofThreadView: View {
                             }
                         )
                         .id(item.id)
-                        .transition(.asymmetric(
+                        .motionTransition(.asymmetric(
                             insertion: .scale(scale: 0.65, anchor: item.isMine(myUserId) ? .bottomTrailing : .bottomLeading)
                                 .combined(with: .opacity),
                             removal: .opacity
@@ -308,7 +308,7 @@ struct ProofThreadView: View {
 
                     if presence.friendIsTyping {
                         TypingIndicatorBubble(accent: friend.signatureColor)
-                            .transition(.asymmetric(
+                            .motionTransition(.asymmetric(
                                 insertion: .scale(scale: 0.7, anchor: .bottomLeading).combined(with: .opacity),
                                 removal: .opacity
                             ))
@@ -881,7 +881,7 @@ private struct TypingIndicatorBubble: View {
                         .fill(accent.opacity(0.75))
                         .frame(width: 7, height: 7)
                         .offset(y: bouncing ? -4 : 1)
-                        .animation(
+                        .motionRepeating(
                             .easeInOut(duration: 0.45)
                                 .repeatForever(autoreverses: true)
                                 .delay(Double(index) * 0.14),

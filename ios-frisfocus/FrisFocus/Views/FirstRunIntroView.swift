@@ -104,14 +104,14 @@ struct FirstRunIntroView: View {
                         )
                     }
                 }
-                .transition(stageTransition)
+                .motionTransition(stageTransition)
 
             case .manifesto:
                 ManifestoView(
                     onContinue: { leaveManifesto() },
                     onSkip: { leaveManifesto() }
                 )
-                .transition(.opacity)
+                .motionTransition(.opacity)
 
             case .ageCheck:
                 ZStack {
@@ -119,14 +119,14 @@ struct FirstRunIntroView: View {
                     AgeCheckView(onPass: { agePassed() }, onBlocked: { ageBlocked() })
                         .onAppear { DiagnosticsService.shared.record(.ageCheckShown) }
                 }
-                .transition(stageTransition)
+                .motionTransition(stageTransition)
 
             case .account:
                 ZStack {
                     TwoSunsBackdrop(progress: 0.15, warmth: 0).ignoresSafeArea()
                     AccountSignInStep(resolving: resolving)
                 }
-                .transition(stageTransition)
+                .motionTransition(stageTransition)
 
             case .claimName:
                 ZStack {
@@ -137,7 +137,7 @@ struct FirstRunIntroView: View {
                         advance(to: .fork)
                     })
                 }
-                .transition(stageTransition)
+                .motionTransition(stageTransition)
 
             case .fork:
                 ZStack {
@@ -153,7 +153,7 @@ struct FirstRunIntroView: View {
                         }
                     )
                 }
-                .transition(stageTransition)
+                .motionTransition(stageTransition)
 
             case .quickPath:
                 ColdStartFlowView(
@@ -167,7 +167,7 @@ struct FirstRunIntroView: View {
                     },
                     onBack: { advance(to: .fork) }
                 )
-                .transition(.opacity)
+                .motionTransition(.opacity)
 
             case .deepPath:
                 SeasonSetupFlowView(
@@ -181,7 +181,7 @@ struct FirstRunIntroView: View {
                     onExit: { advance(to: .fork) },
                     onQuickPath: { advance(to: .quickPath) }
                 )
-                .transition(.opacity)
+                .motionTransition(.opacity)
 
             case .peopleCard:
                 ZStack {
@@ -194,21 +194,21 @@ struct FirstRunIntroView: View {
                         onSkip: { finish() }
                     )
                 }
-                .transition(stageTransition)
+                .motionTransition(stageTransition)
 
             case .invites:
                 ZStack {
                     TwoSunsBackdrop(progress: 1, warmth: 1).ignoresSafeArea()
                     BringPeopleStep(onFinish: { finish() })
                 }
-                .transition(stageTransition)
+                .motionTransition(stageTransition)
             }
 
             // A quiet resolve state after any sign-in outside the account
             // step (welcome link, entry restore) — never a dead screen.
             if resolving && phase != .account {
                 ResolvingAccountOverlay()
-                    .transition(.opacity)
+                    .motionTransition(.opacity)
             }
         }
         .sheet(isPresented: $showSignIn) {

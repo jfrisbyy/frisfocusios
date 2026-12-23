@@ -62,7 +62,7 @@ struct PastDayBanner: View {
         )
         .shadow(color: Color.black.opacity(0.25), radius: 12, y: 4)
         .padding(.horizontal, Theme.pageHorizontalPadding)
-        .transition(.move(edge: .top).combined(with: .opacity))
+        .motionTransition(.move(edge: .top).combined(with: .opacity))
     }
 
     private var bannerDate: String {

@@ -35,11 +35,11 @@ struct NeedsYouCard: View {
             if expanded {
                 actionRow
                     .padding(.top, 12)
-                    .transition(.opacity.combined(with: .move(edge: .top)))
+                    .motionTransition(.opacity.combined(with: .move(edge: .top)))
                 if showLater {
                     laterRow
                         .padding(.top, 8)
-                        .transition(.opacity.combined(with: .move(edge: .top)))
+                        .motionTransition(.opacity.combined(with: .move(edge: .top)))
                 }
             }
         }

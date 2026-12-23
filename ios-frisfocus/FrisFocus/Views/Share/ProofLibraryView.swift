@@ -275,7 +275,7 @@ struct ProofLibraryView: View {
                     .padding(.horizontal, 12)
                     .padding(.bottom, 9)
                 }
-                .transition(.opacity.combined(with: .move(edge: .top)))
+                .motionTransition(.opacity.combined(with: .move(edge: .top)))
             }
         }
         .background(Theme.paperCream)
@@ -542,7 +542,7 @@ struct ProofLibraryView: View {
             )
             .shadow(color: .black.opacity(0.1), radius: 8, y: 3)
             .padding(.bottom, 18)
-            .transition(.opacity.combined(with: .move(edge: .bottom)))
+            .motionTransition(.opacity.combined(with: .move(edge: .bottom)))
         }
     }
 

@@ -150,12 +150,12 @@ struct SharedFocusModeView: View {
             }
             if showReturnOverlay {
                 returnFromLeaveOverlay
-                    .transition(.opacity.combined(with: .move(edge: .bottom)))
+                    .motionTransition(.opacity.combined(with: .move(edge: .bottom)))
             }
 
             if showCompletionSheet {
                 completionOverlay
-                    .transition(.opacity)
+                    .motionTransition(.opacity)
             }
         }
         .background(Color(hex: 0xFAF2E0).ignoresSafeArea())

@@ -93,7 +93,7 @@ struct AddToSectionSheet: View {
                     VStack(spacing: 8) {
                         ForEach(rows) { task in
                             candidateRow(task)
-                                .transition(.asymmetric(
+                                .motionTransition(.asymmetric(
                                     insertion: .opacity,
                                     removal: .move(edge: .trailing).combined(with: .opacity)
                                 ))

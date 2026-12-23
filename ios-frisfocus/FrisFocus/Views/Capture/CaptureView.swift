@@ -212,7 +212,7 @@ struct CaptureView: View {
                         .padding(.vertical, 9)
                         .background(Capsule().fill(Color(hex: 0xE0454C).opacity(0.85)))
                         .padding(.bottom, 12)
-                        .transition(.opacity.combined(with: .move(edge: .bottom)))
+                        .motionTransition(.opacity.combined(with: .move(edge: .bottom)))
                     } else if isRecording {
                         recordingTimer
                             .padding(.bottom, 12)
@@ -405,7 +405,7 @@ struct CaptureView: View {
             .padding(.horizontal, 14)
             .padding(.vertical, 7)
             .background(Capsule().fill(Color.black.opacity(0.35)))
-            .transition(.opacity)
+            .motionTransition(.opacity)
     }
 
     private var recordingTimer: some View {
@@ -476,7 +476,7 @@ struct CaptureView: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .transition(.scale.combined(with: .opacity))
+        .motionTransition(.scale.combined(with: .opacity))
         .accessibilityLabel("Resume draft")
     }
 
@@ -577,7 +577,7 @@ struct CaptureView: View {
             .padding(.bottom, 10)
             .offset(y: -(lockTravel * 0.62) - 34 * lockProgress)
             .allowsHitTesting(false)
-            .transition(.opacity)
+            .motionTransition(.opacity)
             .animation(.easeOut(duration: 0.15), value: lockProgress)
             .animation(.spring(response: 0.3, dampingFraction: 0.8), value: isLocked)
         }

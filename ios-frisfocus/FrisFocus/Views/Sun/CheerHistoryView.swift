@@ -275,7 +275,7 @@ struct CheerHistoryView: View {
 
             if isExpanded {
                 actionRow(cheer)
-                    .transition(.opacity.combined(with: .move(edge: .top)))
+                    .motionTransition(.opacity.combined(with: .move(edge: .top)))
             }
         }
         .padding(12)
@@ -371,7 +371,7 @@ struct CheerHistoryView: View {
                 Text(reaction)
                     .font(.system(size: 16))
                     .padding(.top, 2)
-                    .transition(.scale(scale: 0.4).combined(with: .opacity))
+                    .motionTransition(.scale(scale: 0.4).combined(with: .opacity))
             }
         }
         .contentShape(Rectangle())

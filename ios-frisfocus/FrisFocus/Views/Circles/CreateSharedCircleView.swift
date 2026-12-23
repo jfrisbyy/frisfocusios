@@ -507,7 +507,7 @@ struct CreateSharedCircleView: View {
                         .padding(.horizontal, 14)
                         .background(fieldBackground)
                 }
-                .transition(.opacity.combined(with: .move(edge: .top)))
+                .motionTransition(.opacity.combined(with: .move(edge: .top)))
             }
         }
         .animation(.easeInOut(duration: 0.2), value: isPublic)

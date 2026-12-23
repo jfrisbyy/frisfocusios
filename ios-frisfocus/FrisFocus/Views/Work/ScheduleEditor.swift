@@ -130,7 +130,7 @@ struct ScheduleEditorView: View {
 
             if draft.mode == .specificDays {
                 dayChipsRow
-                    .transition(.opacity.combined(with: .move(edge: .top)))
+                    .motionTransition(.opacity.combined(with: .move(edge: .top)))
             }
 
             if draft.mode == .oneDate {
@@ -138,12 +138,12 @@ struct ScheduleEditorView: View {
                     .font(.sans(14, weight: .medium))
                     .foregroundStyle(Theme.textPrimary)
                     .accessibilityIdentifier("schedule.oneDate")
-                    .transition(.opacity.combined(with: .move(edge: .top)))
+                    .motionTransition(.opacity.combined(with: .move(edge: .top)))
             }
 
             if draft.mode != .notPinned {
                 timeWindowControls
-                    .transition(.opacity)
+                    .motionTransition(.opacity)
             }
         }
         .animation(.easeInOut(duration: 0.2), value: draft.mode)

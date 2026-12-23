@@ -863,7 +863,7 @@ struct MilestoneDetailView: View {
                 .ignoresSafeArea()
                 .onTapGesture { showSharePrompt = false }
         )
-        .transition(.move(edge: .bottom).combined(with: .opacity))
+        .motionTransition(.move(edge: .bottom).combined(with: .opacity))
     }
 
     // MARK: - Section header

@@ -77,7 +77,7 @@ struct SeasonInlineDetailView: View {
                 switch activeTab {
                 case .tasks:
                     tasksTab
-                        .transition(
+                        .motionTransition(
                             .asymmetric(
                                 insertion: .opacity.combined(with: .offset(x: -24)),
                                 removal: .opacity
@@ -85,7 +85,7 @@ struct SeasonInlineDetailView: View {
                         )
                 case .stats:
                     statsTab
-                        .transition(
+                        .motionTransition(
                             .asymmetric(
                                 insertion: .opacity.combined(with: .offset(x: 24)),
                                 removal: .opacity
@@ -616,7 +616,7 @@ struct SeasonInlineDetailView: View {
 
                     nextSeasonTile
                 }
-                .transition(.opacity.combined(with: .move(edge: .top)))
+                .motionTransition(.opacity.combined(with: .move(edge: .top)))
             }
         }
         .padding(.horizontal, 22)

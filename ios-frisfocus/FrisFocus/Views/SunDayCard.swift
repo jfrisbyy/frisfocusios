@@ -129,7 +129,7 @@ struct SunDayCard: View {
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .id(selected.id)
-                .transition(.opacity)
+                .motionTransition(.opacity)
             }
             .frame(minHeight: 84)
 
@@ -277,7 +277,7 @@ struct DayTaskList: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .id("day-list-\(day.id)")
-        .transition(.opacity)
+        .motionTransition(.opacity)
         .animation(.easeInOut(duration: 0.28), value: day.id)
     }
 

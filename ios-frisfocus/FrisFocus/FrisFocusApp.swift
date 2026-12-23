@@ -72,6 +72,7 @@ struct FrisFocusApp: App {
                 .environment(appDelegate.notifications)
                 .statusBarHidden(false)
                 // Always light; Dynamic Type capped at AX2 (see AppAppearance).
-                .appAppearance()        }
+                .appAppearance()
+                .reduceMotionCrossFade()        }
     }
 }

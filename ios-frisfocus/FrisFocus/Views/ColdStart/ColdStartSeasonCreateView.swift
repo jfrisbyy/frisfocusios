@@ -170,7 +170,7 @@ struct ColdStartSeasonCreateView: View {
                     RoundedRectangle(cornerRadius: 14, style: .continuous)
                         .fill(Color.white.opacity(0.08))
                 )
-                .transition(.opacity.combined(with: .move(edge: .top)))
+                .motionTransition(.opacity.combined(with: .move(edge: .top)))
             }
 
             if viewModel.hasMilestones {

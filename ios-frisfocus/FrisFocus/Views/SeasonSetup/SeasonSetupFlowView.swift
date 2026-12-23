@@ -46,7 +46,7 @@ struct SeasonSetupFlowView: View {
                     onResume: { viewModel.resume() },
                     onClose: { if let onExit { onExit() } else { dismiss() } }
                 )
-                .transition(stageTransition)
+                .motionTransition(stageTransition)
 
             case .conversation:
                 SetupConversationView(
@@ -54,15 +54,15 @@ struct SeasonSetupFlowView: View {
                     onClose: { if let onExit { onExit() } else { dismiss() } },
                     onBuildInAMinute: quickPathEscape
                 )
-                .transition(stageTransition)
+                .motionTransition(stageTransition)
 
             case .review:
                 RubricReviewView(viewModel: viewModel)
-                    .transition(stageTransition)
+                    .motionTransition(stageTransition)
 
             case .shape:
                 ShapeYourWeekView(viewModel: viewModel)
-                    .transition(stageTransition)
+                    .motionTransition(stageTransition)
 
             case .naming:
                 SetupNameView(viewModel: viewModel) { name, endMode, endDate, intention in
@@ -73,7 +73,7 @@ struct SeasonSetupFlowView: View {
                     if onFinished != nil { store.accountSeamActive = true }
                     viewModel.lockIn(store: store, name: name, endMode: endMode, endDate: endDate, intention: intention)
                 }
-                .transition(stageTransition)
+                .motionTransition(stageTransition)
 
             case .begins:
                 SetupBeginsView(
@@ -89,7 +89,7 @@ struct SeasonSetupFlowView: View {
                         }
                     }
                 )
-                .transition(stageTransition)
+                .motionTransition(stageTransition)
             }
         }
         .animation(reduceMotion ? nil : .easeInOut(duration: 0.45), value: viewModel.stage)

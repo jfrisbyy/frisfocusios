@@ -49,7 +49,7 @@ struct ManageFoldersSheetView: View {
 
                         if isCreating {
                             createDrawer
-                                .transition(.opacity.combined(with: .move(edge: .top)))
+                                .motionTransition(.opacity.combined(with: .move(edge: .top)))
                         } else {
                             Button(action: { withAnimation { isCreating = true } }) {
                                 HStack(spacing: 10) {
@@ -185,7 +185,7 @@ struct ManageFoldersSheetView: View {
                     onDelete: { pendingDelete = folder }
                 )
                 .id(folder.id)
-                .transition(.opacity.combined(with: .move(edge: .top)))
+                .motionTransition(.opacity.combined(with: .move(edge: .top)))
             }
         }
     }

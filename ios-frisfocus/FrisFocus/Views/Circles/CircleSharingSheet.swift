@@ -83,7 +83,7 @@ struct CircleSharingSheet: View {
                                     .strokeBorder(Theme.textPrimary.opacity(0.1), lineWidth: 0.5)
                             )
                     }
-                    .transition(.opacity.combined(with: .move(edge: .top)))
+                    .motionTransition(.opacity.combined(with: .move(edge: .top)))
                 }
 
                 saveButton

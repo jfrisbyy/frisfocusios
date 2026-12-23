@@ -63,7 +63,7 @@ struct MechanicsTourOverlay: View {
                 card(for: step)
                     .padding(.horizontal, Theme.pageHorizontalPadding)
                     .padding(.bottom, 128)
-                    .transition(
+                    .motionTransition(
                         reduceMotion
                             ? .opacity
                             : .move(edge: .bottom).combined(with: .opacity)

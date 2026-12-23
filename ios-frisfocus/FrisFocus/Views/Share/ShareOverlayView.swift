@@ -193,7 +193,7 @@ struct ShareOverlayView: View {
                     .foregroundStyle(Color(hex: 0xFFF6E6).opacity(0.62))
                     .opacity(chromeVisible ? 1 : 0)
                     .allowsHitTesting(false)
-                    .transition(.opacity)
+                    .motionTransition(.opacity)
             }
 
             // Attribution — identity, never a toggle.

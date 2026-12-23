@@ -236,7 +236,7 @@ struct DiscoverProfileSheet: View {
         case .requestSent:
             IdentityPill(title: "Request sent", icon: "checkmark", filled: false) { }
                 .allowsHitTesting(false)
-                .transition(.scale(scale: 0.96).combined(with: .opacity))
+                .motionTransition(.scale(scale: 0.96).combined(with: .opacity))
         case .friends:
             IdentityPill(title: "Friends", icon: "person.2.fill", filled: false) { }
                 .allowsHitTesting(false)

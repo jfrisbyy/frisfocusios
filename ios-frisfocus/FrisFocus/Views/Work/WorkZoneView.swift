@@ -662,7 +662,7 @@ struct WorkZoneView: View {
             RoundedRectangle(cornerRadius: 12, style: .continuous)
                 .fill(Theme.textPrimary.opacity(0.035))
         )
-        .transition(.opacity.combined(with: .move(edge: .top)))
+        .motionTransition(.opacity.combined(with: .move(edge: .top)))
     }
 
     // MARK: - Focus entry

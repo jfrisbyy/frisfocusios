@@ -21,7 +21,7 @@ struct SessionExpiredBanner: View {
         if auth.sessionExpired && auth.user == nil {
             card
                 .padding(.horizontal, Theme.pageHorizontalPadding)
-                .transition(.move(edge: .top).combined(with: .opacity))
+                .motionTransition(.move(edge: .top).combined(with: .opacity))
         }
     }
 

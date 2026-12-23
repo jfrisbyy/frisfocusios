@@ -76,7 +76,7 @@ struct AgendaDayView: View {
                     if !agendaIntroSeen {
                         agendaIntroCard
                             .padding(.horizontal, 18)
-                            .transition(.opacity.combined(with: .move(edge: .top)))
+                            .motionTransition(.opacity.combined(with: .move(edge: .top)))
                     }
 
                     WeekStripView(selectedDay: $selectedDay)
