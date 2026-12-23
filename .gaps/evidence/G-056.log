@@ -2,10 +2,10 @@
 gap: G-056
 command: bash scripts/verify/ios.sh G-056 FrisFocusTests/AgeGateTests/testPassedAccountSkipsGate && bash scripts/verify/sql.sh backend/tests/sql/age_gate_flag.sql
 command_sha256: d62e6a80dbc014f24fc83b0d6a984c92c01934b2f701768e2a01200038f99efa
-commit: 2302d5214b6b23f9880df38aaba673beac641f0b
-tree: ea4a6b012bf85544b6dbf813506b7805b272d0fc
-started: 2026-12-22T21:31:34+00:00
-finished: 2026-12-22T21:32:27+00:00
+commit: 918e55288abba01b4f91879a64d007982e8823a6
+tree: 5f4930c3f91592d74deea5fccc1ea89f9b2fef2d
+started: 2026-12-23T19:45:57+00:00
+finished: 2026-12-23T19:46:49+00:00
 exit_code: 0
 timed_out: false
 --- output ---
@@ -17,9 +17,9 @@ passed: FrisFocusTests/AgeGateTests/testPassedAccountSkipsGate
 == backend/tests/sql/age_gate_flag.sql
 all SQL checks passed
 
-2026-12-22 16:32:20.239 xcodebuild[74582:7391382] [MT] IDETestOperationsObserverDebug: 37.583 elapsed -- Testing started completed.
-2026-12-22 16:32:20.240 xcodebuild[74582:7391382] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
-2026-12-22 16:32:20.240 xcodebuild[74582:7391382] [MT] IDETestOperationsObserverDebug: 37.584 sec, +37.583 sec -- end
+2026-12-23 14:46:42.476 xcodebuild[23933:9336446] [MT] IDETestOperationsObserverDebug: 8.172 elapsed -- Testing started completed.
+2026-12-23 14:46:42.476 xcodebuild[23933:9336446] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-23 14:46:42.476 xcodebuild[23933:9336446] [MT] IDETestOperationsObserverDebug: 8.172 sec, +8.172 sec -- end
 psql:backend/migrations/20260609214038_diagnose-cadence-routines-readonly.sql:26: WARNING:  CADENCE_DIAG counts routines=0 events=0 entitlements=0 profiles=0
 psql:backend/migrations/20260609221210_diag-esengo-readside-2.sql:20: WARNING:  ESENGODIAG db=postgres routines=0 events=0 unconsumed=0 entitlements=0 profiles=0
 psql:backend/migrations/20260609222053_esengo-readside-diagnostic.sql:22: WARNING:  ESENGO_DIAG counts routines=0 events=0 entitlements=0 profiles=0

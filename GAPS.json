@@ -4650,6 +4650,21 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-308.log",
       "requirement": "REQ-229"
+    },
+    {
+      "id": "G-309",
+      "title": "Story actions",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN someone else's story WHEN Hide, Report, Block or Mute is used THEN it takes effect; on your own story delete removes it for friends"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-309 FrisFocusUITests/StoriesUITests/testActions",
+      "owner": "agent",
+      "priority": 309,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-309.log",
+      "requirement": "REQ-230"
     }
   ],
   "vision_sources": [
@@ -7892,9 +7907,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-230 FrisFocusUITests/StoriesUITests/testActions",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-230.log"
     },
     {
       "id": "REQ-231",

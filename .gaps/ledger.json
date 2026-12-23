@@ -3099,5 +3099,15 @@
     "requirement": "REQ-229",
     "title": "Story player",
     "verify_command": "bash scripts/verify/ios.sh G-308 FrisFocusUITests/StoriesUITests/testPlayerControls"
+  },
+  "G-309": {
+    "acceptance_criteria": [
+      "GIVEN someone else's story WHEN Hide, Report, Block or Mute is used THEN it takes effect; on your own story delete removes it for friends"
+    ],
+    "id": "G-309",
+    "owner": "agent",
+    "requirement": "REQ-230",
+    "title": "Story actions",
+    "verify_command": "bash scripts/verify/ios.sh G-309 FrisFocusUITests/StoriesUITests/testActions"
   }
 }
