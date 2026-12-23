@@ -69,19 +69,32 @@ struct ShareOverlayView: View {
     private var sunVisible: Bool { layer != .chrome }
     private var chromeVisible: Bool { layer != .sunOnly }
 
-    private var attributionVisible: Bool {
-        switch mode {
-        case .composing: return true
-        case .render(let attributed): return attributed
-        }
+    /// The card, as parts — the overlay draws exactly these.
+    private var parts: [DayCardPart] {
+        context.cardParts(options: options, mode: mode, username: username)
+    }
+
+    private var attributionLine: String? {
+        for case .attribution(let line) in parts { return line }
+        return nil
+    }
+
+    private var percentLine: String? {
+        for case .percent(let text) in parts { return text }
+        return nil
+    }
+
+    private var showsSeasonName: Bool {
+        parts.contains { if case .seasonName = $0 { return true } else { return false } }
     }
 
     /// Chips to draw: while composing every chip stays visible (off
     /// ones dimmed); in a render the hidden ones are excluded entirely.
     private var drawnChips: [ShareTaskChip] {
-        guard options.showTasks else { return [] }
-        if isComposing { return context.chips }
-        return context.chips.filter { !options.hiddenChipIds.contains($0.id) }
+        parts.compactMap { part in
+            if case .chip(let id, let label, _) = part { return ShareTaskChip(id: id, label: label) }
+            return nil
+        }
     }
 
     var body: some View {
@@ -134,7 +147,7 @@ struct ShareOverlayView: View {
                 sunMark
                     .opacity(sunVisible ? 1 : 0)
 
-                if options.showSeasonName {
+                if showsSeasonName {
                     Text(context.seasonName)
                         .font(.serifItalic(22, weight: .medium))
                         .foregroundStyle(Color(hex: 0xFFF6E6).opacity(0.97))
@@ -163,8 +176,8 @@ struct ShareOverlayView: View {
             }
 
             // Numbers — the percent, opt-in only.
-            if options.showNumbers {
-                Text("\(context.percent)%")
+            if let percentLine {
+                Text(percentLine)
                     .font(.sans(13, weight: .semibold))
                     .tracking(1.2)
                     .foregroundStyle(Color(hex: 0xFFF6E6).opacity(0.88))
@@ -184,7 +197,7 @@ struct ShareOverlayView: View {
             }
 
             // Attribution — identity, never a toggle.
-            if attributionVisible {
+            if let attributionLine {
                 HStack(spacing: 7) {
                     Circle()
                         .fill(
@@ -198,7 +211,7 @@ struct ShareOverlayView: View {
                         .frame(width: 10, height: 10)
                         .shadow(color: Color(hex: 0xF0A340).opacity(0.7), radius: 3)
 
-                    Text("@\(username.uppercased()) · FRISFOCUS")
+                    Text(attributionLine)
                         .font(.sans(10.5, weight: .semibold))
                         .tracking(2.2)
                         .foregroundStyle(Color(hex: 0xFFF6E6).opacity(0.75))
@@ -274,6 +287,7 @@ private struct ShareChipView: View {
         )
         .opacity(isOff ? 0.55 : 1)
         .contentShape(Capsule())
+        .accessibilityIdentifier(interactive ? "share.chip.camera" : "share.chip")
     }
 }
 
