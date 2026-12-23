@@ -572,16 +572,9 @@ struct CirclesView: View {
             }
         case .friendStory(let id):
             if let friend = store.friend(by: id) {
-                StoryPlayerView(mode: .friend(friend), onShowFriendProfile: { tapped in
-                    // Pop the player, then push the friend's full
-                    // profile onto the same nav stack so back lands
-                    // on the Friends page rather than the closed
-                    // story.
-                    self.route = nil
-                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) {
-                        self.route = .friendDetail(tapped.id)
-                    }
-                })
+                // The header's photo/name opens the profile over the story
+                // (VISION §24); closing it returns to the same moment.
+                StoryPlayerView(mode: .friend(friend))
                     .navigationTransition(.zoom(sourceID: "story-\(id.uuidString)", in: storyZoom))
                     .environment(store)
             } else {
