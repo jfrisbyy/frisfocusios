@@ -1,0 +1,22 @@
+# finish-gaps evidence
+gap: G-294
+command: bash scripts/verify/ios.sh G-294 FrisFocusTests/MessageGraphTests/testOpenMarksWatched FrisFocusTests/MessageGraphTests/testReactionSendsNoteAndPush
+command_sha256: 0848bdcf10c3f74722eca614a2b0967506fd5309e3843e4a699886158ace353b
+commit: 9855ae8df6559fb35f7c9f3fac712a81df99b097
+tree: ea4a6b012bf85544b6dbf813506b7805b272d0fc
+started: 2026-12-23T00:53:45+00:00
+finished: 2026-12-23T00:54:10+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/G-294.xcresult
+
+Testing started
+passed: FrisFocusTests/MessageGraphTests/testOpenMarksWatched
+passed: FrisFocusTests/MessageGraphTests/testReactionSendsNoteAndPush
+
+2026-12-22 19:54:06.826 xcodebuild[7497:8458730] [MT] IDETestOperationsObserverDebug: 17.184 elapsed -- Testing started completed.
+2026-12-22 19:54:06.826 xcodebuild[7497:8458730] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 19:54:06.826 xcodebuild[7497:8458730] [MT] IDETestOperationsObserverDebug: 17.184 sec, +17.184 sec -- end
+

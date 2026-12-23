@@ -1,0 +1,22 @@
+# finish-gaps evidence
+gap: REQ-221
+command: bash scripts/verify/ios.sh REQ-221 FrisFocusTests/ProofAttachTests/testAttachDestinations FrisFocusTests/ProofAttachTests/testPrePinnedLocked
+command_sha256: fde37109bb0fccb91a8625dd52eab703121a041b12b2a8b2d322ce65415f2b02
+commit: 9855ae8df6559fb35f7c9f3fac712a81df99b097
+tree: ea4a6b012bf85544b6dbf813506b7805b272d0fc
+started: 2026-12-23T00:54:59+00:00
+finished: 2026-12-23T00:55:24+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/REQ-221.xcresult
+
+Testing started
+passed: FrisFocusTests/ProofAttachTests/testAttachDestinations
+passed: FrisFocusTests/ProofAttachTests/testPrePinnedLocked
+
+2026-12-22 19:55:21.524 xcodebuild[8772:8470341] [MT] IDETestOperationsObserverDebug: 17.543 elapsed -- Testing started completed.
+2026-12-22 19:55:21.524 xcodebuild[8772:8470341] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 19:55:21.524 xcodebuild[8772:8470341] [MT] IDETestOperationsObserverDebug: 17.543 sec, +17.543 sec -- end
+

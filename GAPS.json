@@ -4409,6 +4409,67 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-292.log",
       "requirement": "REQ-218"
+    },
+    {
+      "id": "G-293",
+      "title": "Thread presence",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN both people in a thread WHEN one types or watches a proof THEN the other sees here now / TYPING… / WATCHING YOUR PROOF",
+        "GIVEN a pair's presence channel WHEN a third user subscribes THEN they are refused (channel authorization)"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-293 FrisFocusTests/ThreadPresenceTests/testStates && bash scripts/verify/sql.sh backend/tests/sql/thread_presence.sql",
+      "owner": "agent",
+      "priority": 293,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-293.log",
+      "requirement": "REQ-219"
+    },
+    {
+      "id": "G-294",
+      "title": "Proof player",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN an incoming proof WHEN opened THEN it is marked watched, a reaction sends a big emoji note and a push, and Hide / Report work"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-294 FrisFocusTests/MessageGraphTests/testOpenMarksWatched FrisFocusTests/MessageGraphTests/testReactionSendsNoteAndPush",
+      "owner": "agent",
+      "priority": 294,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-294.log",
+      "requirement": "REQ-220"
+    },
+    {
+      "id": "G-295",
+      "title": "Attach a proof to the record",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a proof WHEN attached to tasks, to-dos, notes or milestones THEN each holds it; already-pinned items arrive pre-ticked and locked"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-295 FrisFocusTests/ProofAttachTests/testAttachDestinations FrisFocusTests/ProofAttachTests/testPrePinnedLocked",
+      "owner": "agent",
+      "priority": 295,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-295.log",
+      "requirement": "REQ-221"
+    },
+    {
+      "id": "G-296",
+      "title": "Library holds only your own proofs",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN proofs made and received WHEN the library loads THEN it lists every proof the person made and none they received"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-296 FrisFocusTests/ProofLibraryTests/testOwnOnly",
+      "owner": "agent",
+      "priority": 296,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-296.log",
+      "requirement": "REQ-222"
     }
   ],
   "vision_sources": [
@@ -7497,9 +7558,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-219 FrisFocusTests/ThreadPresenceTests/testStates && bash scripts/verify/sql.sh backend/tests/sql/thread_presence.sql",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-219.log"
     },
     {
       "id": "REQ-220",
@@ -7511,9 +7572,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-220 FrisFocusTests/MessageGraphTests/testOpenMarksWatched FrisFocusTests/MessageGraphTests/testReactionSendsNoteAndPush",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-220.log"
     },
     {
       "id": "REQ-221",
@@ -7525,9 +7586,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-221 FrisFocusTests/ProofAttachTests/testAttachDestinations FrisFocusTests/ProofAttachTests/testPrePinnedLocked",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-221.log"
     },
     {
       "id": "REQ-222",
@@ -7539,9 +7600,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-222 FrisFocusTests/ProofLibraryTests/testOwnOnly",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-222.log"
     },
     {
       "id": "REQ-223",

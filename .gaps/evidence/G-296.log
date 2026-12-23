@@ -1,0 +1,21 @@
+# finish-gaps evidence
+gap: G-296
+command: bash scripts/verify/ios.sh G-296 FrisFocusTests/ProofLibraryTests/testOwnOnly
+command_sha256: a9acf65411f3282ffd25e1c94d6224b5e0a47cf2b3c5287a74d1baf9b176e3b4
+commit: 9855ae8df6559fb35f7c9f3fac712a81df99b097
+tree: ea4a6b012bf85544b6dbf813506b7805b272d0fc
+started: 2026-12-23T00:55:25+00:00
+finished: 2026-12-23T00:55:50+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/G-296.xcresult
+
+Testing started
+passed: FrisFocusTests/ProofLibraryTests/testOwnOnly
+
+2026-12-22 19:55:47.527 xcodebuild[9223:8474154] [MT] IDETestOperationsObserverDebug: 18.082 elapsed -- Testing started completed.
+2026-12-22 19:55:47.527 xcodebuild[9223:8474154] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 19:55:47.527 xcodebuild[9223:8474154] [MT] IDETestOperationsObserverDebug: 18.082 sec, +18.082 sec -- end
+
