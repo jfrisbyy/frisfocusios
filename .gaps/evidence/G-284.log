@@ -1,0 +1,21 @@
+# finish-gaps evidence
+gap: G-284
+command: bash scripts/verify/ios.sh G-284 FrisFocusTests/PactTests/testClosingOrderAndLine
+command_sha256: b93e319b1a3a9b848e380c87b7bff38e9f5388a97755b1d4ddb07483d622c656
+commit: 8e19c32fff219a8f0ccf105d0e1916acb923b9ac
+tree: ea4a6b012bf85544b6dbf813506b7805b272d0fc
+started: 2026-12-23T00:21:49+00:00
+finished: 2026-12-23T00:22:30+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/G-284.xcresult
+
+Testing started
+passed: FrisFocusTests/PactTests/testClosingOrderAndLine
+
+2026-12-22 19:22:26.961 xcodebuild[89428:8325308] [MT] IDETestOperationsObserverDebug: 30.724 elapsed -- Testing started completed.
+2026-12-22 19:22:26.961 xcodebuild[89428:8325308] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 19:22:26.961 xcodebuild[89428:8325308] [MT] IDETestOperationsObserverDebug: 30.724 sec, +30.724 sec -- end
+

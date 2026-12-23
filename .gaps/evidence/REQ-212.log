@@ -1,0 +1,21 @@
+# finish-gaps evidence
+gap: REQ-212
+command: bash scripts/verify/ios.sh REQ-212 FrisFocusTests/PactTests/testClosingOrderAndLine
+command_sha256: d0337b42f734f6f6b356b7eabf27f278f7129369e77a9f32426889f6f6172da7
+commit: 8e19c32fff219a8f0ccf105d0e1916acb923b9ac
+tree: ea4a6b012bf85544b6dbf813506b7805b272d0fc
+started: 2026-12-23T00:22:30+00:00
+finished: 2026-12-23T00:22:58+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/REQ-212.xcresult
+
+Testing started
+passed: FrisFocusTests/PactTests/testClosingOrderAndLine
+
+2026-12-22 19:22:55.637 xcodebuild[89937:8329977] [MT] IDETestOperationsObserverDebug: 20.926 elapsed -- Testing started completed.
+2026-12-22 19:22:55.638 xcodebuild[89937:8329977] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 19:22:55.638 xcodebuild[89937:8329977] [MT] IDETestOperationsObserverDebug: 20.926 sec, +20.926 sec -- end
+

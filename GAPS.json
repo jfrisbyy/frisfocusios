@@ -4273,6 +4273,51 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-283.log",
       "requirement": "REQ-211"
+    },
+    {
+      "id": "G-284",
+      "title": "Pact closing",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN two pacts ended WHEN the app opens THEN the closing sheet shows the oldest first with both counts and an honest line even if both fell off"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-284 FrisFocusTests/PactTests/testClosingOrderAndLine",
+      "owner": "agent",
+      "priority": 284,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-284.log",
+      "requirement": "REQ-212"
+    },
+    {
+      "id": "G-285",
+      "title": "Pacts list is reachable in the app",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN Friends or a friend's hub WHEN the person looks for their pacts THEN a visible entry opens the Pacts list, which can be closed"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-285 FrisFocusUITests/PactsUITests/testPactsListReachable",
+      "owner": "agent",
+      "priority": 285,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-285.log",
+      "requirement": "REQ-213"
+    },
+    {
+      "id": "G-286",
+      "title": "Pact accept push and Start together entry",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN Start together WHEN a pact is proposed from it THEN the friend gets the invite; WHEN they accept THEN the proposer gets an accept push that opens the pact"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-286 FrisFocusUITests/PactsUITests/testProposeFromStartTogether FrisFocusTests/PactTests/testAcceptSendsPush",
+      "owner": "agent",
+      "priority": 286,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-286.log",
+      "requirement": "REQ-362"
     }
   ],
   "vision_sources": [
@@ -7261,9 +7306,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-212 FrisFocusTests/PactTests/testClosingOrderAndLine",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-212.log"
     },
     {
       "id": "REQ-213",
@@ -7275,9 +7320,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-213 FrisFocusUITests/PactsUITests/testPactsListReachable",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-213.log"
     },
     {
       "id": "REQ-214",
@@ -9365,9 +9410,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-362 FrisFocusUITests/PactsUITests/testProposeFromStartTogether FrisFocusTests/PactTests/testAcceptSendsPush",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-362.log"
     },
     {
       "id": "REQ-363",
