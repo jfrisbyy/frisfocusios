@@ -179,6 +179,8 @@ struct RecentActivityView: View {
         .buttonStyle(.plain)
         .disabled(!tappable)
         .accessibilityLabel("\(item.actorName) \(item.verbLine)")
+        .accessibilityValue(item.kind != .cheer && !storyOpenable ? "story expired" : "")
+        .accessibilityHint(tappable ? (item.kind == .cheer ? "Opens your cheers" : "Opens the story") : "")
     }
 
     /// Where a like/comment row should open, or nil when the story
