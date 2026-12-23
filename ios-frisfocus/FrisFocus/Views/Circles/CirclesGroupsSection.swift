@@ -359,6 +359,7 @@ private struct MemberAvatarStack: View {
         }
         .buttonStyle(.plain)
         .accessibilityLabel("\(count) more members")
+        .accessibilityIdentifier("avatarStack.more")
     }
 
     @ViewBuilder

@@ -150,11 +150,26 @@ struct RemoteCircleAvatar: View {
 /// Overlapping disc stack used on list cards and the detail hero. The
 /// signed-in user gets the gold ring; the tail closes with a soft `+N`.
 struct RemoteCircleAvatarStack: View {
+    @Environment(Store.self) private var store
+    @Environment(SocialSyncService.self) private var socialSync
+
     let members: [RemoteProfile]
     let myUserId: String
     var maxVisible: Int = 4
     var diameter: CGFloat = 26
     var onDark: Bool = true
+    /// Each fully visible photo opens that person and "+N" opens a members
+    /// list (VISION §24). Off where the stack sits inside another control.
+    var interactive: Bool = true
+
+    @State private var profileTarget: ProfileTarget?
+    @State private var showMembers = false
+    /// Chosen in the members list; opened once the sheet has gone.
+    @State private var pendingTarget: ProfileTarget?
+
+    private func target(for member: RemoteProfile) -> ProfileTarget? {
+        store.profileTarget(forMemberId: socialSync.localId(forRemote: member.id))
+    }
 
     var body: some View {
         let visible = Array(members.prefix(maxVisible))
@@ -162,29 +177,77 @@ struct RemoteCircleAvatarStack: View {
 
         HStack(spacing: -7) {
             ForEach(visible) { member in
-                RemoteCircleAvatar(
-                    profile: member,
-                    size: diameter,
-                    highlight: member.id == myUserId,
-                    onDark: onDark
-                )
+                memberAvatar(member)
             }
             if remainder > 0 {
-                ZStack {
-                    Circle().fill(onDark ? Theme.textCream.opacity(0.16) : Theme.textPrimary.opacity(0.08))
-                    Text("+\(remainder)")
-                        .font(.sans(diameter * 0.36, weight: .semibold))
-                        .foregroundStyle(onDark ? Theme.textCream.opacity(0.9) : Theme.textPrimary.opacity(0.7))
+                if interactive {
+                    Button {
+                        UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                        showMembers = true
+                    } label: {
+                        overflowPill(remainder)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("Show all \(members.count) members")
+                    .accessibilityIdentifier("avatarStack.more")
+                } else {
+                    overflowPill(remainder)
                 }
-                .frame(width: diameter, height: diameter)
-                .overlay(
-                    Circle().strokeBorder(
-                        onDark ? Theme.textCream.opacity(0.5) : Theme.textPrimary.opacity(0.12),
-                        lineWidth: 0.8
-                    )
-                )
             }
         }
+        .sheet(isPresented: $showMembers, onDismiss: {
+            if let pendingTarget {
+                self.pendingTarget = nil
+                profileTarget = pendingTarget
+            }
+        }) {
+            MemberListSheet(
+                memberIds: members.map { socialSync.localId(forRemote: $0.id) },
+                names: Dictionary(members.map { (socialSync.localId(forRemote: $0.id), $0.displayName) },
+                                  uniquingKeysWith: { a, _ in a })
+            ) { target in
+                pendingTarget = target
+                showMembers = false
+            }
+            .environment(store)
+        }
+        .profileDestination($profileTarget, store: store)
+    }
+
+    @ViewBuilder
+    private func memberAvatar(_ member: RemoteProfile) -> some View {
+        let disc = RemoteCircleAvatar(
+            profile: member,
+            size: diameter,
+            highlight: member.id == myUserId,
+            onDark: onDark
+        )
+        if interactive, let target = target(for: member) {
+            Button {
+                UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                profileTarget = target
+            } label: { disc }
+            .buttonStyle(.plain)
+            .accessibilityLabel(member.id == myUserId ? "Open your profile" : "Open \(member.displayName)'s profile")
+        } else {
+            disc
+        }
+    }
+
+    private func overflowPill(_ remainder: Int) -> some View {
+        ZStack {
+            Circle().fill(onDark ? Theme.textCream.opacity(0.16) : Theme.textPrimary.opacity(0.08))
+            Text("+\(remainder)")
+                .font(.sans(diameter * 0.36, weight: .semibold))
+                .foregroundStyle(onDark ? Theme.textCream.opacity(0.9) : Theme.textPrimary.opacity(0.7))
+        }
+        .frame(width: diameter, height: diameter)
+        .overlay(
+            Circle().strokeBorder(
+                onDark ? Theme.textCream.opacity(0.5) : Theme.textPrimary.opacity(0.12),
+                lineWidth: 0.8
+            )
+        )
     }
 }
 

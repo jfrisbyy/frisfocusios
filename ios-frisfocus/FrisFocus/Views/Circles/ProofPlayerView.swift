@@ -22,6 +22,8 @@ struct ProofPlayerView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(AuthManager.self) private var auth
     @Environment(ModerationService.self) private var moderation
+    @Environment(Store.self) private var store
+    @Environment(SocialSyncService.self) private var socialSync
 
     let proof: DirectMessage
     let friend: RemoteProfile
@@ -30,9 +32,14 @@ struct ProofPlayerView: View {
     /// Shared thread presence — lets the sender see "watching your
     /// proof…" live while this player is up.
     var presence: ThreadPresenceService? = nil
-    /// Tapping the friend's photo/name dismisses the player and asks
-    /// the host to open their profile. Nil leaves the header static.
-    var onOpenProfile: (() -> Void)? = nil
+    /// Whose profile is open over the player, if anyone's. The proof
+    /// waits, paused, underneath; closing the profile returns to it.
+    @State private var profileTarget: ProfileTarget?
+
+    /// The local mirror of the sender: the doorway to their profile.
+    private var localFriend: Friend? {
+        store.friend(by: socialSync.localId(forRemote: friend.id))
+    }
 
     // MARK: Load + playback state
 
@@ -88,6 +95,10 @@ struct ProofPlayerView: View {
         }
         .statusBarHidden(true)
         .onReceive(timer) { _ in tickProgress() }
+        .profileDestination($profileTarget, store: store)
+        .onChange(of: profileTarget != nil) { _, open in
+            if open { player?.pause() } else if !isPaused { player?.play() }
+        }
         .task { await loadMedia() }
         .onDisappear {
             player?.pause()
@@ -230,6 +241,9 @@ struct ProofPlayerView: View {
 
     private var progressBar: some View {
         SingleSegmentBar(clock: clock)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel("Proof progress")
+            .accessibilityIdentifier("proof.progress")
     }
 
     // MARK: - Header
@@ -237,10 +251,9 @@ struct ProofPlayerView: View {
     private var header: some View {
         HStack(alignment: .center, spacing: 10) {
             Button {
-                guard let onOpenProfile else { return }
+                guard let local = localFriend else { return }
                 UIImpactFeedbackGenerator(style: .light).impactOccurred()
-                dismiss()
-                onOpenProfile()
+                profileTarget = .friend(local)
             } label: {
                 HStack(spacing: 10) {
                     RemoteAvatarView(profile: friend, size: 36)
@@ -257,7 +270,7 @@ struct ProofPlayerView: View {
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .disabled(onOpenProfile == nil)
+            .disabled(localFriend == nil)
             .accessibilityLabel("Open \(friend.displayName)'s profile")
 
             Spacer()
@@ -413,7 +426,8 @@ struct ProofPlayerView: View {
     }
 
     private func tickProgress() {
-        guard !isPaused, !isLoading, !failed, reportTarget == nil, !showBlockConfirm else { return }
+        guard !isPaused, !isLoading, !failed, reportTarget == nil, !showBlockConfirm,
+              profileTarget == nil else { return }
         clock.progress += tick / max(0.1, currentDuration)
         if clock.progress >= 1 {
             clock.progress = 1

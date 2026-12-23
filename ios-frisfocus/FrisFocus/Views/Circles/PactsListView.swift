@@ -271,7 +271,22 @@ private struct PactRowCard: View {
     let pact: Pact
     let onTap: () -> Void
 
+    /// Whose profile is open from the pair of photos, if anyone's.
+    @State private var profileTarget: ProfileTarget?
+
     var body: some View {
+        card
+            // The two photos are their own targets; the rest of the card
+            // keeps opening the pact.
+            .overlay(alignment: .topTrailing) {
+                pairAvatars
+                    .padding(.horizontal, 14)
+                    .padding(.vertical, 14)
+            }
+            .profileDestination($profileTarget, store: store)
+    }
+
+    private var card: some View {
         Button(action: onTap) {
             VStack(alignment: .leading, spacing: 12) {
                 HStack(alignment: .top) {
@@ -285,7 +300,8 @@ private struct PactRowCard: View {
                             .foregroundStyle(Theme.textPrimary)
                     }
                     Spacer()
-                    pairAvatars
+                    // Same footprint as the photos overlaid on the card.
+                    Color.clear.frame(width: 22 * 2 - 6, height: 22)
                 }
 
                 if pact.status == .active {
@@ -333,22 +349,30 @@ private struct PactRowCard: View {
 
     private var pairAvatars: some View {
         HStack(spacing: -6) {
-            youDisc
+            Button {
+                UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                profileTarget = .me
+            } label: {
+                youDisc
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Open your profile")
             if let partner {
-                partnerDisc(partner)
+                Button {
+                    UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                    profileTarget = .friend(partner)
+                } label: {
+                    partnerDisc(partner)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Open \(partner.displayName)'s profile")
             }
         }
     }
 
     private var youDisc: some View {
-        ZStack {
-            Circle().fill(Theme.textPrimary)
-            Text("J")
-                .font(.sans(10, weight: .semibold))
-                .foregroundStyle(Theme.textCream)
-        }
-        .frame(width: 22, height: 22)
-        .overlay(Circle().strokeBorder(Theme.warmWheat, lineWidth: 1.2))
+        MyAvatarDisc(size: 22, initialsSize: 10)
+            .overlay(Circle().strokeBorder(Theme.warmWheat, lineWidth: 1.2))
     }
 
     private func partnerDisc(_ friend: Friend) -> some View {

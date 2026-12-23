@@ -348,9 +348,9 @@ struct CircleRoomView: View {
                         Text(membershipCaption(circle))
                             .font(.sans(12, weight: .regular))
                             .foregroundStyle(Theme.textCream.opacity(0.72))
+                            .accessibilityElement(children: .ignore)
+                            .accessibilityLabel(memberStackLabel(circle))
                     }
-                    .accessibilityElement(children: .ignore)
-                    .accessibilityLabel(memberStackLabel(circle))
                     .accessibilityIdentifier("circleHero.members")
 
                     Spacer(minLength: 6)
@@ -731,7 +731,8 @@ struct CircleRoomView: View {
                         myUserId: myUserId,
                         maxVisible: 3,
                         diameter: 22,
-                        onDark: false
+                        onDark: false,
+                        interactive: false
                     )
                 }
             }

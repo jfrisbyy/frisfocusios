@@ -562,21 +562,17 @@ struct StoryPlayerView: View {
                     Button {
                         showAuthorProfile(authorId)
                     } label: {
-                        circleHeaderAvatar(for: circle)
+                        HStack(alignment: .center, spacing: 10) {
+                            circleHeaderAvatar(for: circle)
+                            circleHeaderText(circle)
+                        }
+                        .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
-                    .accessibilityLabel("Open profile")
+                    .accessibilityLabel(authorId == store.currentUserId ? "Open your profile" : "Open \(currentPost.map { authorName(for: $0) } ?? "their")'s profile")
                 } else {
                     circleHeaderAvatar(for: circle)
-                }
-                VStack(alignment: .leading, spacing: 1) {
-                    Text(circle.name)
-                        .font(.sans(14, weight: .semibold))
-                        .foregroundStyle(Theme.textCream)
-                        .lineLimit(1)
-                    Text(circleDayString(for: circle))
-                        .font(.sans(11, weight: .regular))
-                        .foregroundStyle(Theme.textCream.opacity(0.75))
+                    circleHeaderText(circle)
                 }
             case .mine:
                 Button {
@@ -765,6 +761,18 @@ struct StoryPlayerView: View {
         }
         .frame(width: 34, height: 34)
         .overlay(Circle().strokeBorder(Theme.textCream.opacity(0.5), lineWidth: 1))
+    }
+
+    private func circleHeaderText(_ circle: FFCircle) -> some View {
+        VStack(alignment: .leading, spacing: 1) {
+            Text(circle.name)
+                .font(.sans(14, weight: .semibold))
+                .foregroundStyle(Theme.textCream)
+                .lineLimit(1)
+            Text(circleDayString(for: circle))
+                .font(.sans(11, weight: .regular))
+                .foregroundStyle(Theme.textCream.opacity(0.75))
+        }
     }
 
     /// The author avatar for `.event` mode — the circle avatar styling
