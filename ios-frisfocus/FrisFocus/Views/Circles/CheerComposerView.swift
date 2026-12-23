@@ -22,10 +22,8 @@ struct CheerComposerView: View {
     @State private var message: String = ""
     @FocusState private var fieldFocused: Bool
 
-    /// Quick phrases the user can tap to either fill the field
-    /// directly or send-and-dismiss. Tapping a chip fills the field
-    /// so the user can still tweak before sending; the dedicated
-    /// send button is the only thing that writes the cheer.
+    /// Quick phrases: one tap sends the cheer as written. Anything
+    /// longer or more personal goes through the field and Send.
     private let chips: [String] = [
         "keep going",
         "proud of you",
@@ -89,6 +87,7 @@ struct CheerComposerView: View {
             .foregroundStyle(Theme.textPrimary)
             .tint(Theme.textPrimary)
             .focused($fieldFocused)
+            .accessibilityIdentifier("cheer.field")
             .lineLimit(3, reservesSpace: true)
             .submitLabel(.send)
             .onSubmit { send() }
@@ -125,15 +124,16 @@ struct CheerComposerView: View {
                 .opacity(message.isEmpty ? 0 : 1)
                 .animation(.easeInOut(duration: 0.15), value: message.isEmpty)
                 .accessibilityLabel("\(remaining) characters left")
+                .accessibilityIdentifier("cheer.count")
         }
     }
 
     private var chipsRow: some View {
         HStack(spacing: 8) {
-            ForEach(chips, id: \.self) { phrase in
+            ForEach(Array(chips.enumerated()), id: \.element) { index, phrase in
                 Button {
                     UIImpactFeedbackGenerator(style: .light).impactOccurred()
-                    message = phrase
+                    send(phrase)
                 } label: {
                     Text(phrase)
                         .font(.sans(12, weight: .medium))
@@ -151,6 +151,8 @@ struct CheerComposerView: View {
                         .contentShape(Capsule(style: .continuous))
                 }
                 .buttonStyle(.plain)
+                .accessibilityLabel("Send \u{201C}\(phrase)\u{201D} to \(friend.displayName)")
+                .accessibilityIdentifier("cheer.phrase.\(index)")
             }
             Spacer(minLength: 0)
         }
@@ -182,8 +184,8 @@ struct CheerComposerView: View {
         .accessibilityLabel("Send cheer to \(friend.displayName)")
     }
 
-    private func send() {
-        let text = trimmed
+    private func send(_ phrase: String? = nil) {
+        let text = phrase ?? trimmed
         guard !text.isEmpty else { return }
         UINotificationFeedbackGenerator().notificationOccurred(.success)
         store.sendCheer(to: friend, message: text)
