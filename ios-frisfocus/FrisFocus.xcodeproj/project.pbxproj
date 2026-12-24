@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		XX5E17A0000000000000001XX /* Sentry in Frameworks */ = {isa = PBXBuildFile; productRef = XX5E17A0000000000000002XX /* Sentry */; };
 		XX50D61ED0BAE05FA2F8E9XX /* Supabase in Frameworks */ = {isa = PBXBuildFile; productRef = XX1C9FF110ABBCE8BF456CXX /* Supabase */; };
 		XX63C04CA17CDA3E852083XX /* FrisFocusWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = XXCCA1329CFD7A799240BCXX /* FrisFocusWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
@@ -100,6 +101,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				XX50D61ED0BAE05FA2F8E9XX /* Supabase in Frameworks */,
+				XX5E17A0000000000000001XX /* Sentry in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -183,6 +185,7 @@
 			name = FrisFocus;
 			packageProductDependencies = (
 				XX1C9FF110ABBCE8BF456CXX /* Supabase */,
+				XX5E17A0000000000000002XX /* Sentry */,
 			);
 			productName = FrisFocus;
 			productReference = 105FC57A2E9EAD3100EA8BCF /* FrisFocus.app */;
@@ -298,6 +301,7 @@
 			);
 			packageReferences = (
 				XX20EB7F6EA71E9F2E096CXX /* XCRemoteSwiftPackageReference "supabase-swift" */,
+				XX5E17A0000000000000003XX /* XCRemoteSwiftPackageReference "sentry-cocoa" */,
 			);
 		};
 /* End PBXProject section */
@@ -779,6 +783,14 @@
 				minimumVersion = 2.44.0;
 			};
 		};
+		XX5E17A0000000000000003XX /* XCRemoteSwiftPackageReference "sentry-cocoa" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/getsentry/sentry-cocoa.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 9.38.0;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -786,6 +798,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = XX20EB7F6EA71E9F2E096CXX /* XCRemoteSwiftPackageReference "supabase-swift" */;
 			productName = Supabase;
+		};
+		XX5E17A0000000000000002XX /* Sentry */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = XX5E17A0000000000000003XX /* XCRemoteSwiftPackageReference "sentry-cocoa" */;
+			productName = Sentry;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

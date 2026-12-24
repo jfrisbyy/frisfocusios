@@ -76,16 +76,55 @@ struct NoopReporter: CrashReporting {
     func start(_ options: CrashReportingOptions) {}
 }
 
+/// What the real Sentry options ended up holding. Lets tests see the
+/// configuration without the Sentry types and without starting the SDK.
+struct SentryConfigurationSnapshot: Equatable {
+    var dsn: String
+    var environment: String
+    var sendDefaultPii: Bool
+    var hasUser: Bool
+}
+
+extension CrashReportingConfig {
+    /// True when the Sentry package is linked into this build.
+    static var sentryCompiledIn: Bool {
+        #if canImport(Sentry)
+        return true
+        #else
+        return false
+        #endif
+    }
+}
+
 #if canImport(Sentry)
 import Sentry
 
 struct SentryReporter: CrashReporting {
+    /// Test seam: when set, the real SentryOptions are configured and handed
+    /// to this closure as a snapshot, and SentrySDK is NOT started, so
+    /// nothing can be sent anywhere.
+    var recorder: ((SentryConfigurationSnapshot) -> Void)?
+
+    init(recorder: ((SentryConfigurationSnapshot) -> Void)? = nil) {
+        self.recorder = recorder
+    }
+
+    static func configure(_ o: Sentry.Options, with options: CrashReportingOptions) {
+        o.dsn = options.dsn
+        o.environment = options.environment
+        o.sendDefaultPii = options.sendDefaultPII
+    }
+
     func start(_ options: CrashReportingOptions) {
-        SentrySDK.start { o in
-            o.dsn = options.dsn
-            o.environment = options.environment
-            o.sendDefaultPii = options.sendDefaultPII
+        if let recorder {
+            let o = Sentry.Options()
+            Self.configure(o, with: options)
+            recorder(SentryConfigurationSnapshot(
+                dsn: o.dsn ?? "", environment: o.environment,
+                sendDefaultPii: o.sendDefaultPii, hasUser: false))
+            return
         }
+        SentrySDK.start { Self.configure($0, with: options) }
         SentrySDK.setUser(nil)
     }
 }
