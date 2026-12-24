@@ -15,6 +15,7 @@
 import SwiftUI
 
 struct FriendsView: View {
+    @Environment(Store.self) private var store
     @Environment(AuthManager.self) private var auth
     @Environment(ModerationService.self) private var moderation
     @Environment(SocialSyncService.self) private var socialSync
@@ -34,6 +35,8 @@ struct FriendsView: View {
     @State private var confirmRemove: RemoteProfile?
     @State private var confirmBlock: RemoteProfile?
     @State private var discoverPreview: DiscoverSuggestion?
+    /// The person whose profile is open (VISION §24), if any.
+    @State private var profileTarget: ProfileTarget?
     /// True once the first Discover fetch has answered — before that,
     /// the section holds shimmering placeholders instead of popping in.
     @State private var discoverLoaded: Bool = false
@@ -97,6 +100,7 @@ struct FriendsView: View {
             .environment(auth)
             .environment(moderation)
         }
+        .profileDestination($profileTarget, store: store)
         .sheet(item: $discoverPreview) { suggestion in
             DiscoverProfileSheet(suggestion: suggestion, graph: service)
                 .environment(auth)
@@ -311,14 +315,14 @@ struct FriendsView: View {
             // answers with SOMETHING while the server search catches up.
             let localHits = localSuggestions
             ForEach(localHits) { profile in
-                personRow(profile) { searchResultTrailing(profile) }
+                personRow(profile, opensPreview: true) { searchResultTrailing(profile) }
             }
 
             let localIds = Set(localHits.map(\.id))
             ForEach(service.searchResults.filter {
                 !moderation.isBlocked($0.id) && !localIds.contains($0.id)
             }) { profile in
-                personRow(profile) { searchResultTrailing(profile) }
+                personRow(profile, opensPreview: true) { searchResultTrailing(profile) }
             }
 
             if hasSearched, !service.isSearching, service.searchResults.isEmpty, localHits.isEmpty {
@@ -487,7 +491,13 @@ struct FriendsView: View {
                 DiscoverPersonRow(
                     suggestion: suggestion,
                     relationship: myId.map { service.relationship(to: suggestion.profile.id, myUserId: $0) } ?? .none,
-                    onOpen: { discoverPreview = suggestion },
+                    onOpen: {
+                        if let target = socialSync.knownTarget(for: suggestion.profile, store: store) {
+                            profileTarget = target
+                        } else {
+                            discoverPreview = suggestion
+                        }
+                    },
                     onAdd: {
                         guard let myId else { return }
                         UINotificationFeedbackGenerator().notificationOccurred(.success)
@@ -592,23 +602,43 @@ struct FriendsView: View {
 
     private func personRow<Trailing: View>(
         _ profile: RemoteProfile,
+        opensPreview: Bool = false,
         @ViewBuilder trailing: () -> Trailing
     ) -> some View {
         HStack(spacing: 12) {
-            avatar(profile)
-            VStack(alignment: .leading, spacing: 2) {
-                Text(profile.displayName)
-                    .font(.sans(15, weight: .medium))
-                    .foregroundStyle(Theme.textPrimary)
-                    .lineLimit(1)
-                if let secondary = profile.handle ?? profile.email, secondary != profile.displayName {
-                    Text(secondary)
-                        .font(.sans(12, weight: .regular))
-                        .foregroundStyle(Theme.textSecondary)
+            // The person is their own target; the trailing actions keep theirs.
+            HStack(spacing: 12) {
+                avatar(profile)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(profile.displayName)
+                        .font(.sans(15, weight: .medium))
+                        .foregroundStyle(Theme.textPrimary)
                         .lineLimit(1)
+                    if let secondary = profile.handle ?? profile.email, secondary != profile.displayName {
+                        Text(secondary)
+                            .font(.sans(12, weight: .regular))
+                            .foregroundStyle(Theme.textSecondary)
+                            .lineLimit(1)
+                    }
                 }
+                Spacer(minLength: 8)
             }
-            Spacer(minLength: 8)
+            .overlay {
+                Button {
+                    UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                    if let known = socialSync.knownTarget(for: profile, store: store) {
+                        profileTarget = known
+                    } else if opensPreview {
+                        discoverPreview = DiscoverSuggestion(profile: profile, mutualCount: 0)
+                    } else {
+                        profileTarget = socialSync.profileTarget(for: profile, store: store)
+                    }
+                } label: {
+                    Color.clear.contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Open \(profile.displayName)'s profile")
+            }
             trailing()
         }
         .padding(12)
@@ -720,5 +750,6 @@ struct FriendsView: View {
     NavigationStack {
         FriendsView()
             .environment(AuthManager())
+            .environment(Store())
     }
 }

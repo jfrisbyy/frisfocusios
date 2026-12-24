@@ -35,6 +35,8 @@ struct CheerHistoryView: View {
     @State private var expandedCheerId: UUID?
     @State private var replyTarget: Friend?
     @State private var reportTarget: ReportTarget?
+    /// Whose profile is open, from a row's photo (VISION §24).
+    @State private var profileTarget: ProfileTarget?
 
     private static let pageSize = 60
 
@@ -120,6 +122,7 @@ struct CheerHistoryView: View {
         .presentationDetents([.large])
         .presentationDragIndicator(.visible)
         .presentationCornerRadius(28)
+        .profileDestination($profileTarget, store: store)
         .sheet(item: $replyTarget) { friend in
             CheerComposerView(friend: friend)
                 .environment(store)
@@ -255,23 +258,31 @@ struct CheerHistoryView: View {
     private func receivedRow(_ cheer: Cheer) -> some View {
         let isExpanded = expandedCheerId == cheer.id
         return VStack(alignment: .leading, spacing: 0) {
-            Button {
-                UIImpactFeedbackGenerator(style: .light).impactOccurred()
-                store.markCheerRead(cheer.id)
-                withAnimation(.spring(response: 0.35, dampingFraction: 0.82)) {
-                    expandedCheerId = isExpanded ? nil : cheer.id
-                }
-            } label: {
-                rowContent(
+            HStack(alignment: .top, spacing: 12) {
+                photo(
+                    personId: cheer.fromFriendId,
+                    name: cheer.fromName,
                     friend: store.friend(forCheer: cheer),
                     avatarColor: Color(hex: cheer.fromColorHex),
-                    initials: cheer.fromInitials,
-                    message: cheer.message,
-                    attribution: "\(cheer.fromName) \u{00B7} \(cheer.sentAt.formatted(date: .omitted, time: .shortened))",
-                    reaction: cheer.reaction
+                    initials: cheer.fromInitials
                 )
+                Button {
+                    UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                    store.markCheerRead(cheer.id)
+                    withAnimation(.spring(response: 0.35, dampingFraction: 0.82)) {
+                        expandedCheerId = isExpanded ? nil : cheer.id
+                    }
+                } label: {
+                    rowContent(
+                        message: cheer.message,
+                        attribution: "\(cheer.fromName) \u{00B7} \(cheer.sentAt.formatted(date: .omitted, time: .shortened))",
+                        reaction: cheer.reaction
+                    )
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Cheer from \(cheer.fromName): \(cheer.message)")
+                .accessibilityHint("Tap to react or cheer back")
             }
-            .buttonStyle(.plain)
 
             if isExpanded {
                 actionRow(cheer)
@@ -287,8 +298,6 @@ struct CheerHistoryView: View {
             RoundedRectangle(cornerRadius: Theme.cardCornerRadius, style: .continuous)
                 .strokeBorder(Theme.textPrimary.opacity(0.08), lineWidth: 0.5)
         )
-        .accessibilityLabel("Cheer from \(cheer.fromName): \(cheer.message)")
-        .accessibilityHint("Tap to react or cheer back")
         .contextMenu {
             Button {
                 reportCheer(cheer)
@@ -315,14 +324,25 @@ struct CheerHistoryView: View {
         let name = recipient?.displayName ?? "a friend"
         let color = recipient.map { Color(hex: $0.accentColorHex) } ?? Theme.textTertiary
         let initials = recipient?.initials ?? "?"
-        return rowContent(
-            friend: recipient,
-            avatarColor: color,
-            initials: initials,
-            message: cheer.message,
-            attribution: "to \(name) \u{00B7} \(cheer.sentAt.formatted(date: .omitted, time: .shortened))",
-            reaction: cheer.reaction
-        )
+        return HStack(alignment: .top, spacing: 12) {
+            photo(
+                personId: cheer.toUserId,
+                name: name,
+                friend: recipient,
+                avatarColor: color,
+                initials: initials
+            )
+            rowContent(
+                message: cheer.message,
+                attribution: "to \(name) \u{00B7} \(cheer.sentAt.formatted(date: .omitted, time: .shortened))",
+                reaction: cheer.reaction
+            )
+            .accessibilityElement(children: .combine)
+            .accessibilityLabel(
+                cheer.reaction.map { "You cheered \(name): \(cheer.message). They reacted \($0)." }
+                    ?? "You cheered \(name): \(cheer.message)"
+            )
+        }
         .padding(12)
         .background(
             RoundedRectangle(cornerRadius: Theme.cardCornerRadius, style: .continuous)
@@ -332,28 +352,35 @@ struct CheerHistoryView: View {
             RoundedRectangle(cornerRadius: Theme.cardCornerRadius, style: .continuous)
                 .strokeBorder(Theme.textPrimary.opacity(0.08), lineWidth: 0.5)
         )
-        .accessibilityLabel(
-            cheer.reaction.map { "You cheered \(name): \(cheer.message). They reacted \($0)." }
-                ?? "You cheered \(name): \(cheer.message)"
+    }
+
+    /// The person's photo: its own target, opening their profile.
+    @ViewBuilder
+    private func photo(personId: UUID, name: String, friend: Friend?, avatarColor: Color, initials: String) -> some View {
+        let disc = FriendAvatarView(
+            friend: friend,
+            size: 34,
+            fallbackInitials: initials,
+            fallbackColor: avatarColor
         )
+        if let target = socialSync.profileTarget(forLocal: personId, store: store) {
+            Button {
+                UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                profileTarget = target
+            } label: { disc }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Open \(name)'s profile")
+        } else {
+            disc
+        }
     }
 
     private func rowContent(
-        friend: Friend?,
-        avatarColor: Color,
-        initials: String,
         message: String,
         attribution: String,
         reaction: String?
     ) -> some View {
         HStack(alignment: .top, spacing: 12) {
-            FriendAvatarView(
-                friend: friend,
-                size: 34,
-                fallbackInitials: initials,
-                fallbackColor: avatarColor
-            )
-
             VStack(alignment: .leading, spacing: 3) {
                 Text("\u{201C}\(message)\u{201D}")
                     .font(.serifItalic(15, weight: .regular))

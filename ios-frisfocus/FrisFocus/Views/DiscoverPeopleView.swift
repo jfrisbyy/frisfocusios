@@ -20,12 +20,14 @@ struct DiscoverPeopleView: View {
     let graph: FriendGraphService
     let discover: DiscoverService
 
+    @Environment(Store.self) private var store
     @Environment(AuthManager.self) private var auth
     @Environment(ModerationService.self) private var moderation
     @Environment(SocialSyncService.self) private var socialSync
     @Environment(ProfileStore.self) private var profileStore
 
     @State private var preview: DiscoverSuggestion?
+    @State private var profileTarget: ProfileTarget?
     @State private var query: String = ""
     @State private var searchTask: Task<Void, Never>?
     /// Created only when the person turns Near you on: with it off,
@@ -100,6 +102,7 @@ struct DiscoverPeopleView: View {
         .onChange(of: query) { _, newValue in
             scheduleSearch(newValue)
         }
+        .profileDestination($profileTarget, store: store)
         .sheet(item: $preview) { suggestion in
             DiscoverProfileSheet(suggestion: suggestion, graph: graph)
         }
@@ -414,7 +417,13 @@ struct DiscoverPeopleView: View {
         DiscoverPersonRow(
             suggestion: suggestion,
             relationship: myId.map { graph.relationship(to: suggestion.profile.id, myUserId: $0) } ?? .none,
-            onOpen: { preview = suggestion },
+            onOpen: {
+                if let target = socialSync.knownTarget(for: suggestion.profile, store: store) {
+                    profileTarget = target
+                } else {
+                    preview = suggestion
+                }
+            },
             onAdd: {
                 guard let myId else { return }
                 Task {

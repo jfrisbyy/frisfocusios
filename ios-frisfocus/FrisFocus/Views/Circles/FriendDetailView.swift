@@ -954,6 +954,10 @@ struct MutualFriendsListSheet: View {
     let mutuals: [RemoteProfile]
 
     @Environment(\.dismiss) private var dismiss
+    @Environment(Store.self) private var store
+    @Environment(SocialSyncService.self) private var socialSync
+    /// The mutual friend whose profile is open (VISION §24).
+    @State private var profileTarget: ProfileTarget?
 
     var body: some View {
         NavigationStack {
@@ -996,9 +1000,21 @@ struct MutualFriendsListSheet: View {
         }
         .presentationDetents([.medium, .large])
         .presentationDragIndicator(.visible)
+        .profileDestination($profileTarget, store: store)
     }
 
     private func mutualRow(_ profile: RemoteProfile) -> some View {
+        Button {
+            UIImpactFeedbackGenerator(style: .light).impactOccurred()
+            profileTarget = socialSync.profileTarget(for: profile, store: store)
+        } label: {
+            mutualRowContent(profile)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("Open \(profile.displayName)'s profile")
+    }
+
+    private func mutualRowContent(_ profile: RemoteProfile) -> some View {
         HStack(spacing: 13) {
             ZStack {
                 if let url = profile.photoURL {
@@ -1031,6 +1047,7 @@ struct MutualFriendsListSheet: View {
         }
         .padding(.horizontal, 13)
         .padding(.vertical, 10)
+        .contentShape(Rectangle())
     }
 
     private func mutualRowInitials(_ profile: RemoteProfile) -> some View {

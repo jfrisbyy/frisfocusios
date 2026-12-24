@@ -255,13 +255,7 @@ struct PactDetailView: View {
     }
 
     private var youDisc: some View {
-        ZStack {
-            Circle().fill(Theme.textPrimary)
-            Text("J")
-                .font(.sans(11, weight: .semibold))
-                .foregroundStyle(Theme.textCream)
-        }
-        .frame(width: 28, height: 28)
+        MyAvatarDisc(size: 28)
         .overlay(
             Circle().strokeBorder(
                 LinearGradient(

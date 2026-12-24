@@ -911,14 +911,10 @@ struct CircleRoomView: View {
     }
 
     /// Resolve a circle member into an openable profile — yourself, a
-    /// friend, or nil for people outside your friend graph (no profile
-    /// to show, the row stays quiet).
+    /// friend, or a limited profile for someone who isn't a friend yet.
     private func memberTarget(for member: RemoteProfile) -> ProfileTarget? {
         if member.id == myUserId { return .me }
-        if let friend = store.friend(by: socialSync.localId(forRemote: member.id)) {
-            return .friend(friend)
-        }
-        return nil
+        return socialSync.profileTarget(for: member, store: store)
     }
 
     private func segmentedBar(taskIds: [UUID], completed: Set<UUID>, tint: Color) -> some View {
@@ -1487,13 +1483,32 @@ struct CircleRoomView: View {
 
     private func joinRequestRow(_ request: CircleJoinRequest) -> some View {
         HStack(spacing: 12) {
-            RemoteCircleAvatar(profile: request.requester, size: 38)
+            // The person opens their profile (photo and name); "Asked to join"
+            // stays plain text, and approve and decline keep their own taps.
+            Button {
+                UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                profileTarget = memberTarget(for: request.requester)
+            } label: {
+                RemoteCircleAvatar(profile: request.requester, size: 38)
+                    .contentShape(Circle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Open \(request.requester.displayName)'s profile")
+            .accessibilityIdentifier("joinRequest.open.\(request.requester.displayName)")
 
             VStack(alignment: .leading, spacing: 2) {
-                Text(request.requester.displayName)
-                    .font(.sans(14.5, weight: .semibold))
-                    .foregroundStyle(Theme.textPrimary)
-                    .lineLimit(1)
+                Button {
+                    UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                    profileTarget = memberTarget(for: request.requester)
+                } label: {
+                    Text(request.requester.displayName)
+                        .font(.sans(14.5, weight: .semibold))
+                        .foregroundStyle(Theme.textPrimary)
+                        .lineLimit(1)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Open \(request.requester.displayName)'s profile")
                 Text("Asked to join")
                     .font(.sans(12, weight: .regular))
                     .foregroundStyle(Theme.textSecondary)

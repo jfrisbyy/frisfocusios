@@ -133,6 +133,7 @@ enum HarnessExtraScenarios {
             offline,
             quality,
             tappable,
+            tappable2,
         ]
         return groups.flatMap { $0 }
     }

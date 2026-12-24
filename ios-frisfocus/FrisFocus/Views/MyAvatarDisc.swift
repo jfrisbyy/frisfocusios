@@ -48,6 +48,8 @@ struct MyAvatarDisc: View {
         .frame(width: size, height: size)
         .clipShape(Circle())
         .accessibilityLabel("You")
+        // What the disc shows: my own initial, or that a photo is set.
+        .accessibilityValue(photoURL == nil ? initials : "photo")
     }
 
     @ViewBuilder

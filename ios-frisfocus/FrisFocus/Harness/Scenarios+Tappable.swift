@@ -17,7 +17,7 @@ import Foundation
 extension HarnessExtraScenarios {
     static let tove: Person = ("00000000-0000-4000-8000-0000000003a1", "Tove Aldous", "tove")
 
-    private static func seedCrowd(_ b: StubBackend, withClip: Bool) {
+    static func seedCrowd(_ b: StubBackend, withClip: Bool) {
         let f = HarnessFixtures.self
         let me = TestHarness.meId
         f.seedMe(b)

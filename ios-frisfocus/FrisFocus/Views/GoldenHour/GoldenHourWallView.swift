@@ -21,6 +21,8 @@ struct GoldenHourWallView: View {
     let moment: GoldenHourMoment
 
     @Environment(GoldenHourService.self) private var service
+    @Environment(Store.self) private var store
+    @Environment(SocialSyncService.self) private var socialSync
     @Environment(AuthManager.self) private var auth
     @Environment(ModerationService.self) private var moderation
     @Environment(WalkthroughManager.self) private var walkthrough
@@ -35,6 +37,15 @@ struct GoldenHourWallView: View {
     @State private var fullScreenPost: GoldenHourPost?
     @State private var reportTarget: ReportTarget?
     @State private var blockCandidate: RemoteProfile?
+    /// Whose profile is open, from a tile's name or a member's slot (VISION §24).
+    @State private var profileTarget: ProfileTarget?
+
+    /// Resolve a wall member into a profile: you, a friend, or a limited profile.
+    private func target(for userId: String, profile: RemoteProfile?) -> ProfileTarget? {
+        if userId == myUserId { return .me }
+        guard let profile else { return nil }
+        return socialSync.profileTarget(for: profile, store: store)
+    }
 
     private var myUserId: String { auth.user?.id ?? "" }
     private var circle: GoldenCircle? { service.circle(moment.circleId) }
@@ -60,6 +71,7 @@ struct GoldenHourWallView: View {
             service.cancelClosingReminder(circleId: moment.circleId, day: moment.day)
         }
         .walkthroughLessonSheet($lesson) { walkthrough.markSeen($0); walkthrough.release($0) }
+        .profileDestination($profileTarget, store: store)
         .fullScreenCover(item: $fullScreenPost) { post in
             GoldenHourMediaViewer(post: post)
         }
@@ -153,6 +165,12 @@ struct GoldenHourWallView: View {
                             profile: circle?.profile(post.userId),
                             isMine: post.userId == myUserId,
                             isBlurred: !iPosted,
+                            onOpenProfile: target(for: post.userId, profile: circle?.profile(post.userId)).map { target in
+                                {
+                                    UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                                    profileTarget = target
+                                }
+                            },
                             onTap: {
                                 guard iPosted, post.mediaPath != nil else { return }
                                 UIImpactFeedbackGenerator(style: .light).impactOccurred()
@@ -181,7 +199,13 @@ struct GoldenHourWallView: View {
                             profile: member,
                             stillHasTime: phase == .live,
                             captureClosesAt: moment.captureClosesAt,
-                            now: now
+                            now: now,
+                            onOpenProfile: target(for: member.id, profile: member).map { target in
+                                {
+                                    UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                                    profileTarget = target
+                                }
+                            }
                         )
                     }
                 }
@@ -303,6 +327,9 @@ private struct GoldenPostTile: View {
     let profile: RemoteProfile?
     let isMine: Bool
     let isBlurred: Bool
+    /// The caption (photo and name) opens the person; the tile itself
+    /// still opens the capture full-screen, and long-press keeps its menu.
+    var onOpenProfile: (() -> Void)? = nil
     let onTap: () -> Void
     var onReport: (() -> Void)? = nil
     var onHide: (() -> Void)? = nil
@@ -312,22 +339,10 @@ private struct GoldenPostTile: View {
     @State private var signedURL: URL?
 
     var body: some View {
-        Button(action: onTap) {
-            Color(GoldenTheme.inkRaised == Color.clear ? .black : .black)
-                .frame(height: 200)
-                .overlay { media.allowsHitTesting(false) }
-                .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
-                .overlay(alignment: .bottomLeading) { caption }
-                .overlay(alignment: .topTrailing) { spareBadge }
-                .overlay(
-                    RoundedRectangle(cornerRadius: 18, style: .continuous)
-                        .strokeBorder(
-                            isMine ? GoldenTheme.gold.opacity(0.7) : GoldenTheme.gold.opacity(0.18),
-                            lineWidth: isMine ? 1.4 : 0.8
-                        )
-                )
+        ZStack(alignment: .bottomLeading) {
+            tile
+            captionTarget
         }
-        .buttonStyle(.plain)
         .contextMenu {
             if !isMine {
                 Button {
@@ -351,6 +366,36 @@ private struct GoldenPostTile: View {
             guard let path = post.mediaPath, signedURL == nil, post.mediaKind == .photo else { return }
             signedURL = await service.signedURL(forMediaPath: path)
         }
+    }
+
+    /// The caption sits above the tile's button so its tap is its own.
+    @ViewBuilder
+    private var captionTarget: some View {
+        if let onOpenProfile {
+            Button(action: onOpenProfile) { caption }
+                .buttonStyle(.plain)
+                .accessibilityLabel(isMine ? "Open your profile" : "Open \(profile?.displayName ?? "member")'s profile")
+        } else {
+            caption.allowsHitTesting(false)
+        }
+    }
+
+    private var tile: some View {
+        Button(action: onTap) {
+            Color(GoldenTheme.inkRaised == Color.clear ? .black : .black)
+                .frame(height: 200)
+                .overlay { media.allowsHitTesting(false) }
+                .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+                .overlay(alignment: .topTrailing) { spareBadge }
+                .overlay(
+                    RoundedRectangle(cornerRadius: 18, style: .continuous)
+                        .strokeBorder(
+                            isMine ? GoldenTheme.gold.opacity(0.7) : GoldenTheme.gold.opacity(0.18),
+                            lineWidth: isMine ? 1.4 : 0.8
+                        )
+                )
+        }
+        .buttonStyle(.plain)
         .accessibilityLabel("\(profile?.displayName ?? "A member")'s Golden Hour capture")
         .accessibilityValue(isBlurred ? "blurred" : "clear")
         .accessibilityHint(isMine ? "" : "Touch and hold for report, hide, and block options")
@@ -435,6 +480,8 @@ private struct GoldenEmptySlot: View {
     let stillHasTime: Bool
     let captureClosesAt: Date
     let now: Date
+    /// The member's photo and name open their profile (VISION §24).
+    var onOpenProfile: (() -> Void)? = nil
 
     var body: some View {
         RoundedRectangle(cornerRadius: 18, style: .continuous)
@@ -445,31 +492,41 @@ private struct GoldenEmptySlot: View {
             .frame(height: 200)
             .overlay {
                 VStack(spacing: 8) {
-                    RemoteAvatarView(profile: profile, size: 38)
-                        .opacity(stillHasTime ? 1 : 0.45)
-                        .grayscale(stillHasTime ? 0 : 1)
-                    Text(profile.displayName)
-                        .font(.sans(11, weight: .semibold))
-                        .foregroundStyle(GoldenTheme.cream.opacity(stillHasTime ? 0.85 : 0.45))
-                        .lineLimit(1)
+                    personTarget
                     if stillHasTime {
                         Text("still has \(GoldenHourSchedule.countdownString(until: captureClosesAt, from: now))")
                             .font(.sans(10, weight: .semibold).monospacedDigit())
                             .foregroundStyle(GoldenTheme.gold)
+                            .accessibilityLabel("\(profile.displayName) still has \(GoldenHourSchedule.countdownString(until: captureClosesAt, from: now))")
                     } else {
                         Text("quiet today")
                             .font(.sans(10, weight: .semibold))
                             .foregroundStyle(GoldenTheme.cream.opacity(0.4))
+                            .accessibilityLabel("\(profile.displayName) was quiet today")
                     }
                 }
                 .padding(.horizontal, 8)
             }
-            .accessibilityElement(children: .combine)
-            .accessibilityLabel(
-                stillHasTime
-                    ? "\(profile.displayName) still has \(GoldenHourSchedule.countdownString(until: captureClosesAt, from: now))"
-                    : "\(profile.displayName) was quiet today"
-            )
+    }
+
+    @ViewBuilder
+    private var personTarget: some View {
+        let person = VStack(spacing: 8) {
+            RemoteAvatarView(profile: profile, size: 38)
+                .opacity(stillHasTime ? 1 : 0.45)
+                .grayscale(stillHasTime ? 0 : 1)
+            Text(profile.displayName)
+                .font(.sans(11, weight: .semibold))
+                .foregroundStyle(GoldenTheme.cream.opacity(stillHasTime ? 0.85 : 0.45))
+                .lineLimit(1)
+        }
+        if let onOpenProfile {
+            Button(action: onOpenProfile) { person.contentShape(Rectangle()) }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Open \(profile.displayName)'s profile")
+        } else {
+            person
+        }
     }
 }
 

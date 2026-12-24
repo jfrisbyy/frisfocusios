@@ -29,6 +29,10 @@ import UIKit
 enum ProfileTarget {
     case friend(Friend)
     case me
+    /// Someone who isn't a friend (a circle member, a person in
+    /// Discover): a limited profile with their name, @handle, the
+    /// circles you share and Add friend.
+    case limited(RemoteProfile)
 }
 
 extension Store {
@@ -39,6 +43,33 @@ extension Store {
         if id == currentUserId { return .me }
         if let friend = friend(by: id) { return .friend(friend) }
         return nil
+    }
+}
+
+extension SocialSyncService {
+    /// Resolve a local member id into something openable: you, a friend,
+    /// or (for a circle-only member whose profile is known) a limited profile.
+    func profileTarget(forLocal id: UUID, store: Store) -> ProfileTarget? {
+        if let target = store.profileTarget(forMemberId: id) { return target }
+        if let profile = profile(forLocal: id) { return .limited(profile) }
+        return nil
+    }
+
+    /// Resolve a remote profile: you, a friend, or a limited profile.
+    func profileTarget(for remote: RemoteProfile, store: Store) -> ProfileTarget {
+        let id = localId(forRemote: remote.id)
+        if let target = store.profileTarget(forMemberId: id) { return target }
+        return .limited(remote)
+    }
+}
+
+extension SocialSyncService {
+    /// For Discover-style rows: you or a friend open their profile; a
+    /// stranger returns nil, and the row opens the Discover preview.
+    func knownTarget(for remote: RemoteProfile, store: Store) -> ProfileTarget? {
+        let target = profileTarget(for: remote, store: store)
+        if case .limited = target { return nil }
+        return target
     }
 }
 
@@ -75,7 +106,22 @@ extension View {
                 }
             }
         )
+        let limitedBinding = Binding<RemoteProfile?>(
+            get: {
+                if case .limited(let profile) = target.wrappedValue { return profile }
+                return nil
+            },
+            set: { newValue in
+                if newValue == nil, case .limited = target.wrappedValue {
+                    target.wrappedValue = nil
+                }
+            }
+        )
         return self
+            .fullScreenCover(item: limitedBinding) { profile in
+                LimitedProfileView(profile: profile)
+                    .environment(store)
+            }
             .fullScreenCover(item: friendBinding) { friend in
                 FriendDetailView(friend: friend)
                     .environment(store)
@@ -101,6 +147,9 @@ struct MemberListSheet: View {
 
     var title: String = "Members"
     let memberIds: [UUID]
+    /// Profiles for circle members who aren't friends, so their row opens
+    /// a limited profile.
+    var limited: [UUID: RemoteProfile] = [:]
     /// Names for people the local friend graph doesn't know (circle
     /// members who aren't friends yet), so their row still reads right.
     var names: [UUID: String] = [:]
@@ -169,7 +218,8 @@ struct MemberListSheet: View {
     private func row(for id: UUID) -> some View {
         let isUser = id == store.currentUserId
         let friend = store.friend(by: id)
-        let target: ProfileTarget? = isUser ? .me : friend.map { ProfileTarget.friend($0) }
+        let target: ProfileTarget? = isUser ? .me
+            : (friend.map { ProfileTarget.friend($0) } ?? limited[id].map { ProfileTarget.limited($0) })
         let name = isUser ? "You" : (friend?.displayName ?? names[id] ?? "Member")
         let initials = isUser ? (auth.user?.initials ?? "?")
             : (friend?.initials ?? names[id].map { String($0.prefix(1)).uppercased() } ?? "?")

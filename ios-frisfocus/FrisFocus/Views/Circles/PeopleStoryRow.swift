@@ -647,7 +647,7 @@ private struct AddPersonBubble: View {
 #Preview {
     ScrollView {
         PeopleStoryRow(
-            userInitials: "J",
+            userInitials: "A",
             onFriendTap: { _, _ in },
             onYouTap: {},
             onYouAddTap: {}
