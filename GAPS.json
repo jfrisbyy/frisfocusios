@@ -5115,6 +5115,66 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-339.log",
       "requirement": "REQ-274"
+    },
+    {
+      "id": "G-340",
+      "title": "Unreadable data never overwrites the cloud",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN corrupt local data WHEN the app launches THEN 'Some of your history didn't load…' shows and no sync uploads over the cloud copy"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-340 FrisFocusTests/DataSafetyTests/testCorruptDataDoesNotOverwriteCloud",
+      "owner": "agent",
+      "priority": 340,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-340.log",
+      "requirement": "REQ-275"
+    },
+    {
+      "id": "G-341",
+      "title": "Foreground and background sync",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN pending changes WHEN the app backgrounds THEN they flush; WHEN it foregrounds THEN every sync service pulls and flushes and the badge clears"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-341 FrisFocusTests/LifecycleSyncTests/testBackgroundFlush FrisFocusTests/LifecycleSyncTests/testForegroundPull",
+      "owner": "agent",
+      "priority": 341,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-341.log",
+      "requirement": "REQ-276"
+    },
+    {
+      "id": "G-342",
+      "title": "Light mode and type cap",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN the system in dark mode and at the largest accessibility size WHEN the app runs THEN it renders light and caps type at accessibility2"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-342 FrisFocusTests/AppearanceTests/testLightModeAndTypeCap",
+      "owner": "agent",
+      "priority": 342,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-342.log",
+      "requirement": "REQ-297"
+    },
+    {
+      "id": "G-343",
+      "title": "Reduce Motion is respected",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN Reduce Motion WHEN the sun, sky, share overlays and transitions render THEN large animations are replaced by static or cross-fade"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-343 FrisFocusTests/ReduceMotionTests/testAnimationsRespectReduceMotion",
+      "owner": "agent",
+      "priority": 343,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-343.log",
+      "requirement": "REQ-295"
     }
   ],
   "vision_sources": [
@@ -8987,9 +9047,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-275 FrisFocusTests/DataSafetyTests/testCorruptDataDoesNotOverwriteCloud",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-275.log"
     },
     {
       "id": "REQ-276",
@@ -9001,9 +9061,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-276 FrisFocusTests/LifecycleSyncTests/testBackgroundFlush FrisFocusTests/LifecycleSyncTests/testForegroundPull",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-276.log"
     },
     {
       "id": "REQ-277",
@@ -9269,9 +9329,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-295 FrisFocusTests/ReduceMotionTests/testAnimationsRespectReduceMotion",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-295.log"
     },
     {
       "id": "REQ-296",
@@ -9297,9 +9357,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-297 FrisFocusTests/AppearanceTests/testLightModeAndTypeCap",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-297.log"
     },
     {
       "id": "REQ-298",

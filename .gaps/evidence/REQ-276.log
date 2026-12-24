@@ -1,0 +1,22 @@
+# finish-gaps evidence
+gap: REQ-276
+command: bash scripts/verify/ios.sh REQ-276 FrisFocusTests/LifecycleSyncTests/testBackgroundFlush FrisFocusTests/LifecycleSyncTests/testForegroundPull
+command_sha256: e97d34de79b53455824d0acd256e359f01120a9b9659a24ea3822129749aa90d
+commit: 5a156eaf6dc7d3a483e7e52fb9ccdb312b2b060c
+tree: cd21aa68a752f2d21c0468b7f17f7be56015010d
+started: 2026-12-23T23:59:39+00:00
+finished: 2026-12-24T00:00:25+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/REQ-276.xcresult
+
+Testing started
+passed: FrisFocusTests/LifecycleSyncTests/testBackgroundFlush
+passed: FrisFocusTests/LifecycleSyncTests/testForegroundPull
+
+2026-12-23 19:00:21.722 xcodebuild[48814:10644773] [MT] IDETestOperationsObserverDebug: 34.257 elapsed -- Testing started completed.
+2026-12-23 19:00:21.722 xcodebuild[48814:10644773] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-23 19:00:21.722 xcodebuild[48814:10644773] [MT] IDETestOperationsObserverDebug: 34.257 sec, +34.257 sec -- end
+

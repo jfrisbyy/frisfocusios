@@ -1,0 +1,22 @@
+# finish-gaps evidence
+gap: G-341
+command: bash scripts/verify/ios.sh G-341 FrisFocusTests/LifecycleSyncTests/testBackgroundFlush FrisFocusTests/LifecycleSyncTests/testForegroundPull
+command_sha256: f12582acafb8b46272425657527c2e20c81433d4dce20d0551e7423fcfa9300b
+commit: 5a156eaf6dc7d3a483e7e52fb9ccdb312b2b060c
+tree: cd21aa68a752f2d21c0468b7f17f7be56015010d
+started: 2026-12-23T23:58:48+00:00
+finished: 2026-12-23T23:59:39+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/G-341.xcresult
+
+Testing started
+passed: FrisFocusTests/LifecycleSyncTests/testBackgroundFlush
+passed: FrisFocusTests/LifecycleSyncTests/testForegroundPull
+
+2026-12-23 18:59:35.777 xcodebuild[47448:10637273] [MT] IDETestOperationsObserverDebug: 34.931 elapsed -- Testing started completed.
+2026-12-23 18:59:35.777 xcodebuild[47448:10637273] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-23 18:59:35.777 xcodebuild[47448:10637273] [MT] IDETestOperationsObserverDebug: 34.931 sec, +34.931 sec -- end
+

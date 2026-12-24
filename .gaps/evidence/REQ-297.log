@@ -1,0 +1,21 @@
+# finish-gaps evidence
+gap: REQ-297
+command: bash scripts/verify/ios.sh REQ-297 FrisFocusTests/AppearanceTests/testLightModeAndTypeCap
+command_sha256: 9288383119770c0dd43f8651076013bf7b4dffa11f6e7947bd0b260648ae3650
+commit: 5a156eaf6dc7d3a483e7e52fb9ccdb312b2b060c
+tree: cd21aa68a752f2d21c0468b7f17f7be56015010d
+started: 2026-12-24T00:01:13+00:00
+finished: 2026-12-24T00:02:03+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/REQ-297.xcresult
+
+Testing started
+passed: FrisFocusTests/AppearanceTests/testLightModeAndTypeCap
+
+2026-12-23 19:01:59.911 xcodebuild[51480:10660408] [MT] IDETestOperationsObserverDebug: 30.192 elapsed -- Testing started completed.
+2026-12-23 19:01:59.912 xcodebuild[51480:10660408] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-23 19:01:59.912 xcodebuild[51480:10660408] [MT] IDETestOperationsObserverDebug: 30.192 sec, +30.192 sec -- end
+

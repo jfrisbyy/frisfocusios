@@ -1,0 +1,21 @@
+# finish-gaps evidence
+gap: REQ-275
+command: bash scripts/verify/ios.sh REQ-275 FrisFocusTests/DataSafetyTests/testCorruptDataDoesNotOverwriteCloud
+command_sha256: aff8a0023c64f38170c8b09d3e2230a96fd8cad5e9c14d995db7d8571866c372
+commit: 5a156eaf6dc7d3a483e7e52fb9ccdb312b2b060c
+tree: cd21aa68a752f2d21c0468b7f17f7be56015010d
+started: 2026-12-23T23:57:56+00:00
+finished: 2026-12-23T23:58:47+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/REQ-275.xcresult
+
+Testing started
+passed: FrisFocusTests/DataSafetyTests/testCorruptDataDoesNotOverwriteCloud
+
+2026-12-23 18:58:44.024 xcodebuild[46074:10629702] [MT] IDETestOperationsObserverDebug: 34.747 elapsed -- Testing started completed.
+2026-12-23 18:58:44.024 xcodebuild[46074:10629702] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-23 18:58:44.024 xcodebuild[46074:10629702] [MT] IDETestOperationsObserverDebug: 34.747 sec, +34.747 sec -- end
+

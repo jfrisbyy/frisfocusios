@@ -821,3 +821,13 @@ Do not stop. Break it into gaps (`python3 .gaps/bin/gaps.py add --requirement RE
 - 2026-12-23T23:54:43+00:00 REQ-273 passed at 5c0ed1f781 (Offline indicator)
 - 2026-12-23T23:55:40+00:00 G-339 passed at 5c0ed1f781 (Social actions queue offline)
 - 2026-12-23T23:56:44+00:00 REQ-274 passed at 5c0ed1f781 (Social actions queue offline)
+- 2026-12-23T23:57:56+00:00 G-340 passed at 5a156eaf6d (Unreadable data never overwrites the cloud)
+- 2026-12-23T23:58:47+00:00 REQ-275 passed at 5a156eaf6d (Unreadable data never overwrites the cloud)
+- 2026-12-23T23:59:39+00:00 G-341 passed at 5a156eaf6d (Foreground and background sync)
+- 2026-12-24T00:00:25+00:00 REQ-276 passed at 5a156eaf6d (Foreground and background sync)
+- 2026-12-24T00:01:13+00:00 G-342 passed at 5a156eaf6d (Light mode and type cap)
+- 2026-12-24T00:02:03+00:00 REQ-297 passed at 5a156eaf6d (Light mode and type cap)
+- 2026-12-24T00:02:16+00:00 G-043 REGRESSED on re-verify; flipped to todo
+- 2026-12-24T00:03:39+00:00 G-343 passed at 5a156eaf6d (Reduce Motion is respected)
+- 2026-12-24T00:04:42+00:00 G-048 REGRESSED on re-verify; flipped to todo
+- 2026-12-24T00:04:56+00:00 REQ-295 passed at 5a156eaf6d (Reduce Motion is respected)
