@@ -572,4 +572,34 @@ final class TappableProfileUITests: XCTestCase {
         XCTAssertTrue(app.buttons["Request sent"].firstMatch.exists, "still pending")
         closeLimited(app)
     }
+
+    // MARK: REQ-259
+
+    /// Surfaces that show me: my own initial (never a hard-coded one), and
+    /// a tap opens My profile.
+    @MainActor
+    func testOwnAvatar() throws {
+        let app = launch("tappableCrowd")
+        openFromFriends(app, "Morning Pages")
+        let mine = button(app, containing: "You, ")
+        reveal(app, mine)
+        mine.waitToAppear(10)
+        XCTAssertEqual(mine.value as? String, "RH", "my initials, not a fixed letter: \(mine.value ?? "nil")")
+        mine.tap()
+        waitForMyProfile(app)
+        closeMyProfile(app)
+        app.terminate()
+
+        // The pact card's "you" disc.
+        let pacts = launch("pacts")
+        pacts.buttons["nav.friends"].firstMatch.waitToAppear(25).tap()
+        let card = pacts.buttons["Pact: Morning run"].firstMatch
+        reveal(pacts, card)
+        card.waitToAppear(10).tap()
+        let you = pacts.buttons["Open your profile"].firstMatch.waitToAppear(10)
+        XCTAssertEqual(you.value as? String, "RH", "my initials in the pact: \(you.value ?? "nil")")
+        you.tap()
+        waitForMyProfile(pacts)
+        closeMyProfile(pacts)
+    }
 }

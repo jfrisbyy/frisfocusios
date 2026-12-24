@@ -169,12 +169,18 @@ struct CircleCollectiveSection: View {
 
     @ViewBuilder
     private func avatar(for id: UUID, isMe: Bool) -> some View {
-        FriendAvatarView(
-            friend: isMe ? nil : store.friend(by: id),
-            size: 32,
-            fallbackInitials: initialsFor(id, isMe: isMe),
-            fallbackColor: isMe ? Theme.textPrimary : accentFor(id)
-        )
+        Group {
+            if isMe {
+                MyAvatarDisc(size: 32)
+            } else {
+                FriendAvatarView(
+                    friend: store.friend(by: id),
+                    size: 32,
+                    fallbackInitials: initialsFor(id, isMe: isMe),
+                    fallbackColor: accentFor(id)
+                )
+            }
+        }
         .overlay {
             if isMe {
                 Circle().strokeBorder(
@@ -192,7 +198,7 @@ struct CircleCollectiveSection: View {
     }
 
     private func initialsFor(_ id: UUID, isMe: Bool) -> String {
-        isMe ? "J" : (store.friend(by: id)?.initials ?? "?")
+        store.friend(by: id)?.initials ?? "?"
     }
 
     private func accentFor(_ id: UUID) -> Color {
