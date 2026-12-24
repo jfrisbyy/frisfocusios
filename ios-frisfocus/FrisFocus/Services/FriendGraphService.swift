@@ -309,7 +309,7 @@ final class FriendGraphService {
                 .value
             searchResults = results.filter { $0.id != myUserId }
         } catch {
-            fail("Search failed.", error)
+            fail("Couldn't search just now. Try again.", error)
         }
     }
 

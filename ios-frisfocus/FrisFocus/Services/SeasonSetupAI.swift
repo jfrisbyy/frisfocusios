@@ -110,7 +110,7 @@ enum SeasonSetupAI {
                let message = decoded.error, !message.isEmpty {
                 throw SeasonSetupAIError.server(message)
             }
-            throw SeasonSetupAIError.server("Setup request failed (\(http.statusCode)).")
+            throw SeasonSetupAIError.server("Setup didn't go through. Try again.")
         }
         do {
             return try JSONDecoder().decode(SetupWireEnvelope.self, from: data)

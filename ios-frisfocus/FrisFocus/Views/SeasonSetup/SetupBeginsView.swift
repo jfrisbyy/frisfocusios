@@ -47,7 +47,7 @@ struct SetupBeginsView: View {
                 // that, a full board reads as a full obligation.
                 VStack(spacing: 10) {
                     Text("Your season's begun. Go live a strong day — not a perfect one.")
-                    Text("It's all on today. Clear what isn't happening — a day you don't reach isn't a day you failed.")
+                    Text("It's all on today. Clear what isn't happening — a day you don't reach isn't a day you let yourself down.")
                         .font(.sans(13, weight: .regular))
                         .foregroundStyle(Theme.textPrimary.opacity(0.5))
                 }

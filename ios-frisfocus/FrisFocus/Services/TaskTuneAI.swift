@@ -180,7 +180,7 @@ enum TaskTuneAI {
                let message = decoded.error, !message.isEmpty {
                 throw TaskTuneAIError.server(message)
             }
-            throw TaskTuneAIError.server("The coach couldn't answer (\(http.statusCode)).")
+            throw TaskTuneAIError.server("The coach couldn't answer just now. Try again.")
         }
         do {
             return try JSONDecoder().decode(TaskTuneReply.self, from: data)

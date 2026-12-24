@@ -54,7 +54,7 @@ nonisolated enum TodaysReadService {
                let message = decoded.error, !message.isEmpty {
                 throw TodaysReadServiceError.server(message)
             }
-            throw TodaysReadServiceError.server("The read failed (\(http.statusCode)).")
+            throw TodaysReadServiceError.server("The read didn't come through. Try again in a bit.")
         }
         do {
             return try JSONDecoder().decode(ReadPayload.self, from: data)

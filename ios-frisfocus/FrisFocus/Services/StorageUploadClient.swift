@@ -21,7 +21,8 @@ nonisolated enum StorageUploadError: Error, LocalizedError {
     var errorDescription: String? {
         switch self {
         case .badResponse(let status):
-            return "Upload failed with status \(status)"
+            _ = status
+            return "That didn't upload. Try again."
         }
     }
 }
