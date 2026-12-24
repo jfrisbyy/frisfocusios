@@ -2,30 +2,12 @@
 gap: G-060
 command: bash scripts/verify/ios.sh G-060 FrisFocusUITests/OnboardingUITests/testForkIsLandingWithoutSeason
 command_sha256: 7f3c7df4910b504c2fdf5baefcfa9f3a76d03ce71b1e62b40d7b0c1191a0517a
-commit: 1fbc3027fd4f7d6f61081d58877d16d3c794bc00
-tree: 5faf8fb60aa380f7470106568e78f4ea100655bf
-started: 2026-12-24T05:41:50+00:00
-finished: 2026-12-24T05:43:31+00:00
-exit_code: 0
-timed_out: false
+commit: 93e72a94bbd53c055080fb6abefb8fc8683ca2a4
+tree: 27092ceea39c40471f42fd982603323635f00c66
+started: 2026-12-24T06:33:46+00:00
+finished: 2026-12-24T06:34:57+00:00
+exit_code: 124
+timed_out: true
 --- output ---
-Writing result bundle at path:
-	/Users/jordanfrisby/frisfocusios/.gaps/evidence/G-060.xcresult
 
-Testing started
-passed: FrisFocusUITests/OnboardingUITests/testForkIsLandingWithoutSeason
-
-2026-12-24 00:42:38.256 xcodebuild[95441:12987907] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-24 00:42:38.256 xcodebuild[95441:12987907] [MT] IDELaunchParametersSnapshot: no debugger version
-2026-12-24 00:42:48.931 xcodebuild[95441:12987907] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-24 00:42:48.932 xcodebuild[95441:12987907] [MT] IDELaunchParametersSnapshot: no debugger version
-2026-12-24 00:43:01.264 xcodebuild[95441:12987907] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-24 00:43:01.264 xcodebuild[95441:12987907] [MT] IDELaunchParametersSnapshot: no debugger version
-2026-12-24 00:43:08.849 xcodebuild[95441:12987907] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-24 00:43:08.849 xcodebuild[95441:12987907] [MT] IDELaunchParametersSnapshot: no debugger version
-2026-12-24 00:43:20.263 xcodebuild[95441:12987907] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-24 00:43:20.263 xcodebuild[95441:12987907] [MT] IDELaunchParametersSnapshot: no debugger version
-2026-12-24 00:43:27.666 xcodebuild[95441:12987907] [MT] IDETestOperationsObserverDebug: 84.501 elapsed -- Testing started completed.
-2026-12-24 00:43:27.666 xcodebuild[95441:12987907] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
-2026-12-24 00:43:27.666 xcodebuild[95441:12987907] [MT] IDETestOperationsObserverDebug: 84.501 sec, +84.501 sec -- end
-
+[finish-gaps] command timed out after 70s

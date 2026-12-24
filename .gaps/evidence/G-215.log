@@ -2,12 +2,25 @@
 gap: G-215
 command: bash scripts/verify/ios.sh G-215 FrisFocusUITests/ProfileUITests/testPreviewTiers
 command_sha256: 759a9e8f1877c21b48d03dc934b76d5facb0b1352407119482c7a3ff3525f7cc
-commit: 101e1b7d08a1b7c9a7eb1c86c905a109a8de0714
-tree: e0ab52a2c0296928937cb15caa0486bc6b287469
-started: 2026-12-22T19:05:09+00:00
-finished: 2026-12-22T19:15:14+00:00
-exit_code: 124
-timed_out: true
+commit: 93e72a94bbd53c055080fb6abefb8fc8683ca2a4
+tree: 27092ceea39c40471f42fd982603323635f00c66
+started: 2026-12-24T06:36:43+00:00
+finished: 2026-12-24T06:37:06+00:00
+exit_code: 1
+timed_out: false
 --- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/G-215.xcresult
 
-[finish-gaps] command timed out after 600s
+Testing started
+NOT RUN: FrisFocusUITests/ProfileUITests/testPreviewTiers (test does not exist?)
+
+2026-12-24 01:37:03.913 xcodebuild[76463:13424853] [MT] IDETestOperationsObserverDebug: 16.023 elapsed -- Testing started completed.
+2026-12-24 01:37:03.913 xcodebuild[76463:13424853] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-24 01:37:03.913 xcodebuild[76463:13424853] [MT] IDETestOperationsObserverDebug: 16.023 sec, +16.023 sec -- end
+Testing failed:
+	FrisFocusUITests-Runner encountered an error (Test crashed with signal kill before establishing connection.)
+
+** TEST FAILED **
+
+
