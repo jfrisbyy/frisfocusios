@@ -503,32 +503,83 @@ struct CircleEventDetailView: View {
 
 // MARK: - Member stack
 
-/// Overlapping member discs for an event — friends get their avatar,
-/// the current user a gold ring, unknown circle-only members a grey
-/// disc. Compact, non-interactive (presence read-out only).
+/// Overlapping member discs for an event: friends get their avatar,
+/// the current user their own photo or initial with a gold ring, unknown
+/// circle-only members a grey disc. Each visible person opens their
+/// profile and "+N" opens a members list (VISION §24), for the RSVP
+/// "going" row and the "here now" row alike.
 struct EventMemberStack: View {
     @Environment(Store.self) private var store
+    @Environment(SocialSyncService.self) private var socialSync
     let memberIds: [UUID]
     var maxVisible: Int = 6
     var diameter: CGFloat = 30
+
+    @State private var profileTarget: ProfileTarget?
+    @State private var showMembers = false
+    /// Chosen in the members list; opened once the sheet has gone.
+    @State private var pendingTarget: ProfileTarget?
 
     var body: some View {
         let visible = Array(memberIds.prefix(maxVisible))
         let remainder = max(0, memberIds.count - visible.count)
         HStack(spacing: -8) {
             ForEach(Array(visible.enumerated()), id: \.element) { _, id in
-                avatar(for: id)
+                memberAvatar(for: id)
             }
             if remainder > 0 {
-                ZStack {
-                    Circle().fill(Theme.textPrimary.opacity(0.12))
-                    Text("+\(remainder)")
-                        .font(.sans(11, weight: .semibold))
-                        .foregroundStyle(Theme.textPrimary.opacity(0.7))
+                Button {
+                    UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                    showMembers = true
+                } label: {
+                    ZStack {
+                        Circle().fill(Theme.textPrimary.opacity(0.12))
+                        Text("+\(remainder)")
+                            .font(.sans(11, weight: .semibold))
+                            .foregroundStyle(Theme.textPrimary.opacity(0.7))
+                    }
+                    .frame(width: diameter, height: diameter)
+                    .overlay(Circle().strokeBorder(Theme.warmWheat, lineWidth: 1.4))
                 }
-                .frame(width: diameter, height: diameter)
-                .overlay(Circle().strokeBorder(Theme.warmWheat, lineWidth: 1.4))
+                .buttonStyle(.plain)
+                .accessibilityLabel("\(remainder) more members")
+                .accessibilityIdentifier("avatarStack.more")
             }
+        }
+        .sheet(isPresented: $showMembers, onDismiss: {
+            if let pendingTarget {
+                self.pendingTarget = nil
+                profileTarget = pendingTarget
+            }
+        }) {
+            MemberListSheet(
+                memberIds: memberIds,
+                limited: Dictionary(memberIds.compactMap { id in socialSync.profile(forLocal: id).map { (id, $0) } },
+                                    uniquingKeysWith: { a, _ in a })
+            ) { target in
+                pendingTarget = target
+                showMembers = false
+            }
+            .environment(store)
+        }
+        .profileDestination($profileTarget, store: store)
+    }
+
+    @ViewBuilder
+    private func memberAvatar(for id: UUID) -> some View {
+        if let target = socialSync.profileTarget(forLocal: id, store: store) {
+            Button {
+                UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                profileTarget = target
+            } label: {
+                avatar(for: id)
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(id == store.currentUserId
+                ? "Open your profile"
+                : "Open \(store.friend(by: id)?.displayName ?? socialSync.profile(forLocal: id)?.displayName ?? "member")'s profile")
+        } else {
+            avatar(for: id)
         }
     }
 

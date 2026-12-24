@@ -365,4 +365,173 @@ final class TappableProfileUITests: XCTestCase {
                       "the rest of the row opened the thread")
         XCTAssertFalse(app.buttons["Back to Friends"].exists, "and not the profile")
     }
+
+    // MARK: Part 2 helpers
+
+    private func openFriendsPage(_ app: XCUIApplication) {
+        app.buttons["nav.profile"].firstMatch.waitToAppear(25).tap()
+        app.buttons["quickcard.tile.friends"].waitToAppear().tap()
+        app.navigationBars["Friends"].waitToAppear(10)
+    }
+
+    private func openProfileButton(_ app: XCUIApplication, _ name: String) -> XCUIElement {
+        app.buttons["Open \(name)'s profile"].firstMatch
+    }
+
+    /// The button with `label` that can actually be tapped: views behind a
+    /// full-screen cover or a sheet still answer queries, so `firstMatch`
+    /// can land on one the person cannot reach.
+    private func onScreen(_ app: XCUIApplication, _ label: String, nth: Int = 0, timeout: TimeInterval = 10,
+                          file: StaticString = #filePath, line: UInt = #line) -> XCUIElement {
+        let query = app.buttons.matching(NSPredicate(format: "label == %@", label))
+        let deadline = Date().addingTimeInterval(timeout)
+        while Date() < deadline {
+            let hittable = (0..<query.count).map { query.element(boundBy: $0) }.filter { $0.exists && $0.isHittable }
+            if hittable.count > nth { return hittable[nth] }
+            RunLoop.current.run(until: Date().addingTimeInterval(0.3))
+        }
+        let seen = (0..<query.count).map { i -> String in
+            let e = query.element(boundBy: i)
+            return "\(e.frame.integral) hittable=\(e.isHittable)"
+        }
+        XCTFail("no tappable \"\(label)\" on screen; matches: \(seen)", file: file, line: line)
+        return query.firstMatch
+    }
+
+    private func limitedPage(_ app: XCUIApplication) -> XCUIElement {
+        app.descendants(matching: .any)["limitedProfile.page"].firstMatch
+    }
+
+    private func waitForLimited(_ app: XCUIApplication, name: String, handle: String,
+                                file: StaticString = #filePath, line: UInt = #line) {
+        XCTAssertTrue(limitedPage(app).waitForExistence(timeout: 10), "a limited profile opened", file: file, line: line)
+        XCTAssertTrue(app.staticTexts["limitedProfile.name"].exists, file: file, line: line)
+        XCTAssertEqual(app.staticTexts["limitedProfile.name"].label, name, file: file, line: line)
+        XCTAssertEqual(app.staticTexts["limitedProfile.handle"].label, handle, file: file, line: line)
+    }
+
+    private func closeLimited(_ app: XCUIApplication) {
+        app.buttons["limitedProfile.close"].firstMatch.tap()
+        limitedPage(app).waitToVanish()
+    }
+
+    /// The quiet-notes prime can sit over Home once a cheer has landed; answer
+    /// it so it can't interrupt what the test opens next.
+    private func answerPrime(_ app: XCUIApplication) {
+        let noThanks = app.buttons["No thanks"].firstMatch
+        if noThanks.waitForExistence(timeout: 6) { noThanks.tap() }
+    }
+
+    // MARK: REQ-257
+
+    /// Friends rows (friend, request, sent) and the mutual-friends list: the
+    /// person opens, and the row's own actions still work.
+    @MainActor
+    func testFriendsAndMutuals() throws {
+        let app = launch("friends")
+        openFriendsPage(app)
+
+        // A friend row opens their hub; closing returns to the list.
+        let maya = openProfileButton(app, "Maya Reyes")
+        reveal(app, maya)
+        maya.waitToAppear(15).tap()
+        waitForHub(app)
+
+        // The hub's mutual friends: the list opens, and each is tappable.
+        let mutuals = app.buttons.matching(NSPredicate(format: "label CONTAINS 'mutual friends'")).firstMatch
+        reveal(app, mutuals)
+        mutuals.waitToAppear(15).tap()
+        app.navigationBars["In common with Maya Reyes"].waitToAppear(10)
+        openProfileButton(app, "Jun Park").waitToAppear(10).tap()
+        waitForHub(app)
+        XCTAssertTrue(app.staticTexts["Jun Park"].firstMatch.waitForExistence(timeout: 8), "it is Jun's profile")
+        app.buttons["Back to Friends"].firstMatch.tap()
+        XCTAssertTrue(app.navigationBars["In common with Maya Reyes"].waitForExistence(timeout: 8),
+                      "closing returns to the same mutual list")
+        app.navigationBars["In common with Maya Reyes"].buttons["Done"].tap()
+        closeHub(app)
+        XCTAssertTrue(app.navigationBars["Friends"].waitForExistence(timeout: 8), "back on the Friends list")
+
+        // A request: the person opens a limited profile; Accept still accepts.
+        let pia = openProfileButton(app, "Pia Moreno")
+        reveal(app, pia)
+        pia.waitToAppear(10).tap()
+        waitForLimited(app, name: "Pia Moreno", handle: "@pia")
+        XCTAssertTrue(app.buttons["Accept"].firstMatch.exists || app.buttons["Accept Pia Moreno"].exists,
+                      "she asked me, so the profile offers Accept")
+        closeLimited(app)
+        let accept = app.buttons["Accept Pia Moreno"]
+        reveal(app, accept)
+        accept.waitToAppear(10).tap()
+        accept.waitToVanish(10)
+        let piaNow = openProfileButton(app, "Pia Moreno")
+        reveal(app, piaNow)
+        XCTAssertTrue(piaNow.waitForExistence(timeout: 8), "Pia is on the list as a friend")
+
+        // A request I sent: the person opens; Cancel still cancels.
+        let quinn = openProfileButton(app, "Quinn Hale")
+        reveal(app, quinn)
+        quinn.waitToAppear(10).tap()
+        waitForLimited(app, name: "Quinn Hale", handle: "@quinn")
+        XCTAssertTrue(app.buttons["Request sent"].firstMatch.exists, "my request is out")
+        closeLimited(app)
+        let cancel = app.buttons["Cancel the request to Quinn Hale"]
+        reveal(app, cancel)
+        cancel.waitToAppear(10).tap()
+        cancel.waitToVanish(10)
+    }
+
+    private func openMorningPages(_ scenario: String, extra: [String] = []) -> XCUIApplication {
+        let app = launch(scenario, extra: extra + ["-FFPushTap", "route=circle&circleId=00000000-0000-4000-8000-0000000000c1"])
+        XCTAssertTrue(app.anyElement(containing: "Morning Pages").waitForExistence(timeout: 25), "the circle opens")
+        return app
+    }
+
+    /// Event RSVP and here-now avatars, and the circle's join-request rows.
+    @MainActor
+    func testEventsAndJoinRequests() throws {
+        let app = openMorningPages("events")
+        let row = app.anyElement(containing: "Sunrise run")
+        reveal(app, row)
+        row.waitToAppear(15).tap()
+        let going = app.buttons["rsvp.going"].waitToAppear(10)
+
+        // Maya is going: her photo opens her profile over the event.
+        onScreen(app, "Open Maya Reyes's profile").tap()
+        waitForHub(app)
+        closeHub(app)
+        XCTAssertTrue(going.waitForExistence(timeout: 8), "back on the event")
+
+        // My own answer shows me, and my photo is My profile.
+        going.tap()
+        XCTAssertTrue(going.waitForValue("2"), "I'm going too")
+        onScreen(app, "Open your profile").tap()
+        waitForMyProfile(app)
+        closeMyProfile(app)
+        XCTAssertTrue(going.waitForExistence(timeout: 8), "back on the event")
+
+        // Checking in early puts me in "Here now"; that avatar opens too.
+        let checkIn = app.buttons.matching(NSPredicate(format: "label CONTAINS 'Check in early'")).firstMatch
+        checkIn.waitToAppear(10).tap()
+        XCTAssertTrue(app.staticTexts["Here now"].waitForExistence(timeout: 10), "the here-now row")
+        _ = onScreen(app, "Open your profile", nth: 1)   // the going row and the here-now row
+        onScreen(app, "Open your profile", nth: 1).tap()
+        waitForMyProfile(app)
+        closeMyProfile(app)
+        app.terminate()
+
+        // Join requests: Jun's photo opens Jun; Approve still approves.
+        let asks = openMorningPages("circleRequests")
+        let approve = asks.buttons["Approve Jun Park"]
+        reveal(asks, approve)
+        XCTAssertTrue(approve.exists, "the queue shows Jun")
+        let junPhoto = asks.buttons.matching(identifier: "joinRequest.open.Jun Park").firstMatch
+        junPhoto.waitToAppear(8).tap()
+        waitForHub(asks)
+        closeHub(asks)
+        reveal(asks, approve)
+        XCTAssertTrue(approve.waitForExistence(timeout: 8), "back at the queue")
+        approve.tap()
+        approve.waitToVanish(10)
+    }
 }
