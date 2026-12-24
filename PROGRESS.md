@@ -922,3 +922,6 @@ Do not stop. Break it into gaps (`python3 .gaps/bin/gaps.py add --requirement RE
 - 2026-12-24T09:35:34+00:00 REQ-301 passed at 443968568c (Other dead code retired)
 - 2026-12-24T09:53:42+00:00 G-363 passed at 1fc681f588 (User-facing error copy still says 'failed' and shows raw HTTP codes)
 - 2026-12-24T09:55:56+00:00 G-365 passed at 1fc681f588 (VoiceOver labels and 44 pt targets have no passing automated check while REQ-293 is blocked)
+- 2026-12-24T09:58:59+00:00 REQ-143 passed at cd606894f8 (Setup failures recover)
+- 2026-12-24T10:01:34+00:00 REQ-097 passed at cd606894f8 (Today's Read states)
+- 2026-12-24T10:02:27+00:00 REQ-006 passed at cd606894f8 (Rejected refresh shows the session-expired banner)
