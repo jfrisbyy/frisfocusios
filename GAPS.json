@@ -5235,6 +5235,21 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-347.log",
       "requirement": "REQ-252"
+    },
+    {
+      "id": "G-348",
+      "title": "Story header opens the author",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a friend's story or a circle clip WHEN the header photo/name is tapped THEN the author's profile opens"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-348 FrisFocusUITests/TappableProfileUITests/testStoryHeader",
+      "owner": "agent",
+      "priority": 348,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-348.log",
+      "requirement": "REQ-253"
     }
   ],
   "vision_sources": [
@@ -8799,9 +8814,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-253 FrisFocusUITests/TappableProfileUITests/testStoryHeader",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-253.log"
     },
     {
       "id": "REQ-254",

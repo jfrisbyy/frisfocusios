@@ -3479,5 +3479,25 @@
     "requirement": "REQ-251",
     "title": "Circle member rows open profiles",
     "verify_command": "bash scripts/verify/ios.sh G-346 FrisFocusUITests/TappableProfileUITests/testCircleMemberRows"
+  },
+  "G-347": {
+    "acceptance_criteria": [
+      "GIVEN member stacks on circle cards, pact cards (Friends page and Pacts list) and circle detail headers WHEN a fully visible photo is tapped THEN that person opens; '+N' opens a members list where everyone is tappable"
+    ],
+    "id": "G-347",
+    "owner": "agent",
+    "requirement": "REQ-252",
+    "title": "Avatar stacks open each person",
+    "verify_command": "bash scripts/verify/ios.sh G-347 FrisFocusUITests/TappableProfileUITests/testAvatarStacks FrisFocusUITests/TappableProfileUITests/testPlusNMemberList"
+  },
+  "G-348": {
+    "acceptance_criteria": [
+      "GIVEN a friend's story or a circle clip WHEN the header photo/name is tapped THEN the author's profile opens"
+    ],
+    "id": "G-348",
+    "owner": "agent",
+    "requirement": "REQ-253",
+    "title": "Story header opens the author",
+    "verify_command": "bash scripts/verify/ios.sh G-348 FrisFocusUITests/TappableProfileUITests/testStoryHeader"
   }
 }
