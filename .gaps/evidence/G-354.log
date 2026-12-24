@@ -1,0 +1,25 @@
+# finish-gaps evidence
+gap: G-354
+command: bash scripts/verify/ios.sh G-354 FrisFocusUITests/TappableProfileUITests/testOwnAvatar && ! (grep -rnE '"J"' ios-frisfocus/FrisFocus --include=*.swift | grep -v 'Walkthrough/MoveDemos.swift' | grep -v 'ProfileAvatarButton(initials: "J") {}')
+command_sha256: f0442fd276ce117c1e20a47c8b48d7a17153e15ce4922456b80023d58786b59a
+commit: 8e94f602d7330bef2b89d546204bdb171bb64bdd
+tree: f79a2cba8d5ea0fa200380bd7ef0cc5d0d75f6a9
+started: 2026-12-24T02:16:00+00:00
+finished: 2026-12-24T02:18:39+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/G-354.xcresult
+
+Testing started
+passed: FrisFocusUITests/TappableProfileUITests/testOwnAvatar
+
+2026-12-23 21:17:28.364 xcodebuild[43282:11686643] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-23 21:17:28.364 xcodebuild[43282:11686643] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-23 21:18:18.782 xcodebuild[43282:11686643] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-23 21:18:18.782 xcodebuild[43282:11686643] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-23 21:18:35.502 xcodebuild[43282:11686643] [MT] IDETestOperationsObserverDebug: 130.850 elapsed -- Testing started completed.
+2026-12-23 21:18:35.502 xcodebuild[43282:11686643] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-23 21:18:35.502 xcodebuild[43282:11686643] [MT] IDETestOperationsObserverDebug: 130.850 sec, +130.850 sec -- end
+

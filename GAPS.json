@@ -5325,6 +5325,36 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-353.log",
       "requirement": "REQ-258"
+    },
+    {
+      "id": "G-354",
+      "title": "Your own avatar is yours",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN any surface showing you WHEN it renders THEN your photo or initial shows and tapping opens My profile; no initial is hard-coded"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-354 FrisFocusUITests/TappableProfileUITests/testOwnAvatar && ! (grep -rnE '\"J\"' ios-frisfocus/FrisFocus --include=*.swift | grep -v 'Walkthrough/MoveDemos.swift' | grep -v 'ProfileAvatarButton(initials: \"J\") {}')",
+      "owner": "agent",
+      "priority": 354,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-354.log",
+      "requirement": "REQ-259"
+    },
+    {
+      "id": "G-355",
+      "title": "Golden Hour wall and grove trees open profiles",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN the Golden Hour wall tiles/member strip and grove trees WHEN a person is tapped THEN their profile opens, while tile full-screen and long-press still work"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-355 FrisFocusUITests/TappableProfileUITests/testGoldenHourWall FrisFocusUITests/TappableProfileUITests/testGroveTrees",
+      "owner": "agent",
+      "priority": 355,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-355.log",
+      "requirement": "REQ-391"
     }
   ],
   "vision_sources": [
@@ -8973,9 +9003,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-259 FrisFocusUITests/TappableProfileUITests/testOwnAvatar && ! (grep -rnE '\"J\"' ios-frisfocus/FrisFocus --include=*.swift | grep -v 'Walkthrough/MoveDemos.swift' | grep -v 'ProfileAvatarButton(initials: \"J\") {}')",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-259.log"
     },
     {
       "id": "REQ-260",
@@ -10823,9 +10853,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-391 FrisFocusUITests/TappableProfileUITests/testGoldenHourWall FrisFocusUITests/TappableProfileUITests/testGroveTrees",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-391.log"
     },
     {
       "id": "REQ-392",

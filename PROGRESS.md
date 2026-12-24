@@ -866,3 +866,7 @@ Do not stop. Break it into gaps (`python3 .gaps/bin/gaps.py add --requirement RE
 - 2026-12-24T02:13:15+00:00 G-353 passed at fda3a6b98a (Non-friends open a limited profile)
 - 2026-12-24T02:13:21+00:00 G-048 REGRESSED on re-verify; flipped to todo
 - 2026-12-24T02:15:56+00:00 REQ-258 passed at fda3a6b98a (Non-friends open a limited profile)
+- 2026-12-24T02:18:39+00:00 G-354 passed at 8e94f602d7 (Your own avatar is yours)
+- 2026-12-24T02:20:57+00:00 REQ-259 passed at 8e94f602d7 (Your own avatar is yours)
+- 2026-12-24T02:23:19+00:00 G-355 passed at 8e94f602d7 (Golden Hour wall and grove trees open profiles)
+- 2026-12-24T02:25:20+00:00 REQ-391 passed at 8e94f602d7 (Golden Hour wall and grove trees open profiles)
