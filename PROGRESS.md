@@ -883,3 +883,11 @@ Do not stop. Break it into gaps (`python3 .gaps/bin/gaps.py add --requirement RE
 - 2026-12-24T03:47:02+00:00 G-048 REGRESSED on re-verify; flipped to todo
 - 2026-12-24T03:48:30+00:00 G-358 passed at 81c2fd3b1a (Largest Dynamic Type stays usable)
 - 2026-12-24T03:56:50+00:00 REQ-294 passed at 81c2fd3b1a (Largest Dynamic Type stays usable)
+- 2026-12-24T04:01:06+00:00 G-048 REGRESSED on re-verify; flipped to todo
+- 2026-12-24T04:17:02+00:00 G-048 REGRESSED on re-verify; flipped to todo
+- 2026-12-24T04:22:25+00:00 G-084 REGRESSED on re-verify; flipped to todo
+- 2026-12-24T04:32:06+00:00 G-048 REGRESSED on re-verify; flipped to todo
+- 2026-12-24T04:33:23+00:00 G-084 REGRESSED on re-verify; flipped to todo
+- 2026-12-24T04:47:09+00:00 G-048 REGRESSED on re-verify; flipped to todo
+- 2026-12-24T04:49:07+00:00 G-084 REGRESSED on re-verify; flipped to todo
+- Theme fonts: the live-scaling `Font.custom(<system face name>, relativeTo:)` approach was reverted (hidden system faces .SFUI/.NewYork don't resolve by name, so the serif was lost). If the owner raises the type cap for REQ-293, live scaling needs a different approach (e.g. text-style fonts or @ScaledMetric at call sites) plus a visual review.
