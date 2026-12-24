@@ -83,7 +83,7 @@ struct CadenceConnectView: View {
                     .font(.sans(16, weight: .semibold))
                     .foregroundStyle(.white)
                     .frame(maxWidth: .infinity)
-                    .frame(height: 52)
+                    .frame(minHeight: 52)
                     .background(Theme.cadenceLavender)
                     .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
             }
@@ -207,7 +207,7 @@ struct CadenceConnectView: View {
             }
             .foregroundStyle(Theme.cadenceLavenderDark)
             .frame(maxWidth: .infinity)
-            .frame(height: 50)
+            .frame(minHeight: 50)
             .background(Theme.cadenceLavender.opacity(0.14))
             .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
             .overlay(
@@ -260,7 +260,7 @@ struct CadenceConnectView: View {
                 .font(.sans(14, weight: .regular))
                 .foregroundStyle(Theme.textPrimary.opacity(0.5))
                 .frame(maxWidth: .infinity)
-                .frame(height: 40)
+                .frame(minHeight: 40)
         }
         .buttonStyle(.plain)
         .padding(.top, 4)
@@ -283,7 +283,7 @@ struct CadenceConnectView: View {
                 .font(.sans(13, weight: .medium))
                 .foregroundStyle(Theme.cadenceLavenderDark)
                 .frame(maxWidth: .infinity)
-                .frame(height: 44)
+                .frame(minHeight: 44)
                 .background(Theme.cadenceLavender.opacity(0.10))
                 .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
             }

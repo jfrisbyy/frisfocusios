@@ -206,12 +206,12 @@ struct PeopleSuggestionsCard: View {
                         Text(profile.displayName)
                             .font(.sans(14, weight: .medium))
                             .foregroundStyle(primaryText)
-                            .lineLimit(1)
+                            .oneLine()
                         if let secondary = secondaryLine(for: suggestion) {
                             Text(secondary)
                                 .font(.sans(11, weight: .regular))
                                 .foregroundStyle(secondaryText)
-                                .lineLimit(1)
+                                .oneLine()
                         }
                     }
                     Spacer(minLength: 6)
@@ -279,7 +279,7 @@ struct PeopleSuggestionsCard: View {
             .font(.sans(12, weight: .semibold))
             .foregroundStyle(filled ? pillText : primaryText)
             .padding(.horizontal, 13)
-            .frame(height: 30)
+            .frame(minHeight: 30)
             .background(filled ? pillFill : rowFill)
             .clipShape(RoundedRectangle(cornerRadius: 9))
             .overlay(

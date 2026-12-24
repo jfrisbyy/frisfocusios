@@ -57,7 +57,7 @@ struct CircleWorkSection: View {
                 .font(.sans(12, weight: on ? .semibold : .regular))
                 .foregroundStyle(on ? Theme.textCream : Theme.textPrimary.opacity(0.7))
                 .padding(.horizontal, 14)
-                .frame(height: 30)
+                .frame(minHeight: 30)
                 .background(Capsule().fill(on ? Theme.textPrimary : Theme.textPrimary.opacity(0.06)))
         }
         .buttonStyle(.plain)

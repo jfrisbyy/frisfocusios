@@ -451,7 +451,7 @@ private struct GoldenPostTile: View {
             Text(isMine ? "You" : (profile?.displayName ?? "Member"))
                 .font(.sans(11, weight: .semibold))
                 .foregroundStyle(GoldenTheme.cream)
-                .lineLimit(1)
+                .oneLine()
         }
         .padding(.horizontal, 9)
         .padding(.vertical, 5)
@@ -518,7 +518,7 @@ private struct GoldenEmptySlot: View {
             Text(profile.displayName)
                 .font(.sans(11, weight: .semibold))
                 .foregroundStyle(GoldenTheme.cream.opacity(stillHasTime ? 0.85 : 0.45))
-                .lineLimit(1)
+                .oneLine()
         }
         if let onOpenProfile {
             Button(action: onOpenProfile) { person.contentShape(Rectangle()) }

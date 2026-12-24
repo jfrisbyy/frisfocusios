@@ -275,7 +275,7 @@ struct CircleRoomView: View {
                     .font(.sans(14, weight: .semibold))
                     .foregroundStyle(Theme.textCream)
                     .padding(.horizontal, 20)
-                    .frame(height: 44)
+                    .frame(minHeight: 44)
                     .background(Theme.textPrimary)
                     .clipShape(Capsule())
             }
@@ -329,12 +329,13 @@ struct CircleRoomView: View {
                 Text(eyebrow(circle))
                     .font(.sans(10, weight: .medium))
                     .tracking(2)
+                    .fixedSize(horizontal: false, vertical: true)
                     .foregroundStyle(Theme.textCream.opacity(0.72))
 
                 Text(circle.name)
                     .font(.serif(25, weight: .medium))
                     .foregroundStyle(Theme.textCream)
-                    .lineLimit(2)
+                    .fixedSize(horizontal: false, vertical: true)
 
                 HStack(spacing: 10) {
                     HStack(spacing: 10) {
@@ -348,9 +349,10 @@ struct CircleRoomView: View {
                         Text(membershipCaption(circle))
                             .font(.sans(12, weight: .regular))
                             .foregroundStyle(Theme.textCream.opacity(0.72))
-                            .accessibilityElement(children: .ignore)
-                            .accessibilityLabel(memberStackLabel(circle))
                     }
+                    .frame(minHeight: 44)
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel(memberStackLabel(circle))
                     .accessibilityIdentifier("circleHero.members")
 
                     Spacer(minLength: 6)
@@ -364,7 +366,7 @@ struct CircleRoomView: View {
             .padding(.horizontal, Theme.pageHorizontalPadding)
             .padding(.bottom, 18)
         }
-        .frame(height: 220)
+        .frame(minHeight: 220)
         .clipped()
         .overlay(alignment: .topLeading) {
             // The sky's tint is the circle's shape; tests read it here.
@@ -392,7 +394,7 @@ struct CircleRoomView: View {
         } label: {
             HStack(spacing: 5) {
                 Image(systemName: "plus").font(.sans(10, weight: .bold))
-                Text("Add to story").font(.sans(12, weight: .semibold))
+                Text("Add to story").font(.sans(12, weight: .semibold)).fixedSize()
             }
             .foregroundStyle(Theme.textPrimary)
             .padding(.horizontal, 11)
@@ -875,7 +877,7 @@ struct CircleRoomView: View {
                     Text(isMe ? "You" : member.displayName)
                         .font(.sans(14, weight: .regular))
                         .foregroundStyle(Theme.textPrimary)
-                        .lineLimit(1)
+                        .oneLine()
                     segmentedBar(taskIds: taskIds, completed: completed, tint: circle.kind.tint)
                 }
 
@@ -1040,7 +1042,7 @@ struct CircleRoomView: View {
                         .font(.sans(15, weight: .semibold))
                         .foregroundStyle(Theme.textCream)
                         .frame(width: 72)
-                        .frame(height: 50)
+                        .frame(minHeight: 50)
                         .background(
                             RoundedRectangle(cornerRadius: Theme.cardCornerRadius, style: .continuous)
                                 .fill((parsedContribution ?? 0) > 0 ? circle.kind.tintDark : Theme.textPrimary.opacity(0.3))
@@ -1120,7 +1122,7 @@ struct CircleRoomView: View {
                         Text(isMe ? "You" : member.displayName)
                             .font(.sans(14, weight: .regular))
                             .foregroundStyle(Theme.textPrimary)
-                            .lineLimit(1)
+                            .oneLine()
                         Spacer()
                         Text("\(circleNumber(amount)) \(unit)")
                             .font(.sans(12, weight: .medium))
@@ -1200,7 +1202,7 @@ struct CircleRoomView: View {
                 Text(isMe ? "You" : member.displayName)
                     .font(.sans(14, weight: .medium))
                     .foregroundStyle(Theme.textPrimary)
-                    .lineLimit(1)
+                    .oneLine()
                 Spacer(minLength: 8)
                 if target != nil {
                     Image(systemName: "chevron.right")
@@ -1504,7 +1506,7 @@ struct CircleRoomView: View {
                     Text(request.requester.displayName)
                         .font(.sans(14.5, weight: .semibold))
                         .foregroundStyle(Theme.textPrimary)
-                        .lineLimit(1)
+                        .oneLine()
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
@@ -1625,7 +1627,7 @@ struct CircleRoomView: View {
             }
             .foregroundStyle(circle.kind.tintDark)
             .frame(maxWidth: .infinity)
-            .frame(height: 50)
+            .frame(minHeight: 50)
             .background(circle.kind.tint.opacity(0.14))
             .clipShape(RoundedRectangle(cornerRadius: 14))
         }
@@ -1650,7 +1652,7 @@ struct CircleRoomView: View {
                     .font(.sans(15, weight: .medium))
                     .foregroundStyle(Theme.alertRed)
                     .frame(maxWidth: .infinity)
-                    .frame(height: 50)
+                    .frame(minHeight: 50)
                     .background(Theme.paperCream)
                     .clipShape(RoundedRectangle(cornerRadius: 14))
                     .overlay(

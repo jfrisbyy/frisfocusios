@@ -152,7 +152,7 @@ struct AddToSectionSheet: View {
                     Text(task.title)
                         .font(.sans(14, weight: .medium))
                         .foregroundStyle(Theme.textPrimary.opacity(added ? 0.5 : 1))
-                        .lineLimit(1)
+                        .oneLine()
                     HStack(spacing: 5) {
                         Text(store.categoryDisplayName(task.category))
                         if task.timeWindow != nil {

@@ -144,7 +144,7 @@ struct CircleCollectiveSection: View {
                     Text(isMe ? "You" : nameFor(memberId))
                         .font(.sans(14, weight: .regular))
                         .foregroundStyle(Theme.textPrimary)
-                        .lineLimit(1)
+                        .oneLine()
                     Spacer()
                     Text("\(circleNumber(amount)) \(unit)")
                         .font(.sans(12, weight: .medium))

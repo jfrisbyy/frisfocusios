@@ -60,7 +60,7 @@ struct ThreadUnavailableView: View {
                             .font(.sans(14, weight: .semibold))
                             .foregroundStyle(Theme.textCream)
                             .padding(.horizontal, 26)
-                            .frame(height: 44)
+                            .frame(minHeight: 44)
                             .background(Theme.textPrimary)
                             .clipShape(Capsule())
                     }
@@ -96,7 +96,7 @@ struct ThreadUnavailableView: View {
             }
             .foregroundStyle(filled ? Theme.textCream : Theme.textPrimary)
             .frame(maxWidth: .infinity)
-            .frame(height: 48)
+            .frame(minHeight: 48)
             .background(
                 Group {
                     if filled {

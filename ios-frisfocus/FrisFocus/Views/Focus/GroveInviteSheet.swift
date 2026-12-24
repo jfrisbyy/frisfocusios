@@ -65,7 +65,7 @@ struct GroveInviteSheet: View {
                 Text(friend.displayName)
                     .font(.serif(16, weight: .regular))
                     .foregroundStyle(Theme.textPrimary)
-                    .lineLimit(1)
+                    .oneLine()
                 Spacer()
                 Image(systemName: "person.badge.plus")
                     .font(.system(size: 15, weight: .medium))

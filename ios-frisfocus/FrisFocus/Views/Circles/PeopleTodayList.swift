@@ -368,20 +368,20 @@ private struct PersonTodayRow: View {
                 Text(friend.displayName)
                     .font(.sans(15, weight: .semibold))
                     .foregroundStyle(Theme.textPrimary)
-                    .lineLimit(1)
+                    .oneLine()
 
                 if let meta = seasonMeta {
                     Text(meta)
                         .font(.sans(12, weight: .regular))
                         .foregroundStyle(Theme.textPrimary.opacity(0.5))
-                        .lineLimit(1)
+                        .oneLine()
                 }
             }
 
             Text(statusText)
                 .font(.sans(12.5, weight: hasNotice ? .medium : .regular))
                 .foregroundStyle(hasNotice ? accent : Theme.textPrimary.opacity(0.62))
-                .lineLimit(1)
+                .oneLine()
                 .truncationMode(.tail)
         }
     }

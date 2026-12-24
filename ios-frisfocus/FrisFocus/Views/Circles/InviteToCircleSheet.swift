@@ -72,7 +72,7 @@ struct InviteToCircleSheet: View {
                 Text(circleName)
                     .font(.serif(24, weight: .medium))
                     .foregroundStyle(Theme.textPrimary)
-                    .lineLimit(1)
+                    .oneLine()
             }
             Spacer()
             Button {
@@ -102,7 +102,7 @@ struct InviteToCircleSheet: View {
                     Text(friend.displayName)
                         .font(.sans(15, weight: .semibold))
                         .foregroundStyle(Theme.textPrimary)
-                        .lineLimit(1)
+                        .oneLine()
                     if let handle = friend.handle {
                         Text(handle)
                             .font(.sans(12, weight: .regular))
@@ -152,7 +152,7 @@ struct InviteToCircleSheet: View {
                 .font(.sans(16, weight: .semibold))
                 .foregroundStyle(Theme.textCream)
                 .frame(maxWidth: .infinity)
-                .frame(height: 52)
+                .frame(minHeight: 52)
                 .background(selected.isEmpty ? Theme.textPrimary.opacity(0.35) : Theme.textPrimary)
                 .clipShape(RoundedRectangle(cornerRadius: 14))
         }

@@ -113,7 +113,7 @@ struct PinTaskToDaySheet: View {
                 Text(task.title)
                     .font(.sans(14, weight: .medium))
                     .foregroundStyle(Theme.textPrimary)
-                    .lineLimit(1)
+                    .oneLine()
                 Spacer(minLength: 8)
                 Text("\(task.nominalValue)")
                     .font(.serif(16, weight: .medium))

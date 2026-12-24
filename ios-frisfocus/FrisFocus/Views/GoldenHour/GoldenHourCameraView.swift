@@ -169,7 +169,7 @@ struct GoldenHourCameraView: View {
                     .font(.sans(10, weight: .bold))
                     .tracking(2)
                     .foregroundStyle(GoldenTheme.goldBright)
-                    .lineLimit(1)
+                    .oneLine()
 
                 Text(GoldenHourSchedule.countdownString(until: moment.captureClosesAt, from: now))
                     .font(.system(size: 52, weight: .bold, design: .rounded).monospacedDigit())
@@ -411,7 +411,7 @@ struct GoldenHourCameraView: View {
                 }
                 .foregroundStyle(GoldenTheme.ink)
                 .frame(maxWidth: .infinity)
-                .frame(height: 54)
+                .frame(minHeight: 54)
                 .background(
                     RoundedRectangle(cornerRadius: 27, style: .continuous)
                         .fill(GoldenTheme.goldGradient)

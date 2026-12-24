@@ -452,7 +452,7 @@ struct NoteDetailEditView: View {
                     Text(folder.name)
                         .font(.sans(12, weight: .medium))
                         .foregroundStyle(folder.colorKey.pillText)
-                        .lineLimit(1)
+                        .oneLine()
                 }
                 .padding(.horizontal, 11)
                 .padding(.vertical, 6)

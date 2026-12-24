@@ -554,7 +554,7 @@ private struct ProofConversationRow: View {
                     Text(friend.displayName)
                         .font(.sans(15, weight: .semibold))
                         .foregroundStyle(Theme.textPrimary)
-                        .lineLimit(1)
+                        .oneLine()
 
                     if isUnread {
                         Circle()
@@ -633,7 +633,7 @@ private struct ProofConversationRow: View {
             Text(previewText)
                 .font(.sans(13, weight: isUnread ? .medium : .regular))
                 .foregroundStyle(Theme.textPrimary.opacity(isUnread ? 0.92 : 0.65))
-                .lineLimit(1)
+                .oneLine()
 
             if let sentReceipt {
                 HStack(spacing: 3) {
@@ -747,12 +747,12 @@ private struct NewProofFriendPicker: View {
                     Text(friend.displayName)
                         .font(.sans(15, weight: .semibold))
                         .foregroundStyle(Theme.textPrimary)
-                        .lineLimit(1)
+                        .oneLine()
                     if let email = friend.email, email != friend.displayName {
                         Text(email)
                             .font(.sans(12, weight: .regular))
                             .foregroundStyle(Theme.textPrimary.opacity(0.55))
-                            .lineLimit(1)
+                            .oneLine()
                     }
                 }
 

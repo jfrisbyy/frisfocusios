@@ -339,7 +339,7 @@ struct MirrorStatusLine: View {
                     Image(systemName: "pencil")
                         .font(.sans(12, weight: .semibold))
                         .foregroundStyle(Theme.textPrimary.opacity(0.35))
-                        .contentShape(Rectangle())
+                        .minimumTapTarget()
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel("Edit your status")
@@ -363,7 +363,7 @@ struct MirrorSeasonPill: View {
             Text(dayNumber != nil ? "\(seasonName) · day \(dayNumber!)" : seasonName)
                 .font(.sans(11, weight: .semibold))
                 .foregroundStyle(Theme.textPrimary.opacity(0.78))
-                .lineLimit(1)
+                .oneLine()
         }
         .padding(.horizontal, 12)
         .frame(height: 28)
@@ -396,12 +396,12 @@ struct MirrorDayBlock: View {
                     Text(qualitativeDayLine(ratio: ratio))
                         .font(.serif(16.5, weight: .medium))
                         .foregroundStyle(Theme.textPrimary.opacity(0.92))
-                        .lineLimit(1)
+                        .oneLine()
                         .minimumScaleFactor(0.72)
                     Text("\(weekday) · \(seasonName)")
                         .font(.sans(11, weight: .regular))
                         .foregroundStyle(Theme.textPrimary.opacity(0.5))
-                        .lineLimit(1)
+                        .oneLine()
                 }
                 Spacer(minLength: 0)
             }
@@ -588,7 +588,7 @@ struct MirrorTaskRowView: View {
                 .font(.sans(13.5, weight: row.isDone ? .medium : .regular))
                 .foregroundStyle(Theme.textPrimary.opacity(row.isDone ? 0.55 : 0.88))
                 .strikethrough(row.isDone, color: Theme.textPrimary.opacity(0.45))
-                .lineLimit(1)
+                .oneLine()
             Spacer(minLength: 0)
         }
         .padding(.horizontal, 14)
@@ -640,7 +640,7 @@ struct MirrorPrimaryPill: View {
             }
             .foregroundStyle(filled ? Theme.textCream : Theme.textPrimary.opacity(0.85))
             .frame(maxWidth: .infinity)
-            .frame(height: 44)
+            .frame(minHeight: 44)
             .background(
                 Capsule(style: .continuous)
                     .fill(filled ? Theme.textPrimary : Theme.textPrimary.opacity(0.06))

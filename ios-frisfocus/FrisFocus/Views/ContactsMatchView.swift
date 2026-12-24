@@ -119,7 +119,7 @@ struct ContactsMatchView: View {
                     .font(.sans(16, weight: .semibold))
                     .foregroundStyle(Theme.textCream)
                     .frame(maxWidth: .infinity)
-                    .frame(height: 52)
+                    .frame(minHeight: 52)
                     .background(Theme.textPrimary)
                     .clipShape(RoundedRectangle(cornerRadius: 14))
             }
@@ -150,7 +150,7 @@ struct ContactsMatchView: View {
                     .font(.sans(15, weight: .semibold))
                     .foregroundStyle(Theme.textPrimary)
                     .padding(.horizontal, 22)
-                    .frame(height: 44)
+                    .frame(minHeight: 44)
                     .background(Theme.paperCream)
                     .clipShape(RoundedRectangle(cornerRadius: 12))
                     .overlay(
@@ -241,12 +241,12 @@ struct ContactsMatchView: View {
                 Text(candidate.name)
                     .font(.sans(15, weight: .medium))
                     .foregroundStyle(Theme.textPrimary)
-                    .lineLimit(1)
+                    .oneLine()
                 if let phone = candidate.primaryPhone {
                     Text(phone)
                         .font(.sans(12, weight: .regular))
                         .foregroundStyle(Theme.textSecondary)
-                        .lineLimit(1)
+                        .oneLine()
                 }
             }
 

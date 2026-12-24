@@ -212,7 +212,7 @@ struct AccountSignInStep: View {
             }
             .foregroundStyle(Theme.textPrimary)
             .frame(maxWidth: .infinity)
-            .frame(height: 54)
+            .frame(minHeight: 54)
             .background(Theme.textCream)
             .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
         }

@@ -289,7 +289,7 @@ struct HeaderStudioView: View {
                 Text(displayName)
                     .font(.serif(17, weight: .medium))
                     .foregroundStyle(Theme.textPrimary)
-                    .lineLimit(1)
+                    .oneLine()
                 Text("\(store.lifetimeDaysShownUp) days shown up")
                     .font(.sans(11, weight: .medium))
                     .foregroundStyle(Theme.textPrimary.opacity(0.5))
@@ -343,7 +343,7 @@ struct HeaderStudioView: View {
                 }
                 .foregroundStyle(.black)
                 .frame(maxWidth: .infinity)
-                .frame(height: 52)
+                .frame(minHeight: 52)
                 .background(.white)
                 .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
             }

@@ -419,7 +419,7 @@ struct MonthStatsView: View {
             Text(value)
                 .font(.serif(15, weight: .medium))
                 .foregroundStyle(Theme.textCream)
-                .lineLimit(1)
+                .oneLine()
                 .minimumScaleFactor(0.7)
         }
         .frame(maxWidth: .infinity, alignment: .leading)

@@ -1034,12 +1034,12 @@ struct MutualFriendsListSheet: View {
                 Text(profile.displayName)
                     .font(.sans(15, weight: .medium))
                     .foregroundStyle(Theme.textPrimary)
-                    .lineLimit(1)
+                    .oneLine()
                 if let handle = profile.handle {
                     Text(handle)
                         .font(.sans(12, weight: .regular))
                         .foregroundStyle(Theme.textSecondary)
-                        .lineLimit(1)
+                        .oneLine()
                 }
             }
 

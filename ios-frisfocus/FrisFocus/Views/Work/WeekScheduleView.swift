@@ -246,7 +246,7 @@ struct WeekScheduleView: View {
                     Text(task.title)
                         .font(.sans(14, weight: .medium))
                         .foregroundStyle(Theme.textPrimary)
-                        .lineLimit(1)
+                        .oneLine()
                     HStack(spacing: 6) {
                         Text(scheduleLabel(task))
                             .font(.sans(10, weight: .regular))

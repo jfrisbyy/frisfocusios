@@ -49,12 +49,12 @@ struct DiscoverPersonRow: View {
                         Text(profile.displayName)
                             .font(.sans(prominent ? 16 : 15, weight: .medium))
                             .foregroundStyle(Theme.textPrimary)
-                            .lineLimit(1)
+                            .oneLine()
                         if let secondaryText {
                             Text(secondaryText)
                                 .font(.sans(prominent ? 13 : 12, weight: .regular))
                                 .foregroundStyle(Theme.textSecondary)
-                                .lineLimit(1)
+                                .oneLine()
                         }
                     }
                     Spacer(minLength: 8)
@@ -134,7 +134,7 @@ struct DiscoverPill: View {
             .font(.sans(13, weight: .semibold))
             .foregroundStyle(filled ? Theme.textCream : Theme.textPrimary)
             .padding(.horizontal, 16)
-            .frame(height: 34)
+            .frame(minHeight: 34)
             .background(filled ? Theme.textPrimary : Theme.paperCream)
             .clipShape(RoundedRectangle(cornerRadius: 10))
             .overlay(

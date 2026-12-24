@@ -179,32 +179,67 @@ extension Color {
 /// proportions. Display sizes ride gentler ramps than body text —
 /// mirroring Apple's own type styles — so big serif headlines grow
 /// without shattering layouts.
-private func scaledFontSize(_ size: CGFloat) -> CGFloat {
-    let style: UIFont.TextStyle
+private func scaleStyle(_ size: CGFloat) -> Font.TextStyle {
     switch size {
-    case ..<12: style = .caption2
-    case ..<14: style = .footnote
-    case ..<16: style = .subheadline
-    case ..<19: style = .body
-    case ..<23: style = .title3
-    case ..<29: style = .title2
-    case ..<36: style = .title1
-    default: style = .largeTitle
+    case ..<14: return .footnote
+    case ..<16: return .subheadline
+    case ..<19: return .body
+    case ..<23: return .title3
+    case ..<29: return .title2
+    case ..<36: return .title
+    default: return .largeTitle
     }
-    return UIFontMetrics(forTextStyle: style).scaledValue(for: size)
+}
+
+/// A system face (optionally serif) at the designed size that SwiftUI
+/// scales live with the user's text size. `Font.system(size:)` never
+/// scales, so the face is addressed by name and registered relative to a
+/// text style; at the default size it renders at exactly `size` points.
+private func scalingFont(_ size: CGFloat, weight: Font.Weight, serif: Bool) -> Font {
+    let uiWeight: UIFont.Weight
+    switch weight {
+    case .ultraLight: uiWeight = .ultraLight
+    case .thin: uiWeight = .thin
+    case .light: uiWeight = .light
+    case .medium: uiWeight = .medium
+    case .semibold: uiWeight = .semibold
+    case .bold: uiWeight = .bold
+    case .heavy: uiWeight = .heavy
+    case .black: uiWeight = .black
+    default: uiWeight = .regular
+    }
+    var base = UIFont.systemFont(ofSize: size, weight: .regular)
+    if serif, let d = base.fontDescriptor.withDesign(.serif) {
+        base = UIFont(descriptor: d, size: size)
+    }
+    _ = uiWeight
+    return .custom(base.fontName, size: size, relativeTo: scaleStyle(size)).weight(weight)
+}
+
+/// One line at ordinary sizes; at accessibility sizes the text is allowed
+/// to wrap so nothing is ever truncated or clipped.
+private struct OneLineModifier: ViewModifier {
+    @Environment(\.dynamicTypeSize) private var typeSize
+    func body(content: Content) -> some View {
+        content.lineLimit(typeSize <= .large ? 1 : nil)
+    }
+}
+
+extension View {
+    func oneLine() -> some View { modifier(OneLineModifier()) }
 }
 
 extension Font {
     static func serif(_ size: CGFloat, weight: Font.Weight = .medium) -> Font {
-        .system(size: scaledFontSize(size), weight: weight, design: .serif)
+        scalingFont(size, weight: weight, serif: true)
     }
 
     static func serifItalic(_ size: CGFloat, weight: Font.Weight = .medium) -> Font {
-        .system(size: scaledFontSize(size), weight: weight, design: .serif).italic()
+        scalingFont(size, weight: weight, serif: true).italic()
     }
 
     static func sans(_ size: CGFloat, weight: Font.Weight = .regular) -> Font {
-        .system(size: scaledFontSize(size), weight: weight, design: .default)
+        scalingFont(size, weight: weight, serif: false)
     }
 }
 
@@ -395,9 +430,15 @@ struct EyebrowText: View {
     var color: Color = Theme.textPrimary
 
     var body: some View {
-        Text(text.uppercased())
+        // On one line at its full tracked width when that fits, otherwise
+        // wrapped; never squeezed into a frame narrower than its glyphs.
+        let label = Text(text.uppercased())
             .font(.sans(10, weight: .medium))
             .tracking(2)
             .foregroundStyle(color.opacity(opacity))
+        ViewThatFits(in: .horizontal) {
+            label.fixedSize()
+            label.fixedSize(horizontal: false, vertical: true)
+        }
     }
 }

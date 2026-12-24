@@ -80,7 +80,7 @@ struct SetupBeginView: View {
                         .font(.sans(16, weight: .medium))
                         .foregroundStyle(saved == nil ? Theme.textCream : Theme.textPrimary.opacity(0.8))
                         .frame(maxWidth: .infinity)
-                        .frame(height: 52)
+                        .frame(minHeight: 52)
                         .background(
                             Group {
                                 if saved == nil {
@@ -100,6 +100,7 @@ struct SetupBeginView: View {
                     .foregroundStyle(Theme.textPrimary.opacity(0.55))
                     .padding(.bottom, 18)
             }
+            .scrollsWhenTall()
         }
         .confirmationDialog(
             "Start fresh?",

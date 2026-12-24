@@ -98,7 +98,7 @@ struct DirectionBoardContainer: View {
                 Text(viewModel.current?.title ?? "")
                     .font(.serif(24, weight: .semibold))
                     .foregroundStyle(Theme.textCream)
-                    .lineLimit(1)
+                    .oneLine()
                     .minimumScaleFactor(0.7)
             }
             Spacer(minLength: 0)
@@ -567,7 +567,7 @@ private struct TrayCard: View {
             Text(item.label)
                 .font(.sans(14, weight: .semibold))
                 .foregroundStyle(Theme.textPrimary)
-                .lineLimit(1)
+                .oneLine()
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 9)
@@ -591,7 +591,7 @@ private struct BandCard: View {
             Text(item.label)
                 .font(.sans(14.5, weight: .semibold))
                 .foregroundStyle(Theme.textPrimary)
-                .lineLimit(1)
+                .oneLine()
             Spacer(minLength: 4)
             Image(systemName: "line.3.horizontal")
                 .font(.system(size: 12, weight: .semibold))

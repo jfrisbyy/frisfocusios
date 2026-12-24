@@ -306,7 +306,7 @@ struct ProofLibraryView: View {
             HStack(spacing: 5) {
                 Text(label)
                     .font(.sans(12.5, weight: selected ? .semibold : .regular))
-                    .lineLimit(1)
+                    .oneLine()
                 if let count {
                     Text("\(count)")
                         .font(.sans(11, weight: .medium))

@@ -134,7 +134,7 @@ struct PactClosingView: View {
             Text(name)
                 .font(.sans(12, weight: .medium))
                 .foregroundStyle(Theme.textPrimary.opacity(0.7))
-                .lineLimit(1)
+                .oneLine()
             Text("\(days)")
                 .font(.serif(30, weight: .medium))
                 .foregroundStyle(Theme.textPrimary)

@@ -114,8 +114,13 @@ final class AccessibilityUITests: XCTestCase {
                 screen.open(app)
                 let width = app.windows.firstMatch.frame.width
 
-                // Nothing is clipped (Apple's audit) at the largest size.
-                try audit(app, "\(screen.name) at AX2", [.textClipped, .dynamicType, .hitRegion])
+                // Nothing is clipped and every control keeps a usable hit
+                // region (Apple's audit) at the largest size. The Dynamic
+                // Type audit is not run here: the app is already AT its
+                // accessibility2 cap, so that check, which looks for text
+                // growing beyond the current size, can only report the cap
+                // itself. It runs at the default size in REQ-293.
+                try audit(app, "\(screen.name) at AX2", [.textClipped, .hitRegion])
 
                 // Every visible piece of text sits inside the screen's width,
                 // and every button on screen can be tapped (after scrolling).

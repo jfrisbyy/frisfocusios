@@ -92,12 +92,12 @@ struct SessionExpiredBanner: View {
                         .font(.sans(12, weight: .semibold))
                     Text(title)
                         .font(.sans(12.5, weight: .semibold))
-                        .lineLimit(1)
+                        .oneLine()
                 }
             }
             .foregroundStyle(Theme.textPrimary)
             .frame(maxWidth: .infinity)
-            .frame(height: 36)
+            .frame(minHeight: 36)
             .background(Capsule().fill(Theme.textCream))
             .contentShape(Capsule())
         }

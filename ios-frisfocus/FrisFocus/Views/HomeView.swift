@@ -794,7 +794,7 @@ private struct UndoBanner: View {
                 .font(.system(size: 12, weight: .semibold))
             Text("Undone — \(text)")
                 .font(.sans(13, weight: .medium))
-                .lineLimit(1)
+                .oneLine()
         }
         .foregroundStyle(Theme.textCream)
         .padding(.horizontal, 16)
@@ -828,7 +828,7 @@ private struct ActivityGlanceChip: View {
                     Text(label)
                         .font(.sans(12.5, weight: .semibold))
                         .foregroundStyle(Theme.textPrimary.opacity(0.85))
-                        .lineLimit(1)
+                        .oneLine()
                         .fixedSize()
                         .motionTransition(.opacity.combined(with: .move(edge: .trailing)))
                 }

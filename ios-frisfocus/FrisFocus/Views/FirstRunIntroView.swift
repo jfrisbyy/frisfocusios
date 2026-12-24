@@ -457,6 +457,7 @@ private struct WelcomePanel: View {
 
             VStack(spacing: 16) {
                 EyebrowText(text: "WELCOME TO FRISFOCUS", opacity: 0.8, color: Theme.textCream)
+                    .fixedSize()
 
                 Text("Your day,\nlit by what you do.")
                     .font(.serif(34, weight: .semibold))
@@ -544,9 +545,10 @@ private struct WelcomePanel: View {
                             .fontWeight(.semibold)
                     }
                     .font(.sans(13.5, weight: .regular))
+                    .fixedSize(horizontal: false, vertical: true)
+                    .minimumTapTarget()
                 }
                 .buttonStyle(.plain)
-                .padding(.top, 2)
             }
             .opacity(shown ? 1 : 0)
             .offset(y: shown ? 0 : 14)
@@ -554,6 +556,7 @@ private struct WelcomePanel: View {
             Spacer(minLength: 16)
         }
         .padding(.horizontal, 28)
+        .scrollsWhenTall()
         .onAppear {
             withAnimation(reduceMotion ? nil : .spring(response: 0.6, dampingFraction: 0.82)) {
                 shown = true
@@ -658,7 +661,7 @@ private struct SignInSheet: View {
             }
             .foregroundStyle(Theme.textPrimary)
             .frame(maxWidth: .infinity)
-            .frame(height: 52)
+            .frame(minHeight: 52)
             .background(Theme.paperCream)
             .clipShape(RoundedRectangle(cornerRadius: 14))
             .overlay(

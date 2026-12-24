@@ -71,8 +71,7 @@ struct HarnessEventsProbe: ViewModifier {
         if TestHarness.isUITest {
             content.overlay(alignment: .bottomLeading) {
                 TimelineView(.periodic(from: .now, by: 0.5)) { _ in
-                    Text(" ")
-                        .font(.system(size: 1))
+                    Color.clear
                         .frame(width: 1, height: 1)
                         .allowsHitTesting(false)
                         .accessibilityElement()

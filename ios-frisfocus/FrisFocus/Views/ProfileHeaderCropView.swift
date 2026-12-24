@@ -148,7 +148,7 @@ struct ProfileHeaderCropView: View {
                 .font(.sans(16, weight: .semibold))
                 .foregroundStyle(.black)
                 .frame(maxWidth: .infinity)
-                .frame(height: 52)
+                .frame(minHeight: 52)
                 .background(.white)
                 .clipShape(RoundedRectangle(cornerRadius: 14))
         }

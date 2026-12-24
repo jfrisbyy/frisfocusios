@@ -261,7 +261,7 @@ struct ProofPlayerView: View {
                         Text(friend.displayName)
                             .font(.sans(15, weight: .semibold))
                             .foregroundStyle(Theme.textCream)
-                            .lineLimit(1)
+                            .oneLine()
                         Text(DirectShareFormat.elapsed(from: proof.createdAt))
                             .font(.sans(11, weight: .regular))
                             .foregroundStyle(Theme.textCream.opacity(0.75))

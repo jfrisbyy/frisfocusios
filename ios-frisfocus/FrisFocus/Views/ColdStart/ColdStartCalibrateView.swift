@@ -214,7 +214,7 @@ struct ColdStartCalibrateView: View {
                             Text(card.label)
                                 .font(.sans(14, weight: .regular))
                                 .foregroundStyle(Theme.textCream.opacity(0.88))
-                                .lineLimit(1)
+                                .oneLine()
                             Spacer(minLength: 8)
                             // No per-card number: a card's value comes
                             // from where it sits and stays with the sun.

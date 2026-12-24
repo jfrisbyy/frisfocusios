@@ -228,12 +228,12 @@ struct BringPeopleStep: View {
                 Text(profile.displayName)
                     .font(.sans(15, weight: .medium))
                     .foregroundStyle(Theme.textPrimary)
-                    .lineLimit(1)
+                    .oneLine()
                 if let handle = profile.handle {
                     Text(handle)
                         .font(.sans(12, weight: .regular))
                         .foregroundStyle(Theme.textSecondary)
-                        .lineLimit(1)
+                        .oneLine()
                 }
             }
             Spacer(minLength: 8)
@@ -364,7 +364,7 @@ struct BringPeopleStep: View {
             .font(.sans(14.5, weight: .semibold))
             .foregroundStyle(filled ? Theme.textCream : Theme.textPrimary)
             .padding(.horizontal, 18)
-            .frame(height: 40)
+            .frame(minHeight: 40)
             .background(filled ? Theme.textPrimary : Color.clear)
             .clipShape(Capsule())
             .overlay(Capsule().stroke(Theme.textPrimary.opacity(filled ? 0 : 0.25), lineWidth: 1))
@@ -379,7 +379,7 @@ struct BringPeopleStep: View {
         }
         .foregroundStyle(filled ? Theme.textCream : Theme.textPrimary)
         .padding(.horizontal, 16)
-        .frame(height: 34)
+        .frame(minHeight: 34)
         .background(filled ? Theme.textPrimary : Color.clear)
         .clipShape(Capsule())
         .overlay(Capsule().stroke(Theme.textPrimary.opacity(filled ? 0 : 0.25), lineWidth: 1))
@@ -566,12 +566,12 @@ private struct ContactsInviteSheet: View {
                 Text(profile.displayName)
                     .font(.sans(15, weight: .medium))
                     .foregroundStyle(Theme.textPrimary)
-                    .lineLimit(1)
+                    .oneLine()
                 if let handle = profile.handle {
                     Text(handle)
                         .font(.sans(12, weight: .regular))
                         .foregroundStyle(Theme.textSecondary)
-                        .lineLimit(1)
+                        .oneLine()
                 }
             }
             Spacer(minLength: 8)
@@ -607,12 +607,12 @@ private struct ContactsInviteSheet: View {
                 Text(candidate.name)
                     .font(.sans(15, weight: .medium))
                     .foregroundStyle(Theme.textPrimary)
-                    .lineLimit(1)
+                    .oneLine()
                 if let phone = candidate.primaryPhone {
                     Text(phone)
                         .font(.sans(12, weight: .regular))
                         .foregroundStyle(Theme.textSecondary)
-                        .lineLimit(1)
+                        .oneLine()
                 }
             }
             Spacer(minLength: 8)
@@ -654,7 +654,7 @@ private struct ContactsInviteSheet: View {
         }
         .foregroundStyle(filled ? Theme.textCream : Theme.textPrimary)
         .padding(.horizontal, 16)
-        .frame(height: 34)
+        .frame(minHeight: 34)
         .background(filled ? Theme.textPrimary : Color.clear)
         .clipShape(Capsule())
         .overlay(Capsule().stroke(Theme.textPrimary.opacity(filled ? 0 : 0.25), lineWidth: 1))

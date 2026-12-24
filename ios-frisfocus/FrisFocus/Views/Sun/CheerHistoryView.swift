@@ -151,7 +151,7 @@ struct CheerHistoryView: View {
                 Text(filter == .received ? "Every word that found you" : "Every word you sent")
                     .font(.serif(24, weight: .medium))
                     .foregroundStyle(Theme.textPrimary)
-                    .lineLimit(1)
+                    .oneLine()
                     .minimumScaleFactor(0.8)
             }
 

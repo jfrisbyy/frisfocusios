@@ -76,7 +76,7 @@ struct SetupBeginsView: View {
                         .font(.sans(16, weight: .medium))
                         .foregroundStyle(Theme.textCream)
                         .frame(maxWidth: .infinity)
-                        .frame(height: 52)
+                        .frame(minHeight: 52)
                         .background(Theme.textPrimary.opacity(0.92))
                         .clipShape(Capsule())
                 }

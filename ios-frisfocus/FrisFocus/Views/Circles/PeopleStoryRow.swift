@@ -268,7 +268,7 @@ private struct YourStoryBubble: View {
             Text(uploadFailed ? "Didn't send" : "Your story")
                 .font(.sans(11, weight: .medium))
                 .foregroundStyle(uploadFailed ? Theme.alertRed : Theme.textPrimary.opacity(0.75))
-                .lineLimit(1)
+                .oneLine()
         }
         .frame(width: 76)
     }
@@ -331,7 +331,7 @@ private struct FriendStoryBubble: View {
                 Text(friend.displayName)
                     .font(.sans(11, weight: state == .fresh ? .medium : .regular))
                     .foregroundStyle(Theme.textPrimary.opacity(nameOpacity))
-                    .lineLimit(1)
+                    .oneLine()
                     .truncationMode(.tail)
             }
             .frame(width: 76)
@@ -633,7 +633,7 @@ private struct AddPersonBubble: View {
                 Text("Add")
                     .font(.sans(11, weight: .regular))
                     .foregroundStyle(Theme.textPrimary.opacity(0.7))
-                    .lineLimit(1)
+                    .oneLine()
             }
             .frame(width: 76)
             .contentShape(Rectangle())

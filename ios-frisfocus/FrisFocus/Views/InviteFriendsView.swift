@@ -139,7 +139,7 @@ struct InviteFriendsView: View {
                     }
                     .foregroundStyle(Theme.textCream)
                     .frame(maxWidth: .infinity)
-                    .frame(height: 52)
+                    .frame(minHeight: 52)
                     .background(Theme.textPrimary)
                     .clipShape(RoundedRectangle(cornerRadius: 14))
                 }
@@ -164,7 +164,7 @@ struct InviteFriendsView: View {
                     }
                     .foregroundStyle(Theme.textPrimary)
                     .frame(maxWidth: .infinity)
-                    .frame(height: 52)
+                    .frame(minHeight: 52)
                     .background(Theme.paperCream)
                     .clipShape(RoundedRectangle(cornerRadius: 14))
                     .overlay(

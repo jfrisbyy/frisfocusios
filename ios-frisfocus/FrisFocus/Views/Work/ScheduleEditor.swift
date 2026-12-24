@@ -208,7 +208,7 @@ struct ScheduleEditorView: View {
                 .font(.sans(13, weight: .semibold))
                 .foregroundStyle(selected ? Theme.warmWheat : Theme.textPrimary.opacity(0.6))
                 .frame(maxWidth: .infinity)
-                .frame(height: 38)
+                .frame(minHeight: 38)
                 .background(
                     Circle()
                         .fill(selected ? Theme.alertGreen : Theme.warmWheat)

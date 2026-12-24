@@ -609,7 +609,7 @@ struct StoryPlayerView: View {
                     Text(event.title)
                         .font(.sans(14, weight: .semibold))
                         .foregroundStyle(Theme.textCream)
-                        .lineLimit(1)
+                        .oneLine()
                     if let post = currentPost {
                         Text("\(authorName(for: post)) · \(elapsedString(from: post.createdAt))")
                             .font(.sans(11, weight: .regular))
@@ -768,7 +768,7 @@ struct StoryPlayerView: View {
             Text(circle.name)
                 .font(.sans(14, weight: .semibold))
                 .foregroundStyle(Theme.textCream)
-                .lineLimit(1)
+                .oneLine()
             Text(circleDayString(for: circle))
                 .font(.sans(11, weight: .regular))
                 .foregroundStyle(Theme.textCream.opacity(0.75))
@@ -913,7 +913,7 @@ struct StoryPlayerView: View {
                 Text(event.title)
                     .font(.sans(12, weight: .semibold))
                     .foregroundStyle(Theme.textCream)
-                    .lineLimit(1)
+                    .oneLine()
             }
             .padding(.horizontal, 11)
             .padding(.vertical, 6)

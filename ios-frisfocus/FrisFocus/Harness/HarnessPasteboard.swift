@@ -18,8 +18,7 @@ struct HarnessPasteboardProbe: ViewModifier {
         if TestHarness.isUITest {
             content.overlay(alignment: .bottomTrailing) {
                 TimelineView(.periodic(from: .now, by: 0.5)) { _ in
-                    Text(" ")
-                        .font(.system(size: 1))
+                    Color.clear
                         .frame(width: 1, height: 1)
                         .allowsHitTesting(false)
                         .accessibilityElement()
@@ -40,8 +39,7 @@ struct HarnessOpenedURLsProbe: ViewModifier {
     func body(content: Content) -> some View {
         if TestHarness.isUITest {
             content.overlay(alignment: .bottomTrailing) {
-                Text(" ")
-                    .font(.system(size: 1))
+                Color.clear
                     .frame(width: 1, height: 1)
                     .allowsHitTesting(false)
                     .accessibilityElement()
@@ -102,8 +100,7 @@ struct HarnessServerProbe: ViewModifier {
         if TestHarness.isUITest {
             content.overlay(alignment: .bottomLeading) {
                 TimelineView(.periodic(from: .now, by: 0.5)) { _ in
-                    Text(" ")
-                        .font(.system(size: 1))
+                    Color.clear
                         .frame(width: 1, height: 1)
                         .allowsHitTesting(false)
                         .accessibilityElement()

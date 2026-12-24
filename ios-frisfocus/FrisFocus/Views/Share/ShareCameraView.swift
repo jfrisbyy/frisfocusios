@@ -377,7 +377,7 @@ struct ShareCameraView: View {
                 .font(.sans(12, weight: .semibold))
                 .tracking(0.4)
                 .foregroundStyle(Color.white.opacity(0.92))
-                .lineLimit(1)
+                .oneLine()
                 .padding(.horizontal, 14)
                 .padding(.vertical, 6)
                 .background(Capsule().fill(Color.black.opacity(0.35)))
@@ -415,7 +415,7 @@ struct ShareCameraView: View {
                         .font(.sans(14, weight: .semibold))
                         .foregroundStyle(.white)
                         .padding(.horizontal, 18)
-                        .frame(height: 40)
+                        .frame(minHeight: 40)
                         .background(Capsule().fill(Color.black.opacity(0.35)))
                 }
                 .accessibilityLabel("Overlay layers")

@@ -209,11 +209,11 @@ struct ProofAttachPickerSheet: View {
                     Text(title)
                         .font(.sans(14, weight: .medium))
                         .foregroundStyle(Theme.textPrimary)
-                        .lineLimit(1)
+                        .oneLine()
                     Text(isLocked ? "Already pinned" : subtitle)
                         .font(.sans(11, weight: .regular))
                         .foregroundStyle(isLocked ? accent.opacity(0.9) : Theme.textPrimary.opacity(0.5))
-                        .lineLimit(1)
+                        .oneLine()
                 }
 
                 Spacer(minLength: 8)
@@ -430,7 +430,7 @@ struct ProofAttachPickerSheet: View {
                     .font(.sans(15, weight: .semibold))
                     .foregroundStyle(newCount > 0 ? Color(hex: 0x2C2C2A) : Theme.textPrimary.opacity(0.45))
                     .frame(maxWidth: .infinity)
-                    .frame(height: 52)
+                    .frame(minHeight: 52)
                     .background(
                         Capsule().fill(newCount > 0 ? Theme.sunWarm : Theme.textPrimary.opacity(0.1))
                     )

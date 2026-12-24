@@ -186,7 +186,7 @@ struct ScheduleGroveSheet: View {
                 Text(friend.displayName)
                     .font(.serif(15, weight: .regular))
                     .foregroundStyle(Theme.textPrimary.opacity(isCapped ? 0.45 : 0.95))
-                    .lineLimit(1)
+                    .oneLine()
                 Spacer()
                 if isSelected {
                     Image(systemName: "checkmark")
