@@ -30,4 +30,24 @@ final class CrashReportingTests: XCTestCase {
         XCTAssertEqual(CrashReportingConfig.dsn(), "")
         XCTAssertFalse(CrashReportingConfig.startAtLaunch())
     }
+
+    func testSentryAdapterCompiledIn() {
+        #if canImport(Sentry)
+        XCTAssertTrue(CrashReportingConfig.sentryCompiledIn)
+        XCTAssertTrue(CrashReportingConfig.defaultReporter is SentryReporter)
+
+        // Empty DSN: the recording adapter is never asked to start.
+        var recorded: [SentryConfigurationSnapshot] = []
+        let reporter = SentryReporter(recorder: { recorded.append($0) })
+        XCTAssertFalse(CrashReportingConfig.startIfConfigured(dsn: "", environment: "t", reporter: reporter))
+        XCTAssertTrue(recorded.isEmpty)
+
+        // With a DSN: real SentryOptions are configured, PII off, no user.
+        let dsn = "https://abc@o1.ingest.sentry.io/2"
+        XCTAssertTrue(CrashReportingConfig.startIfConfigured(dsn: dsn, environment: "t", reporter: reporter))
+        XCTAssertEqual(recorded, [SentryConfigurationSnapshot(dsn: dsn, environment: "t", sendDefaultPii: false, hasUser: false)])
+        #else
+        XCTFail("Sentry is not linked into the FrisFocus target")
+        #endif
+    }
 }
