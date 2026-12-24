@@ -5250,6 +5250,21 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-348.log",
       "requirement": "REQ-253"
+    },
+    {
+      "id": "G-349",
+      "title": "Thread and proof headers open the person",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a proof thread or the proof player WHEN the header person is tapped THEN their profile opens"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-349 FrisFocusUITests/TappableProfileUITests/testThreadAndPlayerHeaders",
+      "owner": "agent",
+      "priority": 349,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-349.log",
+      "requirement": "REQ-254"
     }
   ],
   "vision_sources": [
@@ -8828,9 +8843,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-254 FrisFocusUITests/TappableProfileUITests/testThreadAndPlayerHeaders",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-254.log"
     },
     {
       "id": "REQ-255",

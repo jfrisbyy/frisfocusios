@@ -1,0 +1,23 @@
+# finish-gaps evidence
+gap: REQ-254
+command: bash scripts/verify/ios.sh REQ-254 FrisFocusUITests/TappableProfileUITests/testThreadAndPlayerHeaders
+command_sha256: b9c0364f0b280ce25329ebd31a9972bfc954ca927510cef96698cc64b5d4c0e8
+commit: b2b115567295bfa1cf1154b91406cb6a0b325865
+tree: cd21aa68a752f2d21c0468b7f17f7be56015010d
+started: 2026-12-24T01:12:38+00:00
+finished: 2026-12-24T01:15:45+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/REQ-254.xcresult
+
+Testing started
+passed: FrisFocusUITests/TappableProfileUITests/testThreadAndPlayerHeaders
+
+2026-12-23 20:13:38.407 xcodebuild[53915:11209608] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-23 20:13:38.407 xcodebuild[53915:11209608] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-23 20:15:38.349 xcodebuild[53915:11209608] [MT] IDETestOperationsObserverDebug: 160.038 elapsed -- Testing started completed.
+2026-12-23 20:15:38.349 xcodebuild[53915:11209608] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-23 20:15:38.349 xcodebuild[53915:11209608] [MT] IDETestOperationsObserverDebug: 160.039 sec, +160.039 sec -- end
+
