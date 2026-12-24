@@ -5265,6 +5265,36 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-349.log",
       "requirement": "REQ-254"
+    },
+    {
+      "id": "G-350",
+      "title": "Proofs inbox photo is its own target",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN an inbox row WHEN the photo is tapped THEN the profile opens; WHEN the rest of the row is tapped THEN the thread opens"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-350 FrisFocusUITests/TappableProfileUITests/testInboxPhotoTarget",
+      "owner": "agent",
+      "priority": 350,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-350.log",
+      "requirement": "REQ-255"
+    },
+    {
+      "id": "G-351",
+      "title": "Pact detail opens both people",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN pact detail WHEN the partner or yourself is tapped THEN the partner's profile or My profile opens"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-351 FrisFocusUITests/TappableProfileUITests/testPactDetail",
+      "owner": "agent",
+      "priority": 351,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-351.log",
+      "requirement": "REQ-256"
     }
   ],
   "vision_sources": [
@@ -8857,9 +8887,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-255 FrisFocusUITests/TappableProfileUITests/testInboxPhotoTarget",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-255.log"
     },
     {
       "id": "REQ-256",
@@ -8871,9 +8901,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-256 FrisFocusUITests/TappableProfileUITests/testPactDetail",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-256.log"
     },
     {
       "id": "REQ-257",

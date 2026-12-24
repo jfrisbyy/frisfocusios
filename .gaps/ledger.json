@@ -3499,5 +3499,35 @@
     "requirement": "REQ-253",
     "title": "Story header opens the author",
     "verify_command": "bash scripts/verify/ios.sh G-348 FrisFocusUITests/TappableProfileUITests/testStoryHeader"
+  },
+  "G-349": {
+    "acceptance_criteria": [
+      "GIVEN a proof thread or the proof player WHEN the header person is tapped THEN their profile opens"
+    ],
+    "id": "G-349",
+    "owner": "agent",
+    "requirement": "REQ-254",
+    "title": "Thread and proof headers open the person",
+    "verify_command": "bash scripts/verify/ios.sh G-349 FrisFocusUITests/TappableProfileUITests/testThreadAndPlayerHeaders"
+  },
+  "G-350": {
+    "acceptance_criteria": [
+      "GIVEN an inbox row WHEN the photo is tapped THEN the profile opens; WHEN the rest of the row is tapped THEN the thread opens"
+    ],
+    "id": "G-350",
+    "owner": "agent",
+    "requirement": "REQ-255",
+    "title": "Proofs inbox photo is its own target",
+    "verify_command": "bash scripts/verify/ios.sh G-350 FrisFocusUITests/TappableProfileUITests/testInboxPhotoTarget"
+  },
+  "G-351": {
+    "acceptance_criteria": [
+      "GIVEN pact detail WHEN the partner or yourself is tapped THEN the partner's profile or My profile opens"
+    ],
+    "id": "G-351",
+    "owner": "agent",
+    "requirement": "REQ-256",
+    "title": "Pact detail opens both people",
+    "verify_command": "bash scripts/verify/ios.sh G-351 FrisFocusUITests/TappableProfileUITests/testPactDetail"
   }
 }

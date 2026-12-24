@@ -1,0 +1,23 @@
+# finish-gaps evidence
+gap: G-351
+command: bash scripts/verify/ios.sh G-351 FrisFocusUITests/TappableProfileUITests/testPactDetail
+command_sha256: 45fb13018a3447bb171c41a9b211fa1cc824c7aaa3244519f23743f99deb0a58
+commit: d34b32beb7876b9de1b185fd9021e0671cc0ed95
+tree: cd21aa68a752f2d21c0468b7f17f7be56015010d
+started: 2026-12-24T01:20:53+00:00
+finished: 2026-12-24T01:23:10+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/G-351.xcresult
+
+Testing started
+passed: FrisFocusUITests/TappableProfileUITests/testPactDetail
+
+2026-12-23 20:22:31.302 xcodebuild[65568:11272376] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-23 20:22:31.302 xcodebuild[65568:11272376] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-23 20:23:06.886 xcodebuild[65568:11272376] [MT] IDETestOperationsObserverDebug: 100.807 elapsed -- Testing started completed.
+2026-12-23 20:23:06.886 xcodebuild[65568:11272376] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-23 20:23:06.886 xcodebuild[65568:11272376] [MT] IDETestOperationsObserverDebug: 100.807 sec, +100.807 sec -- end
+

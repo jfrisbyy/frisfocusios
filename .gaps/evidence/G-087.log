@@ -2,12 +2,12 @@
 gap: G-087
 command: bash scripts/verify/ios.sh G-087 FrisFocusUITests/OnboardingUITests/testResumeAfterForceQuit
 command_sha256: a1f67516a4baea701476c1f8d3e11c5a07c6c5e127085918a6a1bea920c7d110
-commit: 18007cf0104f962bb822a7667eb293409dfc6901
-tree: 9d123fca58fdaf851d4a6a277e250f3e2d3aa911
-started: 2026-12-22T18:54:56+00:00
-finished: 2026-12-22T19:00:05+00:00
+commit: d34b32beb7876b9de1b185fd9021e0671cc0ed95
+tree: cd21aa68a752f2d21c0468b7f17f7be56015010d
+started: 2026-12-24T01:21:37+00:00
+finished: 2026-12-24T01:22:54+00:00
 exit_code: 124
 timed_out: true
 --- output ---
 
-[finish-gaps] command timed out after 304s
+[finish-gaps] command timed out after 75s
