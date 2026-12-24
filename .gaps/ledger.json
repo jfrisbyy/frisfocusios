@@ -3469,5 +3469,15 @@
     "requirement": "REQ-250",
     "title": "Seen by and comments open profiles",
     "verify_command": "bash scripts/verify/ios.sh G-345 FrisFocusUITests/TappableProfileUITests/testSeenBy FrisFocusUITests/TappableProfileUITests/testComments"
+  },
+  "G-346": {
+    "acceptance_criteria": [
+      "GIVEN 'The circle today', witness presence and member rows WHEN a member is tapped THEN their profile opens"
+    ],
+    "id": "G-346",
+    "owner": "agent",
+    "requirement": "REQ-251",
+    "title": "Circle member rows open profiles",
+    "verify_command": "bash scripts/verify/ios.sh G-346 FrisFocusUITests/TappableProfileUITests/testCircleMemberRows"
   }
 }

@@ -5220,6 +5220,21 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-346.log",
       "requirement": "REQ-251"
+    },
+    {
+      "id": "G-347",
+      "title": "Avatar stacks open each person",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN member stacks on circle cards, pact cards (Friends page and Pacts list) and circle detail headers WHEN a fully visible photo is tapped THEN that person opens; '+N' opens a members list where everyone is tappable"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-347 FrisFocusUITests/TappableProfileUITests/testAvatarStacks FrisFocusUITests/TappableProfileUITests/testPlusNMemberList",
+      "owner": "agent",
+      "priority": 347,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-347.log",
+      "requirement": "REQ-252"
     }
   ],
   "vision_sources": [
@@ -8770,9 +8785,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-252 FrisFocusUITests/TappableProfileUITests/testAvatarStacks FrisFocusUITests/TappableProfileUITests/testPlusNMemberList",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-252.log"
     },
     {
       "id": "REQ-253",

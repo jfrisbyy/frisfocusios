@@ -1,0 +1,34 @@
+# finish-gaps evidence
+gap: REQ-252
+command: bash scripts/verify/ios.sh REQ-252 FrisFocusUITests/TappableProfileUITests/testAvatarStacks FrisFocusUITests/TappableProfileUITests/testPlusNMemberList
+command_sha256: 321c0e114ab881daa25528b4c99f533de30270a770067c9487571752f71cc817
+commit: 3602c901b3156491b75db10f4c6f993dd44c5bcb
+tree: cd21aa68a752f2d21c0468b7f17f7be56015010d
+started: 2026-12-24T00:44:17+00:00
+finished: 2026-12-24T00:48:15+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/REQ-252.xcresult
+
+Testing started
+passed: FrisFocusUITests/TappableProfileUITests/testAvatarStacks
+passed: FrisFocusUITests/TappableProfileUITests/testPlusNMemberList
+
+2026-12-23 19:45:12.239 xcodebuild[13890:10990754] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-23 19:45:12.239 xcodebuild[13890:10990754] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-23 19:45:46.626 xcodebuild[13890:10990754] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-23 19:45:46.626 xcodebuild[13890:10990754] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-23 19:46:14.478 xcodebuild[13890:10990754] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-23 19:46:14.478 xcodebuild[13890:10990754] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-23 19:46:36.199 xcodebuild[13890:10990754] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-23 19:46:36.199 xcodebuild[13890:10990754] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-23 19:46:58.664 xcodebuild[13890:10990754] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-23 19:46:58.664 xcodebuild[13890:10990754] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-23 19:47:38.815 xcodebuild[13890:10990754] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-23 19:47:38.815 xcodebuild[13890:10990754] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-23 19:48:11.250 xcodebuild[13890:10990754] [MT] IDETestOperationsObserverDebug: 214.132 elapsed -- Testing started completed.
+2026-12-23 19:48:11.250 xcodebuild[13890:10990754] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-23 19:48:11.250 xcodebuild[13890:10990754] [MT] IDETestOperationsObserverDebug: 214.132 sec, +214.132 sec -- end
+

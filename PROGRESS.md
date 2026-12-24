@@ -839,3 +839,6 @@ Do not stop. Break it into gaps (`python3 .gaps/bin/gaps.py add --requirement RE
 - 2026-12-24T00:26:07+00:00 G-048 REGRESSED on re-verify; flipped to todo
 - 2026-12-24T00:29:46+00:00 G-346 passed at 6292083cc9 (Circle member rows open profiles)
 - 2026-12-24T00:33:52+00:00 REQ-251 passed at 6292083cc9 (Circle member rows open profiles)
+- 2026-12-24T00:39:14+00:00 G-048 REGRESSED on re-verify; flipped to todo
+- 2026-12-24T00:44:15+00:00 G-347 passed at 3602c901b3 (Avatar stacks open each person)
+- 2026-12-24T00:48:15+00:00 REQ-252 passed at 3602c901b3 (Avatar stacks open each person)

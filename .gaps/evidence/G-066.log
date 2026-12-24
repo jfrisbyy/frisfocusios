@@ -2,10 +2,10 @@
 gap: G-066
 command: bash scripts/verify/ios.sh G-066 FrisFocusUITests/NavigationUITests/testEdgeSwipeCamera
 command_sha256: f8eac6e44d11e626a031cf8060103eb7ffac2f937ff0673aa5b5d3b839090af6
-commit: 2454117529fb41c010d0b553bd68759166e3b48b
-tree: 5f4930c3f91592d74deea5fccc1ea89f9b2fef2d
-started: 2026-12-23T19:55:39+00:00
-finished: 2026-12-23T19:57:13+00:00
+commit: 3602c901b3156491b75db10f4c6f993dd44c5bcb
+tree: cd21aa68a752f2d21c0468b7f17f7be56015010d
+started: 2026-12-24T00:42:10+00:00
+finished: 2026-12-24T00:43:10+00:00
 exit_code: 0
 timed_out: false
 --- output ---
@@ -15,9 +15,9 @@ Writing result bundle at path:
 Testing started
 passed: FrisFocusUITests/NavigationUITests/testEdgeSwipeCamera
 
-2026-12-23 14:56:25.931 xcodebuild[33168:9410373] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-23 14:56:25.931 xcodebuild[33168:9410373] [MT] IDELaunchParametersSnapshot: no debugger version
-2026-12-23 14:57:09.586 xcodebuild[33168:9410373] [MT] IDETestOperationsObserverDebug: 81.786 elapsed -- Testing started completed.
-2026-12-23 14:57:09.586 xcodebuild[33168:9410373] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
-2026-12-23 14:57:09.586 xcodebuild[33168:9410373] [MT] IDETestOperationsObserverDebug: 81.786 sec, +81.786 sec -- end
+2026-12-23 19:42:27.256 xcodebuild[10933:10974970] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-23 19:42:27.257 xcodebuild[10933:10974970] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-23 19:43:09.827 xcodebuild[10933:10974970] [MT] IDETestOperationsObserverDebug: 49.047 elapsed -- Testing started completed.
+2026-12-23 19:43:09.827 xcodebuild[10933:10974970] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-23 19:43:09.827 xcodebuild[10933:10974970] [MT] IDETestOperationsObserverDebug: 49.047 sec, +49.047 sec -- end
 
