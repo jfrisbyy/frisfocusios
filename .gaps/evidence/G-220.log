@@ -2,25 +2,24 @@
 gap: G-220
 command: bash scripts/verify/ios.sh G-220 FrisFocusUITests/SeasonUITests/testStats
 command_sha256: f7cc0fb59fdcb1c983375e95491d35344ac29498ec7ac11a2f856b28c237c247
-commit: 93e72a94bbd53c055080fb6abefb8fc8683ca2a4
-tree: 27092ceea39c40471f42fd982603323635f00c66
-started: 2026-12-24T06:37:31+00:00
-finished: 2026-12-24T06:37:54+00:00
-exit_code: 1
+commit: 3b9feb0987905e1acc2e834bc774e3f3f72303ab
+tree: 1169c6439f0c09da32644c4a07684f26baeb0890
+started: 2026-12-24T09:09:53+00:00
+finished: 2026-12-24T09:12:53+00:00
+exit_code: 0
 timed_out: false
 --- output ---
 Writing result bundle at path:
 	/Users/jordanfrisby/frisfocusios/.gaps/evidence/G-220.xcresult
 
 Testing started
-NOT RUN: FrisFocusUITests/SeasonUITests/testStats (test does not exist?)
+passed: FrisFocusUITests/SeasonUITests/testStats
 
-2026-12-24 01:37:52.423 xcodebuild[77533:13429474] [MT] IDETestOperationsObserverDebug: 17.226 elapsed -- Testing started completed.
-2026-12-24 01:37:52.423 xcodebuild[77533:13429474] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
-2026-12-24 01:37:52.423 xcodebuild[77533:13429474] [MT] IDETestOperationsObserverDebug: 17.226 sec, +17.226 sec -- end
-Testing failed:
-	FrisFocusUITests-Runner encountered an error (Test crashed with signal kill before establishing connection.)
-
-** TEST FAILED **
-
+2026-12-24 04:10:24.752 xcodebuild[93310:14545981] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-24 04:10:24.753 xcodebuild[93310:14545981] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-24 04:12:16.770 xcodebuild[93310:14545981] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-24 04:12:16.770 xcodebuild[93310:14545981] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-24 04:12:49.960 xcodebuild[93310:14545981] [MT] IDETestOperationsObserverDebug: 168.279 elapsed -- Testing started completed.
+2026-12-24 04:12:49.960 xcodebuild[93310:14545981] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-24 04:12:49.960 xcodebuild[93310:14545981] [MT] IDETestOperationsObserverDebug: 168.279 sec, +168.279 sec -- end
 

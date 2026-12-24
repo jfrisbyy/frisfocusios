@@ -3242,7 +3242,7 @@
       "verify_command": "bash scripts/verify/ios.sh G-215 FrisFocusUITests/ProfileUITests/testPreviewTiers",
       "owner": "agent",
       "priority": 215,
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
       "evidence": ".gaps/evidence/G-215.log",
       "requirement": "REQ-170"
@@ -3317,7 +3317,7 @@
       "verify_command": "bash scripts/verify/ios.sh G-220 FrisFocusUITests/SeasonUITests/testStats",
       "owner": "agent",
       "priority": 220,
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
       "evidence": ".gaps/evidence/G-220.log",
       "requirement": "REQ-146"
@@ -4796,7 +4796,7 @@
       "verify_command": "bash scripts/verify/ios.sh G-318 FrisFocusUITests/ProfileUITests/testEditProfile",
       "owner": "agent",
       "priority": 318,
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
       "evidence": ".gaps/evidence/G-318.log",
       "requirement": "REQ-380"
@@ -5426,7 +5426,7 @@
       "verify_command": "bash scripts/verify/ios.sh REQ-028 FrisFocusUITests/QuickPathUITests/testQuickPathOffline",
       "owner": "agent",
       "priority": 360,
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
       "evidence": ".gaps/evidence/G-360.log",
       "requirement": "REQ-028"

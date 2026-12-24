@@ -914,3 +914,7 @@ Do not stop. Break it into gaps (`python3 .gaps/bin/gaps.py add --requirement RE
 - 2026-12-24T09:03:57+00:00 REQ-156 passed at b312a76a46 (Invite link and QR)
 - 2026-12-24T09:05:13+00:00 REQ-353 passed at b312a76a46 (Friend row menu)
 - 2026-12-24T09:06:29+00:00 REQ-184 passed at b312a76a46 (Collective circle detail)
+- 2026-12-24T09:07:51+00:00 G-360 passed at 3b9feb0987 (Offline quick-path test false-fails on the harness probe element)
+- 2026-12-24T09:09:53+00:00 G-215 passed at 3b9feb0987 (See your page as friends do)
+- 2026-12-24T09:12:53+00:00 G-220 passed at 3b9feb0987 (Season stats)
+- 2026-12-24T09:14:29+00:00 G-318 passed at 3b9feb0987 (Edit profile)
