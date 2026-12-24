@@ -12,6 +12,7 @@ import SwiftUI
 import UIKit
 
 struct ContactsMatchView: View {
+    @Environment(Store.self) private var store
     @Environment(AuthManager.self) private var auth
     @Environment(FriendGraphService.self) private var graph
     @Environment(ModerationService.self) private var moderation
@@ -20,6 +21,7 @@ struct ContactsMatchView: View {
 
     @State private var service = ContactsMatchService()
     @State private var preview: DiscoverSuggestion?
+    @State private var profileTarget: ProfileTarget?
 
     private var myId: String? { auth.user?.id }
 
@@ -56,6 +58,7 @@ struct ContactsMatchView: View {
                 await service.match(myUserId: myId)
             }
         }
+        .profileDestination($profileTarget, store: store)
         .sheet(item: $preview) { suggestion in
             DiscoverProfileSheet(suggestion: suggestion, graph: graph)
                 .environment(auth)
@@ -188,7 +191,13 @@ struct ContactsMatchView: View {
                             DiscoverPersonRow(
                                 suggestion: suggestion,
                                 relationship: myId.map { graph.relationship(to: suggestion.profile.id, myUserId: $0) } ?? .none,
-                                onOpen: { preview = suggestion },
+                                onOpen: {
+                                    if let target = socialSync.knownTarget(for: suggestion.profile, store: store) {
+                                        profileTarget = target
+                                    } else {
+                                        preview = suggestion
+                                    }
+                                },
                                 onAdd: {
                                     guard let myId else { return }
                                     Task {

@@ -685,4 +685,99 @@ final class TappableProfileUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["TOGETHER"].waitForExistence(timeout: 8), "back in the grove")
         app.buttons["End grove"].tap()
     }
+
+    // MARK: REQ-392
+
+    /// Discover rows, the full Discover list and username search: the photo
+    /// or name opens the profile (the preview for someone new, the hub for a
+    /// friend), and Add still adds.
+    @MainActor
+    func testDiscoverAndSearchRows() throws {
+        let app = launch("friends")
+        openFriendsPage(app)
+
+        // A Discover row opens the preview; Add friend is in it.
+        let sky = openProfileButton(app, "Sky Moss")
+        reveal(app, sky)
+        sky.waitToAppear(15).tap()
+        let addInPreview = app.buttons["Add friend"].firstMatch.waitToAppear(10)
+        XCTAssertTrue(addInPreview.exists, "the preview offers Add friend")
+        onScreen(app, "Close").tap()
+        addInPreview.waitToVanish(10)
+
+        // The row's own Add still adds.
+        let addSky = app.buttons["Add Sky Moss"].firstMatch
+        reveal(app, addSky)
+        addSky.waitToAppear(10).tap()
+        XCTAssertTrue(app.staticTexts["Pending"].firstMatch.waitForExistence(timeout: 10), "Add sent the request")
+
+        // Username search: a stranger opens the preview; Add still adds.
+        let field = app.textFields["friends.search"]
+        var up = 0
+        while !(field.exists && field.isHittable) && up < 10 { app.swipeDown(); up += 1 }
+        field.tap()
+        field.typeText("@theo")
+        let theo = app.buttons.matching(NSPredicate(format: "label == %@", "Open Theo Lane's profile")).firstMatch
+        theo.waitToAppear(10).tap()
+        XCTAssertTrue(app.buttons["Add friend"].firstMatch.waitForExistence(timeout: 10), "the preview opened")
+        onScreen(app, "Close").tap()
+        app.buttons["Add friend"].firstMatch.waitToVanish(10)
+        let addTheo = app.buttons.matching(identifier: "friends.searchResult.add")
+            .matching(NSPredicate(format: "label == %@", "Add Theo Lane")).firstMatch
+        addTheo.waitToAppear(10).tap()
+        XCTAssertTrue(app.buttons["Cancel the request to Theo Lane"].waitForExistence(timeout: 10), "Add sent the request")
+
+        // A friend in the results opens their hub.
+        field.tap()
+        field.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 6))
+        field.typeText("Maya")
+        let maya = app.buttons.matching(NSPredicate(format: "label == %@", "Open Maya Reyes's profile")).firstMatch
+        maya.waitToAppear(10).tap()
+        waitForHub(app)
+        closeHub(app)
+        app.terminate()
+
+        // The full Discover list.
+        let all = launch("friends")
+        openFriendsPage(all)
+        let seeAll = all.buttons["See all suggestions"]
+        reveal(all, seeAll)
+        seeAll.tap()
+        all.navigationBars["Discover people"].waitToAppear(10)
+        let nia = openProfileButton(all, "Nia Cole")
+        reveal(all, nia)
+        nia.waitToAppear(10).tap()
+        XCTAssertTrue(all.buttons["Add friend"].firstMatch.waitForExistence(timeout: 10), "the preview opened")
+        onScreen(all, "Close").tap()
+        all.buttons["Add friend"].firstMatch.waitToVanish(10)
+        let addNia = all.buttons["Add Nia Cole"].firstMatch
+        reveal(all, addNia)
+        addNia.tap()
+        XCTAssertTrue(all.staticTexts["Pending"].firstMatch.waitForExistence(timeout: 10), "Add sent the request")
+    }
+
+    /// Contact matches: the person opens the preview; Add still adds.
+    @MainActor
+    func testContactRows() throws {
+        let app = launch("friends", extra: ["-FFContacts", "some"])
+        openFriendsPage(app)
+        app.buttons.matching(NSPredicate(format: "label CONTAINS[c] 'Invite friends'")).firstMatch.waitToAppear().tap()
+        app.navigationBars["Invite friends"].waitToAppear()
+        let entry = app.buttons.matching(NSPredicate(format: "label CONTAINS[c] 'Find friends from contacts'")).firstMatch
+        reveal(app, entry)
+        entry.tap()
+        app.navigationBars["Friends from contacts"].waitToAppear()
+
+        openProfileButton(app, "Theo Lane").waitToAppear(10).tap()
+        XCTAssertTrue(app.buttons["Add friend"].firstMatch.waitForExistence(timeout: 10), "the preview opened")
+        onScreen(app, "Close").tap()
+        app.buttons["Add friend"].firstMatch.waitToVanish(10)
+        XCTAssertTrue(app.navigationBars["Friends from contacts"].exists, "back on the contact matches")
+
+        app.buttons["Add Theo Lane"].waitToAppear(10).tap()
+        XCTAssertTrue(app.staticTexts["Pending"].firstMatch.waitForExistence(timeout: 10), "Add sent the request")
+        // The other match opens too.
+        openProfileButton(app, "Nia Cole").waitToAppear(10).tap()
+        XCTAssertTrue(app.buttons["Add friend"].firstMatch.waitForExistence(timeout: 10), "Nia's preview opened")
+    }
 }
