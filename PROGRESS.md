@@ -831,3 +831,8 @@ Do not stop. Break it into gaps (`python3 .gaps/bin/gaps.py add --requirement RE
 - 2026-12-24T00:03:39+00:00 G-343 passed at 5a156eaf6d (Reduce Motion is respected)
 - 2026-12-24T00:04:42+00:00 G-048 REGRESSED on re-verify; flipped to todo
 - 2026-12-24T00:04:56+00:00 REQ-295 passed at 5a156eaf6d (Reduce Motion is respected)
+- 2026-12-24T00:06:01+00:00 G-344 passed at a2b80a9adf (Crash reporting goes to Sentry once a DSN exists)
+- 2026-12-24T00:07:35+00:00 REQ-375 passed at a2b80a9adf (Crash reporting goes to Sentry once a DSN exists)
+- 2026-12-24T00:09:29+00:00 G-048 REGRESSED on re-verify; flipped to todo
+- 2026-12-24T00:12:47+00:00 G-345 passed at a2b80a9adf (Seen by and comments open profiles)
+- 2026-12-24T00:19:00+00:00 REQ-250 passed at a2b80a9adf (Seen by and comments open profiles)

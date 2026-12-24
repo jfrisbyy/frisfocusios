@@ -1,0 +1,21 @@
+# finish-gaps evidence
+gap: REQ-375
+command: bash scripts/verify/ios.sh REQ-375 FrisFocusTests/CrashReportingTests/testStartsOnlyWithDSN
+command_sha256: d241a24ad35045ac42823887dfacac910aaaa0a7d02a02ca0b6ea2119c275ba3
+commit: a2b80a9adfb828fd9b79dcf42caa93a444bb206d
+tree: cd21aa68a752f2d21c0468b7f17f7be56015010d
+started: 2026-12-24T00:06:02+00:00
+finished: 2026-12-24T00:07:35+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/REQ-375.xcresult
+
+Testing started
+passed: FrisFocusTests/CrashReportingTests/testStartsOnlyWithDSN
+
+2026-12-23 19:07:29.428 xcodebuild[58916:10702775] [MT] IDETestOperationsObserverDebug: 65.696 elapsed -- Testing started completed.
+2026-12-23 19:07:29.429 xcodebuild[58916:10702775] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-23 19:07:29.429 xcodebuild[58916:10702775] [MT] IDETestOperationsObserverDebug: 65.696 sec, +65.696 sec -- end
+

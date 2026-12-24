@@ -3399,5 +3399,65 @@
     "requirement": "REQ-273",
     "title": "Offline indicator",
     "verify_command": "bash scripts/verify/ios.sh G-338 FrisFocusUITests/OfflineUITests/testOfflineIndicator"
+  },
+  "G-339": {
+    "acceptance_criteria": [
+      "GIVEN no network WHEN a message, story or circle create is attempted THEN it persists and sends on reconnect"
+    ],
+    "id": "G-339",
+    "owner": "agent",
+    "requirement": "REQ-274",
+    "title": "Social actions queue offline",
+    "verify_command": "bash scripts/verify/ios.sh G-339 FrisFocusTests/OfflineQueueTests/testSocialActionsQueue"
+  },
+  "G-340": {
+    "acceptance_criteria": [
+      "GIVEN corrupt local data WHEN the app launches THEN 'Some of your history didn't load…' shows and no sync uploads over the cloud copy"
+    ],
+    "id": "G-340",
+    "owner": "agent",
+    "requirement": "REQ-275",
+    "title": "Unreadable data never overwrites the cloud",
+    "verify_command": "bash scripts/verify/ios.sh G-340 FrisFocusTests/DataSafetyTests/testCorruptDataDoesNotOverwriteCloud"
+  },
+  "G-341": {
+    "acceptance_criteria": [
+      "GIVEN pending changes WHEN the app backgrounds THEN they flush; WHEN it foregrounds THEN every sync service pulls and flushes and the badge clears"
+    ],
+    "id": "G-341",
+    "owner": "agent",
+    "requirement": "REQ-276",
+    "title": "Foreground and background sync",
+    "verify_command": "bash scripts/verify/ios.sh G-341 FrisFocusTests/LifecycleSyncTests/testBackgroundFlush FrisFocusTests/LifecycleSyncTests/testForegroundPull"
+  },
+  "G-342": {
+    "acceptance_criteria": [
+      "GIVEN the system in dark mode and at the largest accessibility size WHEN the app runs THEN it renders light and caps type at accessibility2"
+    ],
+    "id": "G-342",
+    "owner": "agent",
+    "requirement": "REQ-297",
+    "title": "Light mode and type cap",
+    "verify_command": "bash scripts/verify/ios.sh G-342 FrisFocusTests/AppearanceTests/testLightModeAndTypeCap"
+  },
+  "G-343": {
+    "acceptance_criteria": [
+      "GIVEN Reduce Motion WHEN the sun, sky, share overlays and transitions render THEN large animations are replaced by static or cross-fade"
+    ],
+    "id": "G-343",
+    "owner": "agent",
+    "requirement": "REQ-295",
+    "title": "Reduce Motion is respected",
+    "verify_command": "bash scripts/verify/ios.sh G-343 FrisFocusTests/ReduceMotionTests/testAnimationsRespectReduceMotion"
+  },
+  "G-344": {
+    "acceptance_criteria": [
+      "GIVEN FRISFOCUS_SENTRY_DSN set WHEN the app launches THEN Sentry starts with no account identifiers; GIVEN it empty THEN Sentry is not started and the build still succeeds"
+    ],
+    "id": "G-344",
+    "owner": "agent",
+    "requirement": "REQ-375",
+    "title": "Crash reporting goes to Sentry once a DSN exists",
+    "verify_command": "bash scripts/verify/ios.sh G-344 FrisFocusTests/CrashReportingTests/testStartsOnlyWithDSN"
   }
 }

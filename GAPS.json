@@ -5175,6 +5175,36 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-343.log",
       "requirement": "REQ-295"
+    },
+    {
+      "id": "G-344",
+      "title": "Crash reporting goes to Sentry once a DSN exists",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN FRISFOCUS_SENTRY_DSN set WHEN the app launches THEN Sentry starts with no account identifiers; GIVEN it empty THEN Sentry is not started and the build still succeeds"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-344 FrisFocusTests/CrashReportingTests/testStartsOnlyWithDSN",
+      "owner": "agent",
+      "priority": 344,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-344.log",
+      "requirement": "REQ-375"
+    },
+    {
+      "id": "G-345",
+      "title": "Seen by and comments open profiles",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN Seen by and comments WHEN a person's photo or name is tapped THEN their profile opens with a light haptic; closing returns to the same place"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-345 FrisFocusUITests/TappableProfileUITests/testSeenBy FrisFocusUITests/TappableProfileUITests/testComments",
+      "owner": "agent",
+      "priority": 345,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-345.log",
+      "requirement": "REQ-250"
     }
   ],
   "vision_sources": [
@@ -8697,9 +8727,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-250 FrisFocusUITests/TappableProfileUITests/testSeenBy FrisFocusUITests/TappableProfileUITests/testComments",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-250.log"
     },
     {
       "id": "REQ-251",
@@ -10449,9 +10479,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-375 FrisFocusTests/CrashReportingTests/testStartsOnlyWithDSN",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-375.log"
     },
     {
       "id": "REQ-376",

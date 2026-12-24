@@ -1,0 +1,21 @@
+# finish-gaps evidence
+gap: G-344
+command: bash scripts/verify/ios.sh G-344 FrisFocusTests/CrashReportingTests/testStartsOnlyWithDSN
+command_sha256: 57ec1c936572134ef735a5019c9e8bdbc525c0e831cdb18a915664beda1300b6
+commit: a2b80a9adfb828fd9b79dcf42caa93a444bb206d
+tree: cd21aa68a752f2d21c0468b7f17f7be56015010d
+started: 2026-12-24T00:05:01+00:00
+finished: 2026-12-24T00:06:01+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/G-344.xcresult
+
+Testing started
+passed: FrisFocusTests/CrashReportingTests/testStartsOnlyWithDSN
+
+2026-12-23 19:05:57.443 xcodebuild[57290:10693537] [MT] IDETestOperationsObserverDebug: 37.344 elapsed -- Testing started completed.
+2026-12-23 19:05:57.443 xcodebuild[57290:10693537] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-23 19:05:57.443 xcodebuild[57290:10693537] [MT] IDETestOperationsObserverDebug: 37.344 sec, +37.344 sec -- end
+
