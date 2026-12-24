@@ -5295,6 +5295,21 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-351.log",
       "requirement": "REQ-256"
+    },
+    {
+      "id": "G-352",
+      "title": "Friends list, mutuals, events and join requests",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN Friends rows (friend, request, sent), mutual-friend rows, event RSVP and here-now avatars, and join-request rows WHEN a person is tapped THEN their profile opens, while row actions still work"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-352 FrisFocusUITests/TappableProfileUITests/testFriendsAndMutuals FrisFocusUITests/TappableProfileUITests/testEventsAndJoinRequests",
+      "owner": "agent",
+      "priority": 352,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-352.log",
+      "requirement": "REQ-257"
     }
   ],
   "vision_sources": [
@@ -8915,9 +8930,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-257 FrisFocusUITests/TappableProfileUITests/testFriendsAndMutuals FrisFocusUITests/TappableProfileUITests/testEventsAndJoinRequests",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-257.log"
     },
     {
       "id": "REQ-258",

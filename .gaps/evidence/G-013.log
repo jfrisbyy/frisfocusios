@@ -2,20 +2,20 @@
 gap: G-013
 command: bash scripts/verify/deno.sh moderation 'moderation'
 command_sha256: 82dc42a2f31f458f32ad93f27c5a39f1b4d18341629274b4133764a3051a682d
-commit: 2803ed490bdcdf06b24057ea5ae9326b482bc0e2
-tree: cd21aa68a752f2d21c0468b7f17f7be56015010d
-started: 2026-12-23T23:22:06+00:00
-finished: 2026-12-23T23:22:07+00:00
+commit: 05baafe7d9e0518c0dda32f80700ec63f201f238
+tree: f79a2cba8d5ea0fa200380bd7ef0cc5d0d75f6a9
+started: 2026-12-24T01:57:30+00:00
+finished: 2026-12-24T01:57:31+00:00
 exit_code: 0
 timed_out: false
 --- output ---
 running 6 tests from ./backend/functions/moderation/index_test.ts
-moderation: empty MODERATOR_USER_IDS refuses with 503 ... ok (10ms)
-moderation: a non-moderator gets 404 and no data ... ok (813µs)
-moderation: unauthenticated caller gets 401 ... ok (621µs)
+moderation: empty MODERATOR_USER_IDS refuses with 503 ... ok (15ms)
+moderation: a non-moderator gets 404 and no data ... ok (686µs)
+moderation: unauthenticated caller gets 401 ... ok (684µs)
 moderation: moderator GET lists open reports oldest first ... ok (1ms)
 moderation: POST decision updates the report and writes a moderation_actions row ... ok (2ms)
-moderation: POST rejects bad decisions and unknown reports without writing ... ok (640µs)
+moderation: POST rejects bad decisions and unknown reports without writing ... ok (595µs)
 
-ok | 6 passed | 0 failed | 1 filtered out (51ms)
+ok | 6 passed | 0 failed | 1 filtered out (27ms)
 

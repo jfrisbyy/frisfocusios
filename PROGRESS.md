@@ -861,3 +861,5 @@ Do not stop. Break it into gaps (`python3 .gaps/bin/gaps.py add --requirement RE
 ## Orchestrator note (2026-12-23)
 - Do not hand-edit GAPS.json (gaps.py block/add) while ~/.ff-locks/orch/loop.sh is verifying: a verify run saves a stale copy on completion and can undo the edit. Do it when the queue is empty.
 - REQ-296 must be blocked with the measurements (Home→Friends ~890 ms, My profile ~740 ms; ~180 ms is app, the rest is the iOS cover animation): human decides content-ready vs shorter custom transition.
+- 2026-12-24T02:06:26+00:00 G-352 passed at 05baafe7d9 (Friends list, mutuals, events and join requests)
+- 2026-12-24T02:10:13+00:00 REQ-257 passed at 05baafe7d9 (Friends list, mutuals, events and join requests)
