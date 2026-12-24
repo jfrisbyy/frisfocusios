@@ -2,10 +2,10 @@
 gap: G-076
 command: bash scripts/verify/ios.sh G-076 FrisFocusTests/ForwardSentenceTests/testAlwaysCalm
 command_sha256: 08dcf2dc7d2f079af38ba87b33fbd567884a33dc0c9d74e2965b3bdac6c868a0
-commit: c3033c7970ab9266babf5045fc5fa72fc791a15b
-tree: d328e5492676836b5c3df17a87607d2155be9fd3
-started: 2026-12-24T04:10:44+00:00
-finished: 2026-12-24T04:11:11+00:00
+commit: 1fbc3027fd4f7d6f61081d58877d16d3c794bc00
+tree: 5faf8fb60aa380f7470106568e78f4ea100655bf
+started: 2026-12-24T06:00:27+00:00
+finished: 2026-12-24T06:01:03+00:00
 exit_code: 0
 timed_out: false
 --- output ---
@@ -15,7 +15,7 @@ Writing result bundle at path:
 Testing started
 passed: FrisFocusTests/ForwardSentenceTests/testAlwaysCalm
 
-2026-12-23 23:11:08.635 xcodebuild[48047:12251920] [MT] IDETestOperationsObserverDebug: 21.261 elapsed -- Testing started completed.
-2026-12-23 23:11:08.635 xcodebuild[48047:12251920] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
-2026-12-23 23:11:08.635 xcodebuild[48047:12251920] [MT] IDETestOperationsObserverDebug: 21.261 sec, +21.261 sec -- end
+2026-12-24 01:01:00.183 xcodebuild[21929:13135531] [MT] IDETestOperationsObserverDebug: 27.284 elapsed -- Testing started completed.
+2026-12-24 01:01:00.183 xcodebuild[21929:13135531] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-24 01:01:00.183 xcodebuild[21929:13135531] [MT] IDETestOperationsObserverDebug: 27.284 sec, +27.284 sec -- end
 

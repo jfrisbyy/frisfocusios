@@ -2,10 +2,10 @@
 gap: G-052
 command: bash scripts/verify/ios.sh G-052 FrisFocusUITests/OnboardingUITests/testManifestoReplay
 command_sha256: 113c5ce4d5e6a18c254a36c029df2251375261c089c888b975dd546f6a198f49
-commit: 81c2fd3b1ac0d549efe2bdd49635cc2deaf443fc
-tree: d328e5492676836b5c3df17a87607d2155be9fd3
-started: 2026-12-24T03:48:16+00:00
-finished: 2026-12-24T03:49:17+00:00
+commit: 1fbc3027fd4f7d6f61081d58877d16d3c794bc00
+tree: 5faf8fb60aa380f7470106568e78f4ea100655bf
+started: 2026-12-24T05:34:08+00:00
+finished: 2026-12-24T05:35:05+00:00
 exit_code: 0
 timed_out: false
 --- output ---
@@ -15,9 +15,9 @@ Writing result bundle at path:
 Testing started
 passed: FrisFocusUITests/OnboardingUITests/testManifestoReplay
 
-2026-12-23 22:48:48.893 xcodebuild[15573:12071892] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-23 22:48:48.893 xcodebuild[15573:12071892] [MT] IDELaunchParametersSnapshot: no debugger version
-2026-12-23 22:49:14.254 xcodebuild[15573:12071892] [MT] IDETestOperationsObserverDebug: 51.397 elapsed -- Testing started completed.
-2026-12-23 22:49:14.254 xcodebuild[15573:12071892] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
-2026-12-23 22:49:14.254 xcodebuild[15573:12071892] [MT] IDETestOperationsObserverDebug: 51.397 sec, +51.397 sec -- end
+2026-12-24 00:34:35.005 xcodebuild[83915:12923493] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-24 00:34:35.005 xcodebuild[83915:12923493] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-24 00:35:01.913 xcodebuild[83915:12923493] [MT] IDETestOperationsObserverDebug: 49.787 elapsed -- Testing started completed.
+2026-12-24 00:35:01.913 xcodebuild[83915:12923493] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-24 00:35:01.913 xcodebuild[83915:12923493] [MT] IDETestOperationsObserverDebug: 49.787 sec, +49.787 sec -- end
 

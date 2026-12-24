@@ -2,10 +2,10 @@
 gap: G-060
 command: bash scripts/verify/ios.sh G-060 FrisFocusUITests/OnboardingUITests/testForkIsLandingWithoutSeason
 command_sha256: 7f3c7df4910b504c2fdf5baefcfa9f3a76d03ce71b1e62b40d7b0c1191a0517a
-commit: 81c2fd3b1ac0d549efe2bdd49635cc2deaf443fc
-tree: d328e5492676836b5c3df17a87607d2155be9fd3
-started: 2026-12-24T03:56:42+00:00
-finished: 2026-12-24T03:57:59+00:00
+commit: 1fbc3027fd4f7d6f61081d58877d16d3c794bc00
+tree: 5faf8fb60aa380f7470106568e78f4ea100655bf
+started: 2026-12-24T05:41:50+00:00
+finished: 2026-12-24T05:43:31+00:00
 exit_code: 0
 timed_out: false
 --- output ---
@@ -15,17 +15,17 @@ Writing result bundle at path:
 Testing started
 passed: FrisFocusUITests/OnboardingUITests/testForkIsLandingWithoutSeason
 
-2026-12-23 22:57:21.000 xcodebuild[27779:12139093] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-23 22:57:21.000 xcodebuild[27779:12139093] [MT] IDELaunchParametersSnapshot: no debugger version
-2026-12-23 22:57:30.585 xcodebuild[27779:12139093] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-23 22:57:30.585 xcodebuild[27779:12139093] [MT] IDELaunchParametersSnapshot: no debugger version
-2026-12-23 22:57:36.653 xcodebuild[27779:12139093] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-23 22:57:36.653 xcodebuild[27779:12139093] [MT] IDELaunchParametersSnapshot: no debugger version
-2026-12-23 22:57:43.148 xcodebuild[27779:12139093] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-23 22:57:43.148 xcodebuild[27779:12139093] [MT] IDELaunchParametersSnapshot: no debugger version
-2026-12-23 22:57:52.002 xcodebuild[27779:12139093] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-23 22:57:52.002 xcodebuild[27779:12139093] [MT] IDELaunchParametersSnapshot: no debugger version
-2026-12-23 22:57:56.625 xcodebuild[27779:12139093] [MT] IDETestOperationsObserverDebug: 68.223 elapsed -- Testing started completed.
-2026-12-23 22:57:56.625 xcodebuild[27779:12139093] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
-2026-12-23 22:57:56.625 xcodebuild[27779:12139093] [MT] IDETestOperationsObserverDebug: 68.223 sec, +68.223 sec -- end
+2026-12-24 00:42:38.256 xcodebuild[95441:12987907] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-24 00:42:38.256 xcodebuild[95441:12987907] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-24 00:42:48.931 xcodebuild[95441:12987907] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-24 00:42:48.932 xcodebuild[95441:12987907] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-24 00:43:01.264 xcodebuild[95441:12987907] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-24 00:43:01.264 xcodebuild[95441:12987907] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-24 00:43:08.849 xcodebuild[95441:12987907] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-24 00:43:08.849 xcodebuild[95441:12987907] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-24 00:43:20.263 xcodebuild[95441:12987907] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-24 00:43:20.263 xcodebuild[95441:12987907] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-24 00:43:27.666 xcodebuild[95441:12987907] [MT] IDETestOperationsObserverDebug: 84.501 elapsed -- Testing started completed.
+2026-12-24 00:43:27.666 xcodebuild[95441:12987907] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-24 00:43:27.666 xcodebuild[95441:12987907] [MT] IDETestOperationsObserverDebug: 84.501 sec, +84.501 sec -- end
 
