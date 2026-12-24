@@ -5310,6 +5310,21 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-352.log",
       "requirement": "REQ-257"
+    },
+    {
+      "id": "G-353",
+      "title": "Non-friends open a limited profile",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN a circle member who isn't a friend WHEN tapped THEN a limited profile shows name, @handle, shared circles and Add friend"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-353 FrisFocusUITests/TappableProfileUITests/testLimitedProfile",
+      "owner": "agent",
+      "priority": 353,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-353.log",
+      "requirement": "REQ-258"
     }
   ],
   "vision_sources": [
@@ -8944,9 +8959,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-258 FrisFocusUITests/TappableProfileUITests/testLimitedProfile",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-258.log"
     },
     {
       "id": "REQ-259",

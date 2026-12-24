@@ -863,3 +863,6 @@ Do not stop. Break it into gaps (`python3 .gaps/bin/gaps.py add --requirement RE
 - REQ-296 must be blocked with the measurements (Home→Friends ~890 ms, My profile ~740 ms; ~180 ms is app, the rest is the iOS cover animation): human decides content-ready vs shorter custom transition.
 - 2026-12-24T02:06:26+00:00 G-352 passed at 05baafe7d9 (Friends list, mutuals, events and join requests)
 - 2026-12-24T02:10:13+00:00 REQ-257 passed at 05baafe7d9 (Friends list, mutuals, events and join requests)
+- 2026-12-24T02:13:15+00:00 G-353 passed at fda3a6b98a (Non-friends open a limited profile)
+- 2026-12-24T02:13:21+00:00 G-048 REGRESSED on re-verify; flipped to todo
+- 2026-12-24T02:15:56+00:00 REQ-258 passed at fda3a6b98a (Non-friends open a limited profile)

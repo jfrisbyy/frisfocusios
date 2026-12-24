@@ -3529,5 +3529,25 @@
     "requirement": "REQ-256",
     "title": "Pact detail opens both people",
     "verify_command": "bash scripts/verify/ios.sh G-351 FrisFocusUITests/TappableProfileUITests/testPactDetail"
+  },
+  "G-352": {
+    "acceptance_criteria": [
+      "GIVEN Friends rows (friend, request, sent), mutual-friend rows, event RSVP and here-now avatars, and join-request rows WHEN a person is tapped THEN their profile opens, while row actions still work"
+    ],
+    "id": "G-352",
+    "owner": "agent",
+    "requirement": "REQ-257",
+    "title": "Friends list, mutuals, events and join requests",
+    "verify_command": "bash scripts/verify/ios.sh G-352 FrisFocusUITests/TappableProfileUITests/testFriendsAndMutuals FrisFocusUITests/TappableProfileUITests/testEventsAndJoinRequests"
+  },
+  "G-353": {
+    "acceptance_criteria": [
+      "GIVEN a circle member who isn't a friend WHEN tapped THEN a limited profile shows name, @handle, shared circles and Add friend"
+    ],
+    "id": "G-353",
+    "owner": "agent",
+    "requirement": "REQ-258",
+    "title": "Non-friends open a limited profile",
+    "verify_command": "bash scripts/verify/ios.sh G-353 FrisFocusUITests/TappableProfileUITests/testLimitedProfile"
   }
 }
