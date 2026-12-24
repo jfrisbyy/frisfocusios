@@ -6169,7 +6169,7 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-050 FrisFocusUITests/PushRoutingUITests/testEveryRouteFromColdLaunch FrisFocusUITests/PushRoutingUITests/testEveryRouteFromForeground",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
       "evidence": ".gaps/evidence/REQ-050.log"
     },
@@ -10076,7 +10076,7 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-328 FrisFocusUITests/ScoringUITests/testAwardToasts",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
       "evidence": ".gaps/evidence/REQ-328.log"
     },
@@ -10986,7 +10986,7 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-393 FrisFocusUITests/TappableProfileUITests/testRecentActivityAndCheers",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
       "evidence": ".gaps/evidence/REQ-393.log"
     }

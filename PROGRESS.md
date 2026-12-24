@@ -906,3 +906,6 @@ Do not stop. Break it into gaps (`python3 .gaps/bin/gaps.py add --requirement RE
 - 2026-12-24T08:04:34+00:00 REQ-030 passed at 544093b7b6 (Skipping the name gives Season One)
 - 2026-12-24T08:06:25+00:00 REQ-317 passed at 544093b7b6 (Quick path: 'Something else' becomes its own direction)
 - 2026-12-24T08:08:40+00:00 REQ-318 passed at 544093b7b6 (Quick path: capstone, calibrate and season ending)
+- 2026-12-24T08:49:10+00:00 REQ-050 passed at 4a0b1a964a (Push taps route to the right screen)
+- 2026-12-24T08:51:25+00:00 REQ-328 passed at 4a0b1a964a (Booster and train award toasts)
+- 2026-12-24T08:54:08+00:00 REQ-393 passed at 4a0b1a964a (Recent activity and cheers open profiles)
