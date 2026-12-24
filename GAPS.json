@@ -5205,6 +5205,21 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-345.log",
       "requirement": "REQ-250"
+    },
+    {
+      "id": "G-346",
+      "title": "Circle member rows open profiles",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN 'The circle today', witness presence and member rows WHEN a member is tapped THEN their profile opens"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-346 FrisFocusUITests/TappableProfileUITests/testCircleMemberRows",
+      "owner": "agent",
+      "priority": 346,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-346.log",
+      "requirement": "REQ-251"
     }
   ],
   "vision_sources": [
@@ -8741,9 +8756,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-251 FrisFocusUITests/TappableProfileUITests/testCircleMemberRows",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-251.log"
     },
     {
       "id": "REQ-252",

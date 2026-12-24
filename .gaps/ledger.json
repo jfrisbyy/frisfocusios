@@ -3459,5 +3459,15 @@
     "requirement": "REQ-375",
     "title": "Crash reporting goes to Sentry once a DSN exists",
     "verify_command": "bash scripts/verify/ios.sh G-344 FrisFocusTests/CrashReportingTests/testStartsOnlyWithDSN"
+  },
+  "G-345": {
+    "acceptance_criteria": [
+      "GIVEN Seen by and comments WHEN a person's photo or name is tapped THEN their profile opens with a light haptic; closing returns to the same place"
+    ],
+    "id": "G-345",
+    "owner": "agent",
+    "requirement": "REQ-250",
+    "title": "Seen by and comments open profiles",
+    "verify_command": "bash scripts/verify/ios.sh G-345 FrisFocusUITests/TappableProfileUITests/testSeenBy FrisFocusUITests/TappableProfileUITests/testComments"
   }
 }
