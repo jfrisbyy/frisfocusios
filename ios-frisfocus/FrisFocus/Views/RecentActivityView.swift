@@ -27,6 +27,8 @@ struct RecentActivityView: View {
     @State private var seenCutoff: Date = .distantFuture
     @State private var playerTarget: ActivityPlayerTarget?
     @State private var showCheers: Bool = false
+    /// Whose profile is open (VISION §24), from a row's photo.
+    @State private var profileTarget: ProfileTarget?
 
     private var items: [ActivityItem] { store.activityItems }
 
@@ -87,6 +89,7 @@ struct RecentActivityView: View {
             // too — stamp again on close so it doesn't instantly re-badge.
             store.markActivitySeen()
         }
+        .profileDestination($profileTarget, store: store)
         .fullScreenCover(item: $playerTarget) { target in
             StoryPlayerView(mode: target.mode, initialPostId: target.id)
                 .environment(store)
@@ -109,6 +112,10 @@ struct RecentActivityView: View {
         let storyOpenable = target != nil
         let tappable = item.kind == .cheer || storyOpenable
 
+        HStack(alignment: .center, spacing: 0) {
+            photo(item)
+                .padding(.leading, 14)
+
         Button {
             UIImpactFeedbackGenerator(style: .light).impactOccurred()
             switch item.kind {
@@ -128,8 +135,6 @@ struct RecentActivityView: View {
             }
         } label: {
             HStack(alignment: .center, spacing: 12) {
-                initialsDisc(item)
-
                 VStack(alignment: .leading, spacing: 2) {
                     // "Jordan liked your story" / "Sam commented" / "Priya cheered you on"
                     (
@@ -172,7 +177,8 @@ struct RecentActivityView: View {
                         .foregroundStyle(Theme.textPrimary.opacity(0.25))
                 }
             }
-            .padding(.horizontal, 14)
+            .padding(.leading, 12)
+            .padding(.trailing, 14)
             .padding(.vertical, 12)
             .contentShape(Rectangle())
         }
@@ -181,6 +187,25 @@ struct RecentActivityView: View {
         .accessibilityLabel("\(item.actorName) \(item.verbLine)")
         .accessibilityValue(item.kind != .cheer && !storyOpenable ? "story expired" : "")
         .accessibilityHint(tappable ? (item.kind == .cheer ? "Opens your cheers" : "Opens the story") : "")
+        }
+    }
+
+    /// The person's photo is its own target: it opens their profile while
+    /// the rest of the row keeps opening the story or the cheers.
+    @ViewBuilder
+    private func photo(_ item: ActivityItem) -> some View {
+        if let id = item.actorId, let target = socialSync.profileTarget(forLocal: id, store: store) {
+            Button {
+                UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                profileTarget = target
+            } label: {
+                initialsDisc(item)
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Open \(item.actorName)'s profile")
+        } else {
+            initialsDisc(item)
+        }
     }
 
     /// Where a like/comment row should open, or nil when the story

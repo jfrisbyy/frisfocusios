@@ -24,6 +24,8 @@ enum ActivityKind {
 struct ActivityItem: Identifiable {
     let id: String
     let kind: ActivityKind
+    /// Who did it (their local id), so their photo can open their profile.
+    var actorId: UUID? = nil
     let actorName: String
     let actorInitials: String
     /// The comment body or cheer message; nil for likes.
@@ -71,6 +73,7 @@ extension Store {
             items.append(ActivityItem(
                 id: "like-\(like.id.uuidString)",
                 kind: .like,
+                actorId: like.fromFriendId,
                 actorName: like.fromName,
                 actorInitials: Self.initials(from: like.fromName),
                 detail: nil,
@@ -89,6 +92,7 @@ extension Store {
             items.append(ActivityItem(
                 id: "comment-\(comment.id.uuidString)",
                 kind: .comment,
+                actorId: comment.fromFriendId,
                 actorName: comment.fromName,
                 actorInitials: comment.fromInitials,
                 detail: comment.text,
@@ -102,6 +106,7 @@ extension Store {
             items.append(ActivityItem(
                 id: "cheer-\(cheer.id.uuidString)",
                 kind: .cheer,
+                actorId: cheer.fromFriendId,
                 actorName: cheer.fromName,
                 actorInitials: cheer.fromInitials,
                 detail: cheer.message,

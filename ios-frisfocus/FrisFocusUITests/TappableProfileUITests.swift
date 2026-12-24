@@ -780,4 +780,69 @@ final class TappableProfileUITests: XCTestCase {
         openProfileButton(app, "Nia Cole").waitToAppear(10).tap()
         XCTAssertTrue(app.buttons["Add friend"].firstMatch.waitForExistence(timeout: 10), "Nia's preview opened")
     }
+
+    // MARK: REQ-393
+
+    /// Recent activity: the photo opens the person; the row still opens the
+    /// story or the cheers. Then the Home cheer card.
+    @MainActor
+    func testRecentActivityAndCheers() throws {
+        let app = launch("activity")
+        app.buttons["nav.home"].waitToAppear(25)
+        answerPrime(app)
+        let glance = app.buttons["home.activityGlance"].waitToAppear(20)
+        let counted = XCTNSPredicateExpectation(predicate: NSPredicate(format: "label BEGINSWITH '4 new for you.'"), object: glance)
+        XCTAssertEqual(XCTWaiter().wait(for: [counted], timeout: 20), .completed, "four new things")
+        glance.tap()
+        app.navigationBars["Recent activity"].waitToAppear()
+
+        // A like: the photo opens Maya, and closing returns to the list.
+        let mayaLike = app.buttons["Maya Reyes liked your story"].waitToAppear(8)
+        _ = onScreen(app, "Open Jun Park's profile")
+        onScreen(app, "Open Maya Reyes's profile").tap()
+        waitForHub(app)
+        closeHub(app)
+        XCTAssertTrue(app.navigationBars["Recent activity"].waitForExistence(timeout: 8), "back in Recent activity")
+
+        // The row itself still opens my story.
+        mayaLike.tap()
+        let closeStory = app.buttons["Close story"]
+        XCTAssertTrue(closeStory.waitForExistence(timeout: 10), "the story opened, not a profile")
+        XCTAssertFalse(app.buttons["Back to Friends"].exists)
+        closeStory.tap()
+        closeStory.waitToVanish(10)
+        if !app.navigationBars["Recent activity"].exists { glance.tap(); app.navigationBars["Recent activity"].waitToAppear() }
+
+        // A comment: Ola's photo opens Ola.
+        onScreen(app, "Open Ola Bello's profile").tap()
+        waitForHub(app)
+        closeHub(app)
+
+        // A cheer: the row opens the cheers, where Maya's photo opens her.
+        app.buttons["Maya Reyes cheered you on"].waitToAppear(8).tap()
+        XCTAssertTrue(app.staticTexts["Every word that found you"].waitForExistence(timeout: 8), "the cheers open")
+        onScreen(app, "Open Maya Reyes's profile").tap()
+        waitForHub(app)
+        closeHub(app)
+        XCTAssertTrue(app.staticTexts["Every word that found you"].waitForExistence(timeout: 8), "back in the cheers")
+        app.terminate()
+
+        // The Home card: a cheer's photo opens the sender; the rest of the row
+        // still unfolds the reactions.
+        let home = launch("cheers")
+        home.buttons["nav.home"].waitToAppear(25)
+        answerPrime(home)
+        let react = home.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Cheer from Maya Reyes'")).firstMatch
+        reveal(home, react)
+        react.waitToAppear(20)
+        let photo = openProfileButton(home, "Maya Reyes")
+        reveal(home, photo)
+        photo.waitToAppear(8).tap()
+        waitForHub(home)
+        closeHub(home)
+        XCTAssertTrue(react.waitForExistence(timeout: 8), "back on Home with the card")
+        react.tap()
+        XCTAssertTrue(home.buttons["Send Maya Reyes a cheer back"].waitForExistence(timeout: 8), "the row still unfolds its actions")
+        XCTAssertFalse(home.buttons["Back to Friends"].exists)
+    }
 }

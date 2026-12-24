@@ -16,6 +16,7 @@ import UIKit
 
 struct SeasonCheerCard: View {
     @Environment(Store.self) private var store
+    @Environment(SocialSyncService.self) private var socialSync
     @Environment(WalkthroughManager.self) private var walkthrough
 
     let cheers: [Cheer]
@@ -40,6 +41,8 @@ struct SeasonCheerCard: View {
     /// Cheer-back target — opens the composer addressed to the sender.
     @State private var replyTarget: Friend?
     @State private var showHistory: Bool = false
+    /// The cheer's sender, opened from their photo (VISION §24).
+    @State private var profileTarget: ProfileTarget?
 
     private var visible: [Cheer] { Array(cheers.prefix(Self.maxVisible)) }
     private var overflowCount: Int { max(0, cheers.count - Self.maxVisible) }
@@ -57,6 +60,7 @@ struct SeasonCheerCard: View {
                     CheerHistoryView()
                         .environment(store)
                 }
+                .profileDestination($profileTarget, store: store)
                 .walkthroughLessonSheet($lesson) { walkthrough.markSeen($0); walkthrough.release($0) }
                 // This branch only renders with a cheer on screen, so
                 // appearing IS the first cheer received. A second one
@@ -129,6 +133,11 @@ struct SeasonCheerCard: View {
         let offset = dragOffsets[cheer.id] ?? 0
         let isExpanded = expandedCheerId == cheer.id
         return VStack(alignment: .leading, spacing: 0) {
+            HStack(alignment: .top, spacing: 12) {
+            // The sender's photo opens their profile; the rest of the row
+            // still unfolds the react / cheer-back actions.
+            senderPhoto(cheer)
+
             Button {
                 UIImpactFeedbackGenerator(style: .light).impactOccurred()
                 store.markCheerRead(cheer.id)
@@ -137,16 +146,6 @@ struct SeasonCheerCard: View {
                 }
             } label: {
                 HStack(alignment: .top, spacing: 12) {
-                    FriendAvatarView(
-                        friend: store.friend(forCheer: cheer),
-                        size: 28,
-                        fallbackInitials: cheer.fromInitials,
-                        fallbackColor: Color(hex: cheer.fromColorHex)
-                    )
-                    .overlay(
-                        Circle().strokeBorder(Theme.textCream.opacity(0.35), lineWidth: 0.5)
-                    )
-
                     VStack(alignment: .leading, spacing: 3) {
                         Text("\u{201C}\(cheer.message)\u{201D}")
                             .font(.serifItalic(14, weight: .regular))
@@ -175,6 +174,9 @@ struct SeasonCheerCard: View {
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
+            .accessibilityLabel("Cheer from \(cheer.fromName): \(cheer.message)")
+            .accessibilityHint("Tap to react or cheer back. Swipe to dismiss.")
+            }
 
             if isExpanded {
                 actionRow(cheer)
@@ -219,8 +221,6 @@ struct SeasonCheerCard: View {
                     }
                 }
         )
-        .accessibilityLabel("Cheer from \(cheer.fromName): \(cheer.message)")
-        .accessibilityHint("Tap to react or cheer back. Swipe to dismiss.")
         .accessibilityAction(named: "Dismiss") {
             store.dismissCheer(cheer.id)
         }
@@ -228,6 +228,29 @@ struct SeasonCheerCard: View {
             if let sender = store.friend(forCheer: cheer) {
                 replyTarget = sender
             }
+        }
+    }
+
+    @ViewBuilder
+    private func senderPhoto(_ cheer: Cheer) -> some View {
+        let photo = FriendAvatarView(
+            friend: store.friend(forCheer: cheer),
+            size: 28,
+            fallbackInitials: cheer.fromInitials,
+            fallbackColor: Color(hex: cheer.fromColorHex)
+        )
+        .overlay(
+            Circle().strokeBorder(Theme.textCream.opacity(0.35), lineWidth: 0.5)
+        )
+        if let target = socialSync.profileTarget(forLocal: cheer.fromFriendId, store: store) {
+            Button {
+                UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                profileTarget = target
+            } label: { photo }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Open \(cheer.fromName)'s profile")
+        } else {
+            photo
         }
     }
 
