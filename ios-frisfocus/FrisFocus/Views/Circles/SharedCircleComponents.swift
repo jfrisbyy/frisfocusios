@@ -168,7 +168,7 @@ struct RemoteCircleAvatarStack: View {
     @State private var pendingTarget: ProfileTarget?
 
     private func target(for member: RemoteProfile) -> ProfileTarget? {
-        store.profileTarget(forMemberId: socialSync.localId(forRemote: member.id))
+        socialSync.profileTarget(for: member, store: store)
     }
 
     var body: some View {
@@ -203,6 +203,8 @@ struct RemoteCircleAvatarStack: View {
         }) {
             MemberListSheet(
                 memberIds: members.map { socialSync.localId(forRemote: $0.id) },
+                limited: Dictionary(members.map { (socialSync.localId(forRemote: $0.id), $0) },
+                                    uniquingKeysWith: { a, _ in a }),
                 names: Dictionary(members.map { (socialSync.localId(forRemote: $0.id), $0.displayName) },
                                   uniquingKeysWith: { a, _ in a })
             ) { target in

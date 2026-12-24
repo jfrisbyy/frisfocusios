@@ -290,6 +290,7 @@ private struct CircleCardHeaderBanner: View {
 /// exceed `maxVisible`, a soft grey "+N" pill closes the stack.
 private struct MemberAvatarStack: View {
     @Environment(Store.self) private var store
+    @Environment(SocialSyncService.self) private var socialSync
     let memberIds: [UUID]
     let maxVisible: Int
     var diameter: CGFloat = 24
@@ -323,7 +324,11 @@ private struct MemberAvatarStack: View {
                 profileTarget = pendingTarget
             }
         }) {
-            MemberListSheet(memberIds: memberIds) { target in
+            MemberListSheet(
+                memberIds: memberIds,
+                limited: Dictionary(memberIds.compactMap { id in socialSync.profile(forLocal: id).map { (id, $0) } },
+                                    uniquingKeysWith: { a, _ in a })
+            ) { target in
                 pendingTarget = target
                 showMembers = false
             }
@@ -336,7 +341,7 @@ private struct MemberAvatarStack: View {
     /// Circle-only members not in the friend graph stay non-interactive.
     @ViewBuilder
     private func memberAvatar(for id: UUID) -> some View {
-        if let target = store.profileTarget(forMemberId: id) {
+        if let target = socialSync.profileTarget(forLocal: id, store: store) {
             Button {
                 UIImpactFeedbackGenerator(style: .light).impactOccurred()
                 profileTarget = target
@@ -344,7 +349,7 @@ private struct MemberAvatarStack: View {
                 avatar(for: id)
             }
             .buttonStyle(.plain)
-            .accessibilityLabel(id == store.currentUserId ? "Open your profile" : "Open \(store.friend(by: id)?.displayName ?? "member")'s profile")
+            .accessibilityLabel(id == store.currentUserId ? "Open your profile" : "Open \(store.friend(by: id)?.displayName ?? socialSync.profile(forLocal: id)?.displayName ?? "member")'s profile")
         } else {
             avatar(for: id)
         }
@@ -365,13 +370,7 @@ private struct MemberAvatarStack: View {
     @ViewBuilder
     private func avatar(for id: UUID) -> some View {
         if id == store.currentUserId {
-            ZStack {
-                Circle().fill(Theme.textPrimary)
-                Text("J")
-                    .font(.sans(11, weight: .semibold))
-                    .foregroundStyle(Theme.textCream)
-            }
-            .frame(width: diameter, height: diameter)
+            MyAvatarDisc(size: diameter)
             .overlay(
                 Circle()
                     .strokeBorder(

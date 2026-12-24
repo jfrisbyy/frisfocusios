@@ -534,4 +534,42 @@ final class TappableProfileUITests: XCTestCase {
         approve.tap()
         approve.waitToVanish(10)
     }
+
+    // MARK: REQ-258
+
+    /// A circle member who isn't a friend opens a limited profile: name,
+    /// @handle, the circles in common and Add friend.
+    @MainActor
+    func testLimitedProfile() throws {
+        let app = launch("tappableStranger")
+        openFromFriends(app, "Morning Pages")
+
+        // The circle's members list (+N) reaches her.
+        let more = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Show all'")).firstMatch
+        more.waitToAppear(10).tap()
+        app.staticTexts["MEMBERS"].waitToAppear(8)
+        app.swipeUp()   // the sheet opens half-height; pull it up to see everyone
+        onScreen(app, "Open Wren Ashby's profile").tap()
+        waitForLimited(app, name: "Wren Ashby", handle: "@wren")
+        XCTAssertTrue(app.staticTexts["Circle in common: Morning Pages"].exists
+                      || app.anyElement(containing: "Circle in common: Morning Pages").exists,
+                      "the circle we share")
+        XCTAssertFalse(app.buttons["Back to Friends"].exists, "a limited profile is not a friend's hub")
+
+        // Add friend sends a request, and the profile says so.
+        let add = app.buttons["limitedProfile.add"].firstMatch.waitToAppear(8)
+        add.tap()
+        XCTAssertTrue(app.buttons["Request sent"].firstMatch.waitForExistence(timeout: 10), "the request went out")
+        XCTAssertFalse(app.buttons["limitedProfile.add"].exists, "no second Add")
+        closeLimited(app)
+
+        // Closing returns to the circle; her row there opens the same profile.
+        XCTAssertTrue(app.buttons["Back to Circles"].firstMatch.waitForExistence(timeout: 8), "back in the circle")
+        let row = button(app, containing: "Wren Ashby, ")
+        reveal(app, row)
+        row.waitToAppear(10).tap()
+        waitForLimited(app, name: "Wren Ashby", handle: "@wren")
+        XCTAssertTrue(app.buttons["Request sent"].firstMatch.exists, "still pending")
+        closeLimited(app)
+    }
 }

@@ -31,6 +31,7 @@ enum CircleScope: String, Hashable, CaseIterable {
 
 struct CircleMemberProgressSection: View {
     @Environment(Store.self) private var store
+    @Environment(SocialSyncService.self) private var socialSync
     let circle: FFCircle
     let scope: CircleScope
 
@@ -54,7 +55,7 @@ struct CircleMemberProgressSection: View {
                         memberId: memberId,
                         scope: scope,
                         onOpenProfile: { id in
-                            if let target = store.profileTarget(forMemberId: id) {
+                            if let target = socialSync.profileTarget(forLocal: id, store: store) {
                                 profileTarget = target
                             }
                         }
@@ -92,6 +93,7 @@ struct CircleMemberProgressSection: View {
 
 private struct MemberProgressRow: View {
     @Environment(Store.self) private var store
+    @Environment(SocialSyncService.self) private var socialSync
     let circle: FFCircle
     let memberId: UUID
     let scope: CircleScope
@@ -102,15 +104,14 @@ private struct MemberProgressRow: View {
     /// Whether this member resolves to an openable profile (you, or a
     /// known friend). Circle-only members not in the friend graph have
     /// nothing to open, so the row stays inert for them.
-    private var canOpenProfile: Bool { store.profileTarget(forMemberId: memberId) != nil }
+    private var canOpenProfile: Bool { socialSync.profileTarget(forLocal: memberId, store: store) != nil }
 
     private var displayName: String {
         if isUser { return "You" }
-        return store.friend(by: memberId)?.displayName ?? "Member"
+        return store.friend(by: memberId)?.displayName ?? socialSync.profile(forLocal: memberId)?.displayName ?? "Member"
     }
 
     private var initials: String {
-        if isUser { return "J" }
         return store.friend(by: memberId)?.initials ?? "?"
     }
 
@@ -190,13 +191,7 @@ private struct MemberProgressRow: View {
     @ViewBuilder
     private var avatar: some View {
         if isUser {
-            ZStack {
-                Circle().fill(Theme.textPrimary)
-                Text(initials)
-                    .font(.sans(12, weight: .semibold))
-                    .foregroundStyle(Theme.textCream)
-            }
-            .frame(width: 32, height: 32)
+            MyAvatarDisc(size: 32)
             .overlay(
                 Circle().strokeBorder(
                     LinearGradient(

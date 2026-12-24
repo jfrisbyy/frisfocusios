@@ -14,6 +14,7 @@ import UIKit
 
 struct CirclePresenceSection: View {
     @Environment(Store.self) private var store
+    @Environment(SocialSyncService.self) private var socialSync
     let circle: FFCircle
     /// Members across a block from me: still in the circle, not shown.
     var hiddenMemberIds: Set<UUID> = []
@@ -63,10 +64,10 @@ struct CirclePresenceSection: View {
 
     private func row(for memberId: UUID) -> some View {
         let isMe = memberId == store.currentUserId
-        let canOpen = store.profileTarget(forMemberId: memberId) != nil
+        let canOpen = socialSync.profileTarget(forLocal: memberId, store: store) != nil
         return Button {
             UIImpactFeedbackGenerator(style: .light).impactOccurred()
-            if let target = store.profileTarget(forMemberId: memberId) {
+            if let target = socialSync.profileTarget(forLocal: memberId, store: store) {
                 profileTarget = target
             }
         } label: {
@@ -113,12 +114,16 @@ struct CirclePresenceSection: View {
             lineWidth: 2.5,
             trackOpacity: 0.16
         ) {
-            FriendAvatarView(
-                friend: isMe ? nil : store.friend(by: id),
-                size: 34,
-                fallbackInitials: initialsFor(id, isMe: isMe),
-                fallbackColor: isMe ? Theme.textPrimary : accentFor(id)
-            )
+            if isMe {
+                MyAvatarDisc(size: 34)
+            } else {
+                FriendAvatarView(
+                    friend: store.friend(by: id),
+                    size: 34,
+                    fallbackInitials: initialsFor(id, isMe: isMe),
+                    fallbackColor: accentFor(id)
+                )
+            }
         }
         .frame(width: 46, height: 46)
     }
@@ -155,11 +160,11 @@ struct CirclePresenceSection: View {
     }
 
     private func nameFor(_ id: UUID) -> String {
-        id == store.currentUserId ? "You" : (store.friend(by: id)?.displayName ?? "Member")
+        id == store.currentUserId ? "You" : (store.friend(by: id)?.displayName ?? socialSync.profile(forLocal: id)?.displayName ?? "Member")
     }
 
     private func initialsFor(_ id: UUID, isMe: Bool) -> String {
-        isMe ? "J" : (store.friend(by: id)?.initials ?? "?")
+        store.friend(by: id)?.initials ?? "?"
     }
 
     private func accentFor(_ id: UUID) -> Color {
