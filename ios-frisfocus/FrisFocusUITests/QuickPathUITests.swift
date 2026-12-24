@@ -23,7 +23,10 @@ final class QuickPathUITests: XCTestCase {
     private func assertNoErrorShown(_ app: XCUIApplication, _ moment: String, file: StaticString = #filePath, line: UInt = #line) {
         XCTAssertEqual(app.alerts.count, 0, "an alert showed \(moment): \(app.alerts.firstMatch.label)", file: file, line: line)
         for word in ["couldn't", "could not", "failed", "error", "offline", "try again"] {
-            let hit = app.anyElement(containing: word)
+            // Real app UI only: the DEBUG harness probes (identifier
+            // "harness…", e.g. label "harness offline") are not user-visible.
+            let hit = app.descendants(matching: .any).matching(NSPredicate(
+                format: "label CONTAINS[c] %@ AND NOT (identifier BEGINSWITH 'harness')", word)).firstMatch
             XCTAssertFalse(hit.exists, "\"\(word)\" shown \(moment): \(hit.exists ? hit.debugDescription.prefix(600) : "")", file: file, line: line)
         }
     }

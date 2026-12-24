@@ -20,4 +20,30 @@ final class AppearanceTests: XCTestCase {
         XCTAssertTrue(AppAppearance.typeRange.contains(.accessibility2))
         XCTAssertFalse(AppAppearance.typeRange.contains(.accessibility3))
     }
+
+    // MARK: G-361 (REQ-294): Theme fonts keep their faces
+
+    /// The Theme fonts are system fonts addressed by design, never by a
+    /// face name: the hidden system faces (".SFUI-…", ".NewYork-…") don't
+    /// resolve through UIFont(name:), and a Font.custom on them silently
+    /// falls back to the default sans, flattening every serif headline.
+    func testThemeFontsResolve() throws {
+        // The serif design resolves to the system serif, distinct from sans.
+        let sans = UIFont.systemFont(ofSize: 17)
+        let serifDescriptor = try XCTUnwrap(sans.fontDescriptor.withDesign(.serif))
+        let serif = UIFont(descriptor: serifDescriptor, size: 17)
+        XCTAssertNotEqual(sans.familyName, serif.familyName, "serif and sans must be different faces")
+        XCTAssertTrue(serif.familyName.localizedCaseInsensitiveContains("Serif") || serif.familyName.localizedCaseInsensitiveContains("York"),
+                      "serif design resolves to \(serif.familyName)")
+
+        // Theme builds them that way: system(size:weight:design:), no named faces.
+        let theme = try String(contentsOf: URL(fileURLWithPath: #filePath)
+            .deletingLastPathComponent().deletingLastPathComponent()
+            .appendingPathComponent("FrisFocus/Theme.swift"), encoding: .utf8)
+        let fontBlock = try XCTUnwrap(theme.components(separatedBy: "extension Font {").dropFirst().first)
+        XCTAssertTrue(fontBlock.contains("design: .serif"), "serif() and serifItalic() use the serif design")
+        XCTAssertTrue(fontBlock.contains("design: .default"), "sans() uses the default design")
+        XCTAssertFalse(fontBlock.contains(".custom("), "Theme fonts must not use Font.custom with a system face name")
+        XCTAssertFalse(fontBlock.contains("fontName"), "Theme fonts must not be addressed by face name")
+    }
 }

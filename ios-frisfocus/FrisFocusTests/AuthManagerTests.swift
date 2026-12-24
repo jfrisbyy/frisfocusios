@@ -219,7 +219,10 @@ final class AuthManagerTests: StubTestCase {
             guard let walker = fm.enumerator(at: root, includingPropertiesForKeys: [.isRegularFileKey]) else { continue }
             for case let file as URL in walker {
                 guard (try? file.resourceValues(forKeys: [.isRegularFileKey]).isRegularFile) == true else { continue }
-                if file.lastPathComponent == "frisfocus.harness.keychain.plist" { continue }
+                // The harness Keychain stand-in, including the temporary file
+                // CFPreferences writes next to it during an atomic save
+                // ("…keychain.plist.<suffix>"). Real stores are still scanned.
+                if file.lastPathComponent.hasPrefix("frisfocus.harness.keychain") { continue }
                 guard let data = try? Data(contentsOf: file), data.count < 20_000_000 else { continue }
                 scanned += 1
                 XCTAssertNil(data.range(of: Data(access.utf8)), "access token written to \(file.path)")

@@ -179,42 +179,28 @@ extension Color {
 /// proportions. Display sizes ride gentler ramps than body text —
 /// mirroring Apple's own type styles — so big serif headlines grow
 /// without shattering layouts.
-private func scaleStyle(_ size: CGFloat) -> Font.TextStyle {
+private func scaledFontSize(_ size: CGFloat) -> CGFloat {
+    let style: UIFont.TextStyle
     switch size {
-    case ..<14: return .footnote
-    case ..<16: return .subheadline
-    case ..<19: return .body
-    case ..<23: return .title3
-    case ..<29: return .title2
-    case ..<36: return .title
-    default: return .largeTitle
+    case ..<12: style = .caption2
+    case ..<14: style = .footnote
+    case ..<16: style = .subheadline
+    case ..<19: style = .body
+    case ..<23: style = .title3
+    case ..<29: style = .title2
+    case ..<36: style = .title1
+    default: style = .largeTitle
     }
+    return UIFontMetrics(forTextStyle: style).scaledValue(for: size)
 }
 
-/// A system face (optionally serif) at the designed size that SwiftUI
-/// scales live with the user's text size. `Font.system(size:)` never
-/// scales, so the face is addressed by name and registered relative to a
-/// text style; at the default size it renders at exactly `size` points.
-private func scalingFont(_ size: CGFloat, weight: Font.Weight, serif: Bool) -> Font {
-    let uiWeight: UIFont.Weight
-    switch weight {
-    case .ultraLight: uiWeight = .ultraLight
-    case .thin: uiWeight = .thin
-    case .light: uiWeight = .light
-    case .medium: uiWeight = .medium
-    case .semibold: uiWeight = .semibold
-    case .bold: uiWeight = .bold
-    case .heavy: uiWeight = .heavy
-    case .black: uiWeight = .black
-    default: uiWeight = .regular
-    }
-    var base = UIFont.systemFont(ofSize: size, weight: .regular)
-    if serif, let d = base.fontDescriptor.withDesign(.serif) {
-        base = UIFont(descriptor: d, size: size)
-    }
-    _ = uiWeight
-    return .custom(base.fontName, size: size, relativeTo: scaleStyle(size)).weight(weight)
-}
+// NOTE: the fixed point size is scaled once, when a view is built, so
+// text follows the user's text size at launch and whenever the view is
+// rebuilt. A live-scaling `Font.custom(name, relativeTo:)` was tried and
+// dropped: the system faces (.SFUI / .NewYork) can't be addressed by
+// name, so SwiftUI fell back to the default face and the serif headlines
+// were lost. If the owner raises the type cap for REQ-293, live scaling
+// needs a different approach (see PROGRESS.md).
 
 /// One line at ordinary sizes; at accessibility sizes the text is allowed
 /// to wrap so nothing is ever truncated or clipped.
@@ -231,15 +217,15 @@ extension View {
 
 extension Font {
     static func serif(_ size: CGFloat, weight: Font.Weight = .medium) -> Font {
-        scalingFont(size, weight: weight, serif: true)
+        .system(size: scaledFontSize(size), weight: weight, design: .serif)
     }
 
     static func serifItalic(_ size: CGFloat, weight: Font.Weight = .medium) -> Font {
-        scalingFont(size, weight: weight, serif: true).italic()
+        .system(size: scaledFontSize(size), weight: weight, design: .serif).italic()
     }
 
     static func sans(_ size: CGFloat, weight: Font.Weight = .regular) -> Font {
-        scalingFont(size, weight: weight, serif: false)
+        .system(size: scaledFontSize(size), weight: weight, design: .default)
     }
 }
 
