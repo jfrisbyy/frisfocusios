@@ -197,7 +197,9 @@ struct ProofsInboxView: View {
             }
         }
         .offlineNote()
-        .task { await load() }
+        // Keyed on the signed-in id: on a cold launch from a push the session
+        // can still be restoring when this appears, and load() needs a person.
+        .task(id: myId) { await load() }
         .profileDestination($profileTarget, store: store)
         .walkthroughLessonSheet($lesson) { walkthrough.markSeen($0); walkthrough.release($0) }
         // Realtime drops new messages straight into the service, so the
