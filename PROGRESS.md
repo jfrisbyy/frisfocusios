@@ -918,3 +918,5 @@ Do not stop. Break it into gaps (`python3 .gaps/bin/gaps.py add --requirement RE
 - 2026-12-24T09:09:53+00:00 G-215 passed at 3b9feb0987 (See your page as friends do)
 - 2026-12-24T09:12:53+00:00 G-220 passed at 3b9feb0987 (Season stats)
 - 2026-12-24T09:14:29+00:00 G-318 passed at 3b9feb0987 (Edit profile)
+- 2026-12-24T09:32:44+00:00 G-364 passed at 443968568c (Dead SampleData.swift (OneShotItem 'loose end', 'N d late' sample copy) is still in the app target)
+- 2026-12-24T09:35:34+00:00 REQ-301 passed at 443968568c (Other dead code retired)

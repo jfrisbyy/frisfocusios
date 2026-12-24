@@ -2,10 +2,10 @@
 gap: G-037
 command: bash scripts/verify/ios.sh G-037 FrisFocusTests/AuthManagerTests/testGooglePKCERequest
 command_sha256: da376ab718485b817ab67f7a34ab188d537e99ffd3d8deec10ad40cb0cb90e31
-commit: 5c18f5dbf6587941345036ba98e79446fdb4eed0
-tree: 3b38c29c43e23e09d4a91a7a3aa907d62a6fa868
-started: 2026-12-24T08:21:42+00:00
-finished: 2026-12-24T08:22:57+00:00
+commit: 443968568c823fbd9c27dc205b913e2091aa1b17
+tree: 1169c6439f0c09da32644c4a07684f26baeb0890
+started: 2026-12-24T09:16:10+00:00
+finished: 2026-12-24T09:16:56+00:00
 exit_code: 0
 timed_out: false
 --- output ---
@@ -15,7 +15,7 @@ Writing result bundle at path:
 Testing started
 passed: FrisFocusTests/AuthManagerTests/testGooglePKCERequest
 
-2026-12-24 03:22:53.797 xcodebuild[21309:14140717] [MT] IDETestOperationsObserverDebug: 51.413 elapsed -- Testing started completed.
-2026-12-24 03:22:53.798 xcodebuild[21309:14140717] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
-2026-12-24 03:22:53.798 xcodebuild[21309:14140717] [MT] IDETestOperationsObserverDebug: 51.413 sec, +51.413 sec -- end
+2026-12-24 04:16:53.429 xcodebuild[4195:14587944] [MT] IDETestOperationsObserverDebug: 35.981 elapsed -- Testing started completed.
+2026-12-24 04:16:53.429 xcodebuild[4195:14587944] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-24 04:16:53.429 xcodebuild[4195:14587944] [MT] IDETestOperationsObserverDebug: 35.981 sec, +35.981 sec -- end
 

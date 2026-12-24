@@ -5460,6 +5460,51 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-362.log",
       "requirement": "REQ-375"
+    },
+    {
+      "id": "G-363",
+      "title": "User-facing error copy still says 'failed' and shows raw HTTP codes",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN the alerts and inline errors for sign-in, Screen Time approval, people search, Today's Read, season setup and uploads WHEN they are shown THEN none reads 'failed' (or late/overdue/missed) and none exposes an HTTP status code; copy is calm e.g. \"Couldn't sign in. Try again.\""
+      ],
+      "verify_command": "bash scripts/verify/ios.sh REQ-386 FrisFocusTests/CopyTests/testNoFailedWordingInUserFacingCopy",
+      "owner": "agent",
+      "priority": 363,
+      "status": "todo",
+      "blocker": null,
+      "evidence": null,
+      "requirement": "REQ-386"
+    },
+    {
+      "id": "G-364",
+      "title": "Dead SampleData.swift (OneShotItem 'loose end', 'N d late' sample copy) is still in the app target",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN the app sources WHEN searched THEN SampleData, OneShotItem, NoteEntry, TodayTask, FolderTag (referenced nowhere) are removed, along with the '2d late' comment, and the app still builds"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh REQ-301 FrisFocusTests/RetireTests/testSampleDataRetired",
+      "owner": "agent",
+      "priority": 364,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-364.log",
+      "requirement": "REQ-301"
+    },
+    {
+      "id": "G-365",
+      "title": "VoiceOver labels and 44 pt targets have no passing automated check while REQ-293 is blocked",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN Home, Friends, a circle, a thread, My profile, Settings, season setup and onboarding WHEN performAccessibilityAudit runs for sufficientElementDescription, hitRegion and textClipped (dynamicType excluded, as REQ-294 covers type growth) THEN no issues are reported"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh REQ-293 FrisFocusUITests/AccessibilityUITests/testAuditLabelsAndTargets",
+      "owner": "agent",
+      "priority": 365,
+      "status": "todo",
+      "blocker": null,
+      "evidence": null,
+      "requirement": "REQ-293"
     }
   ],
   "vision_sources": [

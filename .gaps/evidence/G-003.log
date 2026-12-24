@@ -2,10 +2,10 @@
 gap: G-003
 command: bash scripts/verify/sql.sh backend/tests/sql/migrations_apply.sql
 command_sha256: 5f47b145fbec5fcd8edf5ff9dd112b8c25326baa305056f22f9da2decfb93972
-commit: 5c18f5dbf6587941345036ba98e79446fdb4eed0
-tree: 3b38c29c43e23e09d4a91a7a3aa907d62a6fa868
-started: 2026-12-24T08:19:04+00:00
-finished: 2026-12-24T08:19:08+00:00
+commit: 443968568c823fbd9c27dc205b913e2091aa1b17
+tree: 1169c6439f0c09da32644c4a07684f26baeb0890
+started: 2026-12-24T09:14:53+00:00
+finished: 2026-12-24T09:14:56+00:00
 exit_code: 0
 timed_out: false
 --- output ---

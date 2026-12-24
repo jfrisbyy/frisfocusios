@@ -2,12 +2,24 @@
 gap: G-045
 command: bash scripts/verify/ios.sh G-045 FrisFocusUITests/AccountUITests/testDeleteAccountFlow
 command_sha256: 72e7c91d5cef6588ba476236b7675631915a2ce3c8cd448002643542824f1fa2
-commit: 5c18f5dbf6587941345036ba98e79446fdb4eed0
-tree: 3b38c29c43e23e09d4a91a7a3aa907d62a6fa868
-started: 2026-12-24T08:33:16+00:00
-finished: 2026-12-24T08:33:56+00:00
-exit_code: 124
-timed_out: true
+commit: 443968568c823fbd9c27dc205b913e2091aa1b17
+tree: 1169c6439f0c09da32644c4a07684f26baeb0890
+started: 2026-12-24T09:23:03+00:00
+finished: 2026-12-24T09:24:03+00:00
+exit_code: 0
+timed_out: false
 --- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/G-045.xcresult
 
-[finish-gaps] command timed out after 38s
+Testing started
+passed: FrisFocusUITests/AccountUITests/testDeleteAccountFlow
+
+2026-12-24 04:23:32.147 xcodebuild[25833:14657563] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-24 04:23:32.147 xcodebuild[25833:14657563] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-24 04:23:53.053 xcodebuild[25833:14657563] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-24 04:23:53.054 xcodebuild[25833:14657563] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-24 04:24:00.336 xcodebuild[25833:14657563] [MT] IDETestOperationsObserverDebug: 52.454 elapsed -- Testing started completed.
+2026-12-24 04:24:00.336 xcodebuild[25833:14657563] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-24 04:24:00.336 xcodebuild[25833:14657563] [MT] IDETestOperationsObserverDebug: 52.454 sec, +52.454 sec -- end
+
