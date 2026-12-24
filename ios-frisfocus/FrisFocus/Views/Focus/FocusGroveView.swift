@@ -72,6 +72,9 @@ struct FocusGroveView: View {
     let sessionLabel: String
     /// Tapped a friend tree → host opens the nudge / cheer flow.
     let onNudge: ((GroveParticipant) -> Void)?
+    /// Tapped a tree's name → host opens that person's profile (VISION §24).
+    /// The tree itself keeps its nudge; the name is its own target.
+    let onOpenProfile: ((GroveParticipant) -> Void)?
     /// Monotonic per-participant counters; bumping one floats a cheer
     /// burst over that participant's tree.
     let reactionPings: [UUID: Int]
@@ -82,12 +85,14 @@ struct FocusGroveView: View {
         participants: [GroveParticipant] = FocusGroveView.sampleParticipants,
         sessionLabel: String = "TOGETHER · 45 MIN",
         reactionPings: [UUID: Int] = [:],
-        onNudge: ((GroveParticipant) -> Void)? = nil
+        onNudge: ((GroveParticipant) -> Void)? = nil,
+        onOpenProfile: ((GroveParticipant) -> Void)? = nil
     ) {
         self.participants = participants
         self.sessionLabel = sessionLabel
         self.reactionPings = reactionPings
         self.onNudge = onNudge
+        self.onOpenProfile = onOpenProfile
     }
 
     var body: some View {
@@ -196,9 +201,7 @@ struct FocusGroveView: View {
             }
 
             VStack(spacing: 2) {
-                Text(p.name)
-                    .font(.serif(p.isYou ? 14 : 12, weight: .medium))
-                    .foregroundStyle(Theme.textPrimary.opacity(p.isYou ? 0.95 : 0.75))
+                nameLabel(p)
                 Text(p.stateCaption)
                     .font(.sans(9, weight: .medium))
                     .tracking(1.6)
@@ -214,6 +217,28 @@ struct FocusGroveView: View {
             onNudge(p)
         }
         .position(x: size.width * p.xUnit, y: yCenter)
+    }
+
+    @ViewBuilder
+    private func nameLabel(_ p: GroveParticipant) -> some View {
+        let name = Text(p.name)
+            .font(.serif(p.isYou ? 14 : 12, weight: .medium))
+            .foregroundStyle(Theme.textPrimary.opacity(p.isYou ? 0.95 : 0.75))
+        if let onOpenProfile {
+            Button {
+                UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                onOpenProfile(p)
+            } label: {
+                name
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 6)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(p.isYou ? "Open your profile" : "Open \(p.name)'s profile")
+        } else {
+            name
+        }
     }
 
     private func stateColor(for p: GroveParticipant) -> Color {

@@ -602,4 +602,87 @@ final class TappableProfileUITests: XCTestCase {
         waitForMyProfile(pacts)
         closeMyProfile(pacts)
     }
+
+    // MARK: REQ-391
+
+    private func goldenWall(_ app: XCUIApplication) -> XCUIElement {
+        app.descendants(matching: .any)["golden.wall"].firstMatch
+    }
+
+    /// Wall tiles and the member slots: the person opens, the tile still
+    /// opens full-screen and long-press still offers Report.
+    @MainActor
+    func testGoldenHourWall() throws {
+        let app = launch("goldenLivePosted", extra: ["-FFPushTap", "route=golden&circleId=00000000-0000-4000-8000-0000000000c1"])
+        goldenWall(app).waitToAppear(25)
+        let tile = app.buttons["Maya Reyes's Golden Hour capture"].firstMatch.waitToAppear(10)
+
+        // Maya's name on her tile opens her profile.
+        openProfileButton(app, "Maya Reyes").waitToAppear(8).tap()
+        waitForHub(app)
+        closeHub(app)
+        XCTAssertTrue(goldenWall(app).waitForExistence(timeout: 8), "back on the wall")
+        XCTAssertFalse(app.buttons["Close"].exists, "the profile did not open the capture")
+
+        // Jun hasn't posted yet: her slot opens her profile.
+        openProfileButton(app, "Jun Park").waitToAppear(8).tap()
+        waitForHub(app)
+        closeHub(app)
+        XCTAssertTrue(goldenWall(app).waitForExistence(timeout: 8), "back on the wall")
+        XCTAssertTrue(app.descendants(matching: .any).matching(NSPredicate(format: "label MATCHES 'Jun Park still has [0-9]:[0-9]{2}'")).firstMatch.exists,
+                      "Jun's slot still shows her time")
+
+        // My tile opens My profile.
+        app.buttons["Open your profile"].firstMatch.waitToAppear(8).tap()
+        waitForMyProfile(app)
+        closeMyProfile(app)
+
+        // The tile itself still opens the capture full-screen...
+        tile.tap()
+        let close = app.buttons["Close"].firstMatch
+        XCTAssertTrue(close.waitForExistence(timeout: 8), "the capture opens full-screen")
+        close.tap()
+        close.waitToVanish()
+
+        // ...and a long press still offers Report, Hide and Block.
+        tile.press(forDuration: 1.2)
+        XCTAssertTrue(app.buttons["Report"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["Hide this capture"].exists)
+        XCTAssertTrue(app.buttons["Block Maya Reyes"].exists)
+    }
+
+    /// A grove: each tree's name opens that person; the grove carries on.
+    @MainActor
+    func testGroveTrees() throws {
+        let app = launch("focus")
+        app.buttons["nav.home"].waitToAppear(25)
+        app.buttons["rail.work"].waitToAppear().tap()
+        app.buttons["Start focus session"].waitToAppear().tap()
+        app.buttons["Custom"].waitToAppear()
+        app.buttons["60m"].tap()
+        app.buttons["25m"].tap()
+        let maya = app.buttons.matching(NSPredicate(format: "label CONTAINS 'Maya Reyes'")).firstMatch
+        let sheet = app.scrollViews["focusStartScroll"]
+        var tries = 0
+        while !maya.isHittable && tries < 8 { sheet.swipeUp(velocity: .slow); tries += 1 }
+        maya.tap()
+        let begin = app.buttons["Start the grove"]
+        begin.waitToAppear(10)
+        tries = 0
+        while !begin.isHittable && tries < 8 { sheet.swipeUp(velocity: .slow); tries += 1 }
+        begin.tap()
+
+        app.staticTexts["TOGETHER"].waitToAppear(10)
+        openProfileButton(app, "Maya Reyes").waitToAppear(8).tap()
+        waitForHub(app)
+        closeHub(app)
+        XCTAssertTrue(app.staticTexts["TOGETHER"].waitForExistence(timeout: 8), "back in the grove")
+        XCTAssertTrue(app.staticTexts["of 25 minutes · together"].exists)
+
+        app.buttons["Open your profile"].firstMatch.waitToAppear(8).tap()
+        waitForMyProfile(app)
+        closeMyProfile(app)
+        XCTAssertTrue(app.staticTexts["TOGETHER"].waitForExistence(timeout: 8), "back in the grove")
+        app.buttons["End grove"].tap()
+    }
 }

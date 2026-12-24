@@ -55,6 +55,8 @@ struct SharedFocusModeView: View {
     /// The friend the user tapped to nudge — drives the cheer composer
     /// sheet.
     @State private var nudgeTarget: Friend? = nil
+    /// Whose profile is open, from a tree's name (VISION §24).
+    @State private var profileTarget: ProfileTarget?
     /// Per-participant cheer counters; bumping one floats a reaction
     /// over that friend's tree.
     @State private var reactionPings: [UUID: Int] = [:]
@@ -70,8 +72,16 @@ struct SharedFocusModeView: View {
                 participants: groveParticipants,
                 sessionLabel: sessionLabelText,
                 reactionPings: reactionPings,
-                onNudge: handleNudge(_:)
+                onNudge: handleNudge(_:),
+                onOpenProfile: { p in
+                    if p.isYou {
+                        profileTarget = .me
+                    } else if let friend = store.friend(by: p.id) {
+                        profileTarget = .friend(friend)
+                    }
+                }
             )
+            .profileDestination($profileTarget, store: store)
 
             VStack {
                 HStack {
