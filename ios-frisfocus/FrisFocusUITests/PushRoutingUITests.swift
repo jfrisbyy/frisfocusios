@@ -39,7 +39,9 @@ final class PushRoutingUITests: XCTestCase {
 
     private static let routes: [Route] = [
         Route(name: "thread", payload: "route=thread&peerId=\(maya)",
-              screen: { $0.staticTexts["Maya Reyes"].firstMatch },
+              // The thread's header is the person's profile button (REQ-254);
+              // it exists only on the thread screen.
+              screen: { $0.buttons["Open Maya Reyes's profile"].firstMatch },
               close: { $0.buttons["Close"].firstMatch }),
         Route(name: "friends", payload: "route=friends",
               screen: { $0.navigationBars["Friends"] },

@@ -2,10 +2,10 @@
 gap: REQ-246
 command: bash scripts/verify/ios.sh REQ-246 FrisFocusUITests/ReportUITests/testReportSheet && bash scripts/verify/sql.sh backend/tests/sql/reports.sql
 command_sha256: 4372b1ed39f404c16d3c5680c09c7a177dbaa8758b9099da1f00ea33e48cefbf
-commit: 70df3ac5757fb5cbe5ef1c0caf24623a27a7744e
-tree: ea4a6b012bf85544b6dbf813506b7805b272d0fc
-started: 2026-12-22T23:52:56+00:00
-finished: 2026-12-22T23:54:00+00:00
+commit: 544093b7b6f58ecb7478d71e1e19f4ad8764ba74
+tree: 3b38c29c43e23e09d4a91a7a3aa907d62a6fa868
+started: 2026-12-24T07:44:08+00:00
+finished: 2026-12-24T07:46:10+00:00
 exit_code: 0
 timed_out: false
 --- output ---
@@ -17,11 +17,11 @@ passed: FrisFocusUITests/ReportUITests/testReportSheet
 == backend/tests/sql/reports.sql
 all SQL checks passed
 
-2026-12-22 18:53:17.443 xcodebuild[73306:8200340] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-22 18:53:17.443 xcodebuild[73306:8200340] [MT] IDELaunchParametersSnapshot: no debugger version
-2026-12-22 18:53:54.954 xcodebuild[73306:8200340] [MT] IDETestOperationsObserverDebug: 54.282 elapsed -- Testing started completed.
-2026-12-22 18:53:54.954 xcodebuild[73306:8200340] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
-2026-12-22 18:53:54.954 xcodebuild[73306:8200340] [MT] IDETestOperationsObserverDebug: 54.282 sec, +54.282 sec -- end
+2026-12-24 02:45:06.599 xcodebuild[61504:13820607] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-24 02:45:06.599 xcodebuild[61504:13820607] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-24 02:45:58.582 xcodebuild[61504:13820607] [MT] IDETestOperationsObserverDebug: 84.389 elapsed -- Testing started completed.
+2026-12-24 02:45:58.582 xcodebuild[61504:13820607] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-24 02:45:58.582 xcodebuild[61504:13820607] [MT] IDETestOperationsObserverDebug: 84.389 sec, +84.389 sec -- end
 psql:backend/migrations/20260609214038_diagnose-cadence-routines-readonly.sql:26: WARNING:  CADENCE_DIAG counts routines=0 events=0 entitlements=0 profiles=0
 psql:backend/migrations/20260609221210_diag-esengo-readside-2.sql:20: WARNING:  ESENGODIAG db=postgres routines=0 events=0 unconsumed=0 entitlements=0 profiles=0
 psql:backend/migrations/20260609222053_esengo-readside-diagnostic.sql:22: WARNING:  ESENGO_DIAG counts routines=0 events=0 entitlements=0 profiles=0
