@@ -2,17 +2,17 @@
 gap: G-032
 command: bash scripts/verify/deno.sh todays-read 'quota limits'
 command_sha256: cab1de582ec3ce7fd46cf6d4544eee485a7406b1d0e14219104fba74802b7576
-commit: 05f6f2ec6e97380de886584db9647cc8449dc7e2
-tree: 27092ceea39c40471f42fd982603323635f00c66
-started: 2026-12-24T06:05:53+00:00
-finished: 2026-12-24T06:05:54+00:00
+commit: 5c18f5dbf6587941345036ba98e79446fdb4eed0
+tree: 3b38c29c43e23e09d4a91a7a3aa907d62a6fa868
+started: 2026-12-24T08:19:49+00:00
+finished: 2026-12-24T08:19:50+00:00
 exit_code: 0
 timed_out: false
 --- output ---
 running 4 tests from ./backend/functions/todays-read/index_test.ts
-quota limits are 10 per hour and 30 per day ... ok (564µs)
-quota limits: the 11th call within an hour gets 429 without calling the model ... ok (15ms)
-quota limits: the 31st call within a day gets 429 without calling the model ... ok (2ms)
+quota limits are 10 per hour and 30 per day ... ok (452µs)
+quota limits: the 11th call within an hour gets 429 without calling the model ... ok (9ms)
+quota limits: the 31st call within a day gets 429 without calling the model ... ok (1ms)
 quota limits: a failing ledger refuses with 503 and never calls the model ...
 ------- output -------
 [rateLimit] todays-read: metering unavailable, refusing Error: db down
@@ -24,7 +24,7 @@ quota limits: a failing ledger refuses with 503 and never calls the model ...
     at async exitSanitizer (ext:cli/40_test.js:201:27)
     at async outerWrapped (ext:cli/40_test.js:239:22)
 ----- output end -----
-quota limits: a failing ledger refuses with 503 and never calls the model ... ok (2ms)
+quota limits: a failing ledger refuses with 503 and never calls the model ... ok (1ms)
 
-ok | 4 passed | 0 failed | 7 filtered out (26ms)
+ok | 4 passed | 0 failed | 7 filtered out (14ms)
 

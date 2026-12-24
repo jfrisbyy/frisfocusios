@@ -2,17 +2,17 @@
 gap: G-030
 command: bash scripts/verify/deno.sh season-setup 'quota limits'
 command_sha256: 551f3d5bd1058f7a8e76b3a5384617009ef23bb5232bd23aabf70642261b07f4
-commit: 05f6f2ec6e97380de886584db9647cc8449dc7e2
-tree: 27092ceea39c40471f42fd982603323635f00c66
-started: 2026-12-24T06:05:52+00:00
-finished: 2026-12-24T06:05:53+00:00
+commit: 5c18f5dbf6587941345036ba98e79446fdb4eed0
+tree: 3b38c29c43e23e09d4a91a7a3aa907d62a6fa868
+started: 2026-12-24T08:19:48+00:00
+finished: 2026-12-24T08:19:48+00:00
 exit_code: 0
 timed_out: false
 --- output ---
 running 4 tests from ./backend/functions/season-setup/index_test.ts
-quota limits are 80 per hour and 200 per day ... ok (550µs)
-quota limits: call 81 in an hour gets 429 without calling the model ... ok (19ms)
-quota limits: call 201 in a day gets 429 without calling the model ... ok (898µs)
+quota limits are 80 per hour and 200 per day ... ok (485µs)
+quota limits: call 81 in an hour gets 429 without calling the model ... ok (17ms)
+quota limits: call 201 in a day gets 429 without calling the model ... ok (605µs)
 quota limits: an unreadable ledger fails closed with 503 and no model call ...
 ------- output -------
 [rateLimit] season-setup: metering unavailable, refusing Error: db down
@@ -24,7 +24,7 @@ quota limits: an unreadable ledger fails closed with 503 and no model call ...
     at async exitSanitizer (ext:cli/40_test.js:201:27)
     at async outerWrapped (ext:cli/40_test.js:239:22)
 ----- output end -----
-quota limits: an unreadable ledger fails closed with 503 and no model call ... ok (1ms)
+quota limits: an unreadable ledger fails closed with 503 and no model call ... ok (969µs)
 
-ok | 4 passed | 0 failed | 9 filtered out (26ms)
+ok | 4 passed | 0 failed | 9 filtered out (21ms)
 

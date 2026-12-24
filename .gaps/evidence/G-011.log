@@ -2,16 +2,16 @@
 gap: G-011
 command: bash scripts/verify/deno.sh invite 'install link'
 command_sha256: a263f6a9e1bc4c332d8b40c63eff3225e267f393ad70b030f6892340496aceea
-commit: 05f6f2ec6e97380de886584db9647cc8449dc7e2
-tree: 27092ceea39c40471f42fd982603323635f00c66
-started: 2026-12-24T06:05:28+00:00
-finished: 2026-12-24T06:05:29+00:00
+commit: 5c18f5dbf6587941345036ba98e79446fdb4eed0
+tree: 3b38c29c43e23e09d4a91a7a3aa907d62a6fa868
+started: 2026-12-24T08:19:23+00:00
+finished: 2026-12-24T08:19:25+00:00
 exit_code: 0
 timed_out: false
 --- output ---
 running 2 tests from ./backend/functions/invite/index_test.ts
-invite install link: shown as 'Get FrisFocus' when INVITE_INSTALL_URL is set ... ok (22ms)
-invite install link: absent when INVITE_INSTALL_URL is unset ... ok (1ms)
+invite install link: shown as 'Get FrisFocus' when INVITE_INSTALL_URL is set ... ok (80ms)
+invite install link: absent when INVITE_INSTALL_URL is unset ... ok (11ms)
 
-ok | 2 passed | 0 failed | 5 filtered out (99ms)
+ok | 2 passed | 0 failed | 5 filtered out (225ms)
 
