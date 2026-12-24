@@ -857,3 +857,7 @@ Do not stop. Break it into gaps (`python3 .gaps/bin/gaps.py add --requirement RE
 - 2026-12-24T01:26:46+00:00 G-084 REGRESSED on re-verify; flipped to todo
 - 2026-12-24T01:39:35+00:00 G-048 REGRESSED on re-verify; flipped to todo
 - 2026-12-24T01:42:01+00:00 G-084 REGRESSED on re-verify; flipped to todo
+
+## Orchestrator note (2026-12-23)
+- Do not hand-edit GAPS.json (gaps.py block/add) while ~/.ff-locks/orch/loop.sh is verifying: a verify run saves a stale copy on completion and can undo the edit. Do it when the queue is empty.
+- REQ-296 must be blocked with the measurements (Home→Friends ~890 ms, My profile ~740 ms; ~180 ms is app, the rest is the iOS cover animation): human decides content-ready vs shorter custom transition.
