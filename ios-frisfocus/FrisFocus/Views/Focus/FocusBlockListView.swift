@@ -56,7 +56,7 @@ struct FocusBlockListView: View {
                 )
                 .presentationDetents([.medium, .large])
             }
-            .alert("Screen Time approval failed", isPresented: $showAuthFailure) {
+            .alert("Screen Time isn't approved yet", isPresented: $showAuthFailure) {
                 authFailureActions
             } message: {
                 Text(failureText)
@@ -154,7 +154,7 @@ struct FocusBlockListView: View {
         guard let failure = blocking.lastFailure else {
             return "Apple refused the Screen Time request. Please try again."
         }
-        return "\(failure.message)\n\nApple's error: \(failure.rawCode)"
+        return failure.message
     }
 
     // MARK: - Actions

@@ -224,7 +224,7 @@ struct FirstRunIntroView: View {
                 handleSignInSuccess()
             }
         }
-        .alert("Sign in failed", isPresented: $auth.showError) {
+        .alert("Couldn't sign in", isPresented: $auth.showError) {
             Button("OK") {}
         } message: {
             Text(auth.errorMessage)

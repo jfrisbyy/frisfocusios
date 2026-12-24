@@ -156,7 +156,7 @@ struct RubricReviewView: View {
         .sheet(item: $editingBooster) { booster in
             SetupRuleEditSheet(
                 title: "End-of-week booster",
-                helper: "Hit the threshold inside the week and the bonus lands — a missed day never resets anything.",
+                helper: "Hit the threshold inside the week and the bonus lands — a day off never resets anything.",
                 name: booster.name,
                 reference: booster.referenceName,
                 threshold: booster.threshold,
@@ -700,7 +700,7 @@ struct RubricReviewView: View {
                 }
             }
             if draft.weeklyPenalties.isEmpty {
-                emptyLine("Optional — a weekly minimum that costs points when missed.")
+                emptyLine("Optional — a weekly minimum that costs points when you fall short.")
             }
         }
     }

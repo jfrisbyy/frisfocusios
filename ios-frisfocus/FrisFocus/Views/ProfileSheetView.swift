@@ -64,7 +64,7 @@ struct ProfileSheetView: View {
             }
             .toolbarBackground(Theme.warmWheat, for: .navigationBar)
             .toolbarBackground(.visible, for: .navigationBar)
-            .alert("Sign in failed", isPresented: $auth.showError) {
+            .alert("Couldn't sign in", isPresented: $auth.showError) {
                 Button("OK") { }
             } message: {
                 Text(auth.errorMessage)

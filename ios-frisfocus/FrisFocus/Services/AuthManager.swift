@@ -210,11 +210,10 @@ class AuthManager {
 
             let (data, response) = try await URLSession.shared.data(for: request)
             guard let httpResponse = response as? HTTPURLResponse, httpResponse.statusCode == 200 else {
-                let statusCode = (response as? HTTPURLResponse)?.statusCode ?? -1
                 if let errorResponse = try? JSONDecoder().decode(ErrorResponse.self, from: data) {
                     setError(errorResponse.error)
                 } else {
-                    setError("Sign in failed (\(statusCode))")
+                    setError("Couldn't sign in. Try again.")
                 }
                 return
             }
@@ -349,11 +348,10 @@ class AuthManager {
         do {
             let (data, response) = try await URLSession.shared.data(for: request)
             guard let httpResponse = response as? HTTPURLResponse, httpResponse.statusCode == 200 else {
-                let statusCode = (response as? HTTPURLResponse)?.statusCode ?? -1
                 if let errorResponse = try? JSONDecoder().decode(ErrorResponse.self, from: data) {
                     setError(errorResponse.error)
                 } else {
-                    setError("Sign in failed (\(statusCode))")
+                    setError("Couldn't sign in. Try again.")
                 }
                 return
             }
@@ -366,7 +364,7 @@ class AuthManager {
             sessionExpired = false
             syncProfile(tokenResponse.user)
         } catch {
-            setError("Sign in failed: \(error.localizedDescription)")
+            setError("Couldn't sign in. Try again.")
         }
     }
 
@@ -607,7 +605,7 @@ enum AuthError: LocalizedError {
         switch self {
         case .noCode: return "No authorization code received"
         case .invalidURL: return "Invalid URL"
-        case .serverError(let code): return "Server error (\(code))"
+        case .serverError: return "Couldn't reach sign-in. Try again."
         case .popupTimeout: return "Sign-in timed out — please try again"
         case .cancelledByUser: return "Sign-in cancelled by user"
         }

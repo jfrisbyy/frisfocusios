@@ -102,6 +102,39 @@ final class AccessibilityUITests: XCTestCase {
         }
     }
 
+    /// REQ-293: labels and targets only (element descriptions, hit regions,
+    /// clipped text). Dynamic Type and contrast are left out. Each screen is
+    /// audited in its own launch and its own activity, and a screen whose
+    /// audit throws (a timeout under load) is reported by name without
+    /// hiding the screens after it. `TEST_RUNNER_FF_AUDIT_ONLY="Home,Friends"` narrows the
+    /// run while developing.
+    @MainActor
+    func testAuditLabelsAndTargets() throws {
+        let types: XCUIAccessibilityAuditType = [.sufficientElementDescription, .hitRegion, .textClipped]
+        let only = ProcessInfo.processInfo.environment["FF_AUDIT_ONLY"]?.components(separatedBy: ",")
+        for screen in KeyScreens.all where only == nil || only!.contains(screen.name) {
+            XCTContext.runActivity(named: "Labels and targets: \(screen.name)") { _ in
+                // The audit can time out on a loaded machine (not an issue in
+                // the app); that screen gets one fresh launch before it is
+                // reported. Real issues are never retried: they fail at once.
+                for attempt in 1...2 {
+                    let app = XCUIApplication.harness(screen.scenario, extra: ["-FFNoAnimations"])
+                    app.launch()
+                    screen.open(app)
+                    var finished = true
+                    do {
+                        try audit(app, screen.name, types)
+                    } catch {
+                        finished = false
+                        if attempt == 2 { XCTFail("\(screen.name): the audit did not complete: \(error)") }
+                    }
+                    app.terminate()
+                    if finished { break }
+                }
+            }
+        }
+    }
+
     /// REQ-294: the largest supported Dynamic Type size (accessibility2).
     static let largestType = ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityL"]
 

@@ -70,7 +70,7 @@ struct ThreadUnavailableView: View {
             }
             .padding(28)
         }
-        .alert("Sign in failed", isPresented: $auth.showError) {
+        .alert("Couldn't sign in", isPresented: $auth.showError) {
             Button("OK", role: .cancel) {}
         } message: {
             Text(auth.errorMessage)
