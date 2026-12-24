@@ -909,3 +909,8 @@ Do not stop. Break it into gaps (`python3 .gaps/bin/gaps.py add --requirement RE
 - 2026-12-24T08:49:10+00:00 REQ-050 passed at 4a0b1a964a (Push taps route to the right screen)
 - 2026-12-24T08:51:25+00:00 REQ-328 passed at 4a0b1a964a (Booster and train award toasts)
 - 2026-12-24T08:54:08+00:00 REQ-393 passed at 4a0b1a964a (Recent activity and cheers open profiles)
+- 2026-12-24T09:01:29+00:00 REQ-295 passed at b312a76a46 (Reduce Motion is respected)
+- 2026-12-24T09:02:47+00:00 REQ-155 passed at b312a76a46 (Find and add by username)
+- 2026-12-24T09:03:57+00:00 REQ-156 passed at b312a76a46 (Invite link and QR)
+- 2026-12-24T09:05:13+00:00 REQ-353 passed at b312a76a46 (Friend row menu)
+- 2026-12-24T09:06:29+00:00 REQ-184 passed at b312a76a46 (Collective circle detail)

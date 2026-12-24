@@ -2,10 +2,10 @@
 gap: REQ-295
 command: bash scripts/verify/ios.sh REQ-295 FrisFocusTests/ReduceMotionTests/testAnimationsRespectReduceMotion
 command_sha256: 21c5f13f07dbfc2ca4a8321c97a2fba89261fcfdf31b41d0274bc17baebf1809
-commit: 5a156eaf6dc7d3a483e7e52fb9ccdb312b2b060c
-tree: cd21aa68a752f2d21c0468b7f17f7be56015010d
-started: 2026-12-24T00:03:39+00:00
-finished: 2026-12-24T00:04:56+00:00
+commit: b312a76a46d3e55b6b9c0ccf05a0317049e2ae66
+tree: 1169c6439f0c09da32644c4a07684f26baeb0890
+started: 2026-12-24T09:00:59+00:00
+finished: 2026-12-24T09:01:29+00:00
 exit_code: 0
 timed_out: false
 --- output ---
@@ -15,7 +15,7 @@ Writing result bundle at path:
 Testing started
 passed: FrisFocusTests/ReduceMotionTests/testAnimationsRespectReduceMotion
 
-2026-12-23 19:04:52.746 xcodebuild[55134:10681559] [MT] IDETestOperationsObserverDebug: 55.992 elapsed -- Testing started completed.
-2026-12-23 19:04:52.746 xcodebuild[55134:10681559] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
-2026-12-23 19:04:52.746 xcodebuild[55134:10681559] [MT] IDETestOperationsObserverDebug: 55.992 sec, +55.992 sec -- end
+2026-12-24 04:01:26.011 xcodebuild[80604:14482951] [MT] IDETestOperationsObserverDebug: 19.136 elapsed -- Testing started completed.
+2026-12-24 04:01:26.011 xcodebuild[80604:14482951] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-24 04:01:26.011 xcodebuild[80604:14482951] [MT] IDETestOperationsObserverDebug: 19.136 sec, +19.136 sec -- end
 
