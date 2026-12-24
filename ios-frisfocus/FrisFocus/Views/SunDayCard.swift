@@ -626,7 +626,7 @@ private struct RecentSunsStrip: View {
                 Text(label(day))
                     .font(.sans(9, weight: isSelected ? .bold : .medium))
                     .foregroundStyle(isSelected ? accent.darkenedForLabel : Theme.textPrimary.opacity(0.4))
-                    .lineLimit(1)
+                    .oneLine()
                     .minimumScaleFactor(0.7)
             }
             .frame(width: 46)

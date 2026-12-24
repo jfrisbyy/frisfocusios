@@ -230,7 +230,7 @@ struct NewTaskFormView: View {
                         Text(store.categoryDisplayName(cat))
                             .font(.sans(13, weight: selected ? .semibold : .medium))
                             .foregroundStyle(selected ? Theme.warmWheat : Theme.textPrimary.opacity(0.75))
-                            .lineLimit(1)
+                            .oneLine()
                     }
                     .padding(.horizontal, 12)
                     .padding(.vertical, 9)

@@ -485,7 +485,7 @@ struct PastSeasonChapterCard: View {
                 Text(chapter.name)
                     .font(.serif(15, weight: .medium))
                     .foregroundStyle(Theme.textCream)
-                    .lineLimit(1)
+                    .oneLine()
                     .padding(.horizontal, 10)
                     .padding(.bottom, 7)
             }

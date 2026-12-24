@@ -342,7 +342,7 @@ struct DiscoverPeopleView: View {
                 }
                 .foregroundStyle(Theme.textCream)
                 .frame(maxWidth: .infinity)
-                .frame(height: 46)
+                .frame(minHeight: 46)
                 .background(Theme.textPrimary)
                 .clipShape(RoundedRectangle(cornerRadius: 12))
             }

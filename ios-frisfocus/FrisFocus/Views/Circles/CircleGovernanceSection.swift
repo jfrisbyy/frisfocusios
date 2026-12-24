@@ -139,7 +139,7 @@ struct CircleGovernanceSection: View {
                 .font(.sans(13, weight: .semibold))
                 .foregroundStyle(Theme.textCream)
                 .padding(.horizontal, 16)
-                .frame(height: 38)
+                .frame(minHeight: 38)
                 .background(Capsule().fill(Theme.textPrimary))
         }
         .buttonStyle(.plain)

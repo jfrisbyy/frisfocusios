@@ -238,7 +238,7 @@ struct SeasonStatsView: View {
                     .font(.sans(9, weight: isCurrent ? .semibold : .regular))
                     .foregroundStyle(Theme.textCream.opacity(isCurrent ? 0.9 : 0.5))
                     .frame(maxWidth: .infinity)
-                    .lineLimit(1)
+                    .oneLine()
                     .minimumScaleFactor(0.6)
             }
         }
@@ -336,7 +336,7 @@ struct SeasonStatsView: View {
             Text(value)
                 .font(.serif(15, weight: .medium))
                 .foregroundStyle(Theme.textCream)
-                .lineLimit(1)
+                .oneLine()
                 .minimumScaleFactor(0.7)
         }
         .frame(maxWidth: .infinity, alignment: .leading)

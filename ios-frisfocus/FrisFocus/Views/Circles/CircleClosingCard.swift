@@ -94,7 +94,7 @@ struct CircleClosingCardView: View {
                             Text(person.displayName)
                                 .font(.sans(13, weight: .medium))
                                 .foregroundStyle(Theme.textPrimary)
-                                .lineLimit(1)
+                                .oneLine()
                             Text("\(days) day\(days == 1 ? "" : "s") kept")
                                 .font(.sans(12, weight: .regular))
                                 .foregroundStyle(Theme.textSecondary)
@@ -118,7 +118,7 @@ struct CircleClosingCardView: View {
                     .font(.sans(15, weight: .semibold))
                     .foregroundStyle(Theme.textCream)
                     .frame(maxWidth: .infinity)
-                    .frame(height: 48)
+                    .frame(minHeight: 48)
                     .background(Capsule().fill(Theme.textPrimary))
             }
             .buttonStyle(.plain)

@@ -175,7 +175,7 @@ struct AddFriendLinkView: View {
             }
             .foregroundStyle(Theme.textCream)
             .frame(maxWidth: .infinity)
-            .frame(height: 52)
+            .frame(minHeight: 52)
             .background(Theme.textPrimary)
             .clipShape(RoundedRectangle(cornerRadius: 14))
         }
@@ -189,7 +189,7 @@ struct AddFriendLinkView: View {
         }
         .foregroundStyle(tint)
         .frame(maxWidth: .infinity)
-        .frame(height: 52)
+        .frame(minHeight: 52)
         .background(Theme.paperCream)
         .clipShape(RoundedRectangle(cornerRadius: 14))
         .overlay(
@@ -234,7 +234,7 @@ struct AddFriendLinkView: View {
                     }
                     .foregroundStyle(Theme.textPrimary)
                     .frame(maxWidth: .infinity)
-                    .frame(height: 50)
+                    .frame(minHeight: 50)
                     .background(Theme.paperCream)
                     .clipShape(RoundedRectangle(cornerRadius: 14))
                     .overlay(

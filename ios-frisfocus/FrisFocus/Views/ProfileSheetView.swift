@@ -59,8 +59,7 @@ struct ProfileSheetView: View {
             }
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button("Done") { dismiss() }
-                        .foregroundStyle(Theme.textPrimary)
+                    NavCloseButton(title: "Done") { dismiss() }
                 }
             }
             .toolbarBackground(Theme.warmWheat, for: .navigationBar)
@@ -188,7 +187,7 @@ struct ProfileSheetView: View {
             }
             .foregroundStyle(Theme.textPrimary)
             .frame(maxWidth: .infinity)
-            .frame(height: 52)
+            .frame(minHeight: 52)
             .background(Theme.paperCream)
             .clipShape(RoundedRectangle(cornerRadius: 14))
             .overlay(
@@ -237,18 +236,18 @@ struct ProfileSheetView: View {
                 Text(displayName)
                     .font(.serif(23, weight: .medium))
                     .foregroundStyle(Theme.textPrimary)
-                    .lineLimit(1)
+                    .oneLine()
 
                 if let handle {
                     Text(handle)
                         .font(.sans(13, weight: .semibold))
                         .foregroundStyle(Theme.textSecondary)
-                        .lineLimit(1)
+                        .oneLine()
                 } else if !user.email.isEmpty {
                     Text(user.email)
                         .font(.sans(13, weight: .regular))
                         .foregroundStyle(Theme.textSecondary)
-                        .lineLimit(1)
+                        .oneLine()
                 }
 
                 HStack(spacing: 5) {
@@ -445,7 +444,7 @@ struct ProfileSheetView: View {
                     .font(.sans(15, weight: .medium))
                     .foregroundStyle(Theme.alertRed)
                     .frame(maxWidth: .infinity)
-                    .frame(height: 36)
+                    .frame(minHeight: 36)
                     .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
@@ -464,7 +463,7 @@ struct ProfileSheetView: View {
                     }
                 }
                 .frame(maxWidth: .infinity)
-                .frame(height: 30)
+                .frame(minHeight: 30)
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
@@ -503,7 +502,8 @@ struct ProfileSheetView: View {
                     Image(systemName: "xmark")
                         .font(.system(size: 12, weight: .bold))
                         .foregroundStyle(Theme.textTertiary)
-                        .frame(width: 28, height: 28)
+                        .frame(width: 44, height: 44)
+                        .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel("Dismiss")
@@ -516,7 +516,7 @@ struct ProfileSheetView: View {
                     .font(.sans(14, weight: .semibold))
                     .foregroundStyle(.white)
                     .frame(maxWidth: .infinity)
-                    .frame(height: 44)
+                    .frame(minHeight: 44)
                     .background(Theme.cadenceLavender)
                     .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
             }
@@ -548,7 +548,7 @@ struct ProfileSheetView: View {
                 Text(subtitle)
                     .font(.sans(12, weight: .regular))
                     .foregroundStyle(Theme.textSecondary)
-                    .lineLimit(1)
+                    .oneLine()
             }
 
             Spacer()

@@ -135,7 +135,7 @@ struct EventRowCard: View {
                         Text(event.title)
                             .font(.serif(16, weight: .medium))
                             .foregroundStyle(Theme.textPrimary)
-                            .lineLimit(1)
+                            .oneLine()
                         if live {
                             liveTag
                         }
@@ -143,7 +143,7 @@ struct EventRowCard: View {
                     Text(metaLine)
                         .font(.sans(12, weight: .regular))
                         .foregroundStyle(Theme.textPrimary.opacity(0.6))
-                        .lineLimit(1)
+                        .oneLine()
                     footerLine
                 }
                 Spacer(minLength: 4)

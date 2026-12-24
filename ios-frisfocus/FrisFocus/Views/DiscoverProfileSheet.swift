@@ -139,7 +139,7 @@ struct DiscoverProfileSheet: View {
                     Text(seasonName)
                         .font(.serif(24, weight: .medium))
                         .foregroundStyle(Theme.textCream)
-                        .lineLimit(1)
+                        .oneLine()
                         .minimumScaleFactor(0.7)
                         .shadow(color: .black.opacity(0.3), radius: 5, x: 0, y: 2)
                     if let dayNumber = card?.currentDay ?? glimpse?.currentDay {

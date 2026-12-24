@@ -144,7 +144,7 @@ struct MemberListSheet: View {
                 Text(title)
                     .font(.serif(24, weight: .medium))
                     .foregroundStyle(Theme.textPrimary)
-                    .lineLimit(1)
+                    .oneLine()
             }
 
             Spacer()
@@ -206,7 +206,7 @@ struct MemberListSheet: View {
                 Text(name)
                     .font(.sans(15, weight: .semibold))
                     .foregroundStyle(Theme.textPrimary)
-                    .lineLimit(1)
+                    .oneLine()
 
                 Spacer(minLength: 4)
 

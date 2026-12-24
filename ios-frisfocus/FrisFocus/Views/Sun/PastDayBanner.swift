@@ -46,7 +46,7 @@ struct PastDayBanner: View {
                 }
                 .foregroundStyle(Color(hex: 0x2C2C2A))
                 .padding(.horizontal, 12)
-                .frame(height: 32)
+                .frame(minHeight: 32)
                 .background(Capsule().fill(Theme.textCream))
             }
             .buttonStyle(.plain)

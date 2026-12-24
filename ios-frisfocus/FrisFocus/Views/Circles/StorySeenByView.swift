@@ -117,7 +117,7 @@ struct StorySeenByView: View {
                 Text(viewer.friend.displayName)
                     .font(.sans(15, weight: .medium))
                     .foregroundStyle(Theme.textPrimary)
-                    .lineLimit(1)
+                    .oneLine()
 
                 Spacer(minLength: 4)
 

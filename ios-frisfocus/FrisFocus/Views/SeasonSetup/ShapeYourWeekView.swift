@@ -355,7 +355,7 @@ struct ShapeYourWeekView: View {
                 Text(task.name)
                     .font(.sans(13.5, weight: .regular))
                     .foregroundStyle(Theme.textPrimary)
-                    .lineLimit(1)
+                    .oneLine()
                 Spacer(minLength: 8)
                 if task.partOfDay != .anytime {
                     Text(task.partOfDay.displayName.lowercased())
@@ -385,7 +385,7 @@ struct ShapeYourWeekView: View {
                 .font(.sans(16, weight: .medium))
                 .foregroundStyle(Theme.textCream)
                 .frame(maxWidth: .infinity)
-                .frame(height: 52)
+                .frame(minHeight: 52)
                 .background(Theme.textPrimary.opacity(0.92))
                 .clipShape(Capsule())
         }
@@ -644,7 +644,7 @@ struct WeekdayPicker: View {
                         .font(.sans(12, weight: on ? .semibold : .regular))
                         .foregroundStyle(on ? Theme.textCream : Theme.textPrimary.opacity(0.55))
                         .frame(maxWidth: .infinity)
-                        .frame(height: 34)
+                        .frame(minHeight: 34)
                         .background(on ? Theme.textPrimary.opacity(0.85) : Color.clear)
                         .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
                         .overlay(

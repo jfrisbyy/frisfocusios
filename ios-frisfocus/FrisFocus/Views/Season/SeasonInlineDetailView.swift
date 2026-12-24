@@ -703,7 +703,7 @@ struct SeasonInlineDetailView: View {
                     Text(hint)
                         .font(.sans(10, weight: .regular))
                         .foregroundStyle(Theme.textCream.opacity(0.55))
-                        .lineLimit(1)
+                        .oneLine()
                 }
             }
             .frame(maxWidth: .infinity, minHeight: 64, alignment: .topLeading)
@@ -740,7 +740,7 @@ struct SeasonInlineDetailView: View {
                     Text("Start the guided setup or carry this one forward")
                         .font(.sans(10, weight: .regular))
                         .foregroundStyle(Theme.textCream.opacity(0.55))
-                        .lineLimit(1)
+                        .oneLine()
                 }
 
                 Spacer()

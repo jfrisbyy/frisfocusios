@@ -204,7 +204,7 @@ private struct SharedTaskRow: View {
                         .foregroundStyle(Theme.textCream)
                 }
             }
-            .contentShape(Circle())
+            .minimumTapTarget()
         }
         .buttonStyle(.plain)
         .accessibilityLabel(isCompletedToday ? "Mark not done" : "Mark done")

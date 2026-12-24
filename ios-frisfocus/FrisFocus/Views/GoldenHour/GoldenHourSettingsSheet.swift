@@ -330,7 +330,7 @@ struct GoldenHourSettingsSheet: View {
                         .font(.sans(14, weight: .bold))
                         .foregroundStyle(GoldenTheme.ink)
                         .frame(maxWidth: .infinity)
-                        .frame(height: 46)
+                        .frame(minHeight: 46)
                         .background(Capsule().fill(GoldenTheme.goldGradient))
                 }
                 .buttonStyle(.plain)
@@ -379,7 +379,7 @@ struct GoldenHourSettingsSheet: View {
                 .font(.sans(15, weight: .bold))
                 .foregroundStyle(GoldenTheme.ink)
                 .frame(maxWidth: .infinity)
-                .frame(height: 52)
+                .frame(minHeight: 52)
                 .background(Capsule().fill(GoldenTheme.goldGradient))
         }
         .buttonStyle(.plain)

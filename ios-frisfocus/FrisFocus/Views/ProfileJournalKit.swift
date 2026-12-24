@@ -145,7 +145,7 @@ struct TaskChip: View {
             }
             Text(title)
                 .font(.sans(13, weight: isDone ? .medium : .regular))
-                .lineLimit(1)
+                .oneLine()
         }
         .foregroundStyle(isDone ? accent.darkened : Theme.textPrimary.opacity(0.45))
         .padding(.horizontal, 13)
@@ -359,7 +359,7 @@ struct DestinationsTimeline: View {
                 Text(detail(milestone, isCurrent: isCurrent))
                     .font(.sans(12, weight: isCurrent ? .semibold : .regular))
                     .foregroundStyle(isCurrent ? accent.opacity(0.95) : Theme.textPrimary.opacity(0.4))
-                    .lineLimit(1)
+                    .oneLine()
                 Spacer(minLength: 0)
             }
             .padding(.top, 3)
@@ -505,7 +505,7 @@ struct SeasonsBeforeRow: View {
                 Text(chapter.name)
                     .font(.serifItalic(15, weight: .medium))
                     .foregroundStyle(Theme.textCream)
-                    .lineLimit(1)
+                    .oneLine()
                 Text(chapter.ranDescription.replacingOccurrences(of: "ran ", with: ""))
                     .font(.sans(11, weight: .regular))
                     .foregroundStyle(Theme.textCream.opacity(0.8))

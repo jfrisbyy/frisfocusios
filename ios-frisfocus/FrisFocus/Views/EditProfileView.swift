@@ -736,7 +736,7 @@ struct EditProfileView: View {
                 .foregroundStyle(Theme.textPrimary.opacity(0.5))
             content()
                 .padding(.horizontal, 14)
-                .frame(height: 50)
+                .frame(minHeight: 50)
                 .background(Theme.paperCream)
                 .clipShape(RoundedRectangle(cornerRadius: 12))
                 .overlay(

@@ -197,7 +197,7 @@ struct ReportSheet: View {
                 }
             }
             .frame(maxWidth: .infinity)
-            .frame(height: 52)
+            .frame(minHeight: 52)
             .background(reason == nil ? Theme.textPrimary.opacity(0.35) : Theme.textPrimary)
             .clipShape(RoundedRectangle(cornerRadius: 14))
         }

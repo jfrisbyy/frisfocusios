@@ -98,7 +98,7 @@ struct MirrorTopBar<Leading: View, Trailing: View>: View {
             Text(title)
                 .font(.serif(17, weight: .medium))
                 .foregroundStyle(Theme.textPrimary)
-                .lineLimit(1)
+                .oneLine()
                 .minimumScaleFactor(0.8)
                 .padding(.horizontal, 74)
                 .opacity(progress)
@@ -151,7 +151,7 @@ struct MirrorIdentityCard<Avatar: View, Meta: View, Actions: View>: View {
                     Text(name)
                         .font(.serif(24, weight: .medium))
                         .foregroundStyle(Theme.textPrimary)
-                        .lineLimit(1)
+                        .oneLine()
                         .minimumScaleFactor(0.7)
                     metaLine
                 }
@@ -204,7 +204,7 @@ struct MirrorIdentityCard<Avatar: View, Meta: View, Actions: View>: View {
         }
         .font(.sans(12.5, weight: .regular))
         .foregroundStyle(Theme.textPrimary.opacity(0.55))
-        .lineLimit(1)
+        .oneLine()
         .minimumScaleFactor(0.8)
     }
 
@@ -357,7 +357,7 @@ struct MirrorRecordTile: View {
                     Text(subtitle)
                         .font(.serifItalic(12, weight: .regular))
                         .foregroundStyle(Theme.textPrimary.opacity(0.5))
-                        .lineLimit(1)
+                        .oneLine()
                         .minimumScaleFactor(0.8)
                 }
             }

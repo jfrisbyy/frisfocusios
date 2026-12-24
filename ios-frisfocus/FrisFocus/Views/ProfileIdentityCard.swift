@@ -42,7 +42,7 @@ struct ProfileIdentityCard<Avatar: View, Extra: View, Pills: View>: View {
                     Text(metaLine)
                         .font(.sans(12.5, weight: .regular))
                         .foregroundStyle(Theme.textPrimary.opacity(0.5))
-                        .lineLimit(1)
+                        .oneLine()
                         .minimumScaleFactor(0.85)
                 }
                 .padding(.top, 4)
@@ -88,7 +88,7 @@ struct ProfileIdentityCard<Avatar: View, Extra: View, Pills: View>: View {
             Text(name)
                 .font(.serif(23, weight: .medium))
                 .foregroundStyle(Theme.textPrimary)
-                .lineLimit(1)
+                .oneLine()
                 .minimumScaleFactor(0.7)
                 .layoutPriority(1)
 
@@ -141,7 +141,7 @@ struct ProfileIdentityCard<Avatar: View, Extra: View, Pills: View>: View {
                         ? Theme.textPrimary.opacity(0.65)
                         : Theme.textPrimary.opacity(0.35)
                 )
-                .lineLimit(1)
+                .oneLine()
             if editable {
                 Image(systemName: "pencil")
                     .font(.sans(10, weight: .semibold))
@@ -182,7 +182,7 @@ struct IdentityPill: View {
             }
             .foregroundStyle(filled ? Theme.textCream : Theme.textPrimary.opacity(0.8))
             .frame(maxWidth: .infinity)
-            .frame(height: 48)
+            .frame(minHeight: 48)
             .background(
                 Capsule(style: .continuous)
                     .fill(filled ? Theme.textPrimary : Theme.textPrimary.opacity(0.06))

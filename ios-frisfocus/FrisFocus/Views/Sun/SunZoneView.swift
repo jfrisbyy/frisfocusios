@@ -170,6 +170,7 @@ struct SunZoneView: View {
             //    that unfolds the season detail in place.
             VStack(spacing: 0) {
                 meta(palette: palette)
+                    .fixedSize(horizontal: false, vertical: true)
 
                 Button {
                     toggleExpanded()
@@ -214,6 +215,7 @@ struct SunZoneView: View {
                             .foregroundStyle(Theme.textCream.opacity(0.94))
                             .multilineTextAlignment(.center)
                             .frame(maxWidth: 300)
+                            .fixedSize(horizontal: false, vertical: true)
                             .padding(.horizontal, Theme.pageHorizontalPadding)
                             .padding(.bottom, 14)
                             .contentTransition(.opacity)
@@ -227,6 +229,7 @@ struct SunZoneView: View {
                                 .font(.sans(9, weight: .medium))
                                 .tracking(1.6)
                                 .textCase(.uppercase)
+                                .fixedSize(horizontal: false, vertical: true)
                             Image(systemName: isExpanded ? "chevron.up" : "arrow.up.right")
                                 .font(.system(size: 9, weight: .semibold))
                         }
@@ -325,6 +328,7 @@ struct SunZoneView: View {
                             color: Theme.textCream
                         )
                         .tracking(1.5)
+                        .fixedSize()
 
                         Image(systemName: "chevron.down")
                             .font(.system(size: 8, weight: .semibold))
@@ -347,6 +351,8 @@ struct SunZoneView: View {
                     .foregroundStyle(Theme.textCream.opacity(0.65))
                     .accessibilityIdentifier("sun.seasonDay")
             }
+            .fixedSize(horizontal: false, vertical: true)
+            .layoutPriority(1)
 
             Spacer()
 

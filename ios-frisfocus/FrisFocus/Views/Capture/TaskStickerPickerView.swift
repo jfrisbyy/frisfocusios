@@ -238,11 +238,11 @@ struct TaskStickerPickerView: View {
                     Text(title)
                         .font(.sans(15, weight: .medium))
                         .foregroundStyle(Color.white)
-                        .lineLimit(1)
+                        .oneLine()
                     Text(subtitle)
                         .font(.sans(11, weight: .regular))
                         .foregroundStyle(Color.white.opacity(0.5))
-                        .lineLimit(1)
+                        .oneLine()
                 }
 
                 Spacer(minLength: 8)

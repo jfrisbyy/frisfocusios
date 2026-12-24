@@ -179,12 +179,12 @@ struct NeedsYouSection: View {
             Text(item.title)
                 .font(.sans(13.5, weight: .semibold))
                 .foregroundStyle(Theme.textPrimary)
-                .lineLimit(1)
+                .oneLine()
             if !item.compactSignal.isEmpty {
                 Text("\u{00B7} \(item.compactSignal)")
                     .font(.sans(11.5, weight: .regular))
                     .foregroundStyle(Theme.textPrimary.opacity(0.55))
-                    .lineLimit(1)
+                    .oneLine()
             }
             Spacer(minLength: 0)
         }

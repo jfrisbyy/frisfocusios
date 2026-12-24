@@ -497,13 +497,13 @@ struct RubricReviewView: View {
                 Text(task.name)
                     .font(.sans(14, weight: .regular))
                     .foregroundStyle(Theme.textPrimary)
-                    .lineLimit(1)
+                    .oneLine()
 
                 if let summary = task.shapeSummary {
                     Text(summary)
                         .font(.sans(10.5, weight: .regular))
                         .foregroundStyle(Theme.textPrimary.opacity(0.42))
-                        .lineLimit(1)
+                        .oneLine()
                 }
 
                 Spacer()
@@ -593,7 +593,7 @@ struct RubricReviewView: View {
                     Text(negative.name)
                         .font(.sans(14, weight: .regular))
                         .foregroundStyle(Theme.textPrimary)
-                        .lineLimit(1)
+                        .oneLine()
                     Spacer()
                     Text(negativeDetail(negative))
                         .font(.sans(11.5, weight: .medium))
@@ -814,11 +814,11 @@ struct RubricReviewView: View {
                     Text(name)
                         .font(.sans(14, weight: .regular))
                         .foregroundStyle(Theme.textPrimary)
-                        .lineLimit(1)
+                        .oneLine()
                     Text(detail)
                         .font(.sans(11, weight: .regular))
                         .foregroundStyle(Theme.textPrimary.opacity(0.45))
-                        .lineLimit(1)
+                        .oneLine()
                 }
                 Spacer()
                 Text(value)
@@ -856,7 +856,7 @@ struct RubricReviewView: View {
                 .font(.sans(16, weight: .medium))
                 .foregroundStyle(Theme.textCream)
                 .frame(maxWidth: .infinity)
-                .frame(height: 52)
+                .frame(minHeight: 52)
                 .background(Theme.textPrimary.opacity(0.92))
                 .clipShape(Capsule())
         }

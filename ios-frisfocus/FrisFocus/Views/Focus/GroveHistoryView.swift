@@ -82,7 +82,7 @@ struct GroveHistoryView: View {
                     Text(withFriendsText(names))
                         .font(.sans(11))
                         .foregroundStyle(Theme.textPrimary.opacity(0.6))
-                        .lineLimit(1)
+                        .oneLine()
                 }
                 Spacer()
                 Text("\(minutes)m")

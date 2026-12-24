@@ -203,7 +203,7 @@ struct FocusStartSheet: View {
                 Text(friend.displayName)
                     .font(.serif(15, weight: .regular))
                     .foregroundStyle(Theme.textPrimary.opacity(isCapped ? 0.45 : 0.95))
-                    .lineLimit(1)
+                    .oneLine()
                 Spacer()
                 if isSelected {
                     Image(systemName: "checkmark")
@@ -380,7 +380,7 @@ struct FocusStartSheet: View {
                 Text(item.title)
                     .font(.serif(15, weight: .regular))
                     .foregroundStyle(Theme.textPrimary)
-                    .lineLimit(1)
+                    .oneLine()
                 if item.kind == .todo {
                     Text("To-do")
                         .font(.sans(9, weight: .semibold))

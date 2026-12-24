@@ -201,7 +201,7 @@ struct ProofThreadView: View {
                         Text(friend.displayName)
                             .font(.serif(20, weight: .medium))
                             .foregroundStyle(Theme.textPrimary)
-                            .lineLimit(1)
+                            .oneLine()
                     }
                 }
                 .contentShape(Rectangle())
@@ -417,13 +417,14 @@ struct ProofThreadView: View {
                 TextField(
                     "",
                     text: $draft,
-                    prompt: Text("Message \(friend.displayName)…")
+                    prompt: Text("Message…")
                         .foregroundColor(Theme.textPrimary.opacity(0.45)),
                     axis: .horizontal
                 )
                 .font(.sans(14, weight: .regular))
                 .foregroundStyle(Theme.textPrimary)
                 .tint(friend.signatureColor)
+                .accessibilityLabel("Message \(friend.displayName)")
                 .focused($composerFocused)
                 .submitLabel(.send)
                 .onSubmit(sendNote)

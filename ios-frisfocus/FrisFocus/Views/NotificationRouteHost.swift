@@ -191,7 +191,7 @@ struct RouteFallbackView: View {
                         .font(.sans(14, weight: .semibold))
                         .foregroundStyle(Theme.textCream)
                         .padding(.horizontal, 22)
-                        .frame(height: 44)
+                        .frame(minHeight: 44)
                         .background(Theme.textPrimary)
                         .clipShape(Capsule())
                 }

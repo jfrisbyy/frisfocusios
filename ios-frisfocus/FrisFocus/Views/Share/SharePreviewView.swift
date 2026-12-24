@@ -539,7 +539,7 @@ struct SharePreviewView: View {
                     .font(.sans(13, weight: .semibold))
                     .foregroundStyle(Color.white)
                     .padding(.horizontal, 14)
-                    .frame(height: 38)
+                    .frame(minHeight: 38)
                     .background(Capsule().fill(Color.black.opacity(0.40)))
                     .overlay(Capsule().strokeBorder(Color.white.opacity(0.18), lineWidth: 0.5))
             }
@@ -556,7 +556,7 @@ struct SharePreviewView: View {
                     .font(.sans(14, weight: .semibold))
                     .foregroundStyle(Theme.textCream)
                     .padding(.horizontal, 20)
-                    .frame(height: 38)
+                    .frame(minHeight: 38)
                     .background(Capsule().fill(Theme.textPrimary))
                     .overlay(Capsule().strokeBorder(Color.white.opacity(0.12), lineWidth: 0.5))
             }
@@ -589,7 +589,7 @@ struct SharePreviewView: View {
                     }
                     .foregroundStyle(Color(hex: 0x2C2C2A))
                     .padding(.horizontal, 24)
-                    .frame(height: 52)
+                    .frame(minHeight: 52)
                     .background(Capsule().fill(Color(hex: 0xFAEEDA)))
                 }
                 .accessibilityLabel("Send to \(audienceTitle)")
@@ -606,7 +606,7 @@ struct SharePreviewView: View {
                             .font(.system(size: 11, weight: .bold))
                         Text("Share outside")
                             .font(.sans(12, weight: .medium))
-                            .lineLimit(1)
+                            .oneLine()
                     }
                     .foregroundStyle(Color.white.opacity(0.72))
                     .padding(.horizontal, 16)
@@ -625,7 +625,7 @@ struct SharePreviewView: View {
                             .font(.system(size: 11, weight: .bold))
                         Text(justSaveLabel)
                             .font(.sans(12, weight: .medium))
-                            .lineLimit(1)
+                            .oneLine()
                     }
                     .foregroundStyle(Color.white.opacity(0.72))
                     .padding(.horizontal, 16)
@@ -678,11 +678,11 @@ struct SharePreviewView: View {
                     Text(audienceTitle)
                         .font(.sans(12, weight: .semibold))
                         .foregroundStyle(Color.white)
-                        .lineLimit(1)
+                        .oneLine()
                     Text(audienceSubtitle)
                         .font(.sans(10, weight: .regular))
                         .foregroundStyle(Color.white.opacity(0.65))
-                        .lineLimit(1)
+                        .oneLine()
                 }
                 Image(systemName: showAudiencePanel ? "chevron.down" : "chevron.up")
                     .font(.system(size: 10, weight: .semibold))
@@ -855,12 +855,12 @@ struct SharePreviewView: View {
                     Text(title)
                         .font(.sans(14, weight: .medium))
                         .foregroundStyle(Color.white)
-                        .lineLimit(1)
+                        .oneLine()
                     if let subtitle {
                         Text(subtitle)
                             .font(.sans(11, weight: .regular))
                             .foregroundStyle(Color.white.opacity(0.55))
-                            .lineLimit(1)
+                            .oneLine()
                     }
                 }
                 Spacer(minLength: 8)
@@ -885,7 +885,7 @@ struct SharePreviewView: View {
                 Text(friend.displayName)
                     .font(.sans(14, weight: .medium))
                     .foregroundStyle(Color.white)
-                    .lineLimit(1)
+                    .oneLine()
                 Spacer(minLength: 8)
                 checkMark(selected)
             }
@@ -917,7 +917,7 @@ struct SharePreviewView: View {
                     Text(circle.name)
                         .font(.sans(14, weight: .medium))
                         .foregroundStyle(Color.white)
-                        .lineLimit(1)
+                        .oneLine()
                     Text("\(count) member\(count == 1 ? "" : "s")")
                         .font(.sans(11, weight: .regular))
                         .foregroundStyle(Color.white.opacity(0.55))
@@ -1186,7 +1186,7 @@ struct SharePreviewView: View {
                 Text(attachChipLabel)
                     .font(.sans(13, weight: .semibold))
                     .foregroundStyle(.white)
-                    .lineLimit(1)
+                    .oneLine()
 
                 Image(systemName: "chevron.right")
                     .font(.system(size: 9, weight: .bold))

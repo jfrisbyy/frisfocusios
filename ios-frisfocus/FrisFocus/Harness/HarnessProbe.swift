@@ -22,8 +22,7 @@ struct HarnessProbeModifier: ViewModifier {
     func body(content: Content) -> some View {
         if TestHarness.isUITest {
             content.overlay(alignment: .bottomLeading) {
-                Text(" ")
-                    .font(.system(size: 1))
+                Color.clear
                     .frame(width: 1, height: 1)
                     .allowsHitTesting(false)
                     .accessibilityElement()

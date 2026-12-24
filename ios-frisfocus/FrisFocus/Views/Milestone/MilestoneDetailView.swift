@@ -707,7 +707,7 @@ struct MilestoneDetailView: View {
                         .font(.sans(13, weight: .medium))
                         .foregroundStyle(Theme.textPrimary.opacity(0.6))
                         .frame(maxWidth: .infinity)
-                        .frame(height: 44)
+                        .frame(minHeight: 44)
                         .overlay(
                             Capsule().strokeBorder(Theme.textPrimary.opacity(0.2), lineWidth: 0.5)
                         )
@@ -724,7 +724,7 @@ struct MilestoneDetailView: View {
                     }
                     .foregroundStyle(Theme.warmWheat)
                     .frame(maxWidth: .infinity)
-                    .frame(height: 50)
+                    .frame(minHeight: 50)
                     .background(Theme.alertGreen)
                     .clipShape(Capsule())
                     .shadow(color: Theme.alertGreen.opacity(0.25), radius: 8, y: 2)
@@ -815,7 +815,7 @@ struct MilestoneDetailView: View {
                     }
                     .foregroundStyle(Color(hex: 0x2C2C2A))
                     .frame(maxWidth: .infinity)
-                    .frame(height: 50)
+                    .frame(minHeight: 50)
                     .background(
                         Capsule().fill(
                             LinearGradient(
@@ -836,7 +836,7 @@ struct MilestoneDetailView: View {
                     Text("Not now")
                         .font(.sans(13, weight: .medium))
                         .foregroundStyle(Theme.textPrimary.opacity(0.55))
-                        .frame(height: 38)
+                        .frame(minHeight: 38)
                         .frame(maxWidth: .infinity)
                         .contentShape(Rectangle())
                 }

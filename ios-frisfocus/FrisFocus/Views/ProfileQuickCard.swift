@@ -228,11 +228,11 @@ private struct ProfileQuickCardOverlay: View {
                     Text(displayName)
                         .font(.serif(19, weight: .medium))
                         .foregroundStyle(Theme.textPrimary)
-                        .lineLimit(1)
+                        .oneLine()
                     Text(handleOrEmail ?? "Tap to set up your profile")
                         .font(.sans(13, weight: handleOrEmail == nil ? .regular : .semibold))
                         .foregroundStyle(Theme.textSecondary)
-                        .lineLimit(1)
+                        .oneLine()
                 }
                 Spacer(minLength: 6)
                 Image(systemName: "chevron.right")
@@ -328,7 +328,7 @@ private struct ProfileQuickCardOverlay: View {
                 Text(title)
                     .font(.sans(11, weight: .medium))
                     .foregroundStyle(Theme.textSecondary)
-                    .lineLimit(1)
+                    .oneLine()
                     .minimumScaleFactor(0.85)
             }
             .frame(maxWidth: .infinity)
@@ -519,8 +519,7 @@ private struct QuickNavSheet<Content: View>: View {
             content()
                 .toolbar {
                     ToolbarItem(placement: closePlacement) {
-                        Button(closeTitle) { dismiss() }
-                            .foregroundStyle(Theme.textPrimary)
+                        NavCloseButton(title: closeTitle) { dismiss() }
                     }
                 }
         }

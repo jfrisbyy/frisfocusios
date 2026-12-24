@@ -234,7 +234,7 @@ struct CoachmarkCard<Hint: View>: View {
             Text(title)
                 .font(.sans(13, weight: .semibold))
                 .foregroundStyle(Theme.textCream.opacity(0.75))
-                .lineLimit(1)
+                .oneLine()
                 .minimumScaleFactor(0.8)
         }
         .buttonStyle(.plain)

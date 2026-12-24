@@ -76,11 +76,11 @@ struct CirclePresenceSection: View {
                     Text(isMe ? "You" : nameFor(memberId))
                         .font(.sans(14, weight: .medium))
                         .foregroundStyle(Theme.textPrimary)
-                        .lineLimit(1)
+                        .oneLine()
                     Text(presenceLine(for: memberId, isMe: isMe))
                         .font(.sans(12, weight: .regular))
                         .foregroundStyle(Theme.textPrimary.opacity(0.6))
-                        .lineLimit(1)
+                        .oneLine()
                 }
                 Spacer(minLength: 8)
             }

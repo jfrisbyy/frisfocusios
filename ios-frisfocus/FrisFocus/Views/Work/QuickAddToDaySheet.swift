@@ -201,7 +201,7 @@ struct QuickAddToDaySheet: View {
                     Text(row.title)
                         .font(.sans(14, weight: .medium))
                         .foregroundStyle(Theme.textPrimary.opacity(added ? 0.5 : 1))
-                        .lineLimit(1)
+                        .oneLine()
                     Text(row.subtitle)
                         .font(.sans(11, weight: .regular))
                         .foregroundStyle(Theme.textPrimary.opacity(0.45))

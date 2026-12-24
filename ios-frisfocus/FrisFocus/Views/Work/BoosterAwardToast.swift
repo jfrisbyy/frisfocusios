@@ -50,7 +50,7 @@ struct BoosterAwardToast: View {
                 Text("\(award.taskTitle) \u{00B7} +\(award.bonusPoints) bonus this \(award.period.displayName)")
                     .font(.sans(11, weight: .regular))
                     .foregroundStyle(Theme.textPrimary.opacity(0.7))
-                    .lineLimit(1)
+                    .oneLine()
             }
 
             Spacer(minLength: 4)

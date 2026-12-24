@@ -95,11 +95,11 @@ struct UpcomingEventsGlance: View {
                     Text(event.title)
                         .font(.sans(14, weight: .semibold))
                         .foregroundStyle(Theme.textPrimary)
-                        .lineLimit(1)
+                        .oneLine()
                     Text(whenLine(event: event, live: live))
                         .font(.sans(12, weight: .regular))
                         .foregroundStyle(Theme.textPrimary.opacity(0.6))
-                        .lineLimit(1)
+                        .oneLine()
                 }
                 Spacer(minLength: 4)
                 Image(systemName: "chevron.right")

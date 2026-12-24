@@ -455,7 +455,7 @@ struct SetupConversationView: View {
                 .font(.serif(17, weight: .semibold))
                 .foregroundStyle(Theme.warmWheat)
                 .frame(maxWidth: .infinity)
-                .frame(height: 54)
+                .frame(minHeight: 54)
                 .background(
                     Capsule().fill(Theme.textPrimary)
                 )
@@ -647,7 +647,7 @@ struct SetupConversationView: View {
                 }
                 .foregroundStyle(Theme.textCream)
                 .frame(maxWidth: .infinity)
-                .frame(height: 50)
+                .frame(minHeight: 50)
                 .background(
                     Capsule().fill(
                         speech.isListening

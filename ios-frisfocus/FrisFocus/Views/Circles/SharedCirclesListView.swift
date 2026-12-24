@@ -126,11 +126,11 @@ struct SharedCirclesListView: View {
                     Text(invite.circleName)
                         .font(.serif(17, weight: .medium))
                         .foregroundStyle(Theme.textPrimary)
-                        .lineLimit(1)
+                        .oneLine()
                     Text("\(invite.inviter.displayName) invited you · \(inviteGoalCaption(invite))")
                         .font(.sans(12, weight: .regular))
                         .foregroundStyle(Theme.textSecondary)
-                        .lineLimit(1)
+                        .oneLine()
                 }
                 Spacer(minLength: 4)
             }
@@ -144,7 +144,7 @@ struct SharedCirclesListView: View {
                         .font(.sans(14, weight: .semibold))
                         .foregroundStyle(Theme.textPrimary.opacity(0.7))
                         .frame(maxWidth: .infinity)
-                        .frame(height: 44)
+                        .frame(minHeight: 44)
                         .background(Theme.textPrimary.opacity(0.06))
                         .clipShape(RoundedRectangle(cornerRadius: 12))
                 }
@@ -160,7 +160,7 @@ struct SharedCirclesListView: View {
                         .font(.sans(14, weight: .semibold))
                         .foregroundStyle(Theme.textCream)
                         .frame(maxWidth: .infinity)
-                        .frame(height: 44)
+                        .frame(minHeight: 44)
                         .background(Theme.textPrimary)
                         .clipShape(RoundedRectangle(cornerRadius: 12))
                 }
@@ -221,7 +221,7 @@ struct SharedCirclesListView: View {
             }
             .foregroundStyle(Theme.textCream)
             .frame(maxWidth: .infinity)
-            .frame(height: 52)
+            .frame(minHeight: 52)
             .background(Theme.textPrimary)
             .clipShape(RoundedRectangle(cornerRadius: 14))
         }
@@ -340,7 +340,7 @@ private struct CircleCard: View {
                     Text(membershipCaption)
                         .font(.sans(12, weight: .regular))
                         .foregroundStyle(Theme.textSecondary)
-                        .lineLimit(1)
+                        .oneLine()
                     Spacer(minLength: 6)
                 }
 

@@ -177,7 +177,7 @@ struct FocusTaskTrayView: View {
                     .font(.serif(15, weight: .regular))
                     .foregroundStyle(Theme.textPrimary.opacity(done ? 0.45 : 0.95))
                     .strikethrough(done, color: Theme.textPrimary.opacity(0.35))
-                    .lineLimit(1)
+                    .oneLine()
                 Spacer()
                 if item.att.shared {
                     Image(systemName: "person.2.fill")
@@ -201,7 +201,7 @@ struct FocusTaskTrayView: View {
                 .font(.serif(14, weight: .regular))
                 .foregroundStyle(Theme.textPrimary.opacity(t.done ? 0.4 : 0.8))
                 .strikethrough(t.done, color: Theme.textPrimary.opacity(0.3))
-                .lineLimit(1)
+                .oneLine()
             Spacer()
         }
         .padding(.vertical, 5)

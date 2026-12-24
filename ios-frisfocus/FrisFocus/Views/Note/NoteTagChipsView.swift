@@ -75,7 +75,7 @@ struct NoteTagChip: View {
         Text("#\(tag)")
             .font(.sans(11, weight: isSelected ? .semibold : .regular))
             .foregroundStyle(isSelected ? Theme.textCream : Theme.textPrimary.opacity(0.65))
-            .lineLimit(1)
+            .oneLine()
             .fixedSize()
             .padding(.horizontal, 10)
             .padding(.vertical, 4.5)

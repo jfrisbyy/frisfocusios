@@ -46,7 +46,7 @@ struct HabitTrainAwardToast: View {
                 Text("\(award.trainName) \u{00B7} +\(award.bonusPoints) bonus today")
                     .font(.sans(11, weight: .regular))
                     .foregroundStyle(Theme.textPrimary.opacity(0.7))
-                    .lineLimit(1)
+                    .oneLine()
             }
 
             Spacer(minLength: 4)

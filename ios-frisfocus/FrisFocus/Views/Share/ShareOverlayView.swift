@@ -265,7 +265,7 @@ private struct ShareChipView: View {
         HStack(spacing: 5) {
             Text(chip.label)
                 .font(.sans(11, weight: .medium))
-                .lineLimit(1)
+                .oneLine()
 
             if isOff {
                 Image(systemName: "xmark")

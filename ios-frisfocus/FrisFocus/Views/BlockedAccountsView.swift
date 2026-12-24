@@ -132,7 +132,7 @@ struct BlockedAccountsView: View {
                 Text(profile.displayName)
                     .font(.sans(15, weight: .medium))
                     .foregroundStyle(Theme.textPrimary)
-                    .lineLimit(1)
+                    .oneLine()
                 if let handle = profile.handle {
                     Text(handle)
                         .font(.sans(12, weight: .regular))
@@ -148,7 +148,7 @@ struct BlockedAccountsView: View {
                     .font(.sans(13, weight: .semibold))
                     .foregroundStyle(Theme.textPrimary)
                     .padding(.horizontal, 14)
-                    .frame(height: 34)
+                    .frame(minHeight: 34)
                     .background(Theme.paperCream)
                     .clipShape(RoundedRectangle(cornerRadius: 10))
                     .overlay(

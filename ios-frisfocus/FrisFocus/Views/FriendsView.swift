@@ -271,13 +271,14 @@ struct FriendsView: View {
             sectionHeader("ADD A FRIEND", subtitle: "Find people by @username, name, or email.")
 
             HStack(spacing: 10) {
-                TextField("@username, name, or email", text: $query)
+                TextField("Search", text: $query)
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()
                     .focused($searchFocused)
                     .submitLabel(.search)
                     .onSubmit { Task { await runSearch() } }
                     .onChange(of: query) { _, newValue in scheduleLiveSearch(newValue) }
+                    .accessibilityLabel("Search by @username, name, or email")
                     .accessibilityIdentifier("friends.search")
                     .font(.sans(15, weight: .regular))
                     .foregroundStyle(Theme.textPrimary)
@@ -600,12 +601,12 @@ struct FriendsView: View {
                 Text(profile.displayName)
                     .font(.sans(15, weight: .medium))
                     .foregroundStyle(Theme.textPrimary)
-                    .lineLimit(1)
+                    .oneLine()
                 if let secondary = profile.handle ?? profile.email, secondary != profile.displayName {
                     Text(secondary)
                         .font(.sans(12, weight: .regular))
                         .foregroundStyle(Theme.textSecondary)
-                        .lineLimit(1)
+                        .oneLine()
                 }
             }
             Spacer(minLength: 8)
@@ -647,7 +648,7 @@ struct FriendsView: View {
             .font(.sans(13, weight: .semibold))
             .foregroundStyle(filled ? Theme.textCream : Theme.textPrimary)
             .padding(.horizontal, 16)
-            .frame(height: 34)
+            .frame(minHeight: 34)
             .background(filled ? Theme.textPrimary : Theme.paperCream)
             .clipShape(RoundedRectangle(cornerRadius: 10))
             .overlay(
