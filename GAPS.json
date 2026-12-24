@@ -5370,6 +5370,21 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-356.log",
       "requirement": "REQ-392"
+    },
+    {
+      "id": "G-357",
+      "title": "Recent activity and cheers open profiles",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN Recent activity rows and cheers (on Home and in cheer history) WHEN the person is tapped THEN their profile opens, while the row still opens the story"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-357 FrisFocusUITests/TappableProfileUITests/testRecentActivityAndCheers",
+      "owner": "agent",
+      "priority": 357,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-357.log",
+      "requirement": "REQ-393"
     }
   ],
   "vision_sources": [
@@ -10896,9 +10911,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-393 FrisFocusUITests/TappableProfileUITests/testRecentActivityAndCheers",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-393.log"
     }
   ],
   "approved_at": "2026-12-21T18:09:05+00:00",

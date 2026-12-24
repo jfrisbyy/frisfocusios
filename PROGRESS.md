@@ -873,3 +873,5 @@ Do not stop. Break it into gaps (`python3 .gaps/bin/gaps.py add --requirement RE
 - 2026-12-24T02:26:15+00:00 G-058 REGRESSED on re-verify; flipped to todo
 - 2026-12-24T02:28:48+00:00 G-356 passed at 98d649a997 (Discover, search and contact rows open profiles)
 - 2026-12-24T02:31:15+00:00 REQ-392 passed at 98d649a997 (Discover, search and contact rows open profiles)
+- 2026-12-24T02:33:12+00:00 G-357 passed at 3a9c697e01 (Recent activity and cheers open profiles)
+- 2026-12-24T02:35:12+00:00 REQ-393 passed at 3a9c697e01 (Recent activity and cheers open profiles)
