@@ -2,16 +2,16 @@
 gap: G-025
 command: bash scripts/verify/deno.sh send-push 'cors'
 command_sha256: cf5f19edc2de99619240ca735f258c054111149e22bdd844655333bc82c1f452
-commit: 05baafe7d9e0518c0dda32f80700ec63f201f238
-tree: f79a2cba8d5ea0fa200380bd7ef0cc5d0d75f6a9
-started: 2026-12-24T01:57:46+00:00
-finished: 2026-12-24T01:57:46+00:00
+commit: 81c2fd3b1ac0d549efe2bdd49635cc2deaf443fc
+tree: d328e5492676836b5c3df17a87607d2155be9fd3
+started: 2026-12-24T03:30:12+00:00
+finished: 2026-12-24T03:30:13+00:00
 exit_code: 0
 timed_out: false
 --- output ---
 running 2 tests from ./backend/functions/send-push/index_test.ts
-send-push cors: OPTIONS with no JWT answers 2xx with allow headers ... ok (8ms)
-send-push cors: a POST with no JWT is 401 and still carries CORS headers ... ok (893µs)
+send-push cors: OPTIONS with no JWT answers 2xx with allow headers ... ok (4ms)
+send-push cors: a POST with no JWT is 401 and still carries CORS headers ... ok (385µs)
 
-ok | 2 passed | 0 failed | 12 filtered out (13ms)
+ok | 2 passed | 0 failed | 12 filtered out (6ms)
 

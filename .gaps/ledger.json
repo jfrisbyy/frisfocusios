@@ -3579,5 +3579,25 @@
     "requirement": "REQ-392",
     "title": "Discover, search and contact rows open profiles",
     "verify_command": "bash scripts/verify/ios.sh G-356 FrisFocusUITests/TappableProfileUITests/testDiscoverAndSearchRows FrisFocusUITests/TappableProfileUITests/testContactRows"
+  },
+  "G-357": {
+    "acceptance_criteria": [
+      "GIVEN Recent activity rows and cheers (on Home and in cheer history) WHEN the person is tapped THEN their profile opens, while the row still opens the story"
+    ],
+    "id": "G-357",
+    "owner": "agent",
+    "requirement": "REQ-393",
+    "title": "Recent activity and cheers open profiles",
+    "verify_command": "bash scripts/verify/ios.sh G-357 FrisFocusUITests/TappableProfileUITests/testRecentActivityAndCheers"
+  },
+  "G-358": {
+    "acceptance_criteria": [
+      "GIVEN Dynamic Type at accessibility2 WHEN key screens render THEN no text is clipped and every control is reachable"
+    ],
+    "id": "G-358",
+    "owner": "agent",
+    "requirement": "REQ-294",
+    "title": "Largest Dynamic Type stays usable",
+    "verify_command": "bash scripts/verify/ios.sh G-358 FrisFocusUITests/AccessibilityUITests/testLargestTypeKeyScreens"
   }
 }

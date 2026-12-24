@@ -5385,6 +5385,21 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-357.log",
       "requirement": "REQ-393"
+    },
+    {
+      "id": "G-358",
+      "title": "Largest Dynamic Type stays usable",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN Dynamic Type at accessibility2 WHEN key screens render THEN no text is clipped and every control is reachable"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-358 FrisFocusUITests/AccessibilityUITests/testLargestTypeKeyScreens",
+      "owner": "agent",
+      "priority": 358,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-358.log",
+      "requirement": "REQ-294"
     }
   ],
   "vision_sources": [
@@ -9525,9 +9540,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-294 FrisFocusUITests/AccessibilityUITests/testLargestTypeKeyScreens",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-294.log"
     },
     {
       "id": "REQ-295",
