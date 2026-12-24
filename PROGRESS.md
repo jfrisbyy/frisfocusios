@@ -854,3 +854,6 @@ Do not stop. Break it into gaps (`python3 .gaps/bin/gaps.py add --requirement RE
 - 2026-12-24T01:23:10+00:00 G-351 passed at d34b32beb7 (Pact detail opens both people)
 - 2026-12-24T01:24:26+00:00 G-048 REGRESSED on re-verify; flipped to todo
 - 2026-12-24T01:25:15+00:00 REQ-256 passed at d34b32beb7 (Pact detail opens both people)
+- 2026-12-24T01:26:46+00:00 G-084 REGRESSED on re-verify; flipped to todo
+- 2026-12-24T01:39:35+00:00 G-048 REGRESSED on re-verify; flipped to todo
+- 2026-12-24T01:42:01+00:00 G-084 REGRESSED on re-verify; flipped to todo

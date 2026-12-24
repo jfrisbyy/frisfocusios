@@ -2,10 +2,10 @@
 gap: G-089
 command: bash scripts/verify/ios.sh G-089 FrisFocusTests/CopyTests/testInviteCopyHasNoAutoFriendClaim
 command_sha256: 2ab50872336ea2d931d825d8683a7834b3b4e2b71ae8e5ef1244d66283d12c40
-commit: d7d4f5b103e8169b1390a0b96acfa71292c26697
-tree: 389fb6f64fd270db62bc68d0075f24e6e018a421
-started: 2026-12-22T02:07:57+00:00
-finished: 2026-12-22T02:09:06+00:00
+commit: 409dc5b8089f8fdbbddd407f9dc4c94e1143610f
+tree: cd21aa68a752f2d21c0468b7f17f7be56015010d
+started: 2026-12-24T01:34:14+00:00
+finished: 2026-12-24T01:35:50+00:00
 exit_code: 0
 timed_out: false
 --- output ---
@@ -15,7 +15,7 @@ Writing result bundle at path:
 Testing started
 passed: FrisFocusTests/CopyTests/testInviteCopyHasNoAutoFriendClaim
 
-2026-12-21 21:09:03.214 xcodebuild[21640:1623669] [MT] IDETestOperationsObserverDebug: 38.638 elapsed -- Testing started completed.
-2026-12-21 21:09:03.214 xcodebuild[21640:1623669] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
-2026-12-21 21:09:03.214 xcodebuild[21640:1623669] [MT] IDETestOperationsObserverDebug: 38.638 sec, +38.638 sec -- end
+2026-12-23 20:35:45.871 xcodebuild[83812:11367724] [MT] IDETestOperationsObserverDebug: 65.219 elapsed -- Testing started completed.
+2026-12-23 20:35:45.871 xcodebuild[83812:11367724] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-23 20:35:45.871 xcodebuild[83812:11367724] [MT] IDETestOperationsObserverDebug: 65.219 sec, +65.219 sec -- end
 
