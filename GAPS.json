@@ -5471,9 +5471,9 @@
       "verify_command": "bash scripts/verify/ios.sh REQ-386 FrisFocusTests/CopyTests/testNoFailedWordingInUserFacingCopy",
       "owner": "agent",
       "priority": 363,
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null,
+      "evidence": ".gaps/evidence/G-363.log",
       "requirement": "REQ-386"
     },
     {
@@ -5501,9 +5501,9 @@
       "verify_command": "bash scripts/verify/ios.sh REQ-293 FrisFocusUITests/AccessibilityUITests/testAuditLabelsAndTargets",
       "owner": "agent",
       "priority": 365,
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null,
+      "evidence": ".gaps/evidence/G-365.log",
       "requirement": "REQ-293"
     }
   ],

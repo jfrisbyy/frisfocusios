@@ -2,18 +2,18 @@
 gap: G-014
 command: bash scripts/verify/deno.sh send-push 'skips'
 command_sha256: d2708b6a7ca0f6a0f16e5e1fe837ece97d4434155aca9613f26c674787163627
-commit: 443968568c823fbd9c27dc205b913e2091aa1b17
-tree: 1169c6439f0c09da32644c4a07684f26baeb0890
-started: 2026-12-24T09:15:00+00:00
-finished: 2026-12-24T09:15:00+00:00
+commit: b222dce707e3d26822b74bad72c72e48b638dfd8
+tree: c7c63858305c3c3db0840c6b664a1f4f466b6c36
+started: 2026-12-24T09:35:56+00:00
+finished: 2026-12-24T09:35:57+00:00
 exit_code: 0
 timed_out: false
 --- output ---
 running 4 tests from ./backend/functions/send-push/index_test.ts
-send-push skips with each reason, checked in order self, blocked, muted, disabled, unconfigured, no device ... ok (4ms)
-send-push skips when the sender is the one who blocked the recipient ... ok (128µs)
-send-push skips nothing otherwise and builds the alert text server-side, clipping the preview to 120 characters ... ok (359µs)
-send-push skips an unknown type with 400 instead of trusting client text ... ok (294µs)
+send-push skips with each reason, checked in order self, blocked, muted, disabled, unconfigured, no device ... ok (5ms)
+send-push skips when the sender is the one who blocked the recipient ... ok (157µs)
+send-push skips nothing otherwise and builds the alert text server-side, clipping the preview to 120 characters ... ok (448µs)
+send-push skips an unknown type with 400 instead of trusting client text ... ok (359µs)
 
-ok | 4 passed | 0 failed | 10 filtered out (6ms)
+ok | 4 passed | 0 failed | 10 filtered out (7ms)
 

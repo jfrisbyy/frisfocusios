@@ -2,10 +2,10 @@
 gap: G-019
 command: bash scripts/verify/deno.sh stories-sweep 'cors'
 command_sha256: 86a65266010ff66dbf22f93780031fb02473cb2ab5217d1f3a2aaa1f33ebdc5d
-commit: 443968568c823fbd9c27dc205b913e2091aa1b17
-tree: 1169c6439f0c09da32644c4a07684f26baeb0890
-started: 2026-12-24T09:15:01+00:00
-finished: 2026-12-24T09:15:01+00:00
+commit: b222dce707e3d26822b74bad72c72e48b638dfd8
+tree: c7c63858305c3c3db0840c6b664a1f4f466b6c36
+started: 2026-12-24T09:35:58+00:00
+finished: 2026-12-24T09:35:59+00:00
 exit_code: 0
 timed_out: false
 --- output ---

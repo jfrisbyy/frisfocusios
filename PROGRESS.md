@@ -920,3 +920,5 @@ Do not stop. Break it into gaps (`python3 .gaps/bin/gaps.py add --requirement RE
 - 2026-12-24T09:14:29+00:00 G-318 passed at 3b9feb0987 (Edit profile)
 - 2026-12-24T09:32:44+00:00 G-364 passed at 443968568c (Dead SampleData.swift (OneShotItem 'loose end', 'N d late' sample copy) is still in the app target)
 - 2026-12-24T09:35:34+00:00 REQ-301 passed at 443968568c (Other dead code retired)
+- 2026-12-24T09:53:42+00:00 G-363 passed at 1fc681f588 (User-facing error copy still says 'failed' and shows raw HTTP codes)
+- 2026-12-24T09:55:56+00:00 G-365 passed at 1fc681f588 (VoiceOver labels and 44 pt targets have no passing automated check while REQ-293 is blocked)

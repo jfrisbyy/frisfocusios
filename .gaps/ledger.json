@@ -3639,5 +3639,35 @@
     "requirement": "REQ-375",
     "title": "Sentry package is linked so the reporter exists once a DSN is set",
     "verify_command": "bash scripts/verify/ios.sh REQ-375 FrisFocusTests/CrashReportingTests/testSentryAdapterCompiledIn"
+  },
+  "G-363": {
+    "acceptance_criteria": [
+      "GIVEN the alerts and inline errors for sign-in, Screen Time approval, people search, Today's Read, season setup and uploads WHEN they are shown THEN none reads 'failed' (or late/overdue/missed) and none exposes an HTTP status code; copy is calm e.g. \"Couldn't sign in. Try again.\""
+    ],
+    "id": "G-363",
+    "owner": "agent",
+    "requirement": "REQ-386",
+    "title": "User-facing error copy still says 'failed' and shows raw HTTP codes",
+    "verify_command": "bash scripts/verify/ios.sh REQ-386 FrisFocusTests/CopyTests/testNoFailedWordingInUserFacingCopy"
+  },
+  "G-364": {
+    "acceptance_criteria": [
+      "GIVEN the app sources WHEN searched THEN SampleData, OneShotItem, NoteEntry, TodayTask, FolderTag (referenced nowhere) are removed, along with the '2d late' comment, and the app still builds"
+    ],
+    "id": "G-364",
+    "owner": "agent",
+    "requirement": "REQ-301",
+    "title": "Dead SampleData.swift (OneShotItem 'loose end', 'N d late' sample copy) is still in the app target",
+    "verify_command": "bash scripts/verify/ios.sh REQ-301 FrisFocusTests/RetireTests/testSampleDataRetired"
+  },
+  "G-365": {
+    "acceptance_criteria": [
+      "GIVEN Home, Friends, a circle, a thread, My profile, Settings, season setup and onboarding WHEN performAccessibilityAudit runs for sufficientElementDescription, hitRegion and textClipped (dynamicType excluded, as REQ-294 covers type growth) THEN no issues are reported"
+    ],
+    "id": "G-365",
+    "owner": "agent",
+    "requirement": "REQ-293",
+    "title": "VoiceOver labels and 44 pt targets have no passing automated check while REQ-293 is blocked",
+    "verify_command": "bash scripts/verify/ios.sh REQ-293 FrisFocusUITests/AccessibilityUITests/testAuditLabelsAndTargets"
   }
 }

@@ -2,10 +2,10 @@
 gap: G-048
 command: bash scripts/verify/ios.sh G-048 FrisFocusTests/AuthManagerTests/testTokensOnlyInKeychain
 command_sha256: 13e69957f2d6e0545b91a99b6f16920b3467082b0d886caeee8e47e54958e343
-commit: 443968568c823fbd9c27dc205b913e2091aa1b17
-tree: 1169c6439f0c09da32644c4a07684f26baeb0890
-started: 2026-12-24T09:25:26+00:00
-finished: 2026-12-24T09:25:56+00:00
+commit: b222dce707e3d26822b74bad72c72e48b638dfd8
+tree: c7c63858305c3c3db0840c6b664a1f4f466b6c36
+started: 2026-12-24T09:46:57+00:00
+finished: 2026-12-24T09:47:35+00:00
 exit_code: 0
 timed_out: false
 --- output ---
@@ -15,7 +15,7 @@ Writing result bundle at path:
 Testing started
 passed: FrisFocusTests/AuthManagerTests/testTokensOnlyInKeychain
 
-2026-12-24 04:25:52.901 xcodebuild[29244:14676291] [MT] IDETestOperationsObserverDebug: 22.166 elapsed -- Testing started completed.
-2026-12-24 04:25:52.901 xcodebuild[29244:14676291] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
-2026-12-24 04:25:52.901 xcodebuild[29244:14676291] [MT] IDETestOperationsObserverDebug: 22.166 sec, +22.166 sec -- end
+2026-12-24 04:47:31.902 xcodebuild[61545:14838368] [MT] IDETestOperationsObserverDebug: 29.206 elapsed -- Testing started completed.
+2026-12-24 04:47:31.902 xcodebuild[61545:14838368] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-24 04:47:31.903 xcodebuild[61545:14838368] [MT] IDETestOperationsObserverDebug: 29.206 sec, +29.206 sec -- end
 
