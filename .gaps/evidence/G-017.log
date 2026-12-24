@@ -2,16 +2,16 @@
 gap: G-017
 command: bash scripts/verify/deno.sh delete-account 'cors'
 command_sha256: 3bca61f12b266525aeced0df3cf1f0ff54847ad8a53062fc8924002d04f43332
-commit: e882cc1da7e9914e4293be2f5f66b704bcddb93e
-tree: 5faf8fb60aa380f7470106568e78f4ea100655bf
-started: 2026-12-24T05:17:32+00:00
-finished: 2026-12-24T05:17:33+00:00
+commit: 05f6f2ec6e97380de886584db9647cc8449dc7e2
+tree: 27092ceea39c40471f42fd982603323635f00c66
+started: 2026-12-24T06:05:34+00:00
+finished: 2026-12-24T06:05:35+00:00
 exit_code: 0
 timed_out: false
 --- output ---
 running 2 tests from ./backend/functions/delete-account/index_test.ts
-delete-account cors: OPTIONS without a JWT answers the preflight ... ok (124ms)
-delete-account cors: a POST without a JWT is 401 and still carries CORS headers ... ok (562µs)
+delete-account cors: OPTIONS without a JWT answers the preflight ... ok (62ms)
+delete-account cors: a POST without a JWT is 401 and still carries CORS headers ... ok (696µs)
 
-ok | 2 passed | 0 failed | 5 filtered out (274ms)
+ok | 2 passed | 0 failed | 5 filtered out (238ms)
 

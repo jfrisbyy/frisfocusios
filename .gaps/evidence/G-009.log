@@ -2,15 +2,15 @@
 gap: G-009
 command: bash scripts/verify/deno.sh delete-account 'reports'
 command_sha256: 1b97d95e224aa5a5b17cd4b4fb62c8afdf9b7f92f320e689373b4c616486db3f
-commit: e882cc1da7e9914e4293be2f5f66b704bcddb93e
-tree: 5faf8fb60aa380f7470106568e78f4ea100655bf
-started: 2026-12-24T05:17:25+00:00
-finished: 2026-12-24T05:17:26+00:00
+commit: 05f6f2ec6e97380de886584db9647cc8449dc7e2
+tree: 27092ceea39c40471f42fd982603323635f00c66
+started: 2026-12-24T06:05:25+00:00
+finished: 2026-12-24T06:05:27+00:00
 exit_code: 0
 timed_out: false
 --- output ---
 running 1 test from ./backend/functions/delete-account/index_test.ts
-delete-account reports: filed by the user are deleted, about the user are kept anonymised ... ok (36ms)
+delete-account reports: filed by the user are deleted, about the user are kept anonymised ... ok (168ms)
 
-ok | 1 passed | 0 failed | 6 filtered out (171ms)
+ok | 1 passed | 0 failed | 6 filtered out (522ms)
 

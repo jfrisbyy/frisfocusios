@@ -5456,9 +5456,9 @@
       "verify_command": "bash scripts/verify/ios.sh REQ-375 FrisFocusTests/CrashReportingTests/testSentryAdapterCompiledIn",
       "owner": "agent",
       "priority": 362,
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null,
+      "evidence": ".gaps/evidence/G-362.log",
       "requirement": "REQ-375"
     }
   ],

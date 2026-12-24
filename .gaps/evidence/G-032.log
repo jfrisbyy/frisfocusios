@@ -2,16 +2,16 @@
 gap: G-032
 command: bash scripts/verify/deno.sh todays-read 'quota limits'
 command_sha256: cab1de582ec3ce7fd46cf6d4544eee485a7406b1d0e14219104fba74802b7576
-commit: e882cc1da7e9914e4293be2f5f66b704bcddb93e
-tree: 5faf8fb60aa380f7470106568e78f4ea100655bf
-started: 2026-12-24T05:17:51+00:00
-finished: 2026-12-24T05:17:52+00:00
+commit: 05f6f2ec6e97380de886584db9647cc8449dc7e2
+tree: 27092ceea39c40471f42fd982603323635f00c66
+started: 2026-12-24T06:05:53+00:00
+finished: 2026-12-24T06:05:54+00:00
 exit_code: 0
 timed_out: false
 --- output ---
 running 4 tests from ./backend/functions/todays-read/index_test.ts
-quota limits are 10 per hour and 30 per day ... ok (744µs)
-quota limits: the 11th call within an hour gets 429 without calling the model ... ok (13ms)
+quota limits are 10 per hour and 30 per day ... ok (564µs)
+quota limits: the 11th call within an hour gets 429 without calling the model ... ok (15ms)
 quota limits: the 31st call within a day gets 429 without calling the model ... ok (2ms)
 quota limits: a failing ledger refuses with 503 and never calls the model ...
 ------- output -------
@@ -26,5 +26,5 @@ quota limits: a failing ledger refuses with 503 and never calls the model ...
 ----- output end -----
 quota limits: a failing ledger refuses with 503 and never calls the model ... ok (2ms)
 
-ok | 4 passed | 0 failed | 7 filtered out (88ms)
+ok | 4 passed | 0 failed | 7 filtered out (26ms)
 

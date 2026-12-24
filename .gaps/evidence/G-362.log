@@ -1,0 +1,21 @@
+# finish-gaps evidence
+gap: G-362
+command: bash scripts/verify/ios.sh REQ-375 FrisFocusTests/CrashReportingTests/testSentryAdapterCompiledIn
+command_sha256: 602706b6785cea8dd8d019a624bbd61d909a1d353d44e9b244a22ac43469b7c3
+commit: 05f6f2ec6e97380de886584db9647cc8449dc7e2
+tree: 27092ceea39c40471f42fd982603323635f00c66
+started: 2026-12-24T06:06:29+00:00
+finished: 2026-12-24T06:06:50+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/REQ-375.xcresult
+
+Testing started
+passed: FrisFocusTests/CrashReportingTests/testSentryAdapterCompiledIn
+
+2026-12-24 01:06:49.734 xcodebuild[32768:13182596] [MT] IDETestOperationsObserverDebug: 6.912 elapsed -- Testing started completed.
+2026-12-24 01:06:49.734 xcodebuild[32768:13182596] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-24 01:06:49.734 xcodebuild[32768:13182596] [MT] IDETestOperationsObserverDebug: 6.912 sec, +6.912 sec -- end
+
