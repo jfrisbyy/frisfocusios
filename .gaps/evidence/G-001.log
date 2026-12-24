@@ -2,10 +2,10 @@
 gap: G-001
 command: python3 scripts/verify/check_migration_ledger.py
 command_sha256: 9817b499d6dddd56532ad613b1e5cd7b75a0fefe3d43c58ba7d5f67ce8621b78
-commit: 81c2fd3b1ac0d549efe2bdd49635cc2deaf443fc
-tree: d328e5492676836b5c3df17a87607d2155be9fd3
-started: 2026-12-24T03:29:59+00:00
-finished: 2026-12-24T03:29:59+00:00
+commit: e882cc1da7e9914e4293be2f5f66b704bcddb93e
+tree: 5faf8fb60aa380f7470106568e78f4ea100655bf
+started: 2026-12-24T05:17:03+00:00
+finished: 2026-12-24T05:17:04+00:00
 exit_code: 0
 timed_out: false
 --- output ---

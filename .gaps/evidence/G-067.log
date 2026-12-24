@@ -2,10 +2,10 @@
 gap: G-067
 command: bash scripts/verify/ios.sh G-067 FrisFocusUITests/NavigationUITests/testShakeToUndo
 command_sha256: 51c768506fa0434124821780d9bcadc6e1f2ab630c4cf564ca09280618abafb4
-commit: 3602c901b3156491b75db10f4c6f993dd44c5bcb
-tree: cd21aa68a752f2d21c0468b7f17f7be56015010d
-started: 2026-12-24T00:43:10+00:00
-finished: 2026-12-24T00:43:58+00:00
+commit: c3033c7970ab9266babf5045fc5fa72fc791a15b
+tree: d328e5492676836b5c3df17a87607d2155be9fd3
+started: 2026-12-24T04:04:24+00:00
+finished: 2026-12-24T04:05:14+00:00
 exit_code: 0
 timed_out: false
 --- output ---
@@ -15,9 +15,9 @@ Writing result bundle at path:
 Testing started
 passed: FrisFocusUITests/NavigationUITests/testShakeToUndo
 
-2026-12-23 19:43:28.635 xcodebuild[12241:10981449] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-23 19:43:28.635 xcodebuild[12241:10981449] [MT] IDELaunchParametersSnapshot: no debugger version
-2026-12-23 19:43:58.370 xcodebuild[12241:10981449] [MT] IDETestOperationsObserverDebug: 36.168 elapsed -- Testing started completed.
-2026-12-23 19:43:58.370 xcodebuild[12241:10981449] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
-2026-12-23 19:43:58.370 xcodebuild[12241:10981449] [MT] IDETestOperationsObserverDebug: 36.168 sec, +36.168 sec -- end
+2026-12-23 23:04:45.818 xcodebuild[38832:12200084] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-23 23:04:45.818 xcodebuild[38832:12200084] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-23 23:05:11.067 xcodebuild[38832:12200084] [MT] IDETestOperationsObserverDebug: 43.456 elapsed -- Testing started completed.
+2026-12-23 23:05:11.067 xcodebuild[38832:12200084] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-23 23:05:11.067 xcodebuild[38832:12200084] [MT] IDETestOperationsObserverDebug: 43.456 sec, +43.456 sec -- end
 

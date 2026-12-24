@@ -2,10 +2,10 @@
 gap: G-096
 command: bash scripts/verify/ios.sh G-096 FrisFocusTests/TodoTests/testOnlyPointedDueTodayOnPlan FrisFocusTests/TodoTests/testQuickAddIsTwoPoints
 command_sha256: 7279d304f05f6f1299f0aef136328690adc9a1bf1035cea27872162b0ce117eb
-commit: 20b2f192971e4f6a1b5fbb549547e0760418c7d2
-tree: 67cb5aea4f4ef38a64c3720e0de1dbcff8c29100
-started: 2026-12-22T02:27:15+00:00
-finished: 2026-12-22T02:27:36+00:00
+commit: c3033c7970ab9266babf5045fc5fa72fc791a15b
+tree: d328e5492676836b5c3df17a87607d2155be9fd3
+started: 2026-12-24T04:44:51+00:00
+finished: 2026-12-24T04:45:37+00:00
 exit_code: 0
 timed_out: false
 --- output ---
@@ -16,7 +16,7 @@ Testing started
 passed: FrisFocusTests/TodoTests/testOnlyPointedDueTodayOnPlan
 passed: FrisFocusTests/TodoTests/testQuickAddIsTwoPoints
 
-2026-12-21 21:27:32.822 xcodebuild[29670:1714312] [MT] IDETestOperationsObserverDebug: 13.446 elapsed -- Testing started completed.
-2026-12-21 21:27:32.822 xcodebuild[29670:1714312] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
-2026-12-21 21:27:32.822 xcodebuild[29670:1714312] [MT] IDETestOperationsObserverDebug: 13.446 sec, +13.446 sec -- end
+2026-12-23 23:45:33.475 xcodebuild[9315:12540706] [MT] IDETestOperationsObserverDebug: 33.768 elapsed -- Testing started completed.
+2026-12-23 23:45:33.475 xcodebuild[9315:12540706] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-23 23:45:33.475 xcodebuild[9315:12540706] [MT] IDETestOperationsObserverDebug: 33.768 sec, +33.768 sec -- end
 

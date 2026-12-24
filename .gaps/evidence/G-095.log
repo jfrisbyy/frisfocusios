@@ -2,12 +2,21 @@
 gap: G-095
 command: bash scripts/verify/ios.sh G-095 FrisFocusTests/ScheduleTests/testSchedules FrisFocusTests/ScheduleTests/testOverrides
 command_sha256: 1e0bd7e6d268177be95fd94aae9e54fb2a5f9e00d9f295cc34c6173dcc6d4b53
-commit: 409dc5b8089f8fdbbddd407f9dc4c94e1143610f
-tree: cd21aa68a752f2d21c0468b7f17f7be56015010d
-started: 2026-12-24T01:52:39+00:00
-finished: 2026-12-24T01:53:05+00:00
-exit_code: 124
-timed_out: true
+commit: c3033c7970ab9266babf5045fc5fa72fc791a15b
+tree: d328e5492676836b5c3df17a87607d2155be9fd3
+started: 2026-12-24T04:44:11+00:00
+finished: 2026-12-24T04:44:51+00:00
+exit_code: 0
+timed_out: false
 --- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/G-095.xcresult
 
-[finish-gaps] command timed out after 26s
+Testing started
+passed: FrisFocusTests/ScheduleTests/testSchedules
+passed: FrisFocusTests/ScheduleTests/testOverrides
+
+2026-12-23 23:44:48.185 xcodebuild[8356:12534811] [MT] IDETestOperationsObserverDebug: 30.883 elapsed -- Testing started completed.
+2026-12-23 23:44:48.185 xcodebuild[8356:12534811] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-23 23:44:48.185 xcodebuild[8356:12534811] [MT] IDETestOperationsObserverDebug: 30.883 sec, +30.883 sec -- end
+

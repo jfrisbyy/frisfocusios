@@ -5400,6 +5400,66 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-358.log",
       "requirement": "REQ-294"
+    },
+    {
+      "id": "G-359",
+      "title": "Token-storage test is flaky on atomic-write temp files",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN testTokensOnlyInKeychain scans the app container WHEN the test harness keychain stand-in is mid atomic write (file frisfocus.harness.keychain.plist.<suffix>) THEN the scan still passes, because only the harness stand-in files (any suffix) are exempt and real stores (UserDefaults, Library, Documents) are still scanned; the test passes 10 runs in a row"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh REQ-311 FrisFocusTests/AuthManagerTests/testTokensOnlyInKeychain",
+      "owner": "agent",
+      "priority": 359,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-359.log",
+      "requirement": "REQ-311"
+    },
+    {
+      "id": "G-360",
+      "title": "Offline quick-path test false-fails on the harness probe element",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN the quick path offline test WHEN it asserts no error/offline text is shown on the board THEN it ignores the DEBUG harness probe (identifier harness.offline, label 'harness offline') and only inspects real app UI, so it stops regressing intermittently; passes 10 runs in a row"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh REQ-028 FrisFocusUITests/QuickPathUITests/testQuickPathOffline",
+      "owner": "agent",
+      "priority": 360,
+      "status": "todo",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-360.log",
+      "requirement": "REQ-028"
+    },
+    {
+      "id": "G-361",
+      "title": "Theme serif and sans fonts really resolve (not a silent fallback)",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN Font.serif/serifItalic/sans in Theme.swift now use Font.custom(<UIFont.systemFont fontName>, relativeTo:) WHEN a unit test resolves the same name with UIFont(name:size:) THEN it is non-nil and the serif face is a serif design (not the default sans fallback), so large serif questions and headlines keep their look while scaling with Dynamic Type; if the name does not resolve, use a scaling approach that does (UIFontMetrics with a UIFontDescriptor design)"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh REQ-294 FrisFocusTests/AppearanceTests/testThemeFontsResolve",
+      "owner": "agent",
+      "priority": 361,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-361.log",
+      "requirement": "REQ-294"
+    },
+    {
+      "id": "G-362",
+      "title": "Sentry package is linked so the reporter exists once a DSN is set",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN no DSN is set WHEN the app builds and launches THEN it builds clean with the Sentry Swift package added (Package.resolved updated) and Sentry is not started; GIVEN FRISFOCUS_SENTRY_DSN is set THEN SentryReporter (compiled in, not behind a missing-package #if) starts with sendDefaultPII false and no user, proven by a test with a recording options hook"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh REQ-375 FrisFocusTests/CrashReportingTests/testSentryAdapterCompiledIn",
+      "owner": "agent",
+      "priority": 362,
+      "status": "todo",
+      "blocker": null,
+      "evidence": null,
+      "requirement": "REQ-375"
     }
   ],
   "vision_sources": [

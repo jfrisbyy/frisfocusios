@@ -2,10 +2,10 @@
 gap: G-094
 command: bash scripts/verify/ios.sh G-094 FrisFocusTests/ScoringShapeTests/testFlat FrisFocusTests/ScoringShapeTests/testTiered FrisFocusTests/ScoringShapeTests/testQuantity FrisFocusTests/ScoringShapeTests/testZeroNeverPays FrisFocusTests/ScoringShapeTests/testPastCompletionBaseline
 command_sha256: f546f7602b66baa9cfac24368f8eb5f1b81ea17362b670a83c790b4b04acefd1
-commit: 409dc5b8089f8fdbbddd407f9dc4c94e1143610f
-tree: cd21aa68a752f2d21c0468b7f17f7be56015010d
-started: 2026-12-24T01:51:37+00:00
-finished: 2026-12-24T01:52:39+00:00
+commit: c3033c7970ab9266babf5045fc5fa72fc791a15b
+tree: d328e5492676836b5c3df17a87607d2155be9fd3
+started: 2026-12-24T04:43:31+00:00
+finished: 2026-12-24T04:44:11+00:00
 exit_code: 0
 timed_out: false
 --- output ---
@@ -19,7 +19,7 @@ passed: FrisFocusTests/ScoringShapeTests/testQuantity
 passed: FrisFocusTests/ScoringShapeTests/testZeroNeverPays
 passed: FrisFocusTests/ScoringShapeTests/testPastCompletionBaseline
 
-2026-12-23 20:52:35.406 xcodebuild[7447:11491563] [MT] IDETestOperationsObserverDebug: 42.723 elapsed -- Testing started completed.
-2026-12-23 20:52:35.406 xcodebuild[7447:11491563] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
-2026-12-23 20:52:35.406 xcodebuild[7447:11491563] [MT] IDETestOperationsObserverDebug: 42.723 sec, +42.723 sec -- end
+2026-12-23 23:44:08.019 xcodebuild[7354:12528706] [MT] IDETestOperationsObserverDebug: 30.599 elapsed -- Testing started completed.
+2026-12-23 23:44:08.019 xcodebuild[7354:12528706] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-23 23:44:08.019 xcodebuild[7354:12528706] [MT] IDETestOperationsObserverDebug: 30.599 sec, +30.599 sec -- end
 

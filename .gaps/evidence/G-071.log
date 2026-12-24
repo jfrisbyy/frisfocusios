@@ -2,10 +2,10 @@
 gap: G-071
 command: bash scripts/verify/ios.sh G-071 FrisFocusTests/ScoringTests/testDayScoreSum FrisFocusTests/ScoringTests/testEntriesBeforeSeasonStartExcluded
 command_sha256: b2476fb2dcebea343f205985ee1ffc323528342963448097a63535f2b80a966c
-commit: 3602c901b3156491b75db10f4c6f993dd44c5bcb
-tree: cd21aa68a752f2d21c0468b7f17f7be56015010d
-started: 2026-12-24T00:47:40+00:00
-finished: 2026-12-24T00:47:59+00:00
+commit: c3033c7970ab9266babf5045fc5fa72fc791a15b
+tree: d328e5492676836b5c3df17a87607d2155be9fd3
+started: 2026-12-24T04:08:30+00:00
+finished: 2026-12-24T04:08:52+00:00
 exit_code: 0
 timed_out: false
 --- output ---
@@ -16,7 +16,7 @@ Testing started
 passed: FrisFocusTests/ScoringTests/testDayScoreSum
 passed: FrisFocusTests/ScoringTests/testEntriesBeforeSeasonStartExcluded
 
-2026-12-23 19:47:59.184 xcodebuild[18454:11015827] [MT] IDETestOperationsObserverDebug: 7.907 elapsed -- Testing started completed.
-2026-12-23 19:47:59.184 xcodebuild[18454:11015827] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
-2026-12-23 19:47:59.184 xcodebuild[18454:11015827] [MT] IDETestOperationsObserverDebug: 7.907 sec, +7.907 sec -- end
+2026-12-23 23:08:49.250 xcodebuild[44427:12229635] [MT] IDETestOperationsObserverDebug: 15.604 elapsed -- Testing started completed.
+2026-12-23 23:08:49.250 xcodebuild[44427:12229635] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-23 23:08:49.250 xcodebuild[44427:12229635] [MT] IDETestOperationsObserverDebug: 15.604 sec, +15.604 sec -- end
 

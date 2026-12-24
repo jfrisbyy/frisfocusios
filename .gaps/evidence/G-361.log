@@ -1,0 +1,21 @@
+# finish-gaps evidence
+gap: G-361
+command: bash scripts/verify/ios.sh REQ-294 FrisFocusTests/AppearanceTests/testThemeFontsResolve
+command_sha256: 7d1c0dc3ca7337b2a28c7f4c86fa50aa8285a44144f3bd5874c23cafdbcd0386
+commit: e882cc1da7e9914e4293be2f5f66b704bcddb93e
+tree: 5faf8fb60aa380f7470106568e78f4ea100655bf
+started: 2026-12-24T05:20:43+00:00
+finished: 2026-12-24T05:21:24+00:00
+exit_code: 0
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/REQ-294.xcresult
+
+Testing started
+passed: FrisFocusTests/AppearanceTests/testThemeFontsResolve
+
+2026-12-24 00:21:23.635 xcodebuild[63864:12808275] [MT] IDETestOperationsObserverDebug: 24.828 elapsed -- Testing started completed.
+2026-12-24 00:21:23.635 xcodebuild[63864:12808275] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-24 00:21:23.635 xcodebuild[63864:12808275] [MT] IDETestOperationsObserverDebug: 24.828 sec, +24.828 sec -- end
+

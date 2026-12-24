@@ -2,10 +2,10 @@
 gap: G-097
 command: bash scripts/verify/ios.sh G-097 FrisFocusTests/TodoTests/testOverdueRuleConsistent
 command_sha256: 3efd1780702afacd566570f74fc371af2e3b427babbda999e79d3f3211c973b4
-commit: 20b2f192971e4f6a1b5fbb549547e0760418c7d2
-tree: 67cb5aea4f4ef38a64c3720e0de1dbcff8c29100
-started: 2026-12-22T02:27:57+00:00
-finished: 2026-12-22T02:28:18+00:00
+commit: c3033c7970ab9266babf5045fc5fa72fc791a15b
+tree: d328e5492676836b5c3df17a87607d2155be9fd3
+started: 2026-12-24T04:49:07+00:00
+finished: 2026-12-24T04:49:46+00:00
 exit_code: 0
 timed_out: false
 --- output ---
@@ -15,7 +15,7 @@ Writing result bundle at path:
 Testing started
 passed: FrisFocusTests/TodoTests/testOverdueRuleConsistent
 
-2026-12-21 21:28:15.645 xcodebuild[30344:1720992] [MT] IDETestOperationsObserverDebug: 13.626 elapsed -- Testing started completed.
-2026-12-21 21:28:15.645 xcodebuild[30344:1720992] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
-2026-12-21 21:28:15.645 xcodebuild[30344:1720992] [MT] IDETestOperationsObserverDebug: 13.626 sec, +13.626 sec -- end
+2026-12-23 23:49:42.996 xcodebuild[15490:12575288] [MT] IDETestOperationsObserverDebug: 28.805 elapsed -- Testing started completed.
+2026-12-23 23:49:42.996 xcodebuild[15490:12575288] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-23 23:49:42.996 xcodebuild[15490:12575288] [MT] IDETestOperationsObserverDebug: 28.805 sec, +28.805 sec -- end
 

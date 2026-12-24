@@ -891,3 +891,5 @@ Do not stop. Break it into gaps (`python3 .gaps/bin/gaps.py add --requirement RE
 - 2026-12-24T04:47:09+00:00 G-048 REGRESSED on re-verify; flipped to todo
 - 2026-12-24T04:49:07+00:00 G-084 REGRESSED on re-verify; flipped to todo
 - Theme fonts: the live-scaling `Font.custom(<system face name>, relativeTo:)` approach was reverted (hidden system faces .SFUI/.NewYork don't resolve by name, so the serif was lost). If the owner raises the type cap for REQ-293, live scaling needs a different approach (e.g. text-style fonts or @ScaledMetric at call sites) plus a visual review.
+- 2026-12-24T05:19:18+00:00 G-359 passed at e882cc1da7 (Token-storage test is flaky on atomic-write temp files)
+- 2026-12-24T05:21:24+00:00 G-361 passed at e882cc1da7 (Theme serif and sans fonts really resolve (not a silent fallback))

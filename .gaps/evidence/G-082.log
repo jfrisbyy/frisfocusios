@@ -2,10 +2,10 @@
 gap: G-082
 command: bash scripts/verify/ios.sh G-082 FrisFocusTests/RolloverTests/testRolloverRunsOncePerDay FrisFocusTests/RolloverTests/testMidnightTriggersRollover
 command_sha256: f153752e13f8802a29d9f0486419d2b9e549a6e049c1f0e856ede85c51e04a35
-commit: b2b115567295bfa1cf1154b91406cb6a0b325865
-tree: cd21aa68a752f2d21c0468b7f17f7be56015010d
-started: 2026-12-24T01:04:04+00:00
-finished: 2026-12-24T01:05:13+00:00
+commit: c3033c7970ab9266babf5045fc5fa72fc791a15b
+tree: d328e5492676836b5c3df17a87607d2155be9fd3
+started: 2026-12-24T04:18:05+00:00
+finished: 2026-12-24T04:18:52+00:00
 exit_code: 0
 timed_out: false
 --- output ---
@@ -16,7 +16,7 @@ Testing started
 passed: FrisFocusTests/RolloverTests/testRolloverRunsOncePerDay
 passed: FrisFocusTests/RolloverTests/testMidnightTriggersRollover
 
-2026-12-23 20:05:09.347 xcodebuild[42092:11146986] [MT] IDETestOperationsObserverDebug: 48.420 elapsed -- Testing started completed.
-2026-12-23 20:05:09.348 xcodebuild[42092:11146986] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
-2026-12-23 20:05:09.348 xcodebuild[42092:11146986] [MT] IDETestOperationsObserverDebug: 48.420 sec, +48.420 sec -- end
+2026-12-23 23:18:49.186 xcodebuild[62354:12318485] [MT] IDETestOperationsObserverDebug: 36.698 elapsed -- Testing started completed.
+2026-12-23 23:18:49.186 xcodebuild[62354:12318485] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-23 23:18:49.186 xcodebuild[62354:12318485] [MT] IDETestOperationsObserverDebug: 36.698 sec, +36.698 sec -- end
 

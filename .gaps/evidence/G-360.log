@@ -1,0 +1,26 @@
+# finish-gaps evidence
+gap: G-360
+command: bash scripts/verify/ios.sh REQ-028 FrisFocusUITests/QuickPathUITests/testQuickPathOffline
+command_sha256: a5cb572374cce7d8a1e8d18f3238d91eac4231a51671024d90d657e4a848ed1b
+commit: e882cc1da7e9914e4293be2f5f66b704bcddb93e
+tree: 5faf8fb60aa380f7470106568e78f4ea100655bf
+started: 2026-12-24T05:20:00+00:00
+finished: 2026-12-24T05:20:42+00:00
+exit_code: 1
+timed_out: false
+--- output ---
+Writing result bundle at path:
+	/Users/jordanfrisby/frisfocusios/.gaps/evidence/REQ-028.xcresult
+
+Testing started
+NOT RUN: FrisFocusUITests/QuickPathUITests/testQuickPathOffline (test does not exist?)
+
+2026-12-24 00:20:37.822 xcodebuild[62643:12801265] [MT] IDETestOperationsObserverDebug: 30.194 elapsed -- Testing started completed.
+2026-12-24 00:20:37.822 xcodebuild[62643:12801265] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-24 00:20:37.822 xcodebuild[62643:12801265] [MT] IDETestOperationsObserverDebug: 30.194 sec, +30.194 sec -- end
+Testing failed:
+	FrisFocusUITests-Runner (62771) encountered an error (Test crashed with signal kill before establishing connection.)
+
+** TEST FAILED **
+
+

@@ -2,17 +2,17 @@
 gap: G-016
 command: bash scripts/verify/deno.sh send-push 'muted'
 command_sha256: a4d84c799a1da381df2afdaa9cc6ad8fbcbd3ea578cd8b62e8e355e9a9e9dcd9
-commit: 81c2fd3b1ac0d549efe2bdd49635cc2deaf443fc
-tree: d328e5492676836b5c3df17a87607d2155be9fd3
-started: 2026-12-24T03:30:09+00:00
-finished: 2026-12-24T03:30:10+00:00
+commit: e882cc1da7e9914e4293be2f5f66b704bcddb93e
+tree: 5faf8fb60aa380f7470106568e78f4ea100655bf
+started: 2026-12-24T05:17:31+00:00
+finished: 2026-12-24T05:17:32+00:00
 exit_code: 0
 timed_out: false
 --- output ---
 running 3 tests from ./backend/functions/send-push/index_test.ts
-send-push skips with each reason, checked in order self, blocked, muted, disabled, unconfigured, no device ... ok (4ms)
-send-push muted: a sender the recipient muted gets no push and reason muted ... ok (387µs)
-send-push muted: a mute is one-way, so the muter still reaches the muted person ... ok (211µs)
+send-push skips with each reason, checked in order self, blocked, muted, disabled, unconfigured, no device ... ok (11ms)
+send-push muted: a sender the recipient muted gets no push and reason muted ... ok (743µs)
+send-push muted: a mute is one-way, so the muter still reaches the muted person ... ok (853µs)
 
-ok | 3 passed | 0 failed | 11 filtered out (7ms)
+ok | 3 passed | 0 failed | 11 filtered out (125ms)
 

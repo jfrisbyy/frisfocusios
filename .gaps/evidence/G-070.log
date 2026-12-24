@@ -2,10 +2,10 @@
 gap: G-070
 command: bash scripts/verify/ios.sh G-070 FrisFocusTests/WalkthroughTests/testLessonFiresOnce FrisFocusTests/WalkthroughTests/testProgressMergesByUnion
 command_sha256: 52e5477f126f42c102dbbe801ec1805b75e3c5b3659fe865160654d33124bbd0
-commit: 3602c901b3156491b75db10f4c6f993dd44c5bcb
-tree: cd21aa68a752f2d21c0468b7f17f7be56015010d
-started: 2026-12-24T00:47:20+00:00
-finished: 2026-12-24T00:47:40+00:00
+commit: c3033c7970ab9266babf5045fc5fa72fc791a15b
+tree: d328e5492676836b5c3df17a87607d2155be9fd3
+started: 2026-12-24T04:08:05+00:00
+finished: 2026-12-24T04:08:30+00:00
 exit_code: 0
 timed_out: false
 --- output ---
@@ -16,7 +16,7 @@ Testing started
 passed: FrisFocusTests/WalkthroughTests/testLessonFiresOnce
 passed: FrisFocusTests/WalkthroughTests/testProgressMergesByUnion
 
-2026-12-23 19:47:39.457 xcodebuild[18011:11013612] [MT] IDETestOperationsObserverDebug: 9.944 elapsed -- Testing started completed.
-2026-12-23 19:47:39.457 xcodebuild[18011:11013612] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
-2026-12-23 19:47:39.457 xcodebuild[18011:11013612] [MT] IDETestOperationsObserverDebug: 9.944 sec, +9.944 sec -- end
+2026-12-23 23:08:27.543 xcodebuild[43670:12225206] [MT] IDETestOperationsObserverDebug: 19.177 elapsed -- Testing started completed.
+2026-12-23 23:08:27.543 xcodebuild[43670:12225206] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-23 23:08:27.543 xcodebuild[43670:12225206] [MT] IDETestOperationsObserverDebug: 19.177 sec, +19.177 sec -- end
 

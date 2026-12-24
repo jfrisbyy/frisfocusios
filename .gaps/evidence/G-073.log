@@ -2,10 +2,10 @@
 gap: G-073
 command: bash scripts/verify/ios.sh G-073 FrisFocusTests/SunModelTests/testSunScaleByRatio
 command_sha256: 6cd621802240a4e1be912ce92510ac5d9def36f461f3d6d85c0cd7b575d9367b
-commit: 39452b980b86f1e0f90b1d5f932999112566c5b5
-tree: cd21aa68a752f2d21c0468b7f17f7be56015010d
-started: 2026-12-24T00:48:22+00:00
-finished: 2026-12-24T00:49:27+00:00
+commit: c3033c7970ab9266babf5045fc5fa72fc791a15b
+tree: d328e5492676836b5c3df17a87607d2155be9fd3
+started: 2026-12-24T04:09:16+00:00
+finished: 2026-12-24T04:09:40+00:00
 exit_code: 0
 timed_out: false
 --- output ---
@@ -15,7 +15,7 @@ Writing result bundle at path:
 Testing started
 passed: FrisFocusTests/SunModelTests/testSunScaleByRatio
 
-2026-12-23 19:49:23.218 xcodebuild[19618:11022706] [MT] IDETestOperationsObserverDebug: 50.098 elapsed -- Testing started completed.
-2026-12-23 19:49:23.218 xcodebuild[19618:11022706] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
-2026-12-23 19:49:23.218 xcodebuild[19618:11022706] [MT] IDETestOperationsObserverDebug: 50.098 sec, +50.098 sec -- end
+2026-12-23 23:09:36.763 xcodebuild[45698:12237749] [MT] IDETestOperationsObserverDebug: 17.135 elapsed -- Testing started completed.
+2026-12-23 23:09:36.763 xcodebuild[45698:12237749] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-23 23:09:36.763 xcodebuild[45698:12237749] [MT] IDETestOperationsObserverDebug: 17.135 sec, +17.135 sec -- end
 

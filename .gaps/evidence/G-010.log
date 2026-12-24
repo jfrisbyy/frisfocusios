@@ -2,21 +2,21 @@
 gap: G-010
 command: bash scripts/verify/deno.sh invite 'invite'
 command_sha256: 210eac881c67a9f467445665ea0b151a00ec20836bac3985b45f6b89e56a576c
-commit: 81c2fd3b1ac0d549efe2bdd49635cc2deaf443fc
-tree: d328e5492676836b5c3df17a87607d2155be9fd3
-started: 2026-12-24T03:30:07+00:00
-finished: 2026-12-24T03:30:08+00:00
+commit: e882cc1da7e9914e4293be2f5f66b704bcddb93e
+tree: 5faf8fb60aa380f7470106568e78f4ea100655bf
+started: 2026-12-24T05:17:26+00:00
+finished: 2026-12-24T05:17:27+00:00
 exit_code: 0
 timed_out: false
 --- output ---
 running 7 tests from ./backend/functions/invite/index_test.ts
-invite: valid id renders name, photo, @username and Open FrisFocus ... ok (8ms)
-invite: inviter name with <script> and quotes is HTML-escaped ... ok (181µs)
-invite: missing or invalid id renders the 'missing its code' page without lookup ... ok (2ms)
-invite: methods other than GET/HEAD get 405 ... ok (655µs)
-invite install link: shown as 'Get FrisFocus' when INVITE_INSTALL_URL is set ... ok (67µs)
-invite install link: absent when INVITE_INSTALL_URL is unset ... ok (113µs)
-invite cors: OPTIONS preflight with no JWT returns 2xx with CORS headers ... ok (188µs)
+invite: valid id renders name, photo, @username and Open FrisFocus ... ok (22ms)
+invite: inviter name with <script> and quotes is HTML-escaped ... ok (1ms)
+invite: missing or invalid id renders the 'missing its code' page without lookup ... ok (1ms)
+invite: methods other than GET/HEAD get 405 ... ok (2ms)
+invite install link: shown as 'Get FrisFocus' when INVITE_INSTALL_URL is set ... ok (340µs)
+invite install link: absent when INVITE_INSTALL_URL is unset ... ok (335µs)
+invite cors: OPTIONS preflight with no JWT returns 2xx with CORS headers ... ok (653µs)
 
-ok | 7 passed | 0 failed (13ms)
+ok | 7 passed | 0 failed (126ms)
 

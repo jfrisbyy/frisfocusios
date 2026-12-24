@@ -2,16 +2,16 @@
 gap: G-032
 command: bash scripts/verify/deno.sh todays-read 'quota limits'
 command_sha256: cab1de582ec3ce7fd46cf6d4544eee485a7406b1d0e14219104fba74802b7576
-commit: 81c2fd3b1ac0d549efe2bdd49635cc2deaf443fc
-tree: d328e5492676836b5c3df17a87607d2155be9fd3
-started: 2026-12-24T03:30:19+00:00
-finished: 2026-12-24T03:30:19+00:00
+commit: e882cc1da7e9914e4293be2f5f66b704bcddb93e
+tree: 5faf8fb60aa380f7470106568e78f4ea100655bf
+started: 2026-12-24T05:17:51+00:00
+finished: 2026-12-24T05:17:52+00:00
 exit_code: 0
 timed_out: false
 --- output ---
 running 4 tests from ./backend/functions/todays-read/index_test.ts
-quota limits are 10 per hour and 30 per day ... ok (747µs)
-quota limits: the 11th call within an hour gets 429 without calling the model ... ok (12ms)
+quota limits are 10 per hour and 30 per day ... ok (744µs)
+quota limits: the 11th call within an hour gets 429 without calling the model ... ok (13ms)
 quota limits: the 31st call within a day gets 429 without calling the model ... ok (2ms)
 quota limits: a failing ledger refuses with 503 and never calls the model ...
 ------- output -------
@@ -24,7 +24,7 @@ quota limits: a failing ledger refuses with 503 and never calls the model ...
     at async exitSanitizer (ext:cli/40_test.js:201:27)
     at async outerWrapped (ext:cli/40_test.js:239:22)
 ----- output end -----
-quota limits: a failing ledger refuses with 503 and never calls the model ... ok (1ms)
+quota limits: a failing ledger refuses with 503 and never calls the model ... ok (2ms)
 
-ok | 4 passed | 0 failed | 7 filtered out (65ms)
+ok | 4 passed | 0 failed | 7 filtered out (88ms)
 
