@@ -5355,6 +5355,21 @@
       "blocker": null,
       "evidence": ".gaps/evidence/G-355.log",
       "requirement": "REQ-391"
+    },
+    {
+      "id": "G-356",
+      "title": "Discover, search and contact rows open profiles",
+      "description": "",
+      "acceptance_criteria": [
+        "GIVEN Discover, username search and contact-match rows WHEN a person's photo or name is tapped THEN their profile (or the Discover preview for non-friends) opens, while the Add button still adds"
+      ],
+      "verify_command": "bash scripts/verify/ios.sh G-356 FrisFocusUITests/TappableProfileUITests/testDiscoverAndSearchRows FrisFocusUITests/TappableProfileUITests/testContactRows",
+      "owner": "agent",
+      "priority": 356,
+      "status": "passed",
+      "blocker": null,
+      "evidence": ".gaps/evidence/G-356.log",
+      "requirement": "REQ-392"
     }
   ],
   "vision_sources": [
@@ -10867,9 +10882,9 @@
       ],
       "verify_command": "bash scripts/verify/ios.sh REQ-392 FrisFocusUITests/TappableProfileUITests/testDiscoverAndSearchRows FrisFocusUITests/TappableProfileUITests/testContactRows",
       "owner": "agent",
-      "status": "todo",
+      "status": "passed",
       "blocker": null,
-      "evidence": null
+      "evidence": ".gaps/evidence/REQ-392.log"
     },
     {
       "id": "REQ-393",

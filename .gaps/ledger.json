@@ -3549,5 +3549,35 @@
     "requirement": "REQ-258",
     "title": "Non-friends open a limited profile",
     "verify_command": "bash scripts/verify/ios.sh G-353 FrisFocusUITests/TappableProfileUITests/testLimitedProfile"
+  },
+  "G-354": {
+    "acceptance_criteria": [
+      "GIVEN any surface showing you WHEN it renders THEN your photo or initial shows and tapping opens My profile; no initial is hard-coded"
+    ],
+    "id": "G-354",
+    "owner": "agent",
+    "requirement": "REQ-259",
+    "title": "Your own avatar is yours",
+    "verify_command": "bash scripts/verify/ios.sh G-354 FrisFocusUITests/TappableProfileUITests/testOwnAvatar && ! (grep -rnE '\"J\"' ios-frisfocus/FrisFocus --include=*.swift | grep -v 'Walkthrough/MoveDemos.swift' | grep -v 'ProfileAvatarButton(initials: \"J\") {}')"
+  },
+  "G-355": {
+    "acceptance_criteria": [
+      "GIVEN the Golden Hour wall tiles/member strip and grove trees WHEN a person is tapped THEN their profile opens, while tile full-screen and long-press still work"
+    ],
+    "id": "G-355",
+    "owner": "agent",
+    "requirement": "REQ-391",
+    "title": "Golden Hour wall and grove trees open profiles",
+    "verify_command": "bash scripts/verify/ios.sh G-355 FrisFocusUITests/TappableProfileUITests/testGoldenHourWall FrisFocusUITests/TappableProfileUITests/testGroveTrees"
+  },
+  "G-356": {
+    "acceptance_criteria": [
+      "GIVEN Discover, username search and contact-match rows WHEN a person's photo or name is tapped THEN their profile (or the Discover preview for non-friends) opens, while the Add button still adds"
+    ],
+    "id": "G-356",
+    "owner": "agent",
+    "requirement": "REQ-392",
+    "title": "Discover, search and contact rows open profiles",
+    "verify_command": "bash scripts/verify/ios.sh G-356 FrisFocusUITests/TappableProfileUITests/testDiscoverAndSearchRows FrisFocusUITests/TappableProfileUITests/testContactRows"
   }
 }
